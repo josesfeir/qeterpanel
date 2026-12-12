@@ -138,7 +138,7 @@ function Postgresql() {
 										}
 									>
 										<span className="truncate">
-											{data?.server?.name || "Dokploy Server"}
+											{data?.server?.name || "Qeter Server"}
 										</span>
 									</Badge>
 									{data?.server?.serverStatus === "inactive" && (

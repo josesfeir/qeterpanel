@@ -23,7 +23,7 @@ export const VerifyEmailTemplate = ({
 	userName = "User",
 	verificationUrl = "https://app.dokploy.com/verify",
 }: TemplateProps) => {
-	const previewText = "Verify your email address to get started with Dokploy";
+	const previewText = "Verify your email address to get started with Qeter";
 	return (
 		<Html>
 			<Head />
@@ -37,7 +37,7 @@ export const VerifyEmailTemplate = ({
 								src="https://raw.githubusercontent.com/Dokploy/website/1305b14577d1516a79a2d121e54dc7406a6785d5/apps/docs/public/logo-dokploy-blackpng.png"
 								width="190"
 								height="120"
-								alt="Dokploy"
+								alt="Qeter"
 								className="my-0 mx-auto"
 							/>
 						</Section>
@@ -48,7 +48,7 @@ export const VerifyEmailTemplate = ({
 								Verify Your Email
 							</Heading>
 							<Text className="text-[#71717a] text-[14px] leading-[22px] m-0 mb-[24px]">
-								Hello {userName}, thank you for signing up for Dokploy. Please
+								Hello {userName}, thank you for signing up for Qeter. Please
 								verify your email address to activate your account.
 							</Text>
 
@@ -79,7 +79,7 @@ export const VerifyEmailTemplate = ({
 									href="https://dokploy.com"
 									className="text-[#71717a] underline"
 								>
-									Dokploy Cloud
+									Qeter Cloud
 								</Link>
 								. If you didn't create an account, you can safely ignore this
 								email.
