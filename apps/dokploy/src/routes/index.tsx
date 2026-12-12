@@ -37,6 +37,7 @@ import {
 import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
 import { authClient } from "~/lib/auth-client";
+import { useT } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
 import { api } from "~/utils/api";
 import { useWhitelabelingPublic } from "~/utils/hooks/use-whitelabeling";
@@ -89,6 +90,7 @@ function LoginPage() {
 }
 
 function Home() {
+	const t = useT();
 	const { IS_CLOUD, enforceSSO } = Route.useLoaderData();
 	const { error: queryError } = Route.useSearch();
 	const navigate = useNavigate({ from: Route.fullPath });
@@ -289,9 +291,9 @@ function Home() {
 						name="email"
 						render={({ field }) => (
 							<FormItem>
-								<FormLabel>Email</FormLabel>
+								<FormLabel>{t("Email")}</FormLabel>
 								<FormControl>
-									<Input placeholder="john@example.com" {...field} />
+									<Input placeholder={t("john@example.com")} {...field} />
 								</FormControl>
 								<FormMessage />
 							</FormItem>
@@ -302,11 +304,11 @@ function Home() {
 						name="password"
 						render={({ field }) => (
 							<FormItem>
-								<FormLabel>Password</FormLabel>
+								<FormLabel>{t("Password")}</FormLabel>
 								<FormControl>
 									<Input
 										type="password"
-										placeholder="Enter your password"
+										placeholder={t("Enter your password")}
 										{...field}
 									/>
 								</FormControl>
@@ -315,7 +317,7 @@ function Home() {
 						)}
 					/>
 					<Button className="w-full" type="submit" isLoading={isLoginLoading}>
-						Login
+						{t("Login")}
 					</Button>
 				</form>
 			</Form>
@@ -327,7 +329,7 @@ function Home() {
 				isLoading={isPasskeyLoading}
 			>
 				<Fingerprint className="size-4" />
-				Sign in with Passkey
+				{t("Sign in with Passkey")}
 			</Button>
 		</>
 	);
@@ -339,7 +341,7 @@ function Home() {
 					"To reset your password, please contact your administrator. They will help you regain access to your account."}
 			</p>
 			<Button className="w-full" asChild>
-				<a href={`mailto:${whitelabeling?.supportEmail}`}>Get Support</a>
+				<a href={`mailto:${whitelabeling?.supportEmail}`}>{t("Get Support")}</a>
 			</Button>
 		</div>
 	);
@@ -362,11 +364,11 @@ function Home() {
 								undefined
 							}
 						/>
-						Sign in
+						{t("Sign in")}
 					</div>
 				</h1>
 				<p className="text-sm text-muted-foreground">
-					Enter your email and password to sign in
+					{t("Enter your email and password to sign in")}
 				</p>
 			</div>
 			{error && (
@@ -399,7 +401,7 @@ function Home() {
 							autoComplete="on"
 						>
 							<div className="flex flex-col gap-2">
-								<Label htmlFor="totp-code">2FA Code</Label>
+								<Label htmlFor="totp-code">{t("2FA Code")}</Label>
 								{/* Visible input so password managers can autofill it */}
 								<div className="group relative isolate w-56">
 									<Input
@@ -439,14 +441,14 @@ function Home() {
 									</div>
 								</div>
 								<CardDescription>
-									Enter the 6-digit code from your authenticator app
+									{t("Enter the 6-digit code from your authenticator app")}
 								</CardDescription>
 								<button
 									type="button"
 									onClick={() => setIsBackupCodeModalOpen(true)}
 									className="text-sm text-muted-foreground hover:underline self-start mt-2"
 								>
-									Lost access to your authenticator app?
+									{t("Lost access to your authenticator app?")}
 								</button>
 							</div>
 
@@ -460,14 +462,14 @@ function Home() {
 										setTwoFactorCode("");
 									}}
 								>
-									Back
+									{t("Back")}
 								</Button>
 								<Button
 									className="w-full"
 									type="submit"
 									isLoading={isTwoFactorLoading}
 								>
-									Verify
+									{t("Verify")}
 								</Button>
 							</div>
 						</form>
@@ -478,9 +480,9 @@ function Home() {
 						>
 							<DialogContent>
 								<DialogHeader>
-									<DialogTitle>Enter Backup Code</DialogTitle>
+									<DialogTitle>{t("Enter Backup Code")}</DialogTitle>
 									<DialogDescription>
-										Enter one of your backup codes to access your account
+										{t("Enter one of your backup codes to access your account")}
 									</DialogDescription>
 								</DialogHeader>
 
@@ -490,16 +492,17 @@ function Home() {
 									className="space-y-4"
 								>
 									<div className="flex flex-col gap-2">
-										<Label>Backup Code</Label>
+										<Label>{t("Backup Code")}</Label>
 										<Input
 											value={backupCode}
 											onChange={(e) => setBackupCode(e.target.value)}
-											placeholder="Enter your backup code"
+											placeholder={t("Enter your backup code")}
 											className="font-mono"
 										/>
 										<CardDescription>
-											Enter one of the backup codes you received when setting up
-											2FA
+											{t(
+												"Enter one of the backup codes you received when setting up 2FA",
+											)}
 										</CardDescription>
 									</div>
 
@@ -513,14 +516,14 @@ function Home() {
 												setBackupCode("");
 											}}
 										>
-											Cancel
+											{t("Cancel")}
 										</Button>
 										<Button
 											className="w-full"
 											type="submit"
 											isLoading={isBackupCodeLoading}
 										>
-											Verify
+											{t("Verify")}
 										</Button>
 									</div>
 								</form>
@@ -536,7 +539,7 @@ function Home() {
 								className="hover:underline text-muted-foreground"
 								to="/register"
 							>
-								Create an account
+								{t("Create an account")}
 							</Link>
 						)}
 					</div>
@@ -547,7 +550,7 @@ function Home() {
 								className="hover:underline text-muted-foreground"
 								to="/send-reset-password"
 							>
-								Lost your password?
+								{t("Lost your password?")}
 							</Link>
 						) : hasCustomPasswordReset && !isTwoFactor ? (
 							<button
@@ -566,7 +569,7 @@ function Home() {
 								target="_blank"
 								rel="noreferrer"
 							>
-								Lost your password?
+								{t("Lost your password?")}
 							</a>
 						) : null}
 					</div>

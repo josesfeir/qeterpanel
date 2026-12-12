@@ -99,6 +99,7 @@ import {
 	SelectValue,
 } from "~/components/ui/select";
 import { pageTitle } from "~/lib/head";
+import { useT } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
 import { api, type RouterOutputs } from "~/utils/api";
 import { useServiceActions } from "~/utils/hooks/use-service-actions";
@@ -336,6 +337,7 @@ export const Route = createFileRoute(
 });
 
 function EnvironmentPage() {
+	const t = useT();
 	const utils = api.useUtils();
 	const [isBulkActionLoading, setIsBulkActionLoading] = useState(false);
 	const { projectId, environmentId } = Route.useParams();
@@ -743,7 +745,7 @@ function EnvironmentPage() {
 	if (isLoading) {
 		return (
 			<div className="flex flex-row gap-2 items-center justify-center text-sm text-muted-foreground min-h-[60vh]">
-				<span>Loading...</span>
+				<span>{t("Loading...")}</span>
 				<Loader2 className="animate-spin size-4" />
 			</div>
 		);
@@ -753,7 +755,7 @@ function EnvironmentPage() {
 		return (
 			<div className="flex flex-col items-center justify-center min-h-[60vh]">
 				<span className="text-lg font-medium text-muted-foreground">
-					Environment not found
+					{t("Environment not found")}
 				</span>
 			</div>
 		);
@@ -789,14 +791,16 @@ function EnvironmentPage() {
 							<div className="flex flex-row gap-4 flex-wrap justify-between items-center">
 								<div className="flex flex-row gap-4 flex-wrap">
 									<ProjectEnvironment projectId={projectId}>
-										<Button variant="outline">Project Environment</Button>
+										<Button variant="outline">
+											{t("Project Environment")}
+										</Button>
 									</ProjectEnvironment>
 									{permissions?.service.create && (
 										<DropdownMenu>
 											<DropdownMenuTrigger asChild>
 												<Button>
 													<PlusIcon className="h-4 w-4" />
-													Create Service
+													{t("Create Service")}
 												</Button>
 											</DropdownMenuTrigger>
 											<DropdownMenuContent
@@ -804,7 +808,7 @@ function EnvironmentPage() {
 												align="end"
 											>
 												<DropdownMenuLabel className="text-sm font-normal">
-													Actions
+													{t("Actions")}
 												</DropdownMenuLabel>
 												<DropdownMenuSeparator />
 												<AddApplication
@@ -866,14 +870,14 @@ function EnvironmentPage() {
 													disabled={selectedServices.length === 0}
 													isLoading={isBulkActionLoading}
 												>
-													Bulk Actions
+													{t("Bulk Actions")}
 												</Button>
 											</DropdownMenuTrigger>
 											<DropdownMenuContent align="end">
-												<DropdownMenuLabel>Actions</DropdownMenuLabel>
+												<DropdownMenuLabel>{t("Actions")}</DropdownMenuLabel>
 												<DropdownMenuSeparator />
 												<DialogAction
-													title="Start Services"
+													title={t("Start Services")}
 													description={`Are you sure you want to start ${selectedServices.length} services?`}
 													type="default"
 													onClick={handleBulkStart}
@@ -883,11 +887,11 @@ function EnvironmentPage() {
 														className="w-full justify-start"
 													>
 														<CheckCircle2 className="mr-2 h-4 w-4" />
-														Start
+														{t("Start")}
 													</Button>
 												</DialogAction>
 												<DialogAction
-													title="Deploy Services"
+													title={t("Deploy Services")}
 													description={`Are you sure you want to deploy ${selectedServices.length} service${selectedServices.length !== 1 ? "s" : ""}? This will redeploy/restart the selected services.`}
 													onClick={handleBulkDeploy}
 													type="default"
@@ -900,11 +904,11 @@ function EnvironmentPage() {
 														className="w-full justify-start"
 													>
 														<Play className="mr-2 h-4 w-4" />
-														Deploy
+														{t("Deploy")}
 													</Button>
 												</DialogAction>
 												<DialogAction
-													title="Stop Services"
+													title={t("Stop Services")}
 													description={`Are you sure you want to stop ${selectedServices.length} services?`}
 													type="destructive"
 													onClick={handleBulkStop}
@@ -914,13 +918,13 @@ function EnvironmentPage() {
 														className="w-full justify-start text-destructive"
 													>
 														<Ban className="mr-2 h-4 w-4" />
-														Stop
+														{t("Stop")}
 													</Button>
 												</DialogAction>
 												{permissions?.service.delete && (
 													<>
 														<DialogAction
-															title="Delete Services"
+															title={t("Delete Services")}
 															description={
 																<div className="space-y-3">
 																	<p>
@@ -954,7 +958,7 @@ function EnvironmentPage() {
 																className="w-full justify-start text-destructive"
 															>
 																<Trash2 className="mr-2 h-4 w-4" />
-																Delete
+																{t("Delete")}
 															</Button>
 														</DialogAction>
 														<DuplicateProject
@@ -975,12 +979,12 @@ function EnvironmentPage() {
 															className="w-full justify-start"
 														>
 															<FolderInput className="mr-2 h-4 w-4" />
-															Move
+															{t("Move")}
 														</Button>
 													</DialogTrigger>
 													<DialogContent>
 														<DialogHeader>
-															<DialogTitle>Move Services</DialogTitle>
+															<DialogTitle>{t("Move Services")}</DialogTitle>
 															<DialogDescription>
 																Select the target project and environment to
 																move {selectedServices.length} services
@@ -991,8 +995,9 @@ function EnvironmentPage() {
 																<div className="flex flex-col items-center justify-center gap-2 py-4">
 																	<FolderInput className="h-8 w-8 text-muted-foreground" />
 																	<p className="text-sm text-muted-foreground text-center">
-																		No other projects available. Create a new
-																		project first to move services.
+																		{t(
+																			"No other projects available. Create a new project first to move services.",
+																		)}
 																	</p>
 																</div>
 															) : (
@@ -1003,7 +1008,7 @@ function EnvironmentPage() {
 																			htmlFor="target-project"
 																			className="text-sm font-medium"
 																		>
-																			Target Project
+																			{t("Target Project")}
 																		</label>
 																		<Select
 																			value={selectedTargetProject}
@@ -1013,7 +1018,11 @@ function EnvironmentPage() {
 																			}}
 																		>
 																			<SelectTrigger>
-																				<SelectValue placeholder="Select target project" />
+																				<SelectValue
+																					placeholder={t(
+																						"Select target project",
+																					)}
+																				/>
 																			</SelectTrigger>
 																			<SelectContent>
 																				{allProjects?.map((project) => (
@@ -1035,7 +1044,7 @@ function EnvironmentPage() {
 																				htmlFor="target-environment"
 																				className="text-sm font-medium"
 																			>
-																				Target Environment
+																				{t("Target Environment")}
 																			</label>
 																			<Select
 																				value={selectedTargetEnvironment}
@@ -1044,7 +1053,11 @@ function EnvironmentPage() {
 																				}
 																			>
 																				<SelectTrigger>
-																					<SelectValue placeholder="Select target environment" />
+																					<SelectValue
+																						placeholder={t(
+																							"Select target environment",
+																						)}
+																					/>
 																				</SelectTrigger>
 																				<SelectContent>
 																					{selectedProjectEnvironments
@@ -1077,7 +1090,7 @@ function EnvironmentPage() {
 																	setSelectedTargetEnvironment("");
 																}}
 															>
-																Cancel
+																{t("Cancel")}
 															</Button>
 															<Button
 																onClick={handleBulkMove}
@@ -1088,7 +1101,7 @@ function EnvironmentPage() {
 																	!selectedTargetEnvironment
 																}
 															>
-																Move Services
+																{t("Move Services")}
 															</Button>
 														</DialogFooter>
 													</DialogContent>
@@ -1104,7 +1117,7 @@ function EnvironmentPage() {
 												>
 													<DialogContent>
 														<DialogHeader>
-															<DialogTitle>Delete Services</DialogTitle>
+															<DialogTitle>{t("Delete Services")}</DialogTitle>
 															<DialogDescription>
 																Are you sure you want to delete{" "}
 																{selectedServices.length} service
@@ -1162,7 +1175,9 @@ function EnvironmentPage() {
 																				htmlFor="deleteVolumes"
 																				className="text-sm font-medium"
 																			>
-																				Delete volumes associated with services
+																				{t(
+																					"Delete volumes associated with services",
+																				)}
 																			</label>
 																		</div>
 																		<p className="text-xs text-muted-foreground">
@@ -1186,7 +1201,7 @@ function EnvironmentPage() {
 																	setDeleteVolumes(false); // Reset checkbox
 																}}
 															>
-																Cancel
+																{t("Cancel")}
 															</Button>
 															<Button
 																variant="destructive"
@@ -1197,7 +1212,7 @@ function EnvironmentPage() {
 																}}
 																disabled={isBulkActionLoading}
 															>
-																Delete Services
+																{t("Delete Services")}
 															</Button>
 														</DialogFooter>
 													</DialogContent>
@@ -1209,7 +1224,7 @@ function EnvironmentPage() {
 									<div className="flex flex-col gap-2 lg:flex-row lg:gap-4 lg:items-center">
 										<div className="w-full relative">
 											<FocusShortcutInput
-												placeholder="Filter services..."
+												placeholder={t("Filter services...")}
 												value={searchQuery}
 												onChange={(e) => setSearchQuery(e.target.value)}
 												className="pr-10"
@@ -1218,22 +1233,30 @@ function EnvironmentPage() {
 										</div>
 										<Select value={sortBy} onValueChange={setSortBy}>
 											<SelectTrigger className="lg:w-[280px]">
-												<SelectValue placeholder="Sort by..." />
+												<SelectValue placeholder={t("Sort by...")} />
 											</SelectTrigger>
 											<SelectContent>
 												<SelectItem value="lastDeploy-desc">
-													Recently deployed
+													{t("Recently deployed")}
 												</SelectItem>
 												<SelectItem value="createdAt-desc">
-													Newest first
+													{t("Newest first")}
 												</SelectItem>
 												<SelectItem value="createdAt-asc">
-													Oldest first
+													{t("Oldest first")}
 												</SelectItem>
-												<SelectItem value="name-asc">Name (A-Z)</SelectItem>
-												<SelectItem value="name-desc">Name (Z-A)</SelectItem>
-												<SelectItem value="type-asc">Type (A-Z)</SelectItem>
-												<SelectItem value="type-desc">Type (Z-A)</SelectItem>
+												<SelectItem value="name-asc">
+													{t("Name (A-Z)")}
+												</SelectItem>
+												<SelectItem value="name-desc">
+													{t("Name (Z-A)")}
+												</SelectItem>
+												<SelectItem value="type-asc">
+													{t("Type (A-Z)")}
+												</SelectItem>
+												<SelectItem value="type-desc">
+													{t("Type (Z-A)")}
+												</SelectItem>
 											</SelectContent>
 										</Select>
 										<Popover open={openCombobox} onOpenChange={setOpenCombobox}>
@@ -1251,9 +1274,9 @@ function EnvironmentPage() {
 											</PopoverTrigger>
 											<PopoverContent className="w-[200px] p-0">
 												<Command>
-													<CommandInput placeholder="Search type..." />
+													<CommandInput placeholder={t("Search type...")} />
 													<CommandList>
-														<CommandEmpty>No type found.</CommandEmpty>
+														<CommandEmpty>{t("No type found.")}</CommandEmpty>
 														<CommandGroup>
 															{SERVICE_TYPE_OPTIONS.map((type) => (
 																<CommandItem
@@ -1292,7 +1315,7 @@ function EnvironmentPage() {
 															>
 																<div className="flex flex-row items-center">
 																	<X className="mr-2 h-4 w-4" />
-																	Clear filters
+																	{t("Clear filters")}
 																</div>
 															</CommandItem>
 														</CommandGroup>
@@ -1307,15 +1330,17 @@ function EnvironmentPage() {
 												onValueChange={setSelectedServerId}
 											>
 												<SelectTrigger className="lg:w-[200px]">
-													<SelectValue placeholder="Filter by server..." />
+													<SelectValue placeholder={t("Filter by server...")} />
 												</SelectTrigger>
 												<SelectContent>
-													<SelectItem value="all">All servers</SelectItem>
+													<SelectItem value="all">
+														{t("All servers")}
+													</SelectItem>
 													{hasServicesWithoutServer && (
 														<SelectItem value="dokploy-server">
 															<div className="flex items-center gap-2">
 																<ServerIcon className="size-4" />
-																<span>Dokploy server</span>
+																<span>{t("Dokploy server")}</span>
 															</div>
 														</SelectItem>
 													)}
@@ -1341,17 +1366,17 @@ function EnvironmentPage() {
 										<div className="flex h-[70vh] w-full flex-col items-center justify-center">
 											<FolderInput className="size-8 self-center text-muted-foreground" />
 											<span className="text-center font-medium text-muted-foreground">
-												No services added yet. Click on Create Service.
+												{t("No services added yet. Click on Create Service.")}
 											</span>
 										</div>
 									) : filteredServices.length === 0 ? (
 										<div className="flex h-[70vh] w-full flex-col items-center justify-center">
 											<Search className="size-8 self-center text-muted-foreground" />
 											<span className="text-center font-medium text-muted-foreground">
-												No services found with the current filters
+												{t("No services found with the current filters")}
 											</span>
 											<span className="text-sm text-muted-foreground">
-												Try adjusting your search or filters
+												{t("Try adjusting your search or filters")}
 											</span>
 										</div>
 									) : (
@@ -1467,7 +1492,7 @@ function EnvironmentPage() {
 																				</div>
 																			)}
 																			<DateTooltip date={service.createdAt}>
-																				Created
+																				{t("Created")}
 																			</DateTooltip>
 																		</div>
 																	</CardFooter>
@@ -1487,7 +1512,7 @@ function EnvironmentPage() {
 																	}
 																>
 																	<Play className="size-4" />
-																	Start
+																	{t("Start")}
 																</ContextMenuItem>
 																<ContextMenuItem
 																	className="flex items-center gap-2"
@@ -1496,7 +1521,7 @@ function EnvironmentPage() {
 																	}
 																>
 																	<RefreshCw className="size-4" />
-																	Deploy
+																	{t("Deploy")}
 																</ContextMenuItem>
 																<ContextMenuItem
 																	className="flex items-center gap-2 text-orange-500 focus:text-orange-500"
@@ -1505,7 +1530,7 @@ function EnvironmentPage() {
 																	}
 																>
 																	<Ban className="size-4" />
-																	Stop
+																	{t("Stop")}
 																</ContextMenuItem>
 																<ContextMenuSeparator />
 																<ContextMenuItem
@@ -1513,7 +1538,7 @@ function EnvironmentPage() {
 																	onClick={() => setServiceToDelete(service)}
 																>
 																	<Trash2 className="size-4" />
-																	Delete
+																	{t("Delete")}
 																</ContextMenuItem>
 															</ContextMenuContent>
 														)}
@@ -1536,11 +1561,11 @@ function EnvironmentPage() {
 			>
 				<DialogContent>
 					<DialogHeader>
-						<DialogTitle>Delete Service</DialogTitle>
+						<DialogTitle>{t("Delete Service")}</DialogTitle>
 						<DialogDescription>
 							Are you sure you want to delete{" "}
-							<span className="font-semibold">{serviceToDelete?.name}</span>?
-							This action cannot be undone.
+							<span className="font-semibold">{serviceToDelete?.name}</span>
+							{t("? This action cannot be undone.")}
 						</DialogDescription>
 					</DialogHeader>
 					{serviceToDelete?.type === "compose" && (
@@ -1556,13 +1581,13 @@ function EnvironmentPage() {
 								htmlFor="deleteServiceVolumes"
 								className="text-sm font-medium"
 							>
-								Delete volumes associated with this compose
+								{t("Delete volumes associated with this compose")}
 							</label>
 						</div>
 					)}
 					<DialogFooter>
 						<Button variant="outline" onClick={closeServiceDeleteDialog}>
-							Cancel
+							{t("Cancel")}
 						</Button>
 						<Button
 							variant="destructive"
@@ -1572,7 +1597,7 @@ function EnvironmentPage() {
 								}
 							}}
 						>
-							Delete
+							{t("Delete")}
 						</Button>
 					</DialogFooter>
 				</DialogContent>

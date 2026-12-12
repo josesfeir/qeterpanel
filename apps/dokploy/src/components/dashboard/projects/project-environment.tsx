@@ -27,6 +27,7 @@ import {
 	FormLabel,
 	FormMessage,
 } from "~/components/ui/form";
+import { useT } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const updateProjectSchema = z.object({
@@ -41,6 +42,7 @@ interface Props {
 }
 
 export const ProjectEnvironment = ({ projectId, children }: Props) => {
+	const t = useT();
 	const { data: permissions } = api.user.getPermissions.useQuery();
 	const canRead = permissions?.projectEnvVars.read ?? false;
 	const canWrite = permissions?.projectEnvVars.write ?? false;
@@ -124,22 +126,25 @@ export const ProjectEnvironment = ({ projectId, children }: Props) => {
 						onSelect={(e) => e.preventDefault()}
 					>
 						<FileIcon className="size-4" />
-						<span>Project Environment</span>
+						<span>{t("Project Environment")}</span>
 					</DropdownMenuItem>
 				)}
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-6xl">
 				<DialogHeader>
-					<DialogTitle>Project Environment</DialogTitle>
+					<DialogTitle>{t("Project Environment")}</DialogTitle>
 					<DialogDescription>
-						Update the env Environment variables that are accessible to all
-						services of this project.
+						{t(
+							"Update the env Environment variables that are accessible to all services of this project.",
+						)}
 					</DialogDescription>
 				</DialogHeader>
 				{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
 				<AlertBlock type="info">
-					Use this syntax to reference project-level variables in your service
-					environments: <code>DATABASE_URL=${"{{project.DATABASE_URL}}"}</code>
+					{t(
+						"Use this syntax to reference project-level variables in your service environments:",
+					)}{" "}
+					<code>DATABASE_URL=${"{{project.DATABASE_URL}}"}</code>
 				</AlertBlock>
 				<div className="grid gap-4">
 					<div className="grid items-center gap-4">
@@ -154,7 +159,7 @@ export const ProjectEnvironment = ({ projectId, children }: Props) => {
 									render={({ field }) => (
 										<FormItem>
 											<div className="flex items-center justify-between">
-												<FormLabel>Environment variables</FormLabel>
+												<FormLabel>{t("Environment variables")}</FormLabel>
 												<VaultImportDialog
 													projectId={projectId}
 													currentEnv={field.value ?? ""}
@@ -187,7 +192,7 @@ PORT=3000
 								{canWrite && (
 									<DialogFooter>
 										<Button isLoading={isPending} type="submit">
-											Update
+											{t("Update")}
 										</Button>
 									</DialogFooter>
 								)}

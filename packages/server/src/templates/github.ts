@@ -55,7 +55,7 @@ interface TemplateMetadata {
  * Fetches the list of available templates from meta.json
  */
 export async function fetchTemplatesList(
-	baseUrl = "https://templates.dokploy.com",
+	baseUrl = "https://raw.githubusercontent.com/josesfeir/qeter-templates/main",
 ): Promise<TemplateMetadata[]> {
 	const response = await providerFetch(`${baseUrl}/meta.json`, {
 		signal: AbortSignal.timeout(10000),
@@ -86,7 +86,7 @@ const LOGO_MIME_TYPES: Record<string, string> = {
 
 export async function fetchTemplateLogo(
 	templateId: string,
-	baseUrl = "https://templates.dokploy.com",
+	baseUrl = "https://raw.githubusercontent.com/josesfeir/qeter-templates/main",
 ): Promise<string | null> {
 	try {
 		const templates = await fetchTemplatesList(baseUrl);
@@ -123,7 +123,7 @@ export async function fetchTemplateLogo(
  */
 export async function fetchTemplateFiles(
 	templateId: string,
-	baseUrl = "https://templates.dokploy.com",
+	baseUrl = "https://raw.githubusercontent.com/josesfeir/qeter-templates/main",
 ): Promise<{ config: CompleteTemplate; dockerCompose: string }> {
 	const timeout = AbortSignal.timeout(10000);
 	const [templateYmlResponse, dockerComposeResponse] = await Promise.all([

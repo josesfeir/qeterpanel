@@ -53,6 +53,7 @@ import {
 } from "~/components/ui/tooltip";
 import { UseKeyboardNav } from "~/hooks/use-keyboard-nav";
 import { pageTitle } from "~/lib/head";
+import { useT } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 export const Route = createFileRoute(
@@ -83,6 +84,7 @@ export const Route = createFileRoute(
 });
 
 function Service() {
+	const t = useT();
 	const { projectId, environmentId, applicationId } = Route.useParams();
 	const { tab = "general" } = Route.useSearch();
 	const navigate = useNavigate({ from: Route.fullPath });
@@ -177,9 +179,9 @@ function Service() {
 													side="top"
 												>
 													<span>
-														You cannot, deploy this application because the
-														server is inactive, please upgrade your plan to add
-														more servers.
+														{t(
+															"You cannot, deploy this application because the server is inactive, please upgrade your plan to add more servers.",
+														)}
 													</span>
 												</TooltipContent>
 											</Tooltip>
@@ -221,7 +223,7 @@ function Service() {
 												to="/dashboard/settings/billing"
 												className="text-primary"
 											>
-												Billing
+												{t("Billing")}
 											</Link>
 										</span>
 									</div>
@@ -237,47 +239,55 @@ function Service() {
 								>
 									<div className="flex flex-row items-center justify-between w-full overflow-auto">
 										<TabsList className="flex gap-8 max-md:gap-4 justify-start">
-											<TabsTrigger value="general">General</TabsTrigger>
+											<TabsTrigger value="general">{t("General")}</TabsTrigger>
 											{permissions?.envVars.read && (
 												<TabsTrigger value="environment">
-													Environment
+													{t("Environment")}
 												</TabsTrigger>
 											)}
 											{permissions?.domain.read && (
-												<TabsTrigger value="domains">Domains</TabsTrigger>
+												<TabsTrigger value="domains">
+													{t("Domains")}
+												</TabsTrigger>
 											)}
 											{permissions?.deployment.read && (
 												<TabsTrigger value="deployments">
-													Deployments
+													{t("Deployments")}
 												</TabsTrigger>
 											)}
 											{permissions?.deployment.read && (
 												<TabsTrigger value="preview-deployments">
-													Preview Deployments
+													{t("Preview Deployments")}
 												</TabsTrigger>
 											)}
 											{permissions?.schedule.read && (
-												<TabsTrigger value="schedules">Schedules</TabsTrigger>
+												<TabsTrigger value="schedules">
+													{t("Schedules")}
+												</TabsTrigger>
 											)}
 											{permissions?.volumeBackup.read && (
 												<TabsTrigger value="volume-backups">
-													Volume Backups
+													{t("Volume Backups")}
 												</TabsTrigger>
 											)}
 											{permissions?.logs.read && (
-												<TabsTrigger value="logs">Logs</TabsTrigger>
+												<TabsTrigger value="logs">{t("Logs")}</TabsTrigger>
 											)}
 											{data?.sourceType !== "docker" && (
-												<TabsTrigger value="patches">Patches</TabsTrigger>
+												<TabsTrigger value="patches">
+													{t("Patches")}
+												</TabsTrigger>
 											)}
 											{permissions?.monitoring.read &&
 												((data?.serverId && isCloud) || !data?.server) && (
 													<TabsTrigger value="monitoring">
-														Monitoring
+														{t("Monitoring")}
 													</TabsTrigger>
 												)}
 											{permissions?.service.create && (
-												<TabsTrigger value="advanced">Advanced</TabsTrigger>
+												<TabsTrigger value="advanced">
+													{t("Advanced")}
+												</TabsTrigger>
 											)}
 										</TabsList>
 									</div>
@@ -314,7 +324,7 @@ function Service() {
 															data?.serverId && (
 																<div className="flex flex-row border w-fit p-4 rounded-lg items-center gap-2">
 																	<Label className="text-muted-foreground">
-																		Change Monitoring
+																		{t("Change Monitoring")}
 																	</Label>
 																	<Switch
 																		checked={toggleMonitoring}

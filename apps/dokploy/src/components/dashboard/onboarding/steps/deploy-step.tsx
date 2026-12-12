@@ -292,7 +292,7 @@ export const DeployStep = ({ environmentId, onNext, plainTitle }: Props) => {
 								className="justify-start"
 							>
 								<img
-									src={`https://templates.dokploy.com/blueprints/${template.id}/${template.logo}`}
+									src={`https://raw.githubusercontent.com/josesfeir/qeter-templates/main/blueprints/${template.id}/${template.logo}`}
 									alt={template.name}
 									className="size-4 object-contain shrink-0"
 								/>
