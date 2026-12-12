@@ -247,7 +247,7 @@ export const AddSandbox = ({ serverId }: Props) => {
 											<SelectContent>
 												{showLocalOption && (
 													<SelectItem value="dokploy">
-														Dokploy Server
+														Qeter Server
 													</SelectItem>
 												)}
 												{servers?.map((server) => (

@@ -87,7 +87,7 @@ function OwnershipTransfer() {
 					<div className="flex flex-col gap-4 w-full">
 						<CardDescription>
 							<strong className="break-words">{transfer.fromUser.email}</strong>{" "}
-							wants to make you the owner of this Dokploy instance
+							wants to make you the owner of this Qeter instance
 							{transfer.organizations.length === 0
 								? "."
 								: transfer.organizations.length === 1

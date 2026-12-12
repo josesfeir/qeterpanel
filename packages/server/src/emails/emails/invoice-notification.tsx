@@ -34,7 +34,7 @@ export const InvoiceNotificationEmail = ({
 	date = "2024-01-01",
 	hostedInvoiceUrl = "https://invoice.stripe.com/example",
 }: TemplateProps) => {
-	const previewText = `Your Dokploy invoice ${invoiceNumber} for ${amountPaid} is ready`;
+	const previewText = `Your Qeter invoice ${invoiceNumber} for ${amountPaid} is ready`;
 	return (
 		<Html>
 			<Head />
@@ -48,7 +48,7 @@ export const InvoiceNotificationEmail = ({
 								src="https://raw.githubusercontent.com/Dokploy/website/1305b14577d1516a79a2d121e54dc7406a6785d5/apps/docs/public/logo-dokploy-blackpng.png"
 								width="190"
 								height="120"
-								alt="Dokploy"
+								alt="Qeter"
 								className="my-0 mx-auto"
 							/>
 						</Section>
@@ -139,7 +139,7 @@ export const InvoiceNotificationEmail = ({
 									href="https://dokploy.com"
 									className="text-[#71717a] underline"
 								>
-									Dokploy Cloud
+									Qeter Cloud
 								</Link>
 								. If you have any questions about your billing, please contact
 								our{" "}

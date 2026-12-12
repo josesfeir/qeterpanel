@@ -176,7 +176,7 @@ const Register = () => {
 								}
 							/>
 						</Link>
-						{isCloud ? "Create your Dokploy account" : "Setup the server"}
+						{isCloud ? "Create your Qeter account" : "Setup the server"}
 					</CardTitle>
 					<CardDescription className="text-center">
 						{isCloud

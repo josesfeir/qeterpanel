@@ -84,7 +84,7 @@ export const ShowDestinations = () => {
 																	description={
 																		destination.encryptionKey === null
 																			? "Are you sure you want to delete this destination?"
-																			: "This destination has an encryption key. Deleting it removes the only copy of the key stored in Dokploy, and encrypted backups cannot be restored without it. Make sure the key is stored elsewhere."
+																			: "This destination has an encryption key. Deleting it removes the only copy of the key stored in Qeter, and encrypted backups cannot be restored without it. Make sure the key is stored elsewhere."
 																	}
 																	type="destructive"
 																	onClick={async () => {

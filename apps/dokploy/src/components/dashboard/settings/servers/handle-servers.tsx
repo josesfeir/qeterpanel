@@ -243,7 +243,7 @@ export const HandleServers = ({ serverId, children }: Props) => {
 					{isCloudServer && (
 						<AlertBlock type="info">
 							This is a Cloud Server, so its IP, port, username and SSH key are
-							managed by Dokploy Cloud.{" "}
+							managed by Qeter Cloud.{" "}
 							{auth?.role === "owner" && (
 								<Link
 									to="/dashboard/settings/cloud-servers"

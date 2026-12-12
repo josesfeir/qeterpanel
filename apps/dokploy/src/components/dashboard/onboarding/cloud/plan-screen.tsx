@@ -289,7 +289,7 @@ export const PlanScreen = () => {
 					className="p-6"
 				>
 					<div className="flex flex-wrap items-center gap-2">
-						<span className="text-lg font-semibold">Dokploy Cloud</span>
+						<span className="text-lg font-semibold">Qeter Cloud</span>
 						<span className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-semibold text-white">
 							Recommended
 						</span>
@@ -311,7 +311,7 @@ export const PlanScreen = () => {
 					onSelect={() => setChoice("connect")}
 					className="p-6"
 				>
-					<span className="text-lg font-semibold">Dokploy Connect</span>
+					<span className="text-lg font-semibold">Qeter Connect</span>
 					<span className="text-sm text-muted-foreground">
 						Bring your own server, from any provider.
 					</span>

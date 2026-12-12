@@ -375,7 +375,7 @@ const syncVectorConfig = async (
 		}
 		if (isHostPathMismatch(sanitizedDetail)) {
 			throw new Error(
-				`Docker cannot see the Vector config Dokploy wrote to ${VECTOR_PATH}. That directory must be the same one on the Docker host; if Dokploy runs in a container, its /etc/dokploy has to be bind-mounted from /etc/dokploy on the host. Details: ${sanitizedDetail}`,
+				`Docker cannot see the Vector config Qeter wrote to ${VECTOR_PATH}. That directory must be the same one on the Docker host; if Qeter runs in a container, its /etc/dokploy has to be bind-mounted from /etc/dokploy on the host. Details: ${sanitizedDetail}`,
 			);
 		}
 		throw new Error(
@@ -592,7 +592,7 @@ export const removeCadvisorService = async (serverId?: string) => {
 
 const vectorTargetLocks = new Map<string, Promise<unknown>>();
 
-// In-process only: Dokploy runs a single dashboard process per host.
+// In-process only: Qeter runs a single dashboard process per host.
 export const withVectorTargetLock = async <T>(
 	serverId: string | undefined,
 	fn: () => Promise<T>,

@@ -505,9 +505,9 @@ export const HandleBackup = ({
 							{databaseType === "web-server" &&
 								selectedDestination?.encryptionEnabled && (
 									<AlertBlock type="info">
-										The encryption key is stored in the Dokploy database, which
+										The encryption key is stored in the Qeter database, which
 										is inside this backup. To restore it on a new installation,
-										create a destination with the key you saved outside Dokploy.
+										create a destination with the key you saved outside Qeter.
 									</AlertBlock>
 								)}
 							{backupType === "compose" && (

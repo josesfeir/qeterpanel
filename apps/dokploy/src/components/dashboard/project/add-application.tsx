@@ -82,8 +82,8 @@ export const AddApplication = ({ environmentId, projectName }: Props) => {
 
 	const hasServers = servers && servers.length > 0;
 	// Show dropdown logic based on cloud environment
-	// Cloud: show only if there are remote servers (no Dokploy option)
-	// Self-hosted: show only if there are remote servers (Dokploy is default, hide if no remote servers)
+	// Cloud: show only if there are remote servers (no Qeter option)
+	// Self-hosted: show only if there are remote servers (Qeter is default, hide if no remote servers)
 	const shouldShowServerDropdown = hasServers;
 
 	const { mutateAsync, isPending, error, isError } =
@@ -204,7 +204,7 @@ export const AddApplication = ({ environmentId, projectName }: Props) => {
 											<SelectTrigger>
 												<SelectValue
 													placeholder={
-														showLocalOption ? "Dokploy" : "Select a Server"
+														showLocalOption ? "Qeter" : "Select a Server"
 													}
 												/>
 											</SelectTrigger>
@@ -213,7 +213,7 @@ export const AddApplication = ({ environmentId, projectName }: Props) => {
 													{showLocalOption && (
 														<SelectItem value="dokploy">
 															<span className="flex items-center gap-2 justify-between w-full">
-																<span>{t("Dokploy")}</span>
+																<span>{t("Qeter")}</span>
 																<span className="text-muted-foreground text-xs self-center">
 																	{t("Default")}
 																</span>

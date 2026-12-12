@@ -139,7 +139,7 @@ export const TransferOwnership = () => {
 							Instance Ownership
 						</CardTitle>
 						<CardDescription>
-							Transfer ownership of this Dokploy instance and every organization
+							Transfer ownership of this Qeter instance and every organization
 							you own to another user. You will stay in those organizations as a
 							member.
 						</CardDescription>
@@ -215,7 +215,7 @@ export const TransferOwnership = () => {
 								Your account has no password, so ownership can't be transferred
 								from here. Someone with access to the server can run{" "}
 								<code>pnpm run transfer-ownership &lt;email&gt;</code> inside
-								the Dokploy container instead.
+								the Qeter container instead.
 							</AlertBlock>
 						) : (
 							<Form {...form}>

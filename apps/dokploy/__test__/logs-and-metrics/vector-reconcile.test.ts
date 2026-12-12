@@ -276,7 +276,7 @@ describe("reconcileVectorAgent", () => {
 			});
 
 			await expect(reconcileVectorAgent()).rejects.toThrow(
-				/Docker cannot see the Vector config Dokploy wrote to \/local\/dokploy\/vector\..*Details: .*(dokploy-vector-config-not-visible-to-docker|bind source path does not exist)/,
+				/Docker cannot see the Vector config Qeter wrote to \/local\/dokploy\/vector\..*Details: .*(dokploy-vector-config-not-visible-to-docker|bind source path does not exist)/,
 			);
 			const commands = commandsOf(mocks.execAsync);
 			expect(commands.some((c) => c.startsWith("mv "))).toBe(false);
