@@ -1,12 +1,14 @@
-@import "@fontsource-variable/inter";
-@import "@fontsource-variable/fraunces/wght.css";
-@import "@fontsource-variable/fraunces/wght-italic.css";
+@import "@fontsource-variable/archivo/standard.css";
 @import "./globals.css";
 
 :root {
-	--font-inter: "Inter Variable", sans-serif;
+	--font-inter: "Archivo Variable", sans-serif;
 }
 
+/* Display voice: the UI face at a tighter width, not a second family. */
 .font-fraunces {
-	font-family: "Fraunces Variable", serif;
+	font-family: "Archivo Variable", sans-serif;
+	font-stretch: 88%;
+	font-weight: 650;
+	letter-spacing: -0.025em;
 }

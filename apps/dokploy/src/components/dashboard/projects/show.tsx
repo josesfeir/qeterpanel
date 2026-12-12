@@ -2,8 +2,6 @@ import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import {
 	AlertTriangle,
 	ArrowUpDown,
-	BookIcon,
-	FolderInput,
 	Loader2,
 	MoreHorizontalIcon,
 	Search,
@@ -12,8 +10,10 @@ import {
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { BreadcrumbSidebar } from "~/components/shared/breadcrumb-sidebar";
+import { Contours } from "~/components/shared/contours";
 import { DateTooltip } from "~/components/shared/date-tooltip";
 import { FocusShortcutInput } from "~/components/shared/focus-shortcut-input";
+import { SurveyMark } from "~/components/shared/survey-mark";
 import { TagBadge } from "~/components/shared/tag-badge";
 import { TagFilter } from "~/components/shared/tag-filter";
 import {
@@ -199,12 +199,11 @@ export const ShowProjects = () => {
 				list={[{ name: "Projects", href: "/dashboard/projects" }]}
 			/>
 			<div className="w-full">
-				<Card className="h-full bg-sidebar p-1.5 sm:p-2.5 rounded-xl  ">
-					<div className="rounded-xl bg-background shadow-md ">
+				<Card className="h-full rounded-md bg-card ring-1 ring-border">
+					<div>
 						<div className="flex justify-between gap-4 w-full items-center flex-wrap p-4 sm:p-6">
 							<CardHeader className="flex-1 p-0">
-								<CardTitle className="text-xl flex flex-row gap-2">
-									<FolderInput className="size-6 text-muted-foreground self-center" />
+								<CardTitle className="text-2xl font-semibold tracking-[-0.02em] [font-stretch:92%]">
 									{t("Projects")}
 								</CardTitle>
 								<CardDescription>
@@ -282,14 +281,15 @@ export const ShowProjects = () => {
 										</div>
 									</div>
 									{filteredProjects?.length === 0 && (
-										<div className="mt-6 flex h-[50vh] w-full flex-col items-center justify-center space-y-4">
-											<FolderInput className="size-8 self-center text-muted-foreground" />
-											<span className="text-center font-medium text-muted-foreground">
+										<div className="relative mt-6 flex h-[50vh] w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-md border">
+											<Contours className="text-primary opacity-[0.12]" />
+											<SurveyMark status="idle" className="relative size-5" />
+											<span className="relative text-center font-medium text-muted-foreground">
 												{t("No projects found")}
 											</span>
 										</div>
 									)}
-									<div className="w-full grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-5">
+									<div className="w-full grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] overflow-hidden rounded-md border empty:hidden">
 										{filteredProjects?.map((project) => {
 											const emptyServices = project?.environments
 												.map(
@@ -329,7 +329,7 @@ export const ShowProjects = () => {
 											return (
 												<div
 													key={project.projectId}
-													className="w-full lg:max-w-md"
+													className="w-full bg-card outline-1 outline-border"
 												>
 													<Link
 														to="/dashboard/project/$projectId/environment/$environmentId"
@@ -340,18 +340,21 @@ export const ShowProjects = () => {
 														}}
 														disabled={hasNoEnvironments}
 													>
-														<Card className="group relative w-full h-full bg-transparent transition-colors hover:bg-border flex flex-col">
+														<Card className="group relative flex h-full w-full flex-col rounded-none bg-transparent ring-0 transition-colors duration-150 hover:bg-secondary/60 dark:hover:bg-secondary">
 															<CardHeader>
 																<CardTitle className="flex items-center justify-between gap-2 overflow-clip">
 																	<span className="flex flex-col gap-1.5 ">
 																		<div className="flex items-center gap-2">
-																			<BookIcon className="size-4 text-muted-foreground" />
-																			<span className="text-base font-medium leading-none">
+																			<SurveyMark
+																				status={emptyServices ? "idle" : "done"}
+																				className="size-3"
+																			/>
+																			<span className="text-base font-semibold leading-none">
 																				{project.name}
 																			</span>
 																		</div>
 
-																		<span className="text-sm font-medium text-muted-foreground break-normal">
+																		<span className="text-sm text-muted-foreground break-normal">
 																			{project.description}
 																		</span>
 
@@ -369,9 +372,9 @@ export const ShowProjects = () => {
 																			)}
 
 																		{hasNoEnvironments && (
-																			<div className="flex flex-row gap-2 items-center rounded-lg bg-yellow-50 p-2 mt-2 dark:bg-yellow-950">
-																				<AlertTriangle className="size-4 text-yellow-600 dark:text-yellow-400 shrink-0" />
-																				<span className="text-xs text-yellow-600 dark:text-yellow-400">
+																			<div className="flex flex-row gap-2 items-center rounded-sm bg-[#b5a078]/15 p-2 mt-2">
+																				<AlertTriangle className="size-4 text-foreground shrink-0" />
+																				<span className="text-xs text-foreground">
 																					{t(
 																						"You have access to this project but no environments are available",
 																					)}
@@ -448,9 +451,9 @@ export const ShowProjects = () => {
 																										)}
 																									</AlertDialogTitle>
 																									{!emptyServices ? (
-																										<div className="flex flex-row gap-4 rounded-lg bg-yellow-50 p-2 dark:bg-yellow-950">
-																											<AlertTriangle className="text-yellow-600 dark:text-yellow-400" />
-																											<span className="text-sm text-yellow-600 dark:text-yellow-400">
+																										<div className="flex flex-row gap-4 rounded-sm bg-[#b5a078]/15 p-2">
+																											<AlertTriangle className="text-foreground" />
+																											<span className="text-sm text-foreground">
 																												{t(
 																													"You have active services, please delete them first",
 																												)}
@@ -477,12 +480,16 @@ export const ShowProjects = () => {
 																											})
 																												.then(() => {
 																													toast.success(
-																														"Project deleted successfully",
+																														t(
+																															"Project deleted successfully",
+																														),
 																													);
 																												})
 																												.catch(() => {
 																													toast.error(
-																														"Error deleting this project",
+																														t(
+																															"Error deleting this project",
+																														),
 																													);
 																												})
 																												.finally(() => {
@@ -503,16 +510,21 @@ export const ShowProjects = () => {
 																</CardTitle>
 															</CardHeader>
 															<CardFooter className="pt-4 mt-auto">
-																<div className="space-y-1 text-xs flex flex-row justify-between max-sm:flex-wrap w-full gap-2 sm:gap-4">
-																	<DateTooltip date={project.createdAt}>
-																		{t("Created")}
-																	</DateTooltip>
+																<div className="q-label flex w-full flex-row flex-wrap items-center justify-between gap-2 border-t border-dashed pt-3 text-muted-foreground">
 																	<span>
 																		{totalServices}{" "}
 																		{totalServices === 1
-																			? "service"
-																			: "services"}
+																			? t("service")
+																			: t("services")}
+																		{" · "}
+																		{project.environments.length}{" "}
+																		{project.environments.length === 1
+																			? t("environment")
+																			: t("environments")}
 																	</span>
+																	<DateTooltip date={project.createdAt}>
+																		{t("Created")}
+																	</DateTooltip>
 																</div>
 															</CardFooter>
 														</Card>

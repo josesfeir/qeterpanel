@@ -478,7 +478,7 @@ const MENU: Menu = {
 		},
 		{
 			name: "Support",
-			url: "https://discord.gg/2tBnJ3jDJc",
+			url: "https://github.com/josesfeir/qeter/issues",
 			icon: CircleHelp,
 		},
 	],
@@ -643,7 +643,7 @@ function SidebarLogo() {
 				>
 					<Bell className="size-4" />
 					{pendingCount > 0 && (
-						<span className="absolute top-0 right-0 flex size-4 items-center justify-center rounded-full bg-blue-500 text-xs text-white">
+						<span className="absolute top-0 right-0 flex size-4 items-center justify-center rounded-full bg-[#b5a078] text-xs text-[#192a46] dark:text-[#08140e]">
 							{pendingCount}
 						</span>
 					)}
@@ -1022,7 +1022,7 @@ export default function Page({ children }: Props) {
 			}
 		>
 			<MobileCloser />
-			<Sidebar collapsible="icon" variant="floating">
+			<Sidebar collapsible="icon" variant="sidebar">
 				<SidebarHeader>
 					{/* <SidebarMenuButton
 						className="group-data-[collapsible=icon]:p-0!"
@@ -1247,11 +1247,15 @@ export default function Page({ children }: Props) {
 							// -mt-2 cancels the parent gap so the collapsed row takes no space.
 							<div className="grid grid-rows-[1fr] overflow-hidden transition-[grid-template-rows,margin,opacity] duration-200 ease-linear group-data-[collapsible=icon]:-mt-2 group-data-[collapsible=icon]:grid-rows-[0fr] group-data-[collapsible=icon]:opacity-0">
 								{/* On desktop the text keeps the expanded footer width, so long footers wrap the same way during the animation and do not reflow. */}
-								<div className="flex min-h-0 w-full flex-col gap-2 px-3 text-center text-xs text-muted-foreground md:w-[calc(var(--sidebar-width)-2rem)]">
+								<div className="flex min-h-0 w-full flex-col gap-2 px-3 text-center text-xs text-sidebar-foreground/60 md:w-[calc(var(--sidebar-width)-2rem)]">
 									{whitelabeling?.footerText && (
 										<div>{whitelabeling.footerText}</div>
 									)}
-									{dokployVersion && <div>Version {dokployVersion}</div>}
+									{dokployVersion && (
+										<div className="q-label">
+											{t("Version")} {dokployVersion}
+										</div>
+									)}
 								</div>
 							</div>
 						)}

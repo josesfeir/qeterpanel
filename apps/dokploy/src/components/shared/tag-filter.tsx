@@ -18,6 +18,7 @@ import {
 	PopoverContent,
 	PopoverTrigger,
 } from "~/components/ui/popover";
+import { useT } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
 
 export interface Tag {
@@ -39,6 +40,7 @@ export function TagFilter({
 	onTagsChange,
 	className,
 }: TagFilterProps) {
+	const t = useT();
 	const [open, setOpen] = React.useState(false);
 
 	const handleTagToggle = (tagId: string) => {
@@ -64,7 +66,7 @@ export function TagFilter({
 						className={cn("gap-2", selectedTags.length > 0 && "border-primary")}
 					>
 						<Tags className="h-4 w-4" />
-						<span>Tags</span>
+						<span>{t("Tags")}</span>
 						{selectedTags.length > 0 && (
 							<Badge variant="secondary" className="ml-1 px-1 py-0">
 								{selectedTags.length}
@@ -76,7 +78,7 @@ export function TagFilter({
 					<Command>
 						<div className="flex items-center border-b px-3">
 							<CommandInput
-								placeholder="Search tags..."
+								placeholder={t("Search tags...")}
 								className="h-9 focus-visible:ring-0"
 							/>
 							{selectedTags.length > 0 && (
@@ -86,7 +88,7 @@ export function TagFilter({
 									onClick={handleClearAll}
 									className="h-8 px-2 text-xs"
 								>
-									Clear
+									{t("Clear")}
 								</Button>
 							)}
 						</div>
