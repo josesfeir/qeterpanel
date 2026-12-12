@@ -185,7 +185,7 @@ export const AddPreviewDomain = ({
 											<FormLabel>Host</FormLabel>
 											<div className="flex gap-2">
 												<FormControl>
-													<Input placeholder="api.dokploy.com" {...field} />
+													<Input placeholder="api.example.com" {...field} />
 												</FormControl>
 												{!restrictionPending && !domainRestriction && (
 													<TooltipProvider delayDuration={0}>

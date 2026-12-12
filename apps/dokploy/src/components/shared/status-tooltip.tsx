@@ -4,7 +4,8 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
-import { cn } from "~/lib/utils";
+import { useT } from "~/lib/i18n";
+import { SurveyMark } from "./survey-mark";
 
 interface Props {
 	status:
@@ -19,49 +20,20 @@ interface Props {
 }
 
 export const StatusTooltip = ({ status, className }: Props) => {
+	const t = useT();
 	return (
 		<TooltipProvider delayDuration={0}>
 			<Tooltip>
 				<TooltipTrigger>
-					{status === "idle" && (
-						<div
-							className={cn(
-								"size-3.5 rounded-full bg-muted-foreground dark:bg-card",
-								className,
-							)}
-						/>
-					)}
-					{status === "error" && (
-						<div
-							className={cn("size-3.5 rounded-full bg-destructive", className)}
-						/>
-					)}
-					{status === "done" && (
-						<div
-							className={cn("size-3.5 rounded-full bg-green-500", className)}
-						/>
-					)}
-					{status === "cancelled" && (
-						<div
-							className={cn(
-								"size-3.5 rounded-full bg-muted-foreground",
-								className,
-							)}
-						/>
-					)}
-					{status === "running" && (
-						<div
-							className={cn("size-3.5 rounded-full bg-yellow-500", className)}
-						/>
-					)}
+					<SurveyMark status={status} className={className} />
 				</TooltipTrigger>
 				<TooltipContent align="center">
 					<span>
-						{status === "idle" && "Idle"}
-						{status === "error" && "Error"}
-						{status === "done" && "Done"}
-						{status === "running" && "Running"}
-						{status === "cancelled" && "Cancelled"}
+						{status === "idle" && t("Idle")}
+						{status === "error" && t("Error")}
+						{status === "done" && t("Done")}
+						{status === "running" && t("Running")}
+						{status === "cancelled" && t("Cancelled")}
 					</span>
 				</TooltipContent>
 			</Tooltip>

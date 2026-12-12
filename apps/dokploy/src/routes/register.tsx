@@ -34,6 +34,7 @@ import {
 import { Input } from "~/components/ui/input";
 import { pushToDataLayer } from "~/lib/analytics";
 import { authClient } from "~/lib/auth-client";
+import { useT } from "~/lib/i18n";
 import { useWhitelabelingPublic } from "~/utils/hooks/use-whitelabeling";
 
 const registerSchema = z
@@ -109,6 +110,7 @@ function RegisterPage() {
 }
 
 const Register = () => {
+	const t = useT();
 	const { isCloud } = Route.useLoaderData();
 	const navigate = useNavigate();
 	const queryClient = useQueryClient();
@@ -195,8 +197,9 @@ const Register = () => {
 						{isCloud && data && (
 							<AlertBlock type="success" className="my-2">
 								<span>
-									Registered successfully, please check your inbox or spam
-									folder to confirm your account.
+									{t(
+										"Registered successfully, please check your inbox or spam folder to confirm your account.",
+									)}
 								</span>
 							</AlertBlock>
 						)}
@@ -209,7 +212,7 @@ const Register = () => {
 							)}
 							{isCloud && (
 								<p className="mb-4 text-center text-xs text-muted-foreground">
-									Or register with email
+									{t("Or register with email")}
 								</p>
 							)}
 							<Form {...form}>
@@ -224,9 +227,9 @@ const Register = () => {
 											name="name"
 											render={({ field }) => (
 												<FormItem>
-													<FormLabel>First Name</FormLabel>
+													<FormLabel>{t("First Name")}</FormLabel>
 													<FormControl>
-														<Input placeholder="John" {...field} />
+														<Input placeholder={t("John")} {...field} />
 													</FormControl>
 													<FormMessage />
 												</FormItem>
@@ -237,9 +240,9 @@ const Register = () => {
 											name="lastName"
 											render={({ field }) => (
 												<FormItem>
-													<FormLabel>Last Name</FormLabel>
+													<FormLabel>{t("Last Name")}</FormLabel>
 													<FormControl>
-														<Input placeholder="Doe" {...field} />
+														<Input placeholder={t("Doe")} {...field} />
 													</FormControl>
 													<FormMessage />
 												</FormItem>
@@ -250,9 +253,12 @@ const Register = () => {
 											name="email"
 											render={({ field }) => (
 												<FormItem>
-													<FormLabel>Email</FormLabel>
+													<FormLabel>{t("Email")}</FormLabel>
 													<FormControl>
-														<Input placeholder="email@dokploy.com" {...field} />
+														<Input
+															placeholder={t("you@example.com")}
+															{...field}
+														/>
 													</FormControl>
 													<FormMessage />
 												</FormItem>
@@ -263,11 +269,11 @@ const Register = () => {
 											name="password"
 											render={({ field }) => (
 												<FormItem>
-													<FormLabel>Password</FormLabel>
+													<FormLabel>{t("Password")}</FormLabel>
 													<FormControl>
 														<Input
 															type="password"
-															placeholder="Password"
+															placeholder={t("Password")}
 															{...field}
 														/>
 													</FormControl>
@@ -281,11 +287,11 @@ const Register = () => {
 											name="confirmPassword"
 											render={({ field }) => (
 												<FormItem>
-													<FormLabel>Confirm Password</FormLabel>
+													<FormLabel>{t("Confirm Password")}</FormLabel>
 													<FormControl>
 														<Input
 															type="password"
-															placeholder="Password"
+															placeholder={t("Password")}
 															{...field}
 														/>
 													</FormControl>
@@ -307,22 +313,22 @@ const Register = () => {
 							<div className="flex flex-row justify-between flex-wrap">
 								{isCloud && (
 									<div className="mt-4 text-center text-sm flex gap-2 text-muted-foreground">
-										Already have account?
+										{t("Already have account?")}
 										<Link className="underline" to="/">
-											Sign in
+											{t("Sign in")}
 										</Link>
 									</div>
 								)}
 
 								<div className="mt-4 text-center text-sm flex flex-row justify-center gap-2  text-muted-foreground">
-									Need help?
+									{t("Need help?")}
 									<a
 										className="underline"
-										href="https://dokploy.com/contact"
+										href="https://github.com/josesfeir/qeter/issues"
 										target="_blank"
 										rel="noreferrer"
 									>
-										Contact us
+										{t("Open an issue")}
 									</a>
 								</div>
 							</div>

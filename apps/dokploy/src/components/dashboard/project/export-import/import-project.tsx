@@ -21,6 +21,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "~/components/ui/select";
+import { useT } from "~/lib/i18n";
 import { api, type RouterOutputs } from "~/utils/api";
 import {
 	AutofillDecoy,
@@ -33,6 +34,7 @@ type Preview = RouterOutputs["projectExportImport"]["importPreview"];
 const LOCAL_SERVER = "local";
 
 export const ImportProject = () => {
+	const t = useT();
 	const utils = api.useUtils();
 	const [open, setOpen] = useState(false);
 	const [bundle, setBundle] = useState<string | null>(null);
@@ -96,22 +98,23 @@ export const ImportProject = () => {
 			<DialogTrigger asChild>
 				<Button variant="outline">
 					<Upload className="mr-2 h-4 w-4" />
-					Import project
+					{t("Import project")}
 				</Button>
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-2xl max-h-[85vh] overflow-y-auto">
 				<DialogHeader>
-					<DialogTitle>Import project</DialogTitle>
+					<DialogTitle>{t("Import project")}</DialogTitle>
 					<DialogDescription>
-						Create a new project from a file exported from another QeterPanel
-						instance. Services are created but not deployed.
+						{t(
+							"Create a new project from a file exported from another QeterPanel instance. Services are created but not deployed.",
+						)}
 					</DialogDescription>
 				</DialogHeader>
 
 				{!preview ? (
 					<div className="space-y-4">
 						<div className="grid gap-2">
-							<Label htmlFor="bundle-file">Export file</Label>
+							<Label htmlFor="bundle-file">{t("Export file")}</Label>
 							<Input
 								id="bundle-file"
 								type="file"
@@ -130,14 +133,18 @@ export const ImportProject = () => {
 				) : (
 					<div className="space-y-4">
 						<div className="grid gap-2">
-							<Label>Server</Label>
+							<Label>{t("Server")}</Label>
 							<Select value={serverId} onValueChange={setServerId}>
 								<SelectTrigger>
-									<SelectValue placeholder="Select the server for the services" />
+									<SelectValue
+										placeholder={t("Select the server for the services")}
+									/>
 								</SelectTrigger>
 								<SelectContent>
 									{!isCloud && (
-										<SelectItem value={LOCAL_SERVER}>QeterPanel server</SelectItem>
+										<SelectItem value={LOCAL_SERVER}>
+											{t("QeterPanel server")}
+										</SelectItem>
 									)}
 									{servers?.map((server) => (
 										<SelectItem key={server.serverId} value={server.serverId}>
@@ -180,7 +187,7 @@ export const ImportProject = () => {
 							disabled={!bundle || passphrase.length < MIN_PASSPHRASE_LENGTH}
 							onClick={handlePreview}
 						>
-							Continue
+							{t("Continue")}
 						</Button>
 					) : (
 						<>
@@ -189,14 +196,14 @@ export const ImportProject = () => {
 								disabled={importMutation.isPending}
 								onClick={() => setPreview(null)}
 							>
-								Back
+								{t("Back")}
 							</Button>
 							<Button
 								isLoading={importMutation.isPending}
 								disabled={!serverId}
 								onClick={handleImport}
 							>
-								Import
+								{t("Import")}
 							</Button>
 						</>
 					)}

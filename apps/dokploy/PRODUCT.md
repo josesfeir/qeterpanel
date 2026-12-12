@@ -33,7 +33,7 @@ Projects contain environments, which contain services (applications, compose sta
 
 - Name: QeterPanel.
 - Logo: `src/components/shared/logo.tsx` (green #35643b mark; cream variant for dark grounds), source SVG supplied by the owner.
-- Palette supplied by the owner and binding. Light: #35643b, #39483e, #f3ebdd, #b5a078, #21472b, #f2f5f7, #ffffff, #192a46. Dark: #35643b, #39483e, #f3ebdd, #b5a078, #10251a, #08140e, #122219, #0d1b13.
+- Two palettes supplied by the owner, binding, one per theme and never mixed: the light theme uses only #35643b, #39483e, #f3ebdd, #b5a078, #21472b, #f2f5f7, #ffffff, #192a46; the dark theme uses only #35643b, #39483e, #f3ebdd, #b5a078, #10251a, #08140e, #122219, #0d1b13. Every design direction must ship both themes.
 - Must not look like EasyPanel or Dokploy.
 
 ## Evidence on Hand

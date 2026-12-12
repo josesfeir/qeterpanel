@@ -441,22 +441,23 @@ body[data-scroll-locked] [data-slot="sidebar-inset"] {
 	--primary-foreground: #ffffff;
 	--secondary: #f3ebdd;
 	--secondary-foreground: #21472b;
-	--muted: #e8ede9;
+	/* Light theme: palette 1 only (#35643b #39483e #f3ebdd #b5a078 #21472b #f2f5f7 #ffffff #192a46); tints are alphas of those. */
+	--muted: rgb(243 235 221 / 60%);
 	--muted-foreground: #39483e;
 	--accent: #f3ebdd;
 	--accent-foreground: #21472b;
 	--destructive: oklch(0.577 0.245 27.325);
-	--border: #dbe2dd;
-	--input: #dbe2dd;
+	--border: rgb(57 72 62 / 18%);
+	--input: rgb(57 72 62 / 28%);
 	--ring: #35643b;
-	--radius: 0.625rem;
+	--radius: 0.25rem;
 	--sidebar: #21472b;
 	--sidebar-foreground: #f3ebdd;
 	--sidebar-primary: #f3ebdd;
 	--sidebar-primary-foreground: #21472b;
 	--sidebar-accent: #35643b;
 	--sidebar-accent-foreground: #ffffff;
-	--sidebar-border: #2b5231;
+	--sidebar-border: rgb(243 235 221 / 16%);
 	--sidebar-ring: #b5a078;
 }
 
@@ -473,11 +474,12 @@ body[data-scroll-locked] [data-slot="sidebar-inset"] {
 	--popover-foreground: #f3ebdd;
 	/* Cream, not green: primary is also used as text, and #35643b is too dark to read on #08140e. */
 	--primary: #f3ebdd;
-	--primary-foreground: #21472b;
+	--primary-foreground: #10251a;
 	--secondary: #122219;
 	--secondary-foreground: #f3ebdd;
 	--muted: #10251a;
-	--muted-foreground: #a8b5ab;
+	/* Dark theme: palette 2 only (#35643b #39483e #f3ebdd #b5a078 #10251a #08140e #122219 #0d1b13); tints are alphas of those. */
+	--muted-foreground: rgb(243 235 221 / 68%);
 	--accent: #122219;
 	--accent-foreground: #f3ebdd;
 	--destructive: oklch(0.704 0.191 22.216);
@@ -487,8 +489,8 @@ body[data-scroll-locked] [data-slot="sidebar-inset"] {
 	--sidebar: #0d1b13;
 	--sidebar-foreground: #f3ebdd;
 	--sidebar-primary: #35643b;
-	--sidebar-primary-foreground: #ffffff;
-	--sidebar-accent: #21472b;
+	--sidebar-primary-foreground: #f3ebdd;
+	--sidebar-accent: #122219;
 	--sidebar-accent-foreground: #f3ebdd;
 	--sidebar-border: rgb(243 235 221 / 8%);
 	--sidebar-ring: #b5a078;
@@ -626,5 +628,44 @@ body[data-scroll-locked] [data-slot="sidebar-inset"] {
 		.t-page-enter {
 			animation: none;
 		}
+	}
+}
+
+/* QeterPanel: topographic survey sheet. Light = palette 1, dark = palette 2. */
+@layer base {
+	body {
+		font-variant-numeric: tabular-nums;
+		font-feature-settings: "ss01";
+	}
+	::selection {
+		background: #b5a078;
+		color: #192a46;
+	}
+	.dark ::selection {
+		color: #08140e;
+	}
+	* {
+		scrollbar-color: rgb(57 72 62 / 35%) transparent;
+	}
+	.dark * {
+		scrollbar-color: rgb(243 235 221 / 22%) transparent;
+	}
+}
+
+@layer components {
+	/* Map lettering: the condensed width of the UI face, in spaced capitals. */
+	.q-label {
+		font-stretch: 72%;
+		font-weight: 600;
+		font-size: 0.6875rem;
+		letter-spacing: 0.09em;
+		text-transform: uppercase;
+	}
+	/* The legend frame of a survey sheet: an inner hairline set 3px inside the edge. */
+	.q-legend {
+		box-shadow:
+			inset 0 0 0 1px rgb(243 235 221 / 14%),
+			inset 0 0 0 4px var(--sidebar),
+			inset 0 0 0 5px rgb(243 235 221 / 10%);
 	}
 }
