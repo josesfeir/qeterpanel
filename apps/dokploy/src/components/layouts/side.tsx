@@ -478,7 +478,7 @@ const MENU: Menu = {
 		},
 		{
 			name: "Support",
-			url: "https://github.com/josesfeir/qeter/issues",
+			url: "https://github.com/josesfeir/qeterpanel/issues",
 			icon: CircleHelp,
 		},
 	],

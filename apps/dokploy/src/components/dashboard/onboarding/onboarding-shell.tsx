@@ -122,7 +122,7 @@ export const OnboardingShell = ({
 					)}
 					<div className="flex items-center gap-3 text-sidebar-foreground/60">
 						<a
-							href="https://github.com/josesfeir/qeter"
+							href="https://github.com/josesfeir/qeterpanel"
 							target="_blank"
 							className="hover:text-sidebar-foreground transition-colors"
 							rel="noopener"

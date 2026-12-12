@@ -68,7 +68,7 @@ export const OnboardingLayout = ({ children, leftPanel }: Props) => {
 				<div className="mx-auto flex w-full max-w-lg items-center justify-center gap-1 pb-6 text-muted-foreground sm:justify-end">
 					<Button variant="ghost" size="icon" asChild>
 						<a
-							href="https://github.com/josesfeir/qeter"
+							href="https://github.com/josesfeir/qeterpanel"
 							aria-label={t("Source code on GitHub")}
 						>
 							<GithubIcon />
