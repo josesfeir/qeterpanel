@@ -324,7 +324,7 @@ const Register = () => {
 									{t("Need help?")}
 									<a
 										className="underline"
-										href="https://github.com/josesfeir/qeter/issues"
+										href="https://github.com/josesfeir/qeterpanel/issues"
 										target="_blank"
 										rel="noreferrer"
 									>
