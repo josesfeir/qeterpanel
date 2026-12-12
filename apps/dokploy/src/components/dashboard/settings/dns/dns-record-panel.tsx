@@ -145,7 +145,7 @@ export const DnsRecordPanel = ({
 
 	const panelIp = panelPublicIp || panelStoredIp;
 	const ipSuggestions = [
-		...(panelIp ? [{ ip: panelIp, label: "This Qeter server" }] : []),
+		...(panelIp ? [{ ip: panelIp, label: "This QeterPanel server" }] : []),
 		...(servers ?? []).map((server) => ({
 			ip: server.ipAddress,
 			label: server.name,

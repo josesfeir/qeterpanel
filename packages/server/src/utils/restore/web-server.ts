@@ -91,7 +91,7 @@ export const restoreWebServerBackup = async (
 			);
 
 			if (!postgresContainer) {
-				throw new Error("Qeter Postgres container not found");
+				throw new Error("QeterPanel Postgres container not found");
 			}
 
 			const postgresContainerId = postgresContainer.trim();

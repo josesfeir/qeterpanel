@@ -487,8 +487,8 @@ export const transferService = async (
 		}
 	}
 
-	const sourceName = service.server?.name ?? "Qeter Server";
-	const targetName = targetServer?.name ?? "Qeter Server";
+	const sourceName = service.server?.name ?? "QeterPanel Server";
+	const targetName = targetServer?.name ?? "QeterPanel Server";
 	const originalNetworkIds =
 		"networkIds" in service ? service.networkIds : undefined;
 	let switched = false;

@@ -57,7 +57,7 @@ import { api } from "~/utils/api";
 type NetworkRow = inferRouterOutputs<AppRouter>["network"]["all"][number];
 
 interface Props {
-	/** Selected server; undefined shows the local Qeter server */
+	/** Selected server; undefined shows the local QeterPanel server */
 	serverId?: string;
 }
 
@@ -294,7 +294,7 @@ export const ShowNetworks = ({ serverId }: Props) => {
 						/>
 						<DialogAction
 							title="Delete network"
-							description={`The network "${row.original.name}" will be removed from Docker and Qeter. This action cannot be undone.`}
+							description={`The network "${row.original.name}" will be removed from Docker and QeterPanel. This action cannot be undone.`}
 							onClick={async () => {
 								try {
 									await removeNetwork({

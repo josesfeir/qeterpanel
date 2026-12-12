@@ -69,12 +69,12 @@ export const runWebServerBackup = async (backup: BackupSchedule) => {
 			);
 
 			if (!containerId) {
-				writeStream.write("Qeter postgres container not found❌\n");
+				writeStream.write("QeterPanel postgres container not found❌\n");
 				writeStream.end();
-				throw new Error("Qeter postgres container not found");
+				throw new Error("QeterPanel postgres container not found");
 			}
 
-			writeStream.write(`Qeter postgres container ID: ${containerId}\n`);
+			writeStream.write(`QeterPanel postgres container ID: ${containerId}\n`);
 
 			const postgresContainerId = containerId.trim();
 

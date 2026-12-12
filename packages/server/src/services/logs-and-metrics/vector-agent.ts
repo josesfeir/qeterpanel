@@ -20,7 +20,7 @@ const assertLocalAgentAllowed = (serverId: string | undefined) => {
 		throw new TRPCError({
 			code: "BAD_REQUEST",
 			message:
-				"The Vector agent on the Qeter host is not available in Qeter Cloud",
+				"The Vector agent on the QeterPanel host is not available in QeterPanel Cloud",
 		});
 	}
 };

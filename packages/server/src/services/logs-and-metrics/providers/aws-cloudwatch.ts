@@ -93,9 +93,9 @@ export const awsCloudwatchAdapter: TelemetryProviderAdapter = {
 			type: "text",
 			required: true,
 			signal: "metrics",
-			placeholder: "Qeter",
+			placeholder: "QeterPanel",
 			helpText:
-				"E.g. Qeter. Cannot start with AWS/. The IAM user needs cloudwatch:PutMetricData; testing the connection writes a real data point.",
+				"E.g. QeterPanel. Cannot start with AWS/. The IAM user needs cloudwatch:PutMetricData; testing the connection writes a real data point.",
 			fullWidth: true,
 		},
 	],

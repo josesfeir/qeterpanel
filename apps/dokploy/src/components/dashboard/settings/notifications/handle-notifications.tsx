@@ -1530,7 +1530,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 												<FormItem>
 													<FormLabel>Username</FormLabel>
 													<FormControl>
-														<Input placeholder="Qeter" {...field} />
+														<Input placeholder="QeterPanel" {...field} />
 													</FormControl>
 													<FormDescription>
 														Optional. Display name for the webhook.
@@ -1892,9 +1892,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 									render={({ field }) => (
 										<FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-xs gap-2">
 											<div className="space-y-0.5">
-												<FormLabel>Qeter Backup</FormLabel>
+												<FormLabel>QeterPanel Backup</FormLabel>
 												<FormDescription>
-													Trigger the action when a Qeter backup is created.
+													Trigger the action when a QeterPanel backup is created.
 												</FormDescription>
 											</div>
 											<FormControl>
@@ -1956,9 +1956,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 										render={({ field }) => (
 											<FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-xs gap-2">
 												<div className="space-y-0.5">
-													<FormLabel>Qeter Restart</FormLabel>
+													<FormLabel>QeterPanel Restart</FormLabel>
 													<FormDescription>
-														Trigger the action when Qeter is restarted.
+														Trigger the action when QeterPanel is restarted.
 													</FormDescription>
 												</div>
 												<FormControl>

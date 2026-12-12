@@ -19,7 +19,7 @@ for root in ROOTS:
             continue
         text = p.read_text(encoding="utf-8")
         lines = text.split("\n")
-        new = [l if SKIP_LINE.search(l) else WORD.sub("Qeter", l) for l in lines]
+        new = [l if SKIP_LINE.search(l) else WORD.sub("QeterPanel", l) for l in lines]
         if new != lines:
             if "--dry" in sys.argv:
                 for a, b in zip(lines, new):

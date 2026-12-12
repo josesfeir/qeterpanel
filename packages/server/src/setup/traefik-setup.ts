@@ -196,7 +196,7 @@ const recreateStandaloneTraefik = async ({
 const NEXT_TRAEFIK_CONTAINER = "dokploy-traefik-next";
 const PREVIOUS_TRAEFIK_CONTAINER = "dokploy-traefik-previous";
 
-// Undoes an update interrupted by a Qeter restart.
+// Undoes an update interrupted by a QeterPanel restart.
 const restoreBackupTraefik = async (serverId?: string) => {
 	const docker = await getRemoteDocker(serverId);
 	const inspect = (name: string) =>

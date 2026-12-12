@@ -10,7 +10,7 @@ interface Props {
 export function ErrorPage({ statusCode }: Props) {
 	const displayStatusCode = statusCode || 500;
 	const { config: whitelabeling } = useWhitelabelingPublic();
-	const appName = whitelabeling?.appName || "Qeter";
+	const appName = whitelabeling?.appName || "QeterPanel";
 	const logoUrl = whitelabeling?.logoUrl || undefined;
 	const logoLightUrl = whitelabeling?.logoLightUrl || undefined;
 	const errorTitle = whitelabeling?.errorPageTitle;

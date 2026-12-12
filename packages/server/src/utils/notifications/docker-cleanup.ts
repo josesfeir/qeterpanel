@@ -117,7 +117,7 @@ export const sendDockerCleanupNotifications = async (
 					],
 					timestamp: date.toISOString(),
 					footer: {
-						text: "Qeter Docker Cleanup Notification",
+						text: "QeterPanel Docker Cleanup Notification",
 					},
 				});
 			}
@@ -178,7 +178,7 @@ export const sendDockerCleanupNotifications = async (
 				await sendMattermostNotification(mattermost, {
 					text: `**✅ Docker Cleanup**\n\n**Message:** ${message}\n**Date:** ${format(date, "PP")}\n**Time:** ${format(date, "pp")}`,
 					channel: mattermost.channel,
-					username: mattermost.username || "Qeter",
+					username: mattermost.username || "QeterPanel",
 				});
 			}
 

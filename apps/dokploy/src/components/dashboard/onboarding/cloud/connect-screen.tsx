@@ -245,8 +245,8 @@ export const ConnectScreen = ({ onBack, onConnected }: Props) => {
 			<div className="flex flex-col gap-6">
 				<BackLink onClick={onBack} />
 				<ScreenHeading eyebrow="Connect" title="Connect your server.">
-					One command: paste it on your server and Qeter finds it by itself.
-					Qeter checks the server first and installs Docker for you.
+					One command: paste it on your server and QeterPanel finds it by itself.
+					QeterPanel checks the server first and installs Docker for you.
 				</ScreenHeading>
 			</div>
 
@@ -305,8 +305,8 @@ export const ConnectScreen = ({ onBack, onConnected }: Props) => {
 						</div>
 					) : (
 						<span className="text-sm text-muted-foreground">
-							It adds Qeter's public SSH key and tells Qeter where the
-							server is. Qeter then installs Docker for you and shows the
+							It adds QeterPanel's public SSH key and tells QeterPanel where the
+							server is. QeterPanel then installs Docker for you and shows the
 							progress here. It works once and expires in 1 hour.
 						</span>
 					)}

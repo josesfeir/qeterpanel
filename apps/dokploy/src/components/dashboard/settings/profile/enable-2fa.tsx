@@ -67,7 +67,7 @@ export const USERNAME_PLACEHOLDER = "%username%";
 export const DATE_PLACEHOLDER = "%date%";
 export const BACKUP_CODES_PLACEHOLDER = "%backupCodes%";
 
-export const backupCodeTemplate = `Qeter - BACKUP VERIFICATION CODES
+export const backupCodeTemplate = `QeterPanel - BACKUP VERIFICATION CODES
 
 Points to note
 --------------

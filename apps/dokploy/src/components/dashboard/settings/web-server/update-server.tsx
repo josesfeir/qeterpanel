@@ -154,7 +154,7 @@ export const UpdateServer = ({
 				{!hasCheckedUpdate && (
 					<div className="mb-8">
 						<p className="text text-muted-foreground">
-							Check for new releases and update Qeter.
+							Check for new releases and update QeterPanel.
 							<br />
 							<br />
 							We recommend checking for updates regularly to ensure you have the

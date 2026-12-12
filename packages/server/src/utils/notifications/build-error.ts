@@ -159,7 +159,7 @@ export const sendBuildErrorNotifications = async ({
 					],
 					timestamp: date.toISOString(),
 					footer: {
-						text: "Qeter Build Notification",
+						text: "QeterPanel Build Notification",
 					},
 				});
 			}
@@ -272,7 +272,7 @@ ${errorMessage}
 
 [View Build Details](${buildLink})`,
 					channel: mattermost.channel,
-					username: mattermost.username || "Qeter Bot",
+					username: mattermost.username || "QeterPanel Bot",
 				});
 			}
 

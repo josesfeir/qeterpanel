@@ -27,12 +27,12 @@ export const DEFAULT_UPDATE_DATA: IUpdateData = {
 	updateAvailable: false,
 };
 
-/** Returns current Qeter docker image tag or `latest` by default. */
+/** Returns current QeterPanel docker image tag or `latest` by default. */
 export const getDokployImageTag = () => {
 	return process.env.RELEASE_TAG || "latest";
 };
 
-/** Returns Qeter docker service image digest */
+/** Returns QeterPanel docker service image digest */
 export const getServiceImageDigest = async () => {
 	const { stdout } = await execAsync(
 		"docker service inspect dokploy --format '{{.Spec.TaskTemplate.ContainerSpec.Image}}'",
@@ -443,7 +443,7 @@ export const togglePanelPort = async (enable: boolean) => {
 	const resourceType = await getDockerResourceType("dokploy");
 	if (resourceType !== "service") {
 		throw new Error(
-			"The Qeter panel is not running as a Docker Swarm service, the port can't be managed from the UI",
+			"The QeterPanel panel is not running as a Docker Swarm service, the port can't be managed from the UI",
 		);
 	}
 	const publishFlag = enable
@@ -473,7 +473,7 @@ export const checkPortInUse = async (
 		}
 
 		// Check if port is in use by a host-level service (non-Docker)
-		// Qeter runs inside a container, so we spawn an ephemeral container
+		// QeterPanel runs inside a container, so we spawn an ephemeral container
 		// with --net=host to share the host's network stack and use nc -z to
 		// check if something is listening on the port
 		const hostCommand = `docker run --rm --net=host busybox sh -c 'nc -z 0.0.0.0 ${port} 2>/dev/null && echo in_use || echo free'`;
