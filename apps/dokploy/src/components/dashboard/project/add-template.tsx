@@ -69,6 +69,7 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { useT } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
 import { api } from "~/utils/api";
 
@@ -80,6 +81,7 @@ interface Props {
 }
 
 export const AddTemplate = ({ environmentId, baseUrl }: Props) => {
+	const t = useT();
 	const [query, setQuery] = useState("");
 	const [open, setOpen] = useState(false);
 	const [viewMode, setViewMode] = useState<"detailed" | "icon">("detailed");
@@ -204,7 +206,7 @@ export const AddTemplate = ({ environmentId, baseUrl }: Props) => {
 					onSelect={(e) => e.preventDefault()}
 				>
 					<PuzzleIcon className="size-4 text-muted-foreground" />
-					<span>Template</span>
+					<span>{t("Template")}</span>
 				</DropdownMenuItem>
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-[90vw] p-0">
@@ -212,20 +214,20 @@ export const AddTemplate = ({ environmentId, baseUrl }: Props) => {
 					<div className="flex flex-col space-y-6">
 						<div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
 							<div>
-								<DialogTitle>Create from Template</DialogTitle>
+								<DialogTitle>{t("Create from Template")}</DialogTitle>
 								<DialogDescription>
-									Create an open source application from a template
+									{t("Create an open source application from a template")}
 								</DialogDescription>
 							</div>
 							<div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
 								<Input
-									placeholder="Search Template"
+									placeholder={t("Search Template")}
 									onChange={(e) => setQuery(e.target.value)}
 									className="w-full"
 									value={query}
 								/>
 								<Input
-									placeholder="Base URL (optional)"
+									placeholder={t("Base URL (optional)")}
 									onChange={(e) =>
 										setCustomBaseUrl(e.target.value || undefined)
 									}
@@ -252,15 +254,15 @@ export const AddTemplate = ({ environmentId, baseUrl }: Props) => {
 									<PopoverContent className="p-0" align="start">
 										<Command>
 											<CommandInput
-												placeholder="Search tag..."
+												placeholder={t("Search tag...")}
 												className="h-9"
 											/>
 											{isLoadingTags && (
 												<span className="py-6 text-center text-sm">
-													Loading Tags....
+													{t("Loading Tags....")}
 												</span>
 											)}
-											<CommandEmpty>No tags found.</CommandEmpty>
+											<CommandEmpty>{t("No tags found.")}</CommandEmpty>
 											<CommandList className="max-h-96">
 												<CommandGroup>
 													{tags?.map((tag) => (
@@ -359,7 +361,7 @@ export const AddTemplate = ({ environmentId, baseUrl }: Props) => {
 							<div className="flex justify-center items-center w-full h-full flex-row gap-4">
 								<Loader2 className="size-8 text-muted-foreground animate-spin min-h-[60vh]" />
 								<div className="text-lg font-medium text-muted-foreground">
-									Loading templates...
+									{t("Loading templates...")}
 								</div>
 							</div>
 						) : templates.length === 0 ? (
@@ -372,8 +374,9 @@ export const AddTemplate = ({ environmentId, baseUrl }: Props) => {
 								</div>
 								{showBookmarksOnly && (
 									<p className="text-sm text-muted-foreground">
-										Click the bookmark icon on templates to add them to
-										bookmarks
+										{t(
+											"Click the bookmark icon on templates to add them to bookmarks",
+										)}
 									</p>
 								)}
 							</div>
@@ -422,7 +425,7 @@ export const AddTemplate = ({ environmentId, baseUrl }: Props) => {
 										>
 											{/** biome-ignore lint/performance/noImgElement: this is a valid use for img tag */}
 											<img
-												src={`${customBaseUrl || "https://templates.dokploy.com/"}/blueprints/${template?.id}/${template?.logo}`}
+												src={`${customBaseUrl || "https://raw.githubusercontent.com/josesfeir/qeter-templates/main"}/blueprints/${template?.id}/${template?.logo}`}
 												className={cn(
 													"object-contain",
 													viewMode === "detailed" ? "size-24" : "size-16",
@@ -521,13 +524,13 @@ export const AddTemplate = ({ environmentId, baseUrl }: Props) => {
 															viewMode === "detailed" && "w-auto",
 														)}
 													>
-														Create
+														{t("Create")}
 													</Button>
 												</AlertDialogTrigger>
 												<AlertDialogContent>
 													<AlertDialogHeader>
 														<AlertDialogTitle>
-															Are you absolutely sure?
+															{t("Are you absolutely sure?")}
 														</AlertDialogTitle>
 														<AlertDialogDescription>
 															This will create an application from the{" "}
@@ -552,9 +555,9 @@ export const AddTemplate = ({ environmentId, baseUrl }: Props) => {
 																			side="top"
 																		>
 																			<span>
-																				If no server is selected, the
-																				application will be deployed on the
-																				server where the user is logged in.
+																				{t(
+																					"If no server is selected, the application will be deployed on the server where the user is logged in.",
+																				)}
 																			</span>
 																		</TooltipContent>
 																	</Tooltip>
@@ -580,9 +583,9 @@ export const AddTemplate = ({ environmentId, baseUrl }: Props) => {
 																			{!isCloud && (
 																				<SelectItem value="dokploy">
 																					<span className="flex items-center gap-2 justify-between w-full">
-																						<span>Dokploy</span>
+																						<span>{t("Dokploy")}</span>
 																						<span className="text-muted-foreground text-xs self-center">
-																							Default
+																							{t("Default")}
 																						</span>
 																					</span>
 																				</SelectItem>
@@ -611,7 +614,7 @@ export const AddTemplate = ({ environmentId, baseUrl }: Props) => {
 														)}
 													</AlertDialogHeader>
 													<AlertDialogFooter>
-														<AlertDialogCancel>Cancel</AlertDialogCancel>
+														<AlertDialogCancel>{t("Cancel")}</AlertDialogCancel>
 														<AlertDialogAction
 															disabled={isPending}
 															onClick={async () => {
@@ -641,7 +644,7 @@ export const AddTemplate = ({ environmentId, baseUrl }: Props) => {
 																});
 															}}
 														>
-															Confirm
+															{t("Confirm")}
 														</AlertDialogAction>
 													</AlertDialogFooter>
 												</AlertDialogContent>

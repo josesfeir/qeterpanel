@@ -12,7 +12,9 @@ import {
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 } from "~/components/ui/dropdown-menu";
+import { LanguageToggle } from "~/components/ui/language-toggle";
 import { authClient } from "~/lib/auth-client";
+import { useT } from "~/lib/i18n";
 import { getFallbackAvatarInitials } from "~/lib/utils";
 import { api } from "~/utils/api";
 import { ModeToggle } from "../ui/modeToggle";
@@ -21,6 +23,7 @@ import { SidebarMenuButton } from "../ui/sidebar";
 const _AUTO_CHECK_UPDATES_INTERVAL_MINUTES = 7;
 
 export const UserNav = () => {
+	const t = useT();
 	const navigate = useNavigate();
 	const queryClient = useQueryClient();
 	const { data } = api.user.get.useQuery();
@@ -50,7 +53,7 @@ export const UserNav = () => {
 					</Avatar>
 					<div className="grid flex-1 text-left text-sm leading-tight transition-opacity duration-200 ease-linear group-data-[collapsible=icon]:opacity-0">
 						<span className="truncate font-semibold group-data-[collapsible=icon]:text-clip">
-							Account
+							{t("Account")}
 						</span>
 						<span className="truncate text-xs group-data-[collapsible=icon]:text-clip">
 							{data?.user?.email}
@@ -67,12 +70,15 @@ export const UserNav = () => {
 			>
 				<div className="flex items-center justify-between px-2 py-1.5">
 					<DropdownMenuLabel className="flex flex-col">
-						My Account
+						{t("My Account")}
 						<span className="text-xs font-normal text-muted-foreground">
 							{data?.user?.email}
 						</span>
 					</DropdownMenuLabel>
-					<ModeToggle />
+					<div className="flex items-center gap-1">
+						<LanguageToggle />
+						<ModeToggle />
+					</div>
 				</div>
 				<DropdownMenuSeparator />
 				<DropdownMenuGroup>
@@ -82,7 +88,7 @@ export const UserNav = () => {
 							navigate({ to: "/dashboard/settings/profile" });
 						}}
 					>
-						Profile
+						{t("Profile")}
 					</DropdownMenuItem>
 					<DropdownMenuItem
 						className="cursor-pointer"
@@ -90,7 +96,7 @@ export const UserNav = () => {
 							navigate({ to: "/dashboard/home" });
 						}}
 					>
-						Projects
+						{t("Projects")}
 					</DropdownMenuItem>
 					{!isCloud ? (
 						<>
@@ -101,7 +107,7 @@ export const UserNav = () => {
 										navigate({ to: "/dashboard/monitoring" });
 									}}
 								>
-									Monitoring
+									{t("Monitoring")}
 								</DropdownMenuItem>
 							)}
 							{permissions?.traefikFiles.read && (
@@ -133,7 +139,7 @@ export const UserNav = () => {
 									navigate({ to: "/dashboard/settings/servers" });
 								}}
 							>
-								Servers
+								{t("Servers")}
 							</DropdownMenuItem>
 						)
 					)}
@@ -145,7 +151,7 @@ export const UserNav = () => {
 							navigate({ to: "/dashboard/settings/billing" });
 						}}
 					>
-						Billing
+						{t("Billing")}
 					</DropdownMenuItem>
 				)}
 				<DropdownMenuSeparator />
@@ -161,7 +167,7 @@ export const UserNav = () => {
 						// });
 					}}
 				>
-					Log out
+					{t("Log out")}
 				</DropdownMenuItem>
 			</DropdownMenuContent>
 		</DropdownMenu>

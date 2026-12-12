@@ -50,6 +50,7 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { useT } from "~/lib/i18n";
 import { slugify } from "~/lib/slug";
 import { api } from "~/utils/api";
 import { APP_NAME_MESSAGE, APP_NAME_REGEX } from "~/utils/schema";
@@ -215,6 +216,7 @@ interface Props {
 }
 
 export const AddDatabase = ({ environmentId, projectName }: Props) => {
+	const t = useT();
 	const utils = api.useUtils();
 	const [visible, setVisible] = useState(false);
 	const slug = slugify(projectName);
@@ -369,12 +371,12 @@ export const AddDatabase = ({ environmentId, projectName }: Props) => {
 					onSelect={(e) => e.preventDefault()}
 				>
 					<Database className="size-4 text-muted-foreground" />
-					<span>Database</span>
+					<span>{t("Database")}</span>
 				</DropdownMenuItem>
 			</DialogTrigger>
 			<DialogContent className="md:max-h-[90vh]  sm:max-w-2xl">
 				<DialogHeader>
-					<DialogTitle>Databases</DialogTitle>
+					<DialogTitle>{t("Databases")}</DialogTitle>
 				</DialogHeader>
 
 				<Form {...form}>
@@ -390,7 +392,7 @@ export const AddDatabase = ({ environmentId, projectName }: Props) => {
 							render={({ field }) => (
 								<FormItem className="space-y-3">
 									<FormLabel className="text-muted-foreground">
-										Select a database
+										{t("Select a database")}
 									</FormLabel>
 									<FormControl>
 										<RadioGroup
@@ -437,7 +439,7 @@ export const AddDatabase = ({ environmentId, projectName }: Props) => {
 						/>
 						<div className="flex flex-col gap-4">
 							<FormLabel className="text-lg font-semibold leading-none tracking-tight">
-								Fill the next fields.
+								{t("Fill the next fields.")}
 							</FormLabel>
 							<div className="flex flex-col gap-2">
 								<FormField
@@ -445,10 +447,10 @@ export const AddDatabase = ({ environmentId, projectName }: Props) => {
 									name="name"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Name</FormLabel>
+											<FormLabel>{t("Name")}</FormLabel>
 											<FormControl>
 												<Input
-													placeholder="Name"
+													placeholder={t("Name")}
 													{...field}
 													onChange={(e) => {
 														const val = e.target.value || "";
@@ -469,7 +471,7 @@ export const AddDatabase = ({ environmentId, projectName }: Props) => {
 										name="serverId"
 										render={({ field }) => (
 											<FormItem>
-												<FormLabel>Select a Server</FormLabel>
+												<FormLabel>{t("Select a Server")}</FormLabel>
 												<Select
 													onValueChange={field.onChange}
 													defaultValue={
@@ -489,9 +491,9 @@ export const AddDatabase = ({ environmentId, projectName }: Props) => {
 															{showLocalOption && (
 																<SelectItem value="dokploy">
 																	<span className="flex items-center gap-2 justify-between w-full">
-																		<span>Dokploy</span>
+																		<span>{t("Dokploy")}</span>
 																		<span className="text-muted-foreground text-xs self-center">
-																			Default
+																			{t("Default")}
 																		</span>
 																	</span>
 																</SelectItem>
@@ -522,7 +524,7 @@ export const AddDatabase = ({ environmentId, projectName }: Props) => {
 									render={({ field }) => (
 										<FormItem>
 											<FormLabel className="flex items-center gap-2">
-												App Name
+												{t("App Name")}
 												<TooltipProvider delayDuration={0}>
 													<Tooltip>
 														<TooltipTrigger asChild>
@@ -530,15 +532,16 @@ export const AddDatabase = ({ environmentId, projectName }: Props) => {
 														</TooltipTrigger>
 														<TooltipContent side="right">
 															<p>
-																This will be the name of the Docker Swarm
-																service
+																{t(
+																	"This will be the name of the Docker Swarm service",
+																)}
 															</p>
 														</TooltipContent>
 													</Tooltip>
 												</TooltipProvider>
 											</FormLabel>
 											<FormControl>
-												<Input placeholder="my-app" {...field} />
+												<Input placeholder={t("my-app")} {...field} />
 											</FormControl>
 											<FormMessage />
 										</FormItem>
@@ -550,11 +553,11 @@ export const AddDatabase = ({ environmentId, projectName }: Props) => {
 									name="description"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Description</FormLabel>
+											<FormLabel>{t("Description")}</FormLabel>
 											<FormControl>
 												<Textarea
 													className="h-24"
-													placeholder="Description"
+													placeholder={t("Description")}
 													{...field}
 													value={field.value || ""}
 												/>
@@ -572,9 +575,9 @@ export const AddDatabase = ({ environmentId, projectName }: Props) => {
 										name="databaseName"
 										render={({ field }) => (
 											<FormItem>
-												<FormLabel>Database Name</FormLabel>
+												<FormLabel>{t("Database Name")}</FormLabel>
 												<FormControl>
-													<Input placeholder="Database Name" {...field} />
+													<Input placeholder={t("Database Name")} {...field} />
 												</FormControl>
 
 												<FormMessage />
@@ -589,7 +592,7 @@ export const AddDatabase = ({ environmentId, projectName }: Props) => {
 										name="sqldNode"
 										render={({ field }) => (
 											<FormItem>
-												<FormLabel>Sqld Node</FormLabel>
+												<FormLabel>{t("Sqld Node")}</FormLabel>
 												<Select
 													onValueChange={field.onChange}
 													defaultValue={field.value || "primary"}
@@ -618,7 +621,7 @@ export const AddDatabase = ({ environmentId, projectName }: Props) => {
 										name="sqldPrimaryUrl"
 										render={({ field }) => (
 											<FormItem>
-												<FormLabel>Sqld Primary URL</FormLabel>
+												<FormLabel>{t("Sqld Primary URL")}</FormLabel>
 												<FormControl>
 													<Input
 														placeholder={"https://<host>:<port>"}
@@ -639,7 +642,7 @@ export const AddDatabase = ({ environmentId, projectName }: Props) => {
 										render={({ field }) => {
 											return (
 												<FormItem>
-													<FormLabel>Enable Namespaces</FormLabel>
+													<FormLabel>{t("Enable Namespaces")}</FormLabel>
 													<FormControl>
 														<Select
 															onValueChange={(value) =>
@@ -681,7 +684,7 @@ export const AddDatabase = ({ environmentId, projectName }: Props) => {
 										name="databaseUser"
 										render={({ field }) => (
 											<FormItem>
-												<FormLabel>Database User</FormLabel>
+												<FormLabel>{t("Database User")}</FormLabel>
 												<FormControl>
 													<Input
 														placeholder={`Default ${databasesUserDefaultPlaceholder[type]}`}
@@ -701,7 +704,7 @@ export const AddDatabase = ({ environmentId, projectName }: Props) => {
 									name="databasePassword"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Database Password</FormLabel>
+											<FormLabel>{t("Database Password")}</FormLabel>
 											<FormControl>
 												<Input
 													type="password"
@@ -722,7 +725,7 @@ export const AddDatabase = ({ environmentId, projectName }: Props) => {
 										name="databaseRootPassword"
 										render={({ field }) => (
 											<FormItem>
-												<FormLabel>Database Root password</FormLabel>
+												<FormLabel>{t("Database Root password")}</FormLabel>
 												<FormControl>
 													<Input
 														type="password"
@@ -745,7 +748,7 @@ export const AddDatabase = ({ environmentId, projectName }: Props) => {
 									render={({ field }) => {
 										return (
 											<FormItem>
-												<FormLabel>Docker image</FormLabel>
+												<FormLabel>{t("Docker image")}</FormLabel>
 												<FormControl>
 													<Input
 														placeholder={`Default ${dockerImageDefaultPlaceholder[type]}`}
@@ -767,7 +770,7 @@ export const AddDatabase = ({ environmentId, projectName }: Props) => {
 											return (
 												<FormItem className="flex flex-row items-center justify-between p-3 mt-4 border rounded-lg shadow-xs">
 													<div className="space-y-0.5">
-														<FormLabel>Use Replica Sets</FormLabel>
+														<FormLabel>{t("Use Replica Sets")}</FormLabel>
 													</div>
 													<FormControl>
 														<Switch
@@ -792,7 +795,7 @@ export const AddDatabase = ({ environmentId, projectName }: Props) => {
 							form="hook-form"
 							type="submit"
 						>
-							Create
+							{t("Create")}
 						</Button>
 					</DialogFooter>
 				</Form>

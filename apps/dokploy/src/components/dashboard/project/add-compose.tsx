@@ -41,6 +41,7 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { useT } from "~/lib/i18n";
 import { slugify } from "~/lib/slug";
 import { api } from "~/utils/api";
 import { APP_NAME_MESSAGE, APP_NAME_REGEX } from "~/utils/schema";
@@ -70,6 +71,7 @@ interface Props {
 }
 
 export const AddCompose = ({ environmentId, projectName }: Props) => {
+	const t = useT();
 	const utils = api.useUtils();
 	const [visible, setVisible] = useState(false);
 	const slug = slugify(projectName);
@@ -133,14 +135,14 @@ export const AddCompose = ({ environmentId, projectName }: Props) => {
 					onSelect={(e) => e.preventDefault()}
 				>
 					<CircuitBoard className="size-4 text-muted-foreground" />
-					<span>Compose</span>
+					<span>{t("Compose")}</span>
 				</DropdownMenuItem>
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-xl">
 				<DialogHeader>
-					<DialogTitle>Create Compose</DialogTitle>
+					<DialogTitle>{t("Create Compose")}</DialogTitle>
 					<DialogDescription>
-						Assign a name and description to your compose
+						{t("Assign a name and description to your compose")}
 					</DialogDescription>
 				</DialogHeader>
 				{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
@@ -157,10 +159,10 @@ export const AddCompose = ({ environmentId, projectName }: Props) => {
 								name="name"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Name</FormLabel>
+										<FormLabel>{t("Name")}</FormLabel>
 										<FormControl>
 											<Input
-												placeholder="Frontend"
+												placeholder={t("Frontend")}
 												{...field}
 												onChange={(e) => {
 													const val = e.target.value || "";
@@ -196,8 +198,9 @@ export const AddCompose = ({ environmentId, projectName }: Props) => {
 													side="top"
 												>
 													<span>
-														If no server is selected, the application will be
-														deployed on the server where the user is logged in.
+														{t(
+															"If no server is selected, the application will be deployed on the server where the user is logged in.",
+														)}
 													</span>
 												</TooltipContent>
 											</Tooltip>
@@ -221,9 +224,9 @@ export const AddCompose = ({ environmentId, projectName }: Props) => {
 													{showLocalOption && (
 														<SelectItem value="dokploy">
 															<span className="flex items-center gap-2 justify-between w-full">
-																<span>Dokploy</span>
+																<span>{t("Dokploy")}</span>
 																<span className="text-muted-foreground text-xs self-center">
-																	Default
+																	{t("Default")}
 																</span>
 															</span>
 														</SelectItem>
@@ -258,9 +261,9 @@ export const AddCompose = ({ environmentId, projectName }: Props) => {
 							name="appName"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>App Name</FormLabel>
+									<FormLabel>{t("App Name")}</FormLabel>
 									<FormControl>
-										<Input placeholder="my-app" {...field} />
+										<Input placeholder={t("my-app")} {...field} />
 									</FormControl>
 									<FormMessage />
 								</FormItem>
@@ -271,21 +274,21 @@ export const AddCompose = ({ environmentId, projectName }: Props) => {
 							name="composeType"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Compose Type</FormLabel>
+									<FormLabel>{t("Compose Type")}</FormLabel>
 									<Select
 										onValueChange={field.onChange}
 										defaultValue={field.value}
 									>
 										<FormControl>
 											<SelectTrigger>
-												<SelectValue placeholder="Select a compose type" />
+												<SelectValue placeholder={t("Select a compose type")} />
 											</SelectTrigger>
 										</FormControl>
 										<SelectContent>
 											<SelectItem value="docker-compose">
-												Docker Compose
+												{t("Docker Compose")}
 											</SelectItem>
-											<SelectItem value="stack">Stack</SelectItem>
+											<SelectItem value="stack">{t("Stack")}</SelectItem>
 										</SelectContent>
 									</Select>
 									<FormMessage />
@@ -297,10 +300,10 @@ export const AddCompose = ({ environmentId, projectName }: Props) => {
 							name="description"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Description</FormLabel>
+									<FormLabel>{t("Description")}</FormLabel>
 									<FormControl>
 										<Textarea
-											placeholder="Description of your service..."
+											placeholder={t("Description of your service...")}
 											className="resize-none"
 											{...field}
 										/>
@@ -314,7 +317,7 @@ export const AddCompose = ({ environmentId, projectName }: Props) => {
 
 					<DialogFooter>
 						<Button isLoading={isPending} form="hook-form" type="submit">
-							Create
+							{t("Create")}
 						</Button>
 					</DialogFooter>
 				</Form>

@@ -28,6 +28,7 @@ import {
 } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
 import { Textarea } from "~/components/ui/textarea";
+import { useT } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const AddProjectSchema = z.object({
@@ -60,6 +61,7 @@ interface Props {
 }
 
 export const HandleProject = ({ projectId }: Props) => {
+	const t = useT();
 	const utils = api.useUtils();
 	const [isOpen, setIsOpen] = useState(false);
 	const [selectedTagIds, setSelectedTagIds] = useState<string[]>([]);
@@ -164,19 +166,21 @@ export const HandleProject = ({ projectId }: Props) => {
 						onSelect={(e) => e.preventDefault()}
 					>
 						<SquarePen className="size-4" />
-						<span>Update</span>
+						<span>{t("Update")}</span>
 					</DropdownMenuItem>
 				) : (
 					<Button>
 						<PlusIcon className="h-4 w-4" />
-						Create Project
+						{t("Create Project")}
 					</Button>
 				)}
 			</DialogTrigger>
 			<DialogContent className="sm:m:max-w-lg ">
 				<DialogHeader>
 					<DialogTitle>{projectId ? "Update" : "Add a"} project</DialogTitle>
-					<DialogDescription>The home of something big!</DialogDescription>
+					<DialogDescription>
+						{t("The home of something big!")}
+					</DialogDescription>
 				</DialogHeader>
 				{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
 				<Form {...form}>
@@ -191,9 +195,12 @@ export const HandleProject = ({ projectId }: Props) => {
 								name="name"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Name</FormLabel>
+										<FormLabel>{t("Name")}</FormLabel>
 										<FormControl>
-											<Input placeholder="Vandelay Industries" {...field} />
+											<Input
+												placeholder={t("Vandelay Industries")}
+												{...field}
+											/>
 										</FormControl>
 
 										<FormMessage />
@@ -207,10 +214,10 @@ export const HandleProject = ({ projectId }: Props) => {
 							name="description"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Description</FormLabel>
+									<FormLabel>{t("Description")}</FormLabel>
 									<FormControl>
 										<Textarea
-											placeholder="Description about your project..."
+											placeholder={t("Description about your project...")}
 											className="resize-none"
 											{...field}
 										/>
@@ -222,7 +229,7 @@ export const HandleProject = ({ projectId }: Props) => {
 						/>
 
 						<div className="space-y-2">
-							<FormLabel>Tags</FormLabel>
+							<FormLabel>{t("Tags")}</FormLabel>
 							<TagSelector
 								tags={availableTags.map((tag) => ({
 									id: tag.tagId,
@@ -231,7 +238,7 @@ export const HandleProject = ({ projectId }: Props) => {
 								}))}
 								selectedTags={selectedTagIds}
 								onTagsChange={setSelectedTagIds}
-								placeholder="Select tags..."
+								placeholder={t("Select tags...")}
 							/>
 						</div>
 					</form>

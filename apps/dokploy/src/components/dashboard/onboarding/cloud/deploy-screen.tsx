@@ -374,7 +374,7 @@ export const DeployScreen = ({ onFinish, onDeployed }: Props) => {
 							>
 								<span className="flex size-10 shrink-0 items-center justify-center rounded-lg border bg-background">
 									<img
-										src={`https://templates.dokploy.com/blueprints/${item.id}/${item.logo}`}
+										src={`https://raw.githubusercontent.com/josesfeir/qeter-templates/main/blueprints/${item.id}/${item.logo}`}
 										alt=""
 										className="size-5 object-contain"
 									/>
