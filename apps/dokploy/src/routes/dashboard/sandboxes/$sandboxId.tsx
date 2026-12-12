@@ -73,7 +73,7 @@ function SandboxPage() {
 							</span>
 						</div>
 						<div className="flex flex-col items-end gap-2">
-							<Badge>{data?.server?.name || "Qeter Server"}</Badge>
+							<Badge>{data?.server?.name || "QeterPanel Server"}</Badge>
 							<div className="flex flex-wrap gap-2 justify-end">
 								<Link to={listHref}>
 									<Button variant="outline">

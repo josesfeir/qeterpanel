@@ -114,7 +114,7 @@ function SendResetPassword() {
 						}
 					/>
 					<span className="font-medium text-sm">
-						{whitelabeling?.appName || "Qeter"}
+						{whitelabeling?.appName || "QeterPanel"}
 					</span>
 				</Link>
 				<CardTitle className="text-2xl font-bold">Reset Password</CardTitle>

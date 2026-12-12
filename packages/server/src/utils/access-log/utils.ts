@@ -99,7 +99,7 @@ export function parseRawConfig(
 			.compact()
 			.value();
 
-		// Filter out Qeter dashboard requests
+		// Filter out QeterPanel dashboard requests
 		parsedLogs = parsedLogs.filter(
 			(log) => log.ServiceName !== "dokploy-service-app@file",
 		);

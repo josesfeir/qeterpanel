@@ -469,7 +469,7 @@ export const provisionCloudServer = async (params: {
 	const serverRecord = await createServer(
 		{
 			name: `Cloud • ${hostname}`,
-			description: "Cloud server provisioned by Qeter Cloud",
+			description: "Cloud server provisioned by QeterPanel Cloud",
 			ipAddress,
 			port: 22,
 			username: "root",

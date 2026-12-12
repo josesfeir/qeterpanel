@@ -14,11 +14,11 @@ export const PathScreen = ({ onHaveServer, onNeedServer, onSkip }: Props) => (
 			eyebrow="Infrastructure"
 			title={
 				<>
-					Where should Qeter deploy <em className="not-italic">your apps</em>?
+					Where should QeterPanel deploy <em className="not-italic">your apps</em>?
 				</>
 			}
 		>
-			Qeter runs your apps on a server you own. Pick what fits you.
+			QeterPanel runs your apps on a server you own. Pick what fits you.
 		</ScreenHeading>
 		<ServerPathCards onHaveServer={onHaveServer} onNeedServer={onNeedServer} />
 		<div className="flex flex-col gap-6 border-t pt-6">

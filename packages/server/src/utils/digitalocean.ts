@@ -176,7 +176,7 @@ export async function createDigitalOceanVpc(params: {
 		body: {
 			name: params.name,
 			region: params.region,
-			description: "Qeter cloud servers",
+			description: "QeterPanel cloud servers",
 		},
 	});
 	return data!.vpc!.id!;

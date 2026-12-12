@@ -808,7 +808,7 @@ export const ShowBilling = () => {
 								<Button className="rounded-full bg-[#5965F2] hover:bg-[#4A55E0] w-fit">
 									<a
 										href="https://discord.gg/2tBnJ3jDJc"
-										aria-label="Qeter on GitHub"
+										aria-label="QeterPanel on GitHub"
 										target="_blank"
 										className="flex flex-row items-center gap-2 text-white"
 										rel="noopener"
@@ -1226,11 +1226,11 @@ export const ShowBilling = () => {
 														)}
 													>
 														{[
-															"All the features of Qeter",
+															"All the features of QeterPanel",
 															"Unlimited deployments",
 															"Self-hosted on your own infrastructure",
 															"Full access to all deployment features",
-															"Qeter integration",
+															"QeterPanel integration",
 															"Backups",
 															"All Incoming features",
 														].map((feature) => (

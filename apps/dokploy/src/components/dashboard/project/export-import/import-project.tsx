@@ -103,7 +103,7 @@ export const ImportProject = () => {
 				<DialogHeader>
 					<DialogTitle>Import project</DialogTitle>
 					<DialogDescription>
-						Create a new project from a file exported from another Qeter
+						Create a new project from a file exported from another QeterPanel
 						instance. Services are created but not deployed.
 					</DialogDescription>
 				</DialogHeader>
@@ -137,7 +137,7 @@ export const ImportProject = () => {
 								</SelectTrigger>
 								<SelectContent>
 									{!isCloud && (
-										<SelectItem value={LOCAL_SERVER}>Qeter server</SelectItem>
+										<SelectItem value={LOCAL_SERVER}>QeterPanel server</SelectItem>
 									)}
 									{servers?.map((server) => (
 										<SelectItem key={server.serverId} value={server.serverId}>

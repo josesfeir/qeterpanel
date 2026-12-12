@@ -139,7 +139,7 @@ function MySql() {
 											}
 										>
 											<span className="truncate">
-												{data?.server?.name || "Qeter Server"}
+												{data?.server?.name || "QeterPanel Server"}
 											</span>
 										</Badge>
 										{data?.server?.serverStatus === "inactive" && (

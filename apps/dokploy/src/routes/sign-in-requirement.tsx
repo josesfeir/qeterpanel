@@ -67,7 +67,7 @@ function SignInRequirement() {
 		organizations?.filter((org) => org.id !== blockedOrganization.id) ?? [];
 
 	// better-auth issues a new session after 2FA setup or a passkey sign-in, and
-	// Qeter assigns it the default organization, so the blocked one is restored here.
+	// QeterPanel assigns it the default organization, so the blocked one is restored here.
 	const returnToBlockedOrganization = async () => {
 		const { data } = await authClient.getSession();
 		if (!data) {

@@ -374,7 +374,7 @@ export const HandleRegistry = ({ registryId }: Props) => {
 													) : (
 														<>
 															Choose where to authenticate with the registry. By
-															default, authentication occurs on the Qeter
+															default, authentication occurs on the QeterPanel
 															server. Select a specific server to authenticate
 															from that server instead.
 														</>
@@ -486,7 +486,7 @@ export const HandleRegistry = ({ registryId }: Props) => {
 											username,
 											password,
 											registryUrl,
-											registryName: "Qeter Registry",
+											registryName: "QeterPanel Registry",
 											imagePrefix,
 											serverId,
 											isEditing: !!registryId,

@@ -10,7 +10,7 @@ export const LANGUAGES: { value: Language; label: string }[] = [
 // Keys are the English text itself, so an untranslated string still shows in English.
 // The English dictionary only renames the upstream brand.
 const dictionaries: Record<Language, Record<string, string>> = {
-	en: { Dokploy: "Qeter", "Dokploy server": "Qeter server" },
+	en: { Dokploy: "QeterPanel", "Dokploy server": "QeterPanel server" },
 	es,
 };
 const STORAGE_KEY = "language";

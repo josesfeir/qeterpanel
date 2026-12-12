@@ -243,7 +243,7 @@ export const HandleServers = ({ serverId, children }: Props) => {
 					{isCloudServer && (
 						<AlertBlock type="info">
 							This is a Cloud Server, so its IP, port, username and SSH key are
-							managed by Qeter Cloud.{" "}
+							managed by QeterPanel Cloud.{" "}
 							{auth?.role === "owner" && (
 								<Link
 									to="/dashboard/settings/cloud-servers"

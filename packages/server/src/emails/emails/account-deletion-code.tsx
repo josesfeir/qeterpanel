@@ -37,7 +37,7 @@ export const AccountDeletionCodeTemplate = ({
 								src="https://raw.githubusercontent.com/Dokploy/website/1305b14577d1516a79a2d121e54dc7406a6785d5/apps/docs/public/logo-dokploy-blackpng.png"
 								width="190"
 								height="120"
-								alt="Qeter"
+								alt="QeterPanel"
 								className="my-0 mx-auto"
 							/>
 						</Section>
@@ -48,7 +48,7 @@ export const AccountDeletionCodeTemplate = ({
 							</Heading>
 							<Text className="text-[#71717a] text-[14px] leading-[22px] m-0 mb-[24px]">
 								Hello {userName}, we received a request to permanently delete
-								your Qeter account. Enter the code below to confirm it.
+								your QeterPanel account. Enter the code below to confirm it.
 							</Text>
 
 							<Section className="text-center mb-[24px]">
@@ -72,7 +72,7 @@ export const AccountDeletionCodeTemplate = ({
 									href="https://dokploy.com"
 									className="text-[#71717a] underline"
 								>
-									Qeter support
+									QeterPanel support
 								</Link>
 								.
 							</Text>

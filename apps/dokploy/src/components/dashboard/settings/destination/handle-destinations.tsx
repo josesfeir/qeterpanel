@@ -525,7 +525,7 @@ export const HandleDestinations = ({ destinationId }: Props) => {
 									)}
 								/>
 								<AlertBlock type="warning">
-									Store this key outside Qeter. Without it, encrypted backups
+									Store this key outside QeterPanel. Without it, encrypted backups
 									cannot be restored.
 								</AlertBlock>
 								{encryptionEnabled && (

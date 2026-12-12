@@ -63,7 +63,7 @@ const RootDocument = ({ children }: { children: ReactNode }) => (
 );
 
 const documentHead = (props: DocumentProps | undefined) => {
-	const title = props?.appName || "Qeter";
+	const title = props?.appName || "QeterPanel";
 	const description = props?.appDescription || DEFAULT_DESCRIPTION;
 	let ogImage = props?.ogImageUrl || "/og.png";
 	if (ogImage.startsWith("/") && props?.baseUrl) {

@@ -53,7 +53,7 @@ export const OnboardingReturnEmail = ({
 								src="https://raw.githubusercontent.com/Dokploy/website/1305b14577d1516a79a2d121e54dc7406a6785d5/apps/docs/public/logo-dokploy-blackpng.png"
 								width="190"
 								height="120"
-								alt="Qeter"
+								alt="QeterPanel"
 								className="my-0 mx-auto"
 							/>
 						</Section>
@@ -63,9 +63,9 @@ export const OnboardingReturnEmail = ({
 								Connect your server to start deploying
 							</Heading>
 							<Text className="text-[#71717a] text-[14px] leading-[22px] m-0 mb-[24px]">
-								Hello {userName}, you created a Qeter account but haven't
+								Hello {userName}, you created a QeterPanel account but haven't
 								connected a server yet. When you're ready, connecting one takes
-								about 2 minutes: run one command on the server, and Qeter does
+								about 2 minutes: run one command on the server, and QeterPanel does
 								the rest.
 							</Text>
 
@@ -84,7 +84,7 @@ export const OnboardingReturnEmail = ({
 								</Text>
 								<Text className="text-[#71717a] text-[13px] leading-[20px] m-0 mb-[8px]">
 									Any VPS with Ubuntu or Debian, 2 GB of RAM or more and 30 GB
-									of disk works. These four work well with Qeter:
+									of disk works. These four work well with QeterPanel:
 								</Text>
 								{providers.map((provider) => (
 									<Text
@@ -110,7 +110,7 @@ export const OnboardingReturnEmail = ({
 							<Hr className="border-[#e4e4e7] my-[24px]" />
 
 							<Text className="text-[#a1a1aa] text-[12px] leading-[18px] m-0">
-								You're receiving this because you created a Qeter Cloud
+								You're receiving this because you created a QeterPanel Cloud
 								account and haven't connected a server yet.
 							</Text>
 						</Section>
@@ -122,7 +122,7 @@ export const OnboardingReturnEmail = ({
 									href="https://dokploy.com"
 									className="text-[#71717a] underline"
 								>
-									Qeter Cloud
+									QeterPanel Cloud
 								</Link>
 								. Need help? Join our{" "}
 								<Link

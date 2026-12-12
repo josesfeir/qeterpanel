@@ -173,7 +173,7 @@ export const EditGitlabProvider = ({ gitlabId }: Props) => {
 												/>
 											</FormControl>
 											<FormDescription>
-												Use when GitLab runs on the same instance as Qeter.
+												Use when GitLab runs on the same instance as QeterPanel.
 												Used for OAuth token exchange to reach GitLab via
 												internal network (e.g. Docker service name).
 											</FormDescription>

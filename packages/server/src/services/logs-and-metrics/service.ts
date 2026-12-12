@@ -127,7 +127,7 @@ export const createTelemetryProvider = async (
 	return created;
 };
 
-// null is the Qeter host.
+// null is the QeterPanel host.
 export type VectorTarget = string | null;
 
 const findTargetsUsingProvider = async (

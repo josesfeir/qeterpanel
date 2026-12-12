@@ -226,7 +226,7 @@ export const EditGiteaProvider = ({ giteaId }: Props) => {
 										/>
 									</FormControl>
 									<FormDescription>
-										Use when Gitea runs on the same instance as Qeter. Used
+										Use when Gitea runs on the same instance as QeterPanel. Used
 										for OAuth token exchange to reach Gitea via internal network
 										(e.g. Docker service name).
 									</FormDescription>

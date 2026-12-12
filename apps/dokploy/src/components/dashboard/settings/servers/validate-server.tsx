@@ -144,7 +144,7 @@ export const ValidateServer = ({ serverId }: Props) => {
 													}
 												/>
 												<StatusRow
-													label="Qeter Network Created"
+													label="QeterPanel Network Created"
 													isEnabled={data?.isDokployNetworkInstalled}
 													description={
 														data?.isDokployNetworkInstalled

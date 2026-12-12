@@ -114,7 +114,7 @@ const STATUS_MAP: Record<
 		variant: "secondary",
 	},
 	configuring: {
-		label: "Installing Qeter",
+		label: "Installing QeterPanel",
 		icon: <Loader2 className="size-3 animate-spin" />,
 		variant: "secondary",
 	},
@@ -652,7 +652,7 @@ function FirewallRuleRow({
 					</TooltipTrigger>
 					<TooltipContent>
 						{isAnywhere(rule.sources)
-							? "Required by Qeter to manage this server"
+							? "Required by QeterPanel to manage this server"
 							: "Private network: only your own servers in this region"}
 					</TooltipContent>
 				</Tooltip>
@@ -1304,7 +1304,7 @@ function CloudServerRow({
 									</Button>
 								</TooltipTrigger>
 								<TooltipContent>
-									Link this server to Qeter again
+									Link this server to QeterPanel again
 								</TooltipContent>
 							</Tooltip>
 						)}
@@ -1390,7 +1390,7 @@ function CloudServerRow({
 					/>
 					{s.server && (
 						<DetailItem
-							label="Qeter server"
+							label="QeterPanel server"
 							value={
 								<Link
 									to="/dashboard/settings/servers"
@@ -1514,7 +1514,7 @@ export const ShowCloudServers = () => {
 								<div>
 									<h3 className="font-semibold text-base">Cloud Servers</h3>
 									<p className="text-sm text-muted-foreground">
-										Servers provided by Qeter Cloud, billed separately from
+										Servers provided by QeterPanel Cloud, billed separately from
 										your plan
 									</p>
 									{!!creditCents && (

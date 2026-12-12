@@ -712,7 +712,7 @@ function EnvironmentPage() {
 		return Array.from(servers.values());
 	}, [applications]);
 
-	// Check if there are services without a server (Qeter server)
+	// Check if there are services without a server (QeterPanel server)
 	const hasServicesWithoutServer = useMemo(() => {
 		if (!applications) return false;
 		return applications.some((service) => !service.serverId);
@@ -1340,7 +1340,7 @@ function EnvironmentPage() {
 														<SelectItem value="dokploy-server">
 															<div className="flex items-center gap-2">
 																<ServerIcon className="size-4" />
-																<span>{t("Qeter server")}</span>
+																<span>{t("QeterPanel server")}</span>
 															</div>
 														</SelectItem>
 													)}

@@ -35,8 +35,8 @@ export const TrialExpiringEmail = ({
 	const dayLabel = daysRemaining === 1 ? "day" : "days";
 	const previewText =
 		daysRemaining === 1
-			? "Your Qeter trial ends tomorrow"
-			: `Your Qeter trial ends in ${daysRemaining} ${dayLabel}`;
+			? "Your QeterPanel trial ends tomorrow"
+			: `Your QeterPanel trial ends in ${daysRemaining} ${dayLabel}`;
 
 	return (
 		<Html>
@@ -50,7 +50,7 @@ export const TrialExpiringEmail = ({
 								src="https://raw.githubusercontent.com/Dokploy/website/1305b14577d1516a79a2d121e54dc7406a6785d5/apps/docs/public/logo-dokploy-blackpng.png"
 								width="190"
 								height="120"
-								alt="Qeter"
+								alt="QeterPanel"
 								className="my-0 mx-auto"
 							/>
 						</Section>
@@ -118,7 +118,7 @@ export const TrialExpiringEmail = ({
 									href="https://dokploy.com"
 									className="text-[#71717a] underline"
 								>
-									Qeter Cloud
+									QeterPanel Cloud
 								</Link>
 								. If you have any questions about your billing, please contact
 								our{" "}
