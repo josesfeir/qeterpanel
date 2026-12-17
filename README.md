@@ -1,80 +1,54 @@
 <div align="center">
-  <a href="https://dokploy.com">
-    <img src=".github/sponsors/logo.png" alt="Dokploy - Open Source Alternative to Vercel, Heroku and Netlify." width="100%"  />
-  </a>
-  </br>
-  </br>
-  <p>Join us on Discord for help, feedback, and discussions!</p>
-  <a href="https://discord.gg/2tBnJ3jDJc">
-    <img src="https://discordapp.com/api/guilds/1234073262418563112/widget.png?style=banner2" alt="Discord Shield"/>
-  </a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/logo-dark.svg">
+    <img src=".github/logo-light.svg" alt="QeterPanel" width="96">
+  </picture>
+
+  <h1>QeterPanel</h1>
+
+  <p><strong>Tus proyectos, en tus servidores, sin límites.</strong><br>
+  <em>Your projects, on your servers, with no limits.</em></p>
 </div>
-<br />
 
+QeterPanel es un panel para publicar y administrar aplicaciones, bases de datos y servidores en tu propio VPS. Lo instalas una vez y desde el navegador creas proyectos, conectas tu código de GitHub, levantas bases de datos y les pones dominio con candado de seguridad, sin escribir comandos.
 
-Dokploy is a free, self-hostable Platform as a Service (PaaS) that simplifies the deployment and management of applications, databases, and servers, for your team and for your AI agents.
+Está en español y en inglés: toma el idioma de tu navegador y se puede cambiar con un clic.
 
-## ✨ Features
+## Qué puedes hacer
 
-Dokploy includes multiple features to make your life easier.
+- **Publicar apps** desde GitHub, GitLab, Bitbucket, Gitea, cualquier repositorio Git, una imagen de Docker o un Dockerfile. Se vuelven a publicar solas cuando subes cambios.
+- **Más de 800 plantillas listas** (n8n, WordPress, Plausible, Supabase, Ghost…) desde el catálogo propio [qeter-templates](https://github.com/josesfeir/qeter-templates).
+- **Bases de datos** PostgreSQL, MySQL, MariaDB, MongoDB, Redis y libSQL, con respaldos programados a almacenamiento compatible con S3.
+- **Dominios y HTTPS** automáticos con Let's Encrypt.
+- **Proyectos y entornos** (producción, pruebas…) para ordenar tus servicios.
+- **Variables de entorno** compartidas y cifradas.
+- **Docker Compose** para apps de varias piezas.
+- **Monitoreo** de CPU, memoria, disco y red, y registros en vivo de cada servicio.
+- **Varios servidores:** publica en otros VPS desde el mismo panel.
+- **Avisos** de despliegues y respaldos por Telegram, Discord, Slack, correo y otros.
+- **Asistente con IA** que arma la configuración a partir de lo que describes, usando tu propio proveedor de IA.
+- **API** con llaves de acceso, para automatizar todo desde scripts o agentes.
 
-- **Applications**: Deploy any type of application (Node.js, PHP, Python, Go, Ruby, etc.) using Nixpacks, Railpack, Heroku or Paketo Buildpacks, a Dockerfile, or as a static site.
-- **Git & Image Sources**: Deploy from GitHub, GitLab, Bitbucket, Gitea, any Git repository, a Docker image, or a drag-and-drop upload, with automatic deploys on push.
-- **Preview Deployments**: Get an isolated preview deployment for every GitHub pull request.
-- **Rollbacks**: Roll back an application to a previous deployment in one click.
-- **Databases**: Create and manage databases with support for PostgreSQL, MySQL, MariaDB, MongoDB, Redis, and libSQL.
-- **Backups**: Schedule backups of databases, Docker volumes, and Dokploy itself to S3-compatible destinations, with optional encryption and restore.
-- **Docker Compose**: Native support for Docker Compose and Docker Swarm stacks to manage complex applications.
-- **Templates**: Deploy open-source templates (Plausible, Pocketbase, Calcom, etc.) with a single click +700 Templates.
-- **AI Assistant**: Describe what you want to run and get a ready-to-deploy setup, or let AI analyze your logs, using your own AI provider.
-- **Domains & HTTPS**: Route traffic with Traefik, with automatic Let's Encrypt certificates, custom certificates, redirects, basic auth, and middlewares.
-- **DNS Providers**: Manage DNS records in Cloudflare, Route 53, OVH, Porkbun, and Infomaniak from the dashboard.
-- **Projects & Environments**: Organize services into projects with separate environments (production, staging, etc.), and duplicate, export, or import them.
-- **Environment Variables & Secrets**: Shared project and environment variables encrypted at rest, with secrets pulled from HashiCorp Vault, Infisical, AWS Secrets Manager, AWS Parameter Store, Doppler, Azure Key Vault, Scaleway, or Phase.
-- **Volumes, Ports & Networks**: Manage mounts, published ports, and custom Docker networks for every service.
-- **Patches**: Modify files in your repository at build time without touching the source.
-- **Schedules**: Run cron jobs inside your applications, compose services, or directly on your servers.
-- **Real-time Monitoring**: Monitor CPU, memory, storage, and network usage for every resource, plus Traefik request logs.
-- **Logs & Metrics**: Ship container logs and host/container metrics to Grafana (Loki, Prometheus/Mimir), Datadog, New Relic, InfluxDB, VictoriaMetrics, Better Stack, Elasticsearch/OpenSearch, Splunk, or AWS CloudWatch, tagged by project/environment/application.
-- **Docker Management**: Manage containers, images, and volumes, browse their files, and open a web terminal into any container.
-- **Notifications**: Get notified about deployments, backups, and server events via Slack, Discord, Telegram, Email, Resend, Gotify, Ntfy, Pushover, Mattermost, Microsoft Teams, Lark, or a custom webhook.
-- **Multi Server**: Deploy to remote servers, offload builds to dedicated build servers, move services between servers, and harden them with Fail2ban and SSH settings.
-- **Multi Node & High Availability**: Scale applications across multiple nodes using Docker Swarm and run stateless apps with high availability.
-- **Sandboxes**: Launch ephemeral, isolated containers on demand through the API.
-- **Built for AI Agents**: Let agents like Claude, Cursor, or Codex deploy and operate your infrastructure through the official [MCP server](https://github.com/Dokploy/mcp), which exposes the Dokploy API as tools.
-- **CLI/API/SDK**: Manage everything from the [CLI](https://github.com/Dokploy/cli), the REST API (with OpenAPI docs and API keys), or the [TypeScript SDK](https://github.com/Dokploy/sdk), or run Dokploy headless with `DOKPLOY_HEADLESS=true` to serve only the API.
-- **Users & Permissions**: Invite your team to organizations with owner, admin, and member roles, plus custom roles (Enterprise).
-- **Authentication**: Secure accounts with 2FA and passkeys, plus SSO (OIDC/SAML), SCIM provisioning, and SSO-protected services via forward auth (Enterprise).
-- **Audit Logs & Whitelabeling**: Track every action in your organization and brand Dokploy as your own (Enterprise).
-- **Self-Hosted**: Self-host Dokploy on your VPS.
+## Instalación
 
-## 🚀 Getting Started
-
-To get started, run the following command on a VPS:
-
-Want to skip the installation process? [Try the Dokploy Cloud](https://app.dokploy.com).
+El instalador de un solo comando está en preparación. Por ahora QeterPanel se construye desde el código en el mismo servidor:
 
 ```bash
-curl -sSL https://dokploy.com/install.sh | bash
+git clone https://github.com/josesfeir/qeterpanel.git
+cd qeterpanel
+docker build -t qeterpanel:latest .
 ```
 
-For detailed documentation, visit [docs.dokploy.com](https://docs.dokploy.com).
+Requisitos del servidor: Linux con Docker, al menos 2 GB de memoria y 30 GB de disco.
 
+## Desarrollo
 
-[Github Sponsors](https://github.com/sponsors/Siumauricio)
+Necesitas Node 24 y pnpm. Las instrucciones están en [CONTRIBUTING.md](CONTRIBUTING.md).
 
-### Contributors 🤝
+## Origen y licencia
 
-<a href="https://github.com/dokploy/dokploy/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=dokploy/dokploy" alt="Contributors" />
-</a>
+QeterPanel es una versión derivada de [Dokploy](https://github.com/Dokploy/dokploy), con diseño, nombre, idiomas y catálogo de plantillas propios. Se distribuye bajo la licencia Apache 2.0, igual que el original; los detalles están en [LICENSE.MD](LICENSE.MD). Lo que está dentro de las carpetas `/proprietary` sigue con su propia licencia ([LICENSE_PROPRIETARY.md](LICENSE_PROPRIETARY.md)) y QeterPanel no lo activa.
 
-## 📺 Video Tutorial
+---
 
-<a href="https://youtu.be/mznYKPvhcfw">
-  <img src="https://dokploy.com/banner.png" alt="Watch the video" width="400"/>
-</a>
-
-## 🤝 Contributing
-
-Check out the [Contributing Guide](CONTRIBUTING.md) for more information.
+**English:** QeterPanel is a self-hosted panel to deploy and manage apps, databases and servers on your own VPS, available in Spanish and English. It is a derivative of [Dokploy](https://github.com/Dokploy/dokploy) under the Apache 2.0 license, with its own design, name and template catalog. Issues: [github.com/josesfeir/qeterpanel/issues](https://github.com/josesfeir/qeterpanel/issues).

@@ -1,4 +1,5 @@
 Copyright 2026-present Dokploy Technology, Inc.
+Modifications for QeterPanel: copyright 2026-present the QeterPanel authors.
 
 Portions of this software are licensed as follows:
 
