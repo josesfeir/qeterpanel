@@ -167,3 +167,36 @@ describe("settings.updateServer", () => {
 		expect(mockSpawnAsync).toHaveBeenCalledTimes(1);
 	});
 });
+
+describe("settings.updateTimezone", () => {
+	beforeEach(() => {
+		vi.clearAllMocks();
+		mockGetDockerResourceType.mockResolvedValue("service");
+		mockSpawnAsync.mockResolvedValue({ stdout: "", stderr: null });
+	});
+
+	it("stores the timezone in the panel service", async () => {
+		await caller.updateTimezone({ timezone: "America/Santiago" });
+
+		expect(mockSpawnAsync).toHaveBeenCalledWith(
+			"docker",
+			expect.arrayContaining(["--env-add", "TZ=America/Santiago", "dokploy"]),
+		);
+	});
+
+	it.each(["", "Not/AZone", "+03:00", "UTC; reboot"])(
+		"rejects %j",
+		async (timezone) => {
+			await expect(caller.updateTimezone({ timezone })).rejects.toBeDefined();
+			expect(mockSpawnAsync).not.toHaveBeenCalled();
+		},
+	);
+
+	it("fails when the panel is not a Docker service", async () => {
+		mockGetDockerResourceType.mockResolvedValue("unknown");
+		await expect(
+			caller.updateTimezone({ timezone: "UTC" }),
+		).rejects.toMatchObject({ code: "BAD_REQUEST" });
+		expect(mockSpawnAsync).not.toHaveBeenCalled();
+	});
+});

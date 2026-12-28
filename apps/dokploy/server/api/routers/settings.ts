@@ -162,6 +162,50 @@ export const settingsRouter = createTRPCRouter({
 		});
 		return true;
 	}),
+	updateTimezone: adminProcedure
+		.input(
+			z.object({
+				timezone: z.string().refine(
+					(value) => {
+						try {
+							new Intl.DateTimeFormat("en-US", { timeZone: value });
+							// Intl also takes offsets such as "+03:00", which TZ reads inverted.
+							return /^[A-Za-z]/.test(value);
+						} catch {
+							return false;
+						}
+					},
+					{ message: "Invalid timezone" },
+				),
+			}),
+		)
+		.mutation(async ({ input, ctx }) => {
+			if (IS_CLOUD) {
+				return true;
+			}
+			if ((await getDockerResourceType("dokploy")) !== "service") {
+				throw new TRPCError({
+					code: "BAD_REQUEST",
+					message:
+						"QeterPanel is not running as a Docker service, so the timezone can't be changed from here.",
+				});
+			}
+			await audit(ctx, {
+				action: "update",
+				resourceType: "settings",
+				resourceName: "timezone",
+			});
+			// Kept in the service spec, so it survives panel updates.
+			await spawnAsync("docker", [
+				"service",
+				"update",
+				"--detach",
+				"--env-add",
+				`TZ=${input.timezone}`,
+				"dokploy",
+			]);
+			return true;
+		}),
 	cleanAllDeploymentQueue: adminProcedure.mutation(async ({ ctx }) => {
 		if (IS_CLOUD) {
 			return true;
