@@ -1,6 +1,6 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
-import { Loader2, Trash2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import {
@@ -86,7 +86,6 @@ export const DeleteAccount = () => {
 		<Card className="bg-transparent border-destructive/40">
 			<CardHeader>
 				<CardTitle className="text-xl flex items-center gap-2 text-destructive">
-					<Trash2 className="size-5" />
 					Delete account
 				</CardTitle>
 				<CardDescription>

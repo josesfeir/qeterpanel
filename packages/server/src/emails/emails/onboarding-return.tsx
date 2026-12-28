@@ -65,8 +65,8 @@ export const OnboardingReturnEmail = ({
 							<Text className="text-[#71717a] text-[14px] leading-[22px] m-0 mb-[24px]">
 								Hello {userName}, you created a QeterPanel account but haven't
 								connected a server yet. When you're ready, connecting one takes
-								about 2 minutes: run one command on the server, and QeterPanel does
-								the rest.
+								about 2 minutes: run one command on the server, and QeterPanel
+								does the rest.
 							</Text>
 
 							<Section className="text-center mb-[24px]">
@@ -110,8 +110,8 @@ export const OnboardingReturnEmail = ({
 							<Hr className="border-[#e4e4e7] my-[24px]" />
 
 							<Text className="text-[#a1a1aa] text-[12px] leading-[18px] m-0">
-								You're receiving this because you created a QeterPanel Cloud
-								account and haven't connected a server yet.
+								You're receiving this because you created a QeterPanel account
+								and haven't connected a server yet.
 							</Text>
 						</Section>
 
@@ -119,14 +119,14 @@ export const OnboardingReturnEmail = ({
 							<Text className="text-[#a1a1aa] text-[12px] leading-[18px] m-0">
 								This is an automated email from{" "}
 								<Link
-									href="https://dokploy.com"
+									href="https://github.com/josesfeir/qeterpanel"
 									className="text-[#71717a] underline"
 								>
-									QeterPanel Cloud
+									QeterPanel
 								</Link>
 								. Need help? Join our{" "}
 								<Link
-									href="https://discord.gg/2tBnJ3jDJc"
+									href="https://github.com/josesfeir/qeterpanel/issues"
 									className="text-[#71717a] underline"
 								>
 									Discord

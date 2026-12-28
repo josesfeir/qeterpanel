@@ -129,7 +129,7 @@ export const AddGiteaProvider = () => {
 			<DialogTrigger asChild>
 				<Button
 					variant="default"
-					className="flex items-center space-x-1 bg-green-700 text-white hover:bg-green-500"
+					className="flex items-center space-x-1 bg-ok text-white hover:bg-ok"
 				>
 					<GiteaIcon />
 					<span>Gitea</span>

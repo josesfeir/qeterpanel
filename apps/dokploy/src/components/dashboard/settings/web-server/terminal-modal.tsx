@@ -9,6 +9,7 @@ import {
 	DialogTrigger,
 } from "~/components/ui/dialog";
 import { DropdownMenuItem } from "~/components/ui/dropdown-menu";
+import { useT } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import LocalServerConfig from "./local-server-config";
 
@@ -33,6 +34,7 @@ export const TerminalModal = ({
 	asButton = false,
 	defaultOpen = false,
 }: Props) => {
+	const t = useT();
 	const [terminalKey, setTerminalKey] = useState<string>(() =>
 		getTerminalKey(),
 	);
@@ -76,7 +78,9 @@ export const TerminalModal = ({
 			>
 				<DialogHeader className="flex flex-col gap-1">
 					<DialogTitle>Terminal ({data?.name ?? serverId})</DialogTitle>
-					<DialogDescription>Easy way to access the server</DialogDescription>
+					<DialogDescription>
+						{t("Easy way to access the server")}
+					</DialogDescription>
 				</DialogHeader>
 
 				{isLocalServer && (

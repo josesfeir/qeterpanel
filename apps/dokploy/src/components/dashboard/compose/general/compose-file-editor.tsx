@@ -116,7 +116,7 @@ export const ComposeFileEditor = ({ composeId }: Props) => {
 						<p className="text-sm text-muted-foreground">
 							Configure your Docker Compose file for this service.
 							{hasUnsavedChanges && (
-								<span className="text-yellow-500 ml-2">
+								<span className="text-notice-text ml-2">
 									(You have unsaved changes)
 								</span>
 							)}

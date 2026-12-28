@@ -484,9 +484,9 @@ export const ShowDomains = ({ id, type }: Props) => {
 																<Button
 																	variant="ghost"
 																	size="icon"
-																	className="group hover:bg-blue-500/10"
+																	className="group hover:bg-info/10"
 																>
-																	<PenBoxIcon className="size-3.5 text-primary group-hover:text-blue-500" />
+																	<PenBoxIcon className="size-3.5 text-primary group-hover:text-info" />
 																</Button>
 															</AddDomain>
 														)}
@@ -508,10 +508,10 @@ export const ShowDomains = ({ id, type }: Props) => {
 																<Button
 																	variant="ghost"
 																	size="icon"
-																	className="group hover:bg-red-500/10"
+																	className="group hover:bg-destructive/10"
 																	isLoading={isRemoving}
 																>
-																	<Trash2 className="size-4 text-primary group-hover:text-red-500" />
+																	<Trash2 className="size-4 text-primary group-hover:text-destructive" />
 																</Button>
 															</DialogAction>
 														)}
@@ -642,12 +642,12 @@ export const ShowDomains = ({ id, type }: Props) => {
 																	variant="outline"
 																	className={
 																		validationState?.ipMismatch
-																			? "bg-yellow-500/10 text-yellow-500 cursor-pointer"
+																			? "bg-notice/10 text-notice-text cursor-pointer"
 																			: validationState?.isValid
-																				? "bg-green-500/10 text-green-500 cursor-pointer"
+																				? "bg-ok/10 text-ok-text cursor-pointer"
 																				: validationState?.error
-																					? "bg-red-500/10 text-red-500 cursor-pointer"
-																					: "bg-yellow-500/10 text-yellow-500 cursor-pointer"
+																					? "bg-destructive/10 text-destructive cursor-pointer"
+																					: "bg-notice/10 text-notice-text cursor-pointer"
 																	}
 																	onClick={() =>
 																		handleValidateDomain(item.host)
@@ -690,7 +690,7 @@ export const ShowDomains = ({ id, type }: Props) => {
 																	<p>{validationState.message}</p>
 																) : validationState?.error ? (
 																	<div className="flex flex-col gap-1">
-																		<p className="font-medium text-red-500">
+																		<p className="font-medium text-destructive">
 																			Error:
 																		</p>
 																		<p>{validationState.error}</p>

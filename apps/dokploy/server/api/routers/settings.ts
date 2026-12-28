@@ -29,6 +29,7 @@ import {
 	isAdminPresent,
 	isPanelPortPublished,
 	isRequestFromPanelHost,
+	PANEL_IMAGE,
 	PANEL_PORT_RECOVERY_COMMAND,
 	POSTHOG_HOST,
 	parseRawConfig,
@@ -683,18 +684,22 @@ export const settingsRouter = createTRPCRouter({
 			throw new TRPCError({
 				code: "BAD_REQUEST",
 				message:
-					"Dokploy is not running as a Docker service, so in-panel updates are unavailable here. Update manually instead.",
+					"QeterPanel is not running as a Docker service, so in-panel updates are unavailable here. Update manually instead.",
 			});
 		}
 
 		const data = await getUpdateData(packageInfo.version);
 		if (data.updateAvailable) {
+			const image = `${PANEL_IMAGE}:${data.latestVersion}`;
+			// Pull first: the service stops before it starts the new task, so an
+			// image that cannot be downloaded would leave the panel down.
+			await spawnAsync("docker", ["pull", image]);
 			void spawnAsync("docker", [
 				"service",
 				"update",
 				"--force",
 				"--image",
-				`qeterpanel:${data.latestVersion}`,
+				image,
 				"dokploy",
 			]);
 			await audit(ctx, {
@@ -862,7 +867,7 @@ export const settingsRouter = createTRPCRouter({
 			});
 
 			openApiDocument.info = {
-				title: "Dokploy API",
+				title: "QeterPanel API",
 				description: "Endpoints for dokploy",
 				version: packageInfo.version,
 			};
@@ -949,7 +954,7 @@ export const settingsRouter = createTRPCRouter({
 					throw new TRPCError({
 						code: "PRECONDITION_FAILED",
 						message:
-							"Configure a domain for the Dokploy panel before disabling port 3000",
+							"Configure a domain for QeterPanel before disabling port 3000",
 					});
 				}
 				if (!isRequestFromPanelHost(ctx.req.headers.host, settings.host)) {

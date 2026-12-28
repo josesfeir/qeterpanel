@@ -115,8 +115,8 @@ function Service() {
 			<UseKeyboardNav forPage="application" />
 			<AdvanceBreadcrumb />
 			<div className="w-full">
-				<Card className="h-full bg-sidebar p-1.5 sm:p-2.5 rounded-xl w-full">
-					<div className="rounded-xl bg-background shadow-md ">
+				<Card className="h-full rounded-md bg-card ring-1 ring-border w-full">
+					<div className="rounded-md bg-card  ">
 						<CardHeader className="flex w-full min-w-0 flex-col p-4 sm:p-6 items-stretch gap-3 md:gap-1.5 md:flex-row md:justify-between md:items-center">
 							<div className="flex min-w-0 flex-1 flex-col">
 								<CardTitle className="text-xl flex min-w-0 flex-row gap-2 items-center">

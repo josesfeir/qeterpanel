@@ -14,7 +14,8 @@ export const PathScreen = ({ onHaveServer, onNeedServer, onSkip }: Props) => (
 			eyebrow="Infrastructure"
 			title={
 				<>
-					Where should QeterPanel deploy <em className="not-italic">your apps</em>?
+					Where should QeterPanel deploy{" "}
+					<em className="not-italic">your apps</em>?
 				</>
 			}
 		>

@@ -32,14 +32,39 @@ export const getDokployImageTag = () => {
 	return process.env.RELEASE_TAG || "latest";
 };
 
-/**
- * shortcut: QeterPanel publishes no images yet, so there is never an update to
- * offer. Point this at our own registry once it does. Never at Docker Hub's
- * dokploy/dokploy: that replaces QeterPanel with the upstream product.
- */
+/** Our own image. Never dokploy/dokploy: that replaces QeterPanel with upstream. */
+export const PANEL_IMAGE = "ghcr.io/josesfeir/qeterpanel";
+
+const LATEST_RELEASE_URL =
+	"https://api.github.com/repos/josesfeir/qeterpanel/releases/latest";
+
+/** Compares the running version with the latest QeterPanel release on GitHub. */
 export const getUpdateData = async (
-	_currentVersion: string,
-): Promise<IUpdateData> => DEFAULT_UPDATE_DATA;
+	currentVersion: string,
+): Promise<IUpdateData> => {
+	try {
+		const response = await fetch(LATEST_RELEASE_URL, {
+			headers: { Accept: "application/vnd.github+json" },
+			signal: AbortSignal.timeout(10_000),
+		});
+		if (!response.ok) {
+			return DEFAULT_UPDATE_DATA;
+		}
+		const { tag_name } = (await response.json()) as { tag_name?: string };
+		const latest = semver.valid(tag_name);
+		const current = semver.valid(currentVersion);
+		if (!latest || !current) {
+			return DEFAULT_UPDATE_DATA;
+		}
+		return {
+			latestVersion: `v${latest}`,
+			updateAvailable: semver.gt(latest, current),
+		};
+	} catch (error) {
+		console.error("Error fetching update data:", error);
+		return DEFAULT_UPDATE_DATA;
+	}
+};
 
 interface TreeDataItem {
 	id: string;

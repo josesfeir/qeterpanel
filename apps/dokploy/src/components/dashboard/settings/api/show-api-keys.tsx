@@ -22,12 +22,11 @@ export const ShowApiKeys = () => {
 
 	return (
 		<div className="w-full">
-			<Card className="h-full bg-sidebar p-1.5 sm:p-2.5 rounded-xl max-w-5xl mx-auto">
-				<div className="rounded-xl bg-background shadow-md">
+			<Card className="h-full rounded-md bg-card ring-1 ring-border max-w-5xl mx-auto">
+				<div className="rounded-md bg-card ">
 					<CardHeader className="flex flex-row gap-2 flex-wrap justify-between items-center">
 						<div>
 							<CardTitle className="text-xl flex items-center gap-2">
-								<KeyIcon className="size-5" />
 								API/CLI Keys
 							</CardTitle>
 							<CardDescription>

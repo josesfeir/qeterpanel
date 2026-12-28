@@ -24,6 +24,7 @@ import {
 	FormMessage,
 } from "~/components/ui/form";
 import { useHealthCheckAfterMutation } from "~/hooks/use-health-check-after-mutation";
+import { useT } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const schema = z.object({
@@ -38,6 +39,7 @@ interface Props {
 }
 
 export const EditTraefikEnv = ({ children, serverId }: Props) => {
+	const t = useT();
 	const [canEdit, setCanEdit] = useState(true);
 
 	const { data } = api.settings.readTraefikEnv.useQuery({
@@ -80,7 +82,7 @@ export const EditTraefikEnv = ({ children, serverId }: Props) => {
 				}),
 			);
 		} catch {
-			toast.error("Error updating the Traefik env");
+			toast.error(t("Error updating the Traefik env"));
 		}
 	};
 
@@ -109,9 +111,9 @@ export const EditTraefikEnv = ({ children, serverId }: Props) => {
 			<DialogTrigger asChild>{children}</DialogTrigger>
 			<DialogContent className="sm:max-w-4xl">
 				<DialogHeader>
-					<DialogTitle>Update Traefik Environment</DialogTitle>
+					<DialogTitle>{t("Update Traefik Environment")}</DialogTitle>
 					<DialogDescription>
-						Update the traefik environment variables
+						{t("Update the traefik environment variables")}
 					</DialogDescription>
 				</DialogHeader>
 				{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
@@ -128,7 +130,7 @@ export const EditTraefikEnv = ({ children, serverId }: Props) => {
 								name="env"
 								render={({ field }) => (
 									<FormItem className="relative">
-										<FormLabel>Env</FormLabel>
+										<FormLabel>{t("Env")}</FormLabel>
 										<FormControl>
 											<CodeEditor
 												language="properties"
@@ -157,7 +159,7 @@ TRAEFIK_CERTIFICATESRESOLVERS_LETSENCRYPT_HTTP_CHALLENGE_DNS_PROVIDER=cloudflare
 													setCanEdit(!canEdit);
 												}}
 											>
-												{canEdit ? "Unlock" : "Lock"}
+												{canEdit ? t("Unlock") : t("Lock")}
 											</Button>
 										</div>
 									</FormItem>
@@ -173,7 +175,7 @@ TRAEFIK_CERTIFICATESRESOLVERS_LETSENCRYPT_HTTP_CHALLENGE_DNS_PROVIDER=cloudflare
 							form="hook-form-update-server-traefik-config"
 							type="submit"
 						>
-							Update
+							{t("Update")}
 						</Button>
 					</DialogFooter>
 				</Form>

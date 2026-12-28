@@ -473,7 +473,7 @@ const MENU: Menu = {
 	help: [
 		{
 			name: "Documentation",
-			url: "https://docs.dokploy.com/docs/core",
+			url: "https://github.com/josesfeir/qeterpanel/blob/main/docs/ayuda.md",
 			icon: BookIcon,
 		},
 		{
@@ -824,8 +824,8 @@ function SidebarLogo() {
 																	className={cn(
 																		"group",
 																		isDefault
-																			? "hover:bg-yellow-500/10"
-																			: "hover:bg-blue-500/10",
+																			? "hover:bg-notice/10"
+																			: "hover:bg-info/10",
 																	)}
 																	isLoading={isSettingDefault && !isDefault}
 																	disabled={isDefault}
@@ -858,13 +858,13 @@ function SidebarLogo() {
 																		<Star
 																			fill="#eab308"
 																			stroke="#eab308"
-																			className="size-4 text-yellow-500"
+																			className="size-4 text-notice-text"
 																		/>
 																	) : (
 																		<Star
 																			fill="none"
 																			stroke="currentColor"
-																			className="size-4 text-gray-400 group-hover:text-blue-500 transition-colors"
+																			className="size-4 text-muted-foreground group-hover:text-info transition-colors"
 																		/>
 																	)}
 																</Button>
@@ -896,10 +896,10 @@ function SidebarLogo() {
 																			<Button
 																				variant="ghost"
 																				size="icon"
-																				className="group hover:bg-red-500/10"
+																				className="group hover:bg-destructive/10"
 																				isLoading={isRemoving}
 																			>
-																				<Trash2 className="size-4 text-primary group-hover:text-red-500" />
+																				<Trash2 className="size-4 text-primary group-hover:text-destructive" />
 																			</Button>
 																		</DialogAction>
 																	</>
@@ -1055,7 +1055,10 @@ export default function Page({ children }: Props) {
 												<SidebarMenuButton
 													asChild
 													tooltip={t(item.title)}
-													className={cn(isActive && "bg-border")}
+													className={cn(
+														isActive &&
+															"bg-sidebar-accent text-sidebar-accent-foreground shadow-[inset_2px_0_0_var(--sidebar-ring)]",
+													)}
 												>
 													<Link
 														to={item.url}
@@ -1063,7 +1066,7 @@ export default function Page({ children }: Props) {
 													>
 														{item.icon && (
 															<item.icon
-																className={cn(isActive && "text-primary")}
+																className={cn(isActive && "text-sidebar-ring")}
 															/>
 														)}
 														<span>{t(item.title)}</span>
@@ -1090,7 +1093,10 @@ export default function Page({ children }: Props) {
 																<SidebarMenuSubItem key={subItem.title}>
 																	<SidebarMenuSubButton
 																		asChild
-																		className={cn(isActive && "bg-border")}
+																		className={cn(
+																			isActive &&
+																				"bg-sidebar-accent text-sidebar-accent-foreground shadow-[inset_2px_0_0_var(--sidebar-ring)]",
+																		)}
 																	>
 																		<Link
 																			to={subItem.url}
@@ -1101,7 +1107,7 @@ export default function Page({ children }: Props) {
 																					<subItem.icon
 																						className={cn(
 																							"h-4 w-4 text-muted-foreground",
-																							isActive && "text-primary",
+																							isActive && "text-sidebar-ring",
 																						)}
 																					/>
 																				</span>
@@ -1144,7 +1150,10 @@ export default function Page({ children }: Props) {
 												<SidebarMenuButton
 													asChild
 													tooltip={t(item.title)}
-													className={cn(isActive && "bg-border")}
+													className={cn(
+														isActive &&
+															"bg-sidebar-accent text-sidebar-accent-foreground shadow-[inset_2px_0_0_var(--sidebar-ring)]",
+													)}
 												>
 													<Link
 														to={item.url}
@@ -1152,7 +1161,7 @@ export default function Page({ children }: Props) {
 													>
 														{item.icon && (
 															<item.icon
-																className={cn(isActive && "text-primary")}
+																className={cn(isActive && "text-sidebar-ring")}
 															/>
 														)}
 														<span>{t(item.title)}</span>
@@ -1179,7 +1188,10 @@ export default function Page({ children }: Props) {
 																<SidebarMenuSubItem key={subItem.title}>
 																	<SidebarMenuSubButton
 																		asChild
-																		className={cn(isActive && "bg-border")}
+																		className={cn(
+																			isActive &&
+																				"bg-sidebar-accent text-sidebar-accent-foreground shadow-[inset_2px_0_0_var(--sidebar-ring)]",
+																		)}
 																	>
 																		<Link
 																			to={subItem.url}
@@ -1190,7 +1202,7 @@ export default function Page({ children }: Props) {
 																					<subItem.icon
 																						className={cn(
 																							"h-4 w-4 text-muted-foreground",
-																							isActive && "text-primary",
+																							isActive && "text-sidebar-ring",
 																						)}
 																					/>
 																				</span>

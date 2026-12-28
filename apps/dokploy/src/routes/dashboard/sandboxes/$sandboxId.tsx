@@ -4,7 +4,7 @@ import {
 	redirect,
 	useNavigate,
 } from "@tanstack/react-router";
-import { ArrowLeft, Box, Skull, Trash2 } from "lucide-react";
+import { ArrowLeft, Skull, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { ExtendSandboxTimeout } from "~/components/dashboard/sandbox/extend-sandbox-timeout";
 import { SandboxConsole } from "~/components/dashboard/sandbox/sandbox-console";
@@ -59,12 +59,11 @@ function SandboxPage() {
 
 	return (
 		<div className="pb-10">
-			<Card className="bg-sidebar p-1.5 sm:p-2.5 rounded-xl w-full">
-				<div className="rounded-xl bg-background shadow-md">
+			<Card className="rounded-md bg-card ring-1 ring-border w-full">
+				<div className="rounded-md bg-card ">
 					<CardHeader className="flex flex-row flex-wrap justify-between items-start gap-4">
 						<div className="flex flex-col gap-2">
 							<CardTitle className="text-xl flex items-center gap-2">
-								<Box className="size-6 text-muted-foreground" />
 								{data?.name}
 								{data && <SandboxStatusBadge status={data.status} />}
 							</CardTitle>

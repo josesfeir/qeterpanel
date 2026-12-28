@@ -164,14 +164,14 @@ export const ImpersonationBar = () => {
 								"fixed bottom-4 right-4 z-50 rounded-full shadow-lg",
 								isImpersonating &&
 									!showBar &&
-									"bg-red-100 hover:bg-red-200 border-red-200",
+									"bg-destructive/15 hover:bg-destructive/15 border-destructive/40",
 							)}
 							onClick={() => setShowBar(!showBar)}
 						>
 							<Settings2
 								className={cn(
 									"h-4 w-4",
-									isImpersonating && !showBar && "text-red-500",
+									isImpersonating && !showBar && "text-destructive",
 								)}
 							/>
 						</Button>
@@ -312,7 +312,7 @@ export const ImpersonationBar = () => {
 										<div className="flex items-center gap-2">
 											<Badge
 												variant="outline"
-												className="gap-1 py-1 text-yellow-500 bg-yellow-50/20"
+												className="gap-1 py-1 text-notice-text bg-notice/20"
 											>
 												<Shield className="h-3 w-3" />
 												Impersonating
@@ -430,7 +430,7 @@ export const ImpersonationBar = () => {
 															className={cn(
 																"h-3 w-3",
 																data?.user?.twoFactorEnabled
-																	? "text-green-500"
+																	? "text-ok-text"
 																	: "text-muted-foreground",
 															)}
 														/>

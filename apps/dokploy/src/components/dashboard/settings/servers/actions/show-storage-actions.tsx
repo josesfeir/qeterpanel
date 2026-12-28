@@ -9,12 +9,14 @@ import {
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 } from "~/components/ui/dropdown-menu";
+import { useT } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 interface Props {
 	serverId?: string;
 }
 export const ShowStorageActions = ({ serverId }: Props) => {
+	const t = useT();
 	const { mutateAsync: cleanAll, isPending: cleanAllIsLoading } =
 		api.settings.cleanAll.useMutation();
 
@@ -67,11 +69,11 @@ export const ShowStorageActions = ({ serverId }: Props) => {
 					}
 					variant="outline"
 				>
-					Space
+					{t("Space")}
 				</Button>
 			</DropdownMenuTrigger>
 			<DropdownMenuContent className="w-64" align="start">
-				<DropdownMenuLabel>Actions</DropdownMenuLabel>
+				<DropdownMenuLabel>{t("Actions")}</DropdownMenuLabel>
 				<DropdownMenuSeparator />
 				<DropdownMenuGroup>
 					<DropdownMenuItem
@@ -81,14 +83,14 @@ export const ShowStorageActions = ({ serverId }: Props) => {
 								serverId: serverId,
 							})
 								.then(async () => {
-									toast.success("Cleaned images");
+									toast.success(t("Cleaned images"));
 								})
 								.catch(() => {
-									toast.error("Error cleaning images");
+									toast.error(t("Error cleaning images"));
 								});
 						}}
 					>
-						<span>Clean unused images</span>
+						<span>{t("Clean unused images")}</span>
 					</DropdownMenuItem>
 					<DropdownMenuItem
 						className="w-full cursor-pointer"
@@ -97,14 +99,14 @@ export const ShowStorageActions = ({ serverId }: Props) => {
 								serverId: serverId,
 							})
 								.then(async () => {
-									toast.success("Cleaned volumes");
+									toast.success(t("Cleaned volumes"));
 								})
 								.catch(() => {
-									toast.error("Error cleaning volumes");
+									toast.error(t("Error cleaning volumes"));
 								});
 						}}
 					>
-						<span>Clean unused volumes</span>
+						<span>{t("Clean unused volumes")}</span>
 					</DropdownMenuItem>
 
 					<DropdownMenuItem
@@ -114,14 +116,14 @@ export const ShowStorageActions = ({ serverId }: Props) => {
 								serverId: serverId,
 							})
 								.then(async () => {
-									toast.success("Stopped containers cleaned");
+									toast.success(t("Stopped containers cleaned"));
 								})
 								.catch(() => {
-									toast.error("Error cleaning stopped containers");
+									toast.error(t("Error cleaning stopped containers"));
 								});
 						}}
 					>
-						<span>Clean stopped containers</span>
+						<span>{t("Clean stopped containers")}</span>
 					</DropdownMenuItem>
 
 					<DropdownMenuItem
@@ -131,14 +133,14 @@ export const ShowStorageActions = ({ serverId }: Props) => {
 								serverId: serverId,
 							})
 								.then(async () => {
-									toast.success("Cleaned Patch Caches");
+									toast.success(t("Cleaned Patch Caches"));
 								})
 								.catch(() => {
-									toast.error("Error cleaning Patch Caches");
+									toast.error(t("Error cleaning Patch Caches"));
 								});
 						}}
 					>
-						<span>Clean Patch Caches</span>
+						<span>{t("Clean Patch Caches")}</span>
 					</DropdownMenuItem>
 
 					<DropdownMenuItem
@@ -148,14 +150,14 @@ export const ShowStorageActions = ({ serverId }: Props) => {
 								serverId: serverId,
 							})
 								.then(async () => {
-									toast.success("Cleaned Docker Builder");
+									toast.success(t("Cleaned Docker Builder"));
 								})
 								.catch(() => {
-									toast.error("Error cleaning Docker Builder");
+									toast.error(t("Error cleaning Docker Builder"));
 								});
 						}}
 					>
-						<span>Clean Docker Builder & System</span>
+						<span>{t("Clean Docker Builder & System")}</span>
 					</DropdownMenuItem>
 					{!serverId && (
 						<DropdownMenuItem
@@ -163,14 +165,14 @@ export const ShowStorageActions = ({ serverId }: Props) => {
 							onClick={async () => {
 								await cleanMonitoring()
 									.then(async () => {
-										toast.success("Cleaned Monitoring");
+										toast.success(t("Cleaned Monitoring"));
 									})
 									.catch(() => {
-										toast.error("Error cleaning Monitoring");
+										toast.error(t("Error cleaning Monitoring"));
 									});
 							}}
 						>
-							<span>Clean Monitoring</span>
+							<span>{t("Clean Monitoring")}</span>
 						</DropdownMenuItem>
 					)}
 
@@ -181,14 +183,14 @@ export const ShowStorageActions = ({ serverId }: Props) => {
 								serverId: serverId,
 							})
 								.then(async () => {
-									toast.success("Cleaning in progress... Please wait");
+									toast.success(t("Cleaning in progress... Please wait"));
 								})
 								.catch(() => {
-									toast.error("Error cleaning all");
+									toast.error(t("Error cleaning all"));
 								});
 						}}
 					>
-						<span>Clean all</span>
+						<span>{t("Clean all")}</span>
 					</DropdownMenuItem>
 				</DropdownMenuGroup>
 			</DropdownMenuContent>

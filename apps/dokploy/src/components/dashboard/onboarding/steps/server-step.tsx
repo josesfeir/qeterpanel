@@ -51,7 +51,7 @@ const StatusRow = ({
 }) => (
 	<div className="flex items-center gap-2 text-sm">
 		{ok ? (
-			<CheckCircle2 className="size-4 text-green-600 dark:text-green-500 shrink-0" />
+			<CheckCircle2 className="size-4 text-ok-text dark:text-ok-text shrink-0" />
 		) : pending ? (
 			<Loader2 className="size-4 text-muted-foreground shrink-0 animate-spin" />
 		) : (

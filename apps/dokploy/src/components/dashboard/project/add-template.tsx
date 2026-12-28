@@ -409,7 +409,7 @@ export const AddTemplate = ({ environmentId, baseUrl }: Props) => {
 													className={cn(
 														"size-4",
 														bookmarkIds.includes(template.id) &&
-															"fill-yellow-400 text-yellow-400",
+															"fill-notice-text text-notice-text",
 													)}
 												/>
 											</Button>
@@ -574,7 +574,9 @@ export const AddTemplate = ({ environmentId, baseUrl }: Props) => {
 																	<SelectTrigger>
 																		<SelectValue
 																			placeholder={
-																				!isCloud ? "QeterPanel" : "Select a Server"
+																				!isCloud
+																					? "QeterPanel"
+																					: "Select a Server"
 																			}
 																		/>
 																	</SelectTrigger>

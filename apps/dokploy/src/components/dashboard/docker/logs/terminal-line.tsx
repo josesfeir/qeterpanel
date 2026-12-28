@@ -51,7 +51,7 @@ export function TerminalLine({ log, noTimestamp, searchTerm }: LogLineProps) {
 		const modifiedContent = htmlContent.replace(
 			searchRegex,
 			(match) =>
-				`<span class="bg-orange-200/80 dark:bg-orange-900/80 font-bold">${match}</span>`,
+				`<span class="bg-notice/80 dark:bg-notice/80 font-bold">${match}</span>`,
 		);
 
 		return (
@@ -92,12 +92,12 @@ export function TerminalLine({ log, noTimestamp, searchTerm }: LogLineProps) {
 			className={cn(
 				"font-mono text-xs flex flex-col sm:flex-row gap-1 sm:gap-3 py-2 sm:py-0.5 group",
 				type === "error"
-					? "bg-red-500/10 hover:bg-red-500/15"
+					? "bg-destructive/10 hover:bg-destructive/15"
 					: type === "warning"
-						? "bg-yellow-500/10 hover:bg-yellow-500/15"
+						? "bg-notice/10 hover:bg-notice/15"
 						: type === "debug"
-							? "bg-orange-500/10 hover:bg-orange-500/15"
-							: "hover:bg-gray-200/50 dark:hover:bg-gray-800/50",
+							? "bg-notice/10 hover:bg-notice/15"
+							: "hover:bg-muted-foreground/50 dark:hover:bg-muted-foreground/50",
 			)}
 		>
 			{" "}

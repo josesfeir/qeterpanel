@@ -6,16 +6,20 @@ import { DialogAction } from "~/components/shared/dialog-action";
 import { Button } from "~/components/ui/button";
 import { DropdownMenuItem } from "~/components/ui/dropdown-menu";
 import { useHealthCheckAfterMutation } from "~/hooks/use-health-check-after-mutation";
+import { useT } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 export const TogglePanelPort = () => {
+	const t = useT();
 	const { data, refetch } = api.settings.getPanelPortStatus.useQuery();
 	const { mutateAsync, isPending } = api.settings.togglePanelPort.useMutation();
 
 	const { execute, isExecuting } = useHealthCheckAfterMutation({
 		initialDelay: 5000,
 		pollInterval: 3000,
-		successMessage: data?.enabled ? "Port 3000 disabled" : "Port 3000 enabled",
+		successMessage: data?.enabled
+			? t("Port 3000 disabled")
+			: t("Port 3000 enabled"),
 		onSuccess: () => {
 			refetch();
 		},
@@ -26,7 +30,7 @@ export const TogglePanelPort = () => {
 
 	return (
 		<DialogAction
-			title={data?.enabled ? "Disable Port 3000" : "Enable Port 3000"}
+			title={data?.enabled ? t("Disable Port 3000") : t("Enable Port 3000")}
 			description={
 				<div className="space-y-4">
 					{data?.enabled ? (
@@ -44,7 +48,7 @@ export const TogglePanelPort = () => {
 									type="error"
 									className="items-center [&>div:first-child]:mt-0"
 								>
-									Configure a domain for the panel first.
+									{t("Configure a domain for the panel first.")}
 								</AlertBlock>
 							)}
 							{data.panelHost && !data.accessedViaPanelHost && (
@@ -70,13 +74,16 @@ export const TogglePanelPort = () => {
 						type="warning"
 						className="items-center [&>div:first-child]:mt-0"
 					>
-						The QeterPanel service will restart, which takes a few seconds.
+						{t(
+							"The QeterPanel service will restart, which takes a few seconds.",
+						)}
 					</AlertBlock>
 					{data?.enabled && (
 						<div className="space-y-2">
 							<p className="text-sm">
-								If you lose access, run this on the server to re-enable the
-								port:
+								{t(
+									"If you lose access, run this on the server to re-enable the port:",
+								)}
 							</p>
 							<div className="flex items-center gap-2 rounded-md bg-muted p-2">
 								<code className="flex-1 break-all text-xs">
@@ -89,7 +96,7 @@ export const TogglePanelPort = () => {
 									className="shrink-0"
 									onClick={() => {
 										copy(data.recoveryCommand);
-										toast.success("Command copied to clipboard");
+										toast.success(t("Command copied to clipboard"));
 									}}
 								>
 									<CopyIcon className="size-4" />
@@ -116,7 +123,7 @@ export const TogglePanelPort = () => {
 				className="cursor-pointer"
 				disabled={isPending || isExecuting}
 			>
-				{data?.enabled ? "Disable" : "Enable"} Port 3000
+				{data?.enabled ? t("Disable") : t("Enable")} Port 3000
 			</DropdownMenuItem>
 		</DialogAction>
 	);

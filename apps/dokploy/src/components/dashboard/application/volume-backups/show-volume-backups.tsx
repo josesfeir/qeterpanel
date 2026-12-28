@@ -212,10 +212,10 @@ export const ShowVolumeBackups = ({
 											<Button
 												variant="ghost"
 												size="icon"
-												className="group hover:bg-red-500/10"
+												className="group hover:bg-destructive/10"
 												isLoading={isDeleting}
 											>
-												<Trash2 className="size-4 text-primary group-hover:text-red-500" />
+												<Trash2 className="size-4 text-primary group-hover:text-destructive" />
 											</Button>
 										</DialogAction>
 									</div>

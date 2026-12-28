@@ -276,7 +276,7 @@ const ContainerRow = ({
 									Stop
 								</DropdownMenuItem>
 								<DropdownMenuItem
-									className="cursor-pointer text-red-500 focus:text-red-600"
+									className="cursor-pointer text-destructive focus:text-destructive"
 									disabled={actionLoading !== null}
 									onClick={() => handleAction("kill", killMutation)}
 								>

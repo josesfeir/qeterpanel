@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { Label } from "~/components/ui/label";
 import { Switch } from "~/components/ui/switch";
+import { useT } from "~/lib/i18n";
 
 export const ToggleAutoCheckUpdates = ({ disabled }: { disabled: boolean }) => {
+	const t = useT();
 	const [enabled, setEnabled] = useState<boolean>(
 		localStorage.getItem("enableAutoCheckUpdates") === "true",
 	);
@@ -21,7 +23,7 @@ export const ToggleAutoCheckUpdates = ({ disabled }: { disabled: boolean }) => {
 				disabled={disabled}
 			/>
 			<Label className="text-primary" htmlFor="autoCheckUpdatesToggle">
-				Automatically check for new updates
+				{t("Automatically check for new updates")}
 			</Label>
 		</div>
 	);

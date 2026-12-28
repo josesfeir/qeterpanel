@@ -19,6 +19,7 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from "~/components/ui/dialog";
+import { useT } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 interface Props {
@@ -29,6 +30,7 @@ interface Props {
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export const UpdateTraefikVersion = ({ children, serverId }: Props) => {
+	const t = useT();
 	const [isOpen, setIsOpen] = useState(false);
 	const [isWaiting, setIsWaiting] = useState(false);
 	const utils = api.useUtils();
@@ -88,7 +90,7 @@ export const UpdateTraefikVersion = ({ children, serverId }: Props) => {
 			setIsWaiting(true);
 			const result = await waitForTraefik();
 			if (result.ok) {
-				toast.success("Traefik updated");
+				toast.success(t("Traefik updated"));
 			} else if (result.error) {
 				toast.error(`Traefik update failed: ${result.error}`);
 			} else {
@@ -112,10 +114,11 @@ export const UpdateTraefikVersion = ({ children, serverId }: Props) => {
 			<DialogTrigger asChild>{children}</DialogTrigger>
 			<DialogContent className="sm:max-w-md">
 				<DialogHeader>
-					<DialogTitle>Traefik Update</DialogTitle>
+					<DialogTitle>{t("Traefik Update")}</DialogTitle>
 					<DialogDescription>
-						Compare the running Traefik with the version recommended by this
-						QeterPanel release.
+						{t(
+							"Compare the running Traefik with the version recommended by this QeterPanel release.",
+						)}
 					</DialogDescription>
 				</DialogHeader>
 
@@ -128,7 +131,7 @@ export const UpdateTraefikVersion = ({ children, serverId }: Props) => {
 				{isPending && !isError ? (
 					<div className="flex items-center justify-center text-muted-foreground py-4">
 						<Loader2 className="mr-2 h-4 w-4 animate-spin" />
-						<span>Checking Traefik version</span>
+						<span>{t("Checking Traefik version")}</span>
 					</div>
 				) : (
 					data &&
@@ -137,7 +140,7 @@ export const UpdateTraefikVersion = ({ children, serverId }: Props) => {
 							{data.versionStatus !== "not-found" && (
 								<div className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 rounded-lg border p-4 text-sm">
 									<span className="text-muted-foreground">
-										Installed version
+										{t("Installed version")}
 									</span>
 									<span className="justify-self-end text-right font-medium break-all">
 										{data.currentVersion && data.versionStatus !== "custom"
@@ -145,7 +148,7 @@ export const UpdateTraefikVersion = ({ children, serverId }: Props) => {
 											: data.image}
 									</span>
 									<span className="text-muted-foreground">
-										Recommended version
+										{t("Recommended version")}
 									</span>
 									<span className="justify-self-end font-medium">
 										v{data.recommendedVersion}
@@ -189,20 +192,21 @@ export const UpdateTraefikVersion = ({ children, serverId }: Props) => {
 										type="success"
 										icon={<CheckCircle2 className="size-4" />}
 									>
-										Traefik is on the version recommended by QeterPanel.
+										{t("Traefik is on the version recommended by QeterPanel.")}
 									</AlertBlock>
 								)}
 							{data.versionStatus === "newer" && (
 								<AlertBlock type="info" icon={<Info className="size-4" />}>
-									Traefik is newer than the version recommended by QeterPanel. No
-									update needed.
+									{t(
+										"Traefik is newer than the version recommended by QeterPanel. No update needed.",
+									)}
 								</AlertBlock>
 							)}
 							{data.versionStatus === "custom" && (
 								<AlertBlock type="info" icon={<Info className="size-4" />}>
-									Traefik runs a custom image, so QeterPanel won't update it.
-									Saving Traefik env or port mappings replaces it with the
-									official image.
+									{t(
+										"Traefik runs a custom image, so QeterPanel won't update it. Saving Traefik env or port mappings replaces it with the official image.",
+									)}
 								</AlertBlock>
 							)}
 							{data.versionStatus === "unknown" && (
@@ -219,7 +223,9 @@ export const UpdateTraefikVersion = ({ children, serverId }: Props) => {
 									type="error"
 									icon={<AlertTriangle className="size-4" />}
 								>
-									The dokploy-traefik container was not found on this server.
+									{t(
+										"The dokploy-traefik container was not found on this server.",
+									)}
 								</AlertBlock>
 							)}
 						</div>
@@ -234,7 +240,7 @@ export const UpdateTraefikVersion = ({ children, serverId }: Props) => {
 						disabled={isInProgress}
 					>
 						<RefreshCcw className="h-4 w-4" />
-						Check again
+						{t("Check again")}
 					</Button>
 					<Button
 						onClick={handleUpdate}

@@ -3,7 +3,7 @@ import {
 	STRONG_PASSWORD_REGEX,
 } from "@dokploy/server/utils/password-validation";
 import { standardSchemaResolver as zodResolver } from "@hookform/resolvers/standard-schema";
-import { Loader2, Palette, User } from "lucide-react";
+import { Loader2, Palette } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
@@ -162,12 +162,11 @@ export const ProfileForm = () => {
 
 	return (
 		<div className="w-full">
-			<Card className="h-full bg-sidebar  p-1.5 sm:p-2.5 rounded-xl  max-w-5xl mx-auto">
-				<div className="rounded-xl bg-background shadow-md ">
+			<Card className="h-full rounded-md bg-card ring-1 ring-border  max-w-5xl mx-auto">
+				<div className="rounded-md bg-card  ">
 					<CardHeader className="flex flex-row gap-2 flex-wrap justify-between items-center">
 						<div>
 							<CardTitle className="text-xl flex flex-row gap-2">
-								<User className="size-6 text-muted-foreground self-center" />
 								Account
 							</CardTitle>
 							<CardDescription>

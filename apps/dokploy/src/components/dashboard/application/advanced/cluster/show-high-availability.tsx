@@ -154,9 +154,9 @@ export const ShowHighAvailability = ({ applicationId }: Props) => {
 						{data.checks.map((check) => (
 							<li key={check.id} className="flex items-start gap-2 text-sm">
 								{check.ok ? (
-									<CheckCircle2 className="size-4 mt-0.5 shrink-0 text-green-500" />
+									<CheckCircle2 className="size-4 mt-0.5 shrink-0 text-ok-text" />
 								) : (
-									<XCircle className="size-4 mt-0.5 shrink-0 text-red-500" />
+									<XCircle className="size-4 mt-0.5 shrink-0 text-destructive" />
 								)}
 								<span className={check.ok ? "text-muted-foreground" : ""}>
 									{check.message}

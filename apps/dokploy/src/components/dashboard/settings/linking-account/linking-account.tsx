@@ -1,6 +1,6 @@
 "use client";
 
-import { Link2, Loader2, Unlink } from "lucide-react";
+import { Loader2, Unlink } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "~/components/ui/button";
@@ -115,13 +115,12 @@ export function LinkingAccount() {
 	const canUnlink = accounts.length > 1;
 
 	return (
-		<Card className="h-full bg-sidebar p-1.5 sm:p-2.5 rounded-xl max-w-6xl mx-auto w-full">
-			<div className="rounded-xl bg-background shadow-md">
+		<Card className="h-full rounded-md bg-card ring-1 ring-border max-w-6xl mx-auto w-full">
+			<div className="rounded-md bg-card ">
 				<CardHeader>
 					<div className="flex flex-row gap-2 flex-wrap justify-between items-center">
 						<div>
 							<CardTitle className="text-xl flex flex-row gap-2">
-								<Link2 className="size-6 text-muted-foreground self-center" />
 								Linking account
 							</CardTitle>
 							<CardDescription>

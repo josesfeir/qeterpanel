@@ -488,7 +488,7 @@ export const ShowDeployments = ({
 															isLoading={isRollingBack}
 															className="w-full sm:w-auto"
 														>
-															<RefreshCcw className="size-4 text-primary group-hover:text-red-500" />
+															<RefreshCcw className="size-4 text-primary group-hover:text-destructive" />
 															Rollback
 														</Button>
 													</DialogAction>

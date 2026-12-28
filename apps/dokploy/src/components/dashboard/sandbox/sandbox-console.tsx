@@ -1,4 +1,4 @@
-import { Eraser, Loader2, Play, Terminal } from "lucide-react";
+import { Eraser, Loader2, Play } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "~/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card";
@@ -26,7 +26,7 @@ interface Props {
 const lineClass: Record<Line["kind"], string> = {
 	cmd: "text-primary font-semibold",
 	stdout: "text-foreground",
-	stderr: "text-orange-500",
+	stderr: "text-notice-text",
 	exit: "text-muted-foreground italic",
 	error: "text-destructive",
 	info: "text-muted-foreground",
@@ -118,7 +118,6 @@ export const SandboxConsole = ({ sandboxId, enabled, workdir }: Props) => {
 		<Card className="bg-background">
 			<CardHeader className="flex flex-row items-center justify-between">
 				<CardTitle className="text-xl flex items-center gap-2">
-					<Terminal className="size-5 text-muted-foreground" />
 					Console
 					<span className="text-xs font-normal text-muted-foreground">
 						{enabled

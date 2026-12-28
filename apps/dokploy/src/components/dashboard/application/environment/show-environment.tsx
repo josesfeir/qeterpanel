@@ -167,7 +167,7 @@ export const ShowEnvironment = ({ id, type }: Props) => {
 						<CardDescription>
 							You can add environment variables to your resource.
 							{hasChanges && (
-								<span className="text-yellow-500 ml-2">
+								<span className="text-notice-text ml-2">
 									(You have unsaved changes)
 								</span>
 							)}

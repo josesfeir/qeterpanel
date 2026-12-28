@@ -203,7 +203,7 @@ export const PatchEditor = ({ id, type, repoPath, onClose }: Props) => {
 												isExpanded ? "rotate-90" : ""
 											}`}
 										/>
-										<Folder className="h-4 w-4 shrink-0 text-blue-500" />
+										<Folder className="h-4 w-4 shrink-0 text-info" />
 										<span className="truncate">{entry.name}</span>
 									</button>
 									<CreateFileDialog

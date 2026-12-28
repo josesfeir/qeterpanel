@@ -59,7 +59,7 @@ export const CloudServerScreen = ({ onReady }: Props) => {
 				<div className="flex flex-col gap-4 rounded-2xl border p-5">
 					<div className="h-1.5 overflow-hidden rounded-full bg-muted">
 						<div
-							className="h-full rounded-full bg-emerald-500 transition-all duration-700"
+							className="h-full rounded-full bg-ok transition-all duration-700"
 							style={{
 								width: `${status === "ready" ? 100 : ((current + 0.5) / STEPS.length) * 100}%`,
 							}}
@@ -74,15 +74,15 @@ export const CloudServerScreen = ({ onReady }: Props) => {
 									key={step.status}
 									className={cn(
 										"flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm",
-										active && "bg-emerald-500/10 font-medium",
+										active && "bg-ok/10 font-medium",
 										!done && !active && "text-muted-foreground",
 									)}
 								>
 									<span
 										className={cn(
 											"flex size-6 shrink-0 items-center justify-center rounded-full border text-xs",
-											done && "border-emerald-500 bg-emerald-500 text-white",
-											active && "border-emerald-500 text-emerald-600",
+											done && "border-ok bg-ok text-white",
+											active && "border-ok text-ok-text",
 										)}
 									>
 										{done ? (

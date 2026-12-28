@@ -101,8 +101,8 @@ export const UpdateServerButton = () => {
 								)}
 								{updateData && (
 									<span className="absolute right-2 flex h-2 w-2 group-data-[collapsible=icon]:hidden">
-										<span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-										<span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+										<span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-ok opacity-75" />
+										<span className="relative inline-flex rounded-full h-2 w-2 bg-ok" />
 									</span>
 								)}
 							</Button>

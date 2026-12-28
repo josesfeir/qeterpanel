@@ -1,10 +1,4 @@
-import {
-	Boxes,
-	HelpCircle,
-	Loader2,
-	LockIcon,
-	MoreHorizontal,
-} from "lucide-react";
+import { HelpCircle, Loader2, LockIcon, MoreHorizontal } from "lucide-react";
 import { toast } from "sonner";
 import { DateTooltip } from "~/components/shared/date-tooltip";
 import { DialogAction } from "~/components/shared/dialog-action";
@@ -59,12 +53,11 @@ export const ShowNodes = ({ serverId }: Props) => {
 	const haveAtLeastOneRegistry = !!(registry && registry?.length > 0);
 	return (
 		<div className="w-full">
-			<Card className="h-full bg-sidebar p-1.5 sm:p-2.5 rounded-xl mx-auto w-full">
-				<div className="rounded-xl bg-background shadow-md ">
+			<Card className="h-full rounded-md bg-card ring-1 ring-border mx-auto w-full">
+				<div className="rounded-md bg-card  ">
 					<CardHeader className="flex flex-row gap-2 justify-between w-full items-center flex-wrap">
 						<div className="flex flex-col gap-2">
 							<CardTitle className="text-xl flex flex-row gap-2">
-								<Boxes className="size-6 text-muted-foreground self-center" />
 								Cluster
 							</CardTitle>
 							<CardDescription>Add nodes to your cluster</CardDescription>

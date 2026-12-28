@@ -290,7 +290,7 @@ export const PlanScreen = () => {
 				>
 					<div className="flex flex-wrap items-center gap-2">
 						<span className="text-lg font-semibold">QeterPanel Cloud</span>
-						<span className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-semibold text-white">
+						<span className="rounded-full bg-ok px-2.5 py-0.5 text-xs font-semibold text-white">
 							Recommended
 						</span>
 					</div>
@@ -470,7 +470,7 @@ export const PlanScreen = () => {
 										<div className="flex items-center gap-2">
 											<span className="font-medium">{plan.name}</span>
 											{plan.recommended && (
-												<span className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-semibold text-white">
+												<span className="rounded-full bg-ok px-2.5 py-0.5 text-xs font-semibold text-white">
 													Recommended
 												</span>
 											)}

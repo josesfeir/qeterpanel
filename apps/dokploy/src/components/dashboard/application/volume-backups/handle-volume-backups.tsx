@@ -272,9 +272,9 @@ export const HandleVolumeBackups = ({
 					<Button
 						variant="ghost"
 						size="icon"
-						className="group hover:bg-blue-500/10"
+						className="group hover:bg-info/10"
 					>
-						<PenBoxIcon className="size-3.5 text-primary group-hover:text-blue-500" />
+						<PenBoxIcon className="size-3.5 text-primary group-hover:text-info" />
 					</Button>
 				) : (
 					<Button>
@@ -632,7 +632,7 @@ export const HandleVolumeBackups = ({
 										/>
 										Turn Off Container During Backup
 									</FormLabel>
-									<FormDescription className="text-amber-600 dark:text-amber-400">
+									<FormDescription className="text-notice-text dark:text-notice-text">
 										⚠️ The container will be temporarily stopped during backup to
 										prevent file corruption. This ensures data integrity but may
 										cause temporary service interruption.

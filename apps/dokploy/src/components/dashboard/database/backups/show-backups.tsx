@@ -214,8 +214,8 @@ export const ShowBackups = ({
 																		className={cn(
 																			"size-1.5 rounded-full",
 																			backup.enabled
-																				? "bg-green-500"
-																				: "bg-red-500",
+																				? "bg-ok"
+																				: "bg-destructive",
 																		)}
 																	/>
 																	<span className="text-xs text-muted-foreground">
@@ -366,10 +366,10 @@ export const ShowBackups = ({
 															<Button
 																variant="ghost"
 																size="icon"
-																className="group hover:bg-red-500/10 size-8"
+																className="group hover:bg-destructive/10 size-8"
 																isLoading={isRemoving}
 															>
-																<Trash2 className="size-4 text-primary group-hover:text-red-500" />
+																<Trash2 className="size-4 text-primary group-hover:text-destructive" />
 															</Button>
 														</DialogAction>
 													</div>

@@ -115,7 +115,7 @@ export const AddGitlabProvider = () => {
 			<DialogTrigger asChild>
 				<Button
 					variant="default"
-					className="flex items-center space-x-1 bg-purple-700 text-white hover:bg-purple-600"
+					className="flex items-center space-x-1 bg-info text-white hover:bg-info"
 				>
 					<GitlabIcon />
 					<span>GitLab</span>

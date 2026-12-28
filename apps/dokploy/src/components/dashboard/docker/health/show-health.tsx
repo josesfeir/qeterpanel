@@ -184,8 +184,8 @@ export const ShowHealth = ({ serverId }: Props) => {
 
 	return (
 		<div className="flex flex-col gap-4 w-full">
-			<Card className="bg-sidebar p-1.5 sm:p-2.5 rounded-xl w-full">
-				<div className="rounded-xl bg-background shadow-md p-6 flex flex-col gap-4">
+			<Card className="rounded-md bg-card ring-1 ring-border w-full">
+				<div className="rounded-md bg-card  p-6 flex flex-col gap-4">
 					<div className="flex items-center justify-between gap-4 flex-wrap">
 						<div>
 							<h3 className="text-lg font-medium">Server diagnostics</h3>

@@ -357,9 +357,9 @@ export const HandleBackup = ({
 					<Button
 						variant="ghost"
 						size="icon"
-						className="group hover:bg-blue-500/10 size-8"
+						className="group hover:bg-info/10 size-8"
 					>
-						<PenBoxIcon className="size-3.5 text-primary group-hover:text-blue-500" />
+						<PenBoxIcon className="size-3.5 text-primary group-hover:text-info" />
 					</Button>
 				) : (
 					<Button>
@@ -505,9 +505,10 @@ export const HandleBackup = ({
 							{databaseType === "web-server" &&
 								selectedDestination?.encryptionEnabled && (
 									<AlertBlock type="info">
-										The encryption key is stored in the QeterPanel database, which
-										is inside this backup. To restore it on a new installation,
-										create a destination with the key you saved outside QeterPanel.
+										The encryption key is stored in the QeterPanel database,
+										which is inside this backup. To restore it on a new
+										installation, create a destination with the key you saved
+										outside QeterPanel.
 									</AlertBlock>
 								)}
 							{backupType === "compose" && (

@@ -206,7 +206,7 @@ const Invitation = () => {
 							<AlertBlock type="success">
 								<div className="flex flex-col gap-2">
 									<span className="font-medium">Valid Invitation!</span>
-									<span className="text-sm text-green-600 dark:text-green-400">
+									<span className="text-sm text-ok-text dark:text-ok-text">
 										We detected that you already have an account with this
 										email. Please sign in to accept the invitation.
 									</span>
@@ -226,9 +226,9 @@ const Invitation = () => {
 								<div className="p-3" />
 
 								{/* {isError && (
-									<div className="mx-5 my-2 flex flex-row items-center gap-2 rounded-lg bg-red-50 p-2 dark:bg-red-950">
-										<AlertTriangle className="text-red-600 dark:text-red-400" />
-										<span className="text-sm text-red-600 dark:text-red-400">
+									<div className="mx-5 my-2 flex flex-row items-center gap-2 rounded-lg bg-destructive/15 p-2 dark:bg-destructive/15">
+										<AlertTriangle className="text-destructive dark:text-destructive" />
+										<span className="text-sm text-destructive dark:text-destructive">
 											{error?.message}
 										</span>
 									</div>

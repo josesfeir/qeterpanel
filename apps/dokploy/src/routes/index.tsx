@@ -129,7 +129,7 @@ function Home() {
 			normalized.includes("account not linked")
 				? "This account already exists but isn't linked to that sign-in provider yet. Contact your administrator to link it."
 				: normalized.includes("account deactivated")
-					? "Your account was deactivated after 6 months without an active plan. Contact sales at https://dokploy.com/contact to reactivate it."
+					? "Your account was deactivated after 6 months without an active plan. Open an issue at https://github.com/josesfeir/qeterpanel/issues to reactivate it."
 					: normalized.includes("access denied")
 						? "Access was denied by the identity provider."
 						: "We couldn't complete sign-in. Please try again or contact your administrator.",
@@ -565,7 +565,7 @@ function Home() {
 						) : !hasCustomPasswordReset ? (
 							<a
 								className="hover:underline text-muted-foreground"
-								href="https://docs.dokploy.com/docs/core/reset-password"
+								href="https://github.com/josesfeir/qeterpanel/blob/main/docs/ayuda.md#recuperar-la-contraseña"
 								target="_blank"
 								rel="noreferrer"
 							>

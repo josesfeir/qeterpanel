@@ -765,12 +765,11 @@ function EnvironmentPage() {
 		<div>
 			<AdvanceBreadcrumb />
 			<div className="w-full">
-				<Card className="h-full bg-sidebar p-1.5 sm:p-2.5 rounded-xl">
-					<div className="rounded-xl bg-background shadow-md">
+				<Card className="h-full rounded-md bg-card ring-1 ring-border">
+					<div className="rounded-md bg-card ">
 						<div className="flex justify-between gap-4 w-full items-center flex-wrap p-4 sm:p-6">
 							<CardHeader className="p-0 min-w-0 flex-1">
 								<CardTitle className="text-xl flex flex-row gap-2 items-center min-w-0">
-									<FolderInput className="size-6 shrink-0 text-muted-foreground self-center" />
 									<p className="text-base font-medium max-w-[110px] sm:max-w-[250px] truncate">
 										{currentEnvironment.project.name}
 									</p>
@@ -1524,7 +1523,7 @@ function EnvironmentPage() {
 																	{t("Deploy")}
 																</ContextMenuItem>
 																<ContextMenuItem
-																	className="flex items-center gap-2 text-orange-500 focus:text-orange-500"
+																	className="flex items-center gap-2 text-notice-text focus:text-notice-text"
 																	onClick={() =>
 																		handleServiceAction(service, "stop")
 																	}
@@ -1534,7 +1533,7 @@ function EnvironmentPage() {
 																</ContextMenuItem>
 																<ContextMenuSeparator />
 																<ContextMenuItem
-																	className="flex items-center gap-2 text-red-500 focus:text-red-500"
+																	className="flex items-center gap-2 text-destructive focus:text-destructive"
 																	onClick={() => setServiceToDelete(service)}
 																>
 																	<Trash2 className="size-4" />

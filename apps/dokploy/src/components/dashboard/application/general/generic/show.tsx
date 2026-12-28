@@ -16,6 +16,7 @@ import {
 } from "~/components/icons/data-tools-icons";
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/components/ui/tabs";
+import { useT } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { SaveBitbucketProvider } from "./save-bitbucket-provider";
 import { SaveDragNDrop } from "./save-drag-n-drop";
@@ -36,6 +37,7 @@ interface Props {
 }
 
 export const ShowProviderForm = ({ applicationId }: Props) => {
+	const t = useT();
 	const { data: githubProviders, isPending: isLoadingGithub } =
 		api.github.githubProviders.useQuery();
 	const { data: gitlabProviders, isPending: isLoadingGitlab } =
@@ -59,7 +61,7 @@ export const ShowProviderForm = ({ applicationId }: Props) => {
 	const handleDisconnect = async () => {
 		try {
 			await disconnectGitProvider({ applicationId });
-			toast.success("Repository disconnected successfully");
+			toast.success(t("Repository disconnected successfully"));
 			await refetch();
 		} catch (error) {
 			toast.error(
@@ -76,9 +78,9 @@ export const ShowProviderForm = ({ applicationId }: Props) => {
 				<CardHeader>
 					<CardTitle className="flex items-start justify-between">
 						<div className="flex flex-col gap-2">
-							<span className="flex flex-col space-y-0.5">Provider</span>
+							<span className="flex flex-col space-y-0.5">{t("Provider")}</span>
 							<p className="flex items-center text-sm font-normal text-muted-foreground">
-								Select the source of your code
+								{t("Select the source of your code")}
 							</p>
 						</div>
 						<div className="hidden space-y-1 text-sm font-normal md:block">
@@ -90,7 +92,7 @@ export const ShowProviderForm = ({ applicationId }: Props) => {
 					<div className="flex min-h-[25vh] items-center justify-center">
 						<div className="flex items-center gap-2 text-muted-foreground">
 							<Loader2 className="size-4 animate-spin" />
-							<span>Loading providers...</span>
+							<span>{t("Loading providers...")}</span>
 						</div>
 					</div>
 				</CardContent>
@@ -110,9 +112,9 @@ export const ShowProviderForm = ({ applicationId }: Props) => {
 				<CardHeader>
 					<CardTitle className="flex items-start justify-between">
 						<div className="flex flex-col gap-2">
-							<span className="flex flex-col space-y-0.5">Provider</span>
+							<span className="flex flex-col space-y-0.5">{t("Provider")}</span>
 							<p className="flex items-center text-sm font-normal text-muted-foreground">
-								Repository connection through unauthorized provider
+								{t("Repository connection through unauthorized provider")}
 							</p>
 						</div>
 						<div className="hidden space-y-1 text-sm font-normal md:block">
@@ -135,9 +137,9 @@ export const ShowProviderForm = ({ applicationId }: Props) => {
 			<CardHeader>
 				<CardTitle className="flex items-start justify-between">
 					<div className="flex flex-col gap-2">
-						<span className="flex flex-col space-y-0.5">Provider</span>
+						<span className="flex flex-col space-y-0.5">{t("Provider")}</span>
 						<p className="flex items-center text-sm font-normal text-muted-foreground">
-							Select the source of your code
+							{t("Select the source of your code")}
 						</p>
 					</div>
 					<div className="hidden space-y-1 text-sm font-normal md:block">
@@ -163,49 +165,49 @@ export const ShowProviderForm = ({ applicationId }: Props) => {
 								className="rounded-none border-b-2 gap-2 border-b-transparent data-[state=active]:border-b-2 data-[state=active]:border-b-border"
 							>
 								<GithubIcon className="size-4 text-current fill-current" />
-								Github
+								{t("Github")}
 							</TabsTrigger>
 							<TabsTrigger
 								value="gitlab"
 								className="rounded-none border-b-2 gap-2 border-b-transparent data-[state=active]:border-b-2 data-[state=active]:border-b-border"
 							>
 								<GitlabIcon className="size-4 text-current fill-current" />
-								Gitlab
+								{t("Gitlab")}
 							</TabsTrigger>
 							<TabsTrigger
 								value="bitbucket"
 								className="rounded-none border-b-2 gap-2 border-b-transparent data-[state=active]:border-b-2 data-[state=active]:border-b-border"
 							>
 								<BitbucketIcon className="size-4 text-current fill-current" />
-								Bitbucket
+								{t("Bitbucket")}
 							</TabsTrigger>
 							<TabsTrigger
 								value="gitea"
 								className="rounded-none border-b-2 gap-2 border-b-transparent data-[state=active]:border-b-2 data-[state=active]:border-b-border"
 							>
 								<GiteaIcon className="size-4 text-current fill-current" />
-								Gitea
+								{t("Gitea")}
 							</TabsTrigger>
 							<TabsTrigger
 								value="docker"
 								className="rounded-none border-b-2 gap-2 border-b-transparent data-[state=active]:border-b-2 data-[state=active]:border-b-border"
 							>
 								<DockerIcon className="size-5 text-current" />
-								Docker
+								{t("Docker")}
 							</TabsTrigger>
 							<TabsTrigger
 								value="git"
 								className="rounded-none border-b-2 gap-2 border-b-transparent data-[state=active]:border-b-2 data-[state=active]:border-b-border"
 							>
 								<GitIcon />
-								Git
+								{t("Git")}
 							</TabsTrigger>
 							<TabsTrigger
 								value="drop"
 								className="rounded-none border-b-2 gap-2 border-b-transparent data-[state=active]:border-b-2 data-[state=active]:border-b-border"
 							>
 								<UploadCloud className="size-5 text-current" />
-								Drop
+								{t("Drop")}
 							</TabsTrigger>
 						</TabsList>
 					</div>
@@ -223,7 +225,7 @@ export const ShowProviderForm = ({ applicationId }: Props) => {
 										to="/dashboard/settings/git-providers"
 										className="text-foreground"
 									>
-										Settings
+										{t("Settings")}
 									</Link>{" "}
 									to do so.
 								</span>
@@ -243,7 +245,7 @@ export const ShowProviderForm = ({ applicationId }: Props) => {
 										to="/dashboard/settings/git-providers"
 										className="text-foreground"
 									>
-										Settings
+										{t("Settings")}
 									</Link>{" "}
 									to do so.
 								</span>
@@ -263,7 +265,7 @@ export const ShowProviderForm = ({ applicationId }: Props) => {
 										to="/dashboard/settings/git-providers"
 										className="text-foreground"
 									>
-										Settings
+										{t("Settings")}
 									</Link>{" "}
 									to do so.
 								</span>
@@ -283,7 +285,7 @@ export const ShowProviderForm = ({ applicationId }: Props) => {
 										to="/dashboard/settings/git-providers"
 										className="text-foreground"
 									>
-										Settings
+										{t("Settings")}
 									</Link>{" "}
 									to do so.
 								</span>

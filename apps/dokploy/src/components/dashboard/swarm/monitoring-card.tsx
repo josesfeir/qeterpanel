@@ -1,11 +1,4 @@
-import {
-	Activity,
-	Loader2,
-	Monitor,
-	Server,
-	Settings,
-	WorkflowIcon,
-} from "lucide-react";
+import { Activity, Loader2, Monitor, Server, Settings } from "lucide-react";
 import { Badge } from "~/components/ui/badge";
 import { Button } from "~/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card";
@@ -36,12 +29,11 @@ export default function SwarmMonitorCard({ serverId }: Props) {
 		) ?? [];
 
 	return (
-		<Card className="h-full bg-sidebar p-1.5 sm:p-2.5 rounded-xl mx-auto w-full">
-			<div className="rounded-xl bg-background shadow-md p-6 flex flex-col gap-4">
+		<Card className="h-full rounded-md bg-card ring-1 ring-border mx-auto w-full">
+			<div className="rounded-md bg-card  p-6 flex flex-col gap-4">
 				<header className="flex items-center flex-wrap gap-4 justify-between">
 					<div className="space-y-1">
 						<CardTitle className="text-xl flex flex-row gap-2">
-							<WorkflowIcon className="size-6 text-muted-foreground self-center" />
 							Docker Swarm Overview
 						</CardTitle>
 						<p className="text-sm text-muted-foreground">
@@ -79,8 +71,8 @@ export default function SwarmMonitorCard({ serverId }: Props) {
 									<CardTitle className="text-sm font-medium">
 										Total Nodes
 									</CardTitle>
-									<div className="p-2 bg-emerald-600/20 text-emerald-600 rounded-md">
-										<Server className="h-4 w-4 text-muted-foreground dark:text-emerald-600" />
+									<div className="p-2 bg-ok/20 text-ok-text rounded-md">
+										<Server className="h-4 w-4 text-muted-foreground dark:text-ok-text" />
 									</div>
 								</CardHeader>
 								<CardContent>
@@ -96,8 +88,8 @@ export default function SwarmMonitorCard({ serverId }: Props) {
 										</CardTitle>
 										<Badge variant="green">Online</Badge>
 									</div>
-									<div className="p-2 bg-emerald-600/20 text-emerald-600 rounded-md">
-										<Activity className="h-4 w-4 text-muted-foreground dark:text-emerald-600" />
+									<div className="p-2 bg-ok/20 text-ok-text rounded-md">
+										<Activity className="h-4 w-4 text-muted-foreground dark:text-ok-text" />
 									</div>
 								</CardHeader>
 								<CardContent>
@@ -133,8 +125,8 @@ export default function SwarmMonitorCard({ serverId }: Props) {
 										</CardTitle>
 										<Badge variant="green">Online</Badge>
 									</div>
-									<div className="p-2 bg-emerald-600/20 text-emerald-600 rounded-md">
-										<Monitor className="h-4 w-4 text-muted-foreground dark:text-emerald-600" />
+									<div className="p-2 bg-ok/20 text-ok-text rounded-md">
+										<Monitor className="h-4 w-4 text-muted-foreground dark:text-ok-text" />
 									</div>
 								</CardHeader>
 								<CardContent>

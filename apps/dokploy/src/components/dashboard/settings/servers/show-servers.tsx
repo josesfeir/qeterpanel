@@ -55,10 +55,9 @@ export const ShowServers = () => {
 		<div className="w-full">
 			{success && isCloud && <WelcomeSubscription />}
 			<Card className="h-full  p-1.5 sm:p-2.5 rounded-xl  max-w-5xl mx-auto">
-				<div className="rounded-xl bg-background shadow-md ">
+				<div className="rounded-md bg-card  ">
 					<CardHeader className="">
 						<CardTitle className="text-xl flex flex-row gap-2">
-							<ServerIcon className="size-6 text-muted-foreground self-center" />
 							Servers
 						</CardTitle>
 						<CardDescription>
@@ -67,7 +66,7 @@ export const ShowServers = () => {
 
 						{isCloud && (
 							<span
-								className="bg-linear-to-r cursor-pointer from-blue-600 via-green-500 to-indigo-400 inline-block text-transparent bg-clip-text text-sm"
+								className="bg-linear-to-r cursor-pointer from-info via-green-500 to-info inline-block text-transparent bg-clip-text text-sm"
 								onClick={() => {
 									navigate({
 										to: "/dashboard/settings/servers",

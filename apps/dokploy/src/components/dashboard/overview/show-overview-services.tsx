@@ -269,8 +269,8 @@ export const ShowOverviewServices = () => {
 	};
 
 	return (
-		<Card className="bg-sidebar p-1.5 sm:p-2.5 rounded-xl w-full">
-			<div className="rounded-xl bg-background shadow-md p-6 flex flex-col gap-4">
+		<Card className="rounded-md bg-card ring-1 ring-border w-full">
+			<div className="rounded-md bg-card  p-6 flex flex-col gap-4">
 				<div className="flex flex-wrap items-center gap-3 justify-between">
 					<h3 className="text-lg font-medium">
 						Services{" "}
@@ -475,7 +475,7 @@ export const ShowOverviewServices = () => {
 																onClick={() => handleAction(service, "stop")}
 															>
 																<DropdownMenuItem
-																	className="flex items-center gap-2 text-orange-500 focus:text-orange-500"
+																	className="flex items-center gap-2 text-notice-text focus:text-notice-text"
 																	onSelect={(e) => e.preventDefault()}
 																>
 																	<Ban className="size-4" />

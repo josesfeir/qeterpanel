@@ -94,7 +94,7 @@ export const ServerSetupFailedEmail = ({
 
 							<Text className="text-[#a1a1aa] text-[12px] leading-[18px] m-0">
 								You're receiving this because a server setup you started in
-								QeterPanel Cloud didn't finish.
+								QeterPanel didn't finish.
 							</Text>
 						</Section>
 
@@ -102,14 +102,14 @@ export const ServerSetupFailedEmail = ({
 							<Text className="text-[#a1a1aa] text-[12px] leading-[18px] m-0">
 								This is an automated email from{" "}
 								<Link
-									href="https://dokploy.com"
+									href="https://github.com/josesfeir/qeterpanel"
 									className="text-[#71717a] underline"
 								>
-									QeterPanel Cloud
+									QeterPanel
 								</Link>
 								. Need help? Join our{" "}
 								<Link
-									href="https://discord.gg/2tBnJ3jDJc"
+									href="https://github.com/josesfeir/qeterpanel/issues"
 									className="text-[#71717a] underline"
 								>
 									Discord

@@ -53,8 +53,8 @@ export const ShowDnsZones = ({ dnsProviderId }: Props) => {
 
 	return (
 		<div className="w-full max-w-5xl mx-auto">
-			<Card className="h-full bg-sidebar p-1.5 sm:p-2.5 rounded-xl">
-				<div className="rounded-xl bg-background shadow-md">
+			<Card className="h-full rounded-md bg-card ring-1 ring-border">
+				<div className="rounded-md bg-card ">
 					<div className="flex flex-wrap items-center justify-between gap-4 p-4 sm:p-6">
 						<div className="flex flex-1 flex-row items-center gap-3">
 							<Button variant="ghost" size="icon" asChild>

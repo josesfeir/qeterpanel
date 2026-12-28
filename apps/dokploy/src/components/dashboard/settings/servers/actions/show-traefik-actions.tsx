@@ -12,6 +12,7 @@ import {
 	DropdownMenuTrigger,
 } from "~/components/ui/dropdown-menu";
 import { useHealthCheckAfterMutation } from "~/hooks/use-health-check-after-mutation";
+import { useT } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { EditTraefikEnv } from "../../web-server/edit-traefik-env";
 import { ManageTraefikPorts } from "../../web-server/manage-traefik-ports";
@@ -23,6 +24,7 @@ interface Props {
 	serverId?: string;
 }
 export const ShowTraefikActions = ({ serverId }: Props) => {
+	const t = useT();
 	const { mutateAsync: reloadTraefik, isPending: reloadTraefikIsLoading } =
 		api.settings.reloadTraefik.useMutation();
 
@@ -75,11 +77,11 @@ export const ShowTraefikActions = ({ serverId }: Props) => {
 					}
 					variant="outline"
 				>
-					Traefik
+					{t("Traefik")}
 				</Button>
 			</DropdownMenuTrigger>
 			<DropdownMenuContent className="w-56" align="start">
-				<DropdownMenuLabel>Actions</DropdownMenuLabel>
+				<DropdownMenuLabel>{t("Actions")}</DropdownMenuLabel>
 				<DropdownMenuSeparator />
 				<DropdownMenuGroup>
 					<DropdownMenuItem
@@ -98,7 +100,7 @@ export const ShowTraefikActions = ({ serverId }: Props) => {
 						className="cursor-pointer"
 						disabled={isReloadHealthCheckExecuting}
 					>
-						<span>Reload</span>
+						<span>{t("Reload")}</span>
 					</DropdownMenuItem>
 					<ShowModalLogs
 						appName="dokploy-traefik"
@@ -109,7 +111,7 @@ export const ShowTraefikActions = ({ serverId }: Props) => {
 							onSelect={(e) => e.preventDefault()}
 							className="cursor-pointer"
 						>
-							View Logs
+							{t("View Logs")}
 						</DropdownMenuItem>
 					</ShowModalLogs>
 					<EditTraefikEnv serverId={serverId}>
@@ -117,22 +119,22 @@ export const ShowTraefikActions = ({ serverId }: Props) => {
 							onSelect={(e) => e.preventDefault()}
 							className="cursor-pointer"
 						>
-							<span>Modify Environment</span>
+							<span>{t("Modify Environment")}</span>
 						</DropdownMenuItem>
 					</EditTraefikEnv>
 
 					<DialogAction
 						title={
 							haveTraefikDashboardPortEnabled
-								? "Disable Traefik Dashboard"
-								: "Enable Traefik Dashboard"
+								? t("Disable Traefik Dashboard")
+								: t("Enable Traefik Dashboard")
 						}
 						description={
 							<div className="space-y-4">
 								<AlertBlock type="warning">
-									The Traefik container will be recreated from scratch. This
-									means the container will be deleted and created again, which
-									may cause downtime in your applications.
+									{t(
+										"The Traefik container will be recreated from scratch. This means the container will be deleted and created again, which may cause downtime in your applications.",
+									)}
 								</AlertBlock>
 								<p>
 									Are you sure you want to{" "}
@@ -164,7 +166,7 @@ export const ShowTraefikActions = ({ serverId }: Props) => {
 							className="w-full cursor-pointer space-x-3"
 						>
 							<span>
-								{haveTraefikDashboardPortEnabled ? "Disable" : "Enable"}{" "}
+								{haveTraefikDashboardPortEnabled ? t("Disable") : t("Enable")}{" "}
 								Dashboard
 							</span>
 						</DropdownMenuItem>
@@ -174,7 +176,7 @@ export const ShowTraefikActions = ({ serverId }: Props) => {
 							onSelect={(e) => e.preventDefault()}
 							className="cursor-pointer"
 						>
-							<span>Additional Port Mappings</span>
+							<span>{t("Additional Port Mappings")}</span>
 						</DropdownMenuItem>
 					</ManageTraefikPorts>
 					<FixCertificateConflicts serverId={serverId} />
@@ -183,7 +185,7 @@ export const ShowTraefikActions = ({ serverId }: Props) => {
 							onSelect={(e) => e.preventDefault()}
 							className="cursor-pointer"
 						>
-							<span>Check Version</span>
+							<span>{t("Check Version")}</span>
 						</DropdownMenuItem>
 					</UpdateTraefikVersion>
 				</DropdownMenuGroup>

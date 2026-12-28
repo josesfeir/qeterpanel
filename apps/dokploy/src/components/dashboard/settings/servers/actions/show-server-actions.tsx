@@ -7,6 +7,7 @@ import {
 	DialogTrigger,
 } from "~/components/ui/dialog";
 import { DropdownMenuItem } from "~/components/ui/dropdown-menu";
+import { useT } from "~/lib/i18n";
 import { ShowStorageActions } from "./show-storage-actions";
 import { ShowTraefikActions } from "./show-traefik-actions";
 import { ToggleDockerCleanup } from "./toggle-docker-cleanup";
@@ -17,6 +18,7 @@ interface Props {
 }
 
 export const ShowServerActions = ({ serverId, children }: Props) => {
+	const t = useT();
 	const [isOpen, setIsOpen] = useState(false);
 	return (
 		<Dialog open={isOpen} onOpenChange={setIsOpen}>
@@ -30,7 +32,7 @@ export const ShowServerActions = ({ serverId, children }: Props) => {
 							e.preventDefault();
 						}}
 					>
-						View Actions
+						{t("View Actions")}
 					</DropdownMenuItem>
 				</DialogTrigger>
 			)}
@@ -39,8 +41,12 @@ export const ShowServerActions = ({ serverId, children }: Props) => {
 				onCloseAutoFocus={(e) => e.preventDefault()}
 			>
 				<div className="flex flex-col gap-1">
-					<DialogTitle className="text-xl">Web server settings</DialogTitle>
-					<DialogDescription>Reload or clean the web server.</DialogDescription>
+					<DialogTitle className="text-xl">
+						{t("Web server settings")}
+					</DialogTitle>
+					<DialogDescription>
+						{t("Reload or clean the web server.")}
+					</DialogDescription>
 				</div>
 
 				<div className="grid grid-cols-2 w-full gap-4">

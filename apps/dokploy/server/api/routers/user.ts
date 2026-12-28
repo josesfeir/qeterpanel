@@ -1036,7 +1036,7 @@ export const userRouter = createTRPCRouter({
 			try {
 				const toEmail = currentInvitation?.email || "";
 				const orgName = organization?.name || "organization";
-				const subject = `You've been invited to join ${orgName} on Dokploy`;
+				const subject = `You've been invited to join ${orgName} on QeterPanel`;
 				const html = await renderInvitationEmail({
 					email: toEmail,
 					inviteLink,

@@ -1,25 +1,11 @@
 import { findServerById } from "@dokploy/server/services/server";
 import { getWebServerSettings } from "@dokploy/server/services/web-server-settings";
 import type { CreateServiceOptions } from "dockerode";
-import { IS_CLOUD } from "../constants";
-import { getDokployImageTag } from "../services/settings";
 import { pullImage, pullRemoteImage } from "../utils/docker/utils";
 import { execAsync, execAsyncRemote } from "../utils/process/execAsync";
 import { getRemoteDocker } from "../utils/servers/remote-docker";
 
-const getMonitoringImage = () => {
-	let imageName = "dokploy/monitoring:latest";
-
-	if (
-		(getDokployImageTag() !== "latest" ||
-			process.env.NODE_ENV === "development") &&
-		!IS_CLOUD
-	) {
-		imageName = "dokploy/monitoring:canary";
-	}
-
-	return imageName;
-};
+const MONITORING_IMAGE = "ghcr.io/josesfeir/qeterpanel-monitoring:latest";
 
 // Swarm tasks are dokploy-monitoring.<slot>.<id>, so this only matches the
 // pre-v0.30.0 standalone container. A cleanup failure must not block the deploy.
@@ -71,7 +57,7 @@ export const setupMonitoring = async (serverId: string) => {
 	const server = await findServerById(serverId);
 
 	const serviceName = "dokploy-monitoring";
-	const imageName = getMonitoringImage();
+	const imageName = MONITORING_IMAGE;
 
 	const settings: CreateServiceOptions = {
 		Name: serviceName,
@@ -137,7 +123,7 @@ export const setupWebMonitoring = async () => {
 	const webServerSettings = await getWebServerSettings();
 
 	const serviceName = "dokploy-monitoring";
-	const imageName = getMonitoringImage();
+	const imageName = MONITORING_IMAGE;
 	const port = webServerSettings?.metricsConfig?.server?.port;
 
 	const settings: CreateServiceOptions = {

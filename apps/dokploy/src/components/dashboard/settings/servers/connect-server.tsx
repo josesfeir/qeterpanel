@@ -122,7 +122,7 @@ export const ConnectServer = ({ session, onCompleteSetup, onClose }: Props) => {
 		return (
 			<div className="flex flex-col gap-4">
 				<div className="flex items-start gap-3 rounded-lg border p-4">
-					<CheckCircle2 className="mt-0.5 h-5 w-5 text-green-500" />
+					<CheckCircle2 className="mt-0.5 h-5 w-5 text-ok-text" />
 					<div className="flex flex-col gap-1 text-sm">
 						<span className="font-medium">
 							{connected.name} is connected ({connected.ipAddress})
@@ -166,9 +166,11 @@ export const ConnectServer = ({ session, onCompleteSetup, onClose }: Props) => {
 			<div className="flex flex-col gap-4">
 				<div className="flex flex-col gap-2 text-sm">
 					<span>
-						Run this command on your server as root. It adds QeterPanel&apos;s SSH
-						key and registers the server
-						{pending.runSetup ? ", then QeterPanel installs its requirements" : ""}
+						Run this command on your server as root. It adds QeterPanel&apos;s
+						SSH key and registers the server
+						{pending.runSetup
+							? ", then QeterPanel installs its requirements"
+							: ""}
 						. It works once and expires in 1 hour.
 					</span>
 					<div className="flex items-start justify-between gap-2 rounded-lg bg-muted p-3 font-mono text-xs break-all">

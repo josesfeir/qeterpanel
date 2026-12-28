@@ -757,7 +757,7 @@ export const AddUserPermissions = ({ userId, role }: Props) => {
 																									/>
 																								</FormControl>
 																								<div className="flex items-center gap-2">
-																									<div className="w-2 h-2 bg-blue-500 rounded-full" />
+																									<div className="w-2 h-2 bg-info rounded-full" />
 																									<FormLabel className="text-sm font-medium text-foreground cursor-pointer">
 																										{environment.name}
 																									</FormLabel>
@@ -863,11 +863,11 @@ export const AddUserPermissions = ({ userId, role }: Props) => {
 																														className={`w-1.5 h-1.5 rounded-full ${
 																															service.type ===
 																															"application"
-																																? "bg-green-500"
+																																? "bg-ok"
 																																: service.type ===
 																																		"compose"
-																																	? "bg-purple-500"
-																																	: "bg-orange-500"
+																																	? "bg-info"
+																																	: "bg-notice"
 																														}`}
 																													/>
 																													<FormLabel className="text-sm text-muted-foreground cursor-pointer">

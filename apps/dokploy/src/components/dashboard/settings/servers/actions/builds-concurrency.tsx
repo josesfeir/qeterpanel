@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
+import { useT } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const MAX_CONCURRENCY = 100;
@@ -21,6 +22,7 @@ interface Props {
  * (`serverId` provided) or the local web server (omitted). Not shown in cloud.
  */
 export const BuildsConcurrency = ({ serverId, label }: Props) => {
+	const t = useT();
 	const { data: isCloud } = api.settings.isCloud.useQuery();
 
 	const serverQuery = api.server.one.useQuery(
@@ -65,9 +67,9 @@ export const BuildsConcurrency = ({ serverId, label }: Props) => {
 				await updateWebServer.mutateAsync({ buildsConcurrency: parsed });
 			}
 			await refetch();
-			toast.success("Builds concurrency updated");
+			toast.success(t("Builds concurrency updated"));
 		} catch {
-			toast.error("Error updating builds concurrency");
+			toast.error(t("Error updating builds concurrency"));
 		}
 	};
 
@@ -104,7 +106,7 @@ export const BuildsConcurrency = ({ serverId, label }: Props) => {
 						isLoading={isPending}
 						disabled={!hasChanges}
 					>
-						Save
+						{t("Save")}
 					</Button>
 				</div>
 			</div>

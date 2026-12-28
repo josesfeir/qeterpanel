@@ -1,6 +1,6 @@
 import { standardSchemaResolver as zodResolver } from "@hookform/resolvers/standard-schema";
 import copy from "copy-to-clipboard";
-import { CheckIcon, ChevronsUpDown, Crown } from "lucide-react";
+import { CheckIcon, ChevronsUpDown } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
@@ -131,17 +131,16 @@ export const TransferOwnership = () => {
 
 	return (
 		<div className="w-full">
-			<Card className="h-full bg-sidebar p-2.5 rounded-xl max-w-5xl mx-auto">
-				<div className="rounded-xl bg-background shadow-md">
+			<Card className="h-full rounded-md bg-card ring-1 ring-border max-w-5xl mx-auto">
+				<div className="rounded-md bg-card ">
 					<CardHeader>
 						<CardTitle className="text-xl flex flex-row gap-2">
-							<Crown className="size-6 text-muted-foreground self-center" />
 							Instance Ownership
 						</CardTitle>
 						<CardDescription>
-							Transfer ownership of this QeterPanel instance and every organization
-							you own to another user. You will stay in those organizations as a
-							member.
+							Transfer ownership of this QeterPanel instance and every
+							organization you own to another user. You will stay in those
+							organizations as a member.
 						</CardDescription>
 					</CardHeader>
 					<CardContent className="space-y-6 py-6 border-t">

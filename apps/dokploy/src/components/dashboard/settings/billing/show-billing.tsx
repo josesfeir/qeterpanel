@@ -174,12 +174,11 @@ export const ShowBilling = () => {
 
 	return (
 		<div className="w-full">
-			<Card className="bg-sidebar p-1.5 sm:p-2.5 rounded-xl max-w-6xl mx-auto">
-				<div className="rounded-xl bg-background shadow-md">
+			<Card className="rounded-md bg-card ring-1 ring-border max-w-6xl mx-auto">
+				<div className="rounded-md bg-card ">
 					<CardHeader className="flex flex-row items-start justify-between">
 						<div>
 							<CardTitle className="text-xl flex flex-row gap-2">
-								<CreditCard className="size-6 text-muted-foreground self-center" />
 								Billing
 							</CardTitle>
 							<CardDescription>
@@ -336,9 +335,9 @@ export const ShowBilling = () => {
 										<Progress value={safePercentage} className="max-w-lg" />
 									</div>
 									{admin && admin.user.serversQuantity! <= (servers ?? 0) && (
-										<div className="flex flex-row gap-4 p-2 bg-yellow-50 dark:bg-yellow-950 rounded-lg items-center">
-											<AlertTriangle className="text-yellow-600 dark:text-yellow-400" />
-											<span className="text-sm text-yellow-600 dark:text-yellow-400">
+										<div className="flex flex-row gap-4 p-2 bg-notice/15 dark:bg-notice/15 rounded-lg items-center">
+											<AlertTriangle className="text-notice-text dark:text-notice-text" />
+											<span className="text-sm text-notice-text dark:text-notice-text">
 												You have reached the maximum number of servers you can
 												create, please upgrade your plan to add more servers.
 											</span>
@@ -896,7 +895,7 @@ export const ShowBilling = () => {
 													"Community Support (Discord)",
 												].map((f) => (
 													<li key={f} className="flex items-start gap-2">
-														<CheckIcon className="h-4 w-4 shrink-0 text-green-600 dark:text-green-500 mt-0.5" />
+														<CheckIcon className="h-4 w-4 shrink-0 text-ok-text dark:text-ok-text mt-0.5" />
 														<span>{f}</span>
 													</li>
 												))}
@@ -1006,7 +1005,7 @@ export const ShowBilling = () => {
 											</div>
 											<ul className="mt-5 flex flex-col gap-2 text-sm text-muted-foreground">
 												<li className="flex items-start gap-2 font-medium text-foreground">
-													<CheckIcon className="h-4 w-4 shrink-0 text-green-600 dark:text-green-500 mt-0.5" />
+													<CheckIcon className="h-4 w-4 shrink-0 text-ok-text dark:text-ok-text mt-0.5" />
 													All the features of Hobby, plus…
 												</li>
 												{[
@@ -1022,7 +1021,7 @@ export const ShowBilling = () => {
 													"Email and Chat Support",
 												].map((f) => (
 													<li key={f} className="flex items-start gap-2">
-														<CheckIcon className="h-4 w-4 shrink-0 text-green-600 dark:text-green-500 mt-0.5" />
+														<CheckIcon className="h-4 w-4 shrink-0 text-ok-text dark:text-ok-text mt-0.5" />
 														<span>{f}</span>
 													</li>
 												))}
@@ -1113,7 +1112,7 @@ export const ShowBilling = () => {
 											</div>
 											<ul className="mt-5 flex flex-col gap-2 text-sm text-muted-foreground">
 												<li className="flex items-start gap-2 font-medium text-foreground">
-													<CheckIcon className="h-4 w-4 shrink-0 text-green-600 dark:text-green-500 mt-0.5" />
+													<CheckIcon className="h-4 w-4 shrink-0 text-ok-text dark:text-ok-text mt-0.5" />
 													All the features of Startup, plus…
 												</li>
 												{[
@@ -1128,7 +1127,7 @@ export const ShowBilling = () => {
 													"Priority Support and Services",
 												].map((f) => (
 													<li key={f} className="flex items-start gap-2">
-														<CheckIcon className="h-4 w-4 shrink-0 text-green-600 dark:text-green-500 mt-0.5" />
+														<CheckIcon className="h-4 w-4 shrink-0 text-ok-text dark:text-ok-text mt-0.5" />
 														<span>{f}</span>
 													</li>
 												))}
@@ -1213,7 +1212,7 @@ export const ShowBilling = () => {
 													<p
 														className={clsx(
 															"text-sm",
-															featured ? "text-white" : "text-slate-400",
+															featured ? "text-white" : "text-muted-foreground",
 														)}
 													>
 														{product.description}

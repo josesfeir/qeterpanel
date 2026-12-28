@@ -53,8 +53,8 @@ export const InvitationEmail = ({
 							<Text className="text-[#71717a] text-[14px] leading-[22px] m-0 mb-[24px]">
 								You have been invited to join{" "}
 								<strong className="text-[#09090b]">{organizationName}</strong>{" "}
-								on QeterPanel, the platform for deploying your apps to the cloud.
-								Click the button below to accept the invitation.
+								on QeterPanel, the platform for deploying your apps to the
+								cloud. Click the button below to accept the invitation.
 							</Text>
 
 							{/* CTA Button */}
@@ -84,10 +84,10 @@ export const InvitationEmail = ({
 								<span className="text-[#71717a]">{toEmail}</span>. This invite
 								was sent from{" "}
 								<Link
-									href="https://dokploy.com"
+									href="https://github.com/josesfeir/qeterpanel"
 									className="text-[#71717a] underline"
 								>
-									QeterPanel Cloud
+									QeterPanel
 								</Link>
 								. If you were not expecting this invitation, you can safely
 								ignore this email.

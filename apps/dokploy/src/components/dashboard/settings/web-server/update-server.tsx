@@ -25,6 +25,7 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { useT } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { ToggleAutoCheckUpdates } from "./toggle-auto-check-updates";
 import { UpdateWebServer } from "./update-webserver";
@@ -42,6 +43,7 @@ export const UpdateServer = ({
 	isOpen: isOpenProp,
 	onOpenChange: onOpenChangeProp,
 }: Props) => {
+	const t = useT();
 	const [hasCheckedUpdate, setHasCheckedUpdate] = useState(!!updateData);
 	const [isUpdateAvailable, setIsUpdateAvailable] = useState(
 		!!updateData?.updateAvailable,
@@ -65,17 +67,17 @@ export const UpdateServer = ({
 
 			if (updateData.updateAvailable) {
 				toast.success(versionToUpdate, {
-					description: "New version available!",
+					description: t("New version available!"),
 				});
 			} else {
-				toast.info("No updates available");
+				toast.info(t("No updates available"));
 			}
 		} catch (error) {
 			console.error("Error checking for updates:", error);
 			setHasCheckedUpdate(true);
 			setIsUpdateAvailable(false);
 			toast.error(
-				"An error occurred while checking for updates, please try again.",
+				t("An error occurred while checking for updates, please try again."),
 			);
 		}
 	};
@@ -103,24 +105,24 @@ export const UpdateServer = ({
 									<Download className="h-4 w-4 shrink-0" />
 									{updateData ? (
 										<span className="font-medium truncate group-data-[collapsible=icon]:hidden">
-											Update Available
+											{t("Update Available")}
 										</span>
 									) : (
 										<span className="font-medium truncate group-data-[collapsible=icon]:hidden">
-											Check for updates
+											{t("Check for updates")}
 										</span>
 									)}
 									{updateData && (
 										<span className="absolute right-2 flex h-2 w-2 group-data-[collapsible=icon]:hidden">
-											<span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-											<span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+											<span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-ok opacity-75" />
+											<span className="relative inline-flex rounded-full h-2 w-2 bg-ok" />
 										</span>
 									)}
 								</Button>
 							</TooltipTrigger>
 							{updateData && (
 								<TooltipContent side="right" sideOffset={10}>
-									<p>Update Available</p>
+									<p>{t("Update Available")}</p>
 								</TooltipContent>
 							)}
 						</Tooltip>
@@ -130,7 +132,7 @@ export const UpdateServer = ({
 			<DialogContent className="max-w-lg" showCloseButton={false}>
 				<div className="flex items-center gap-2 mb-8">
 					<DialogTitle className="text-2xl font-semibold mr-auto">
-						Web Server Update
+						{t("Web Server Update")}
 					</DialogTitle>
 					{dokployVersion && (
 						<div className="flex items-center gap-1.5 rounded-full px-3 py-1 bg-muted">
@@ -145,7 +147,7 @@ export const UpdateServer = ({
 					<DialogClose asChild>
 						<Button variant="ghost" size="icon-sm" className="shrink-0">
 							<X />
-							<span className="sr-only">Close</span>
+							<span className="sr-only">{t("Close")}</span>
 						</Button>
 					</DialogClose>
 				</div>
@@ -154,11 +156,12 @@ export const UpdateServer = ({
 				{!hasCheckedUpdate && (
 					<div className="mb-8">
 						<p className="text text-muted-foreground">
-							Check for new releases and update QeterPanel.
+							{t("Check for new releases and update QeterPanel.")}
 							<br />
 							<br />
-							We recommend checking for updates regularly to ensure you have the
-							latest features and security improvements.
+							{t(
+								"We recommend checking for updates regularly to ensure you have the latest features and security improvements.",
+							)}
 						</p>
 					</div>
 				)}
@@ -166,35 +169,37 @@ export const UpdateServer = ({
 				{/* Update available state */}
 				{isUpdateAvailable && latestVersion && (
 					<div className="mb-8">
-						<div className="inline-flex items-center gap-2 rounded-lg px-3 py-2 border border-emerald-900 bg-emerald-900 dark:bg-emerald-900/40 mb-4 w-full">
+						<div className="inline-flex items-center gap-2 rounded-lg px-3 py-2 border border-ok/40 bg-ok/15 dark:bg-ok/40 mb-4 w-full">
 							<div className="flex items-center gap-1.5">
-								<Download className="h-4 w-4 text-emerald-400" />
-								<span className="text font-medium text-emerald-400 ">
-									New version available:
+								<Download className="h-4 w-4 text-ok-text" />
+								<span className="text font-medium text-ok-text ">
+									{t("New version available:")}
 								</span>
 							</div>
-							<span className="text font-semibold text-emerald-300">
+							<span className="text font-semibold text-ok-text">
 								{latestVersion}
 							</span>
 						</div>
 
 						<div className="space-y-4 text-muted-foreground">
 							<p className="text">
-								A new version of the server software is available. Consider
-								updating if you:
+								{t(
+									"A new version of the server software is available. Consider updating if you:",
+								)}
 							</p>
 							<ul className="space-y-3">
 								<li className="flex items-start gap-2">
-									<Stars className="h-5 w-5 mt-0.5 text-[#5B9DFF]" />
+									<Stars className="h-5 w-5 mt-0.5 text-info" />
 									<span className="text">
-										Want to access the latest features and improvements
+										{t("Want to access the latest features and improvements")}
 									</span>
 								</li>
 								<li className="flex items-start gap-2">
-									<Bug className="h-5 w-5 mt-0.5 text-[#5B9DFF]" />
+									<Bug className="h-5 w-5 mt-0.5 text-info" />
 									<span className="text">
-										Are experiencing issues that may be resolved in the new
-										version
+										{t(
+											"Are experiencing issues that may be resolved in the new version",
+										)}
 									</span>
 								</li>
 							</ul>
@@ -206,16 +211,17 @@ export const UpdateServer = ({
 				{hasCheckedUpdate && !isUpdateAvailable && !isPending && (
 					<div className="mb-8">
 						<div className="flex flex-col items-center gap-6 mb-6">
-							<div className="rounded-full p-4 bg-emerald-400/40">
-								<Sparkles className="h-8 w-8 text-emerald-400" />
+							<div className="rounded-full p-4 bg-ok/40">
+								<Sparkles className="h-8 w-8 text-ok-text" />
 							</div>
 							<div className="text-center space-y-2">
 								<h3 className="text-lg font-medium">
-									You are using the latest version
+									{t("You are using the latest version")}
 								</h3>
 								<p className="text text-muted-foreground">
-									Your server is up to date with all the latest features and
-									security improvements.
+									{t(
+										"Your server is up to date with all the latest features and security improvements.",
+									)}
 								</p>
 							</div>
 						</div>
@@ -225,14 +231,17 @@ export const UpdateServer = ({
 				{hasCheckedUpdate && isPending && (
 					<div className="mb-8">
 						<div className="flex flex-col items-center gap-6 mb-6">
-							<div className="rounded-full p-4 bg-[#5B9DFF]/40 text-foreground">
+							<div className="rounded-full p-4 bg-info/10 text-foreground">
 								<RefreshCcw className="h-8 w-8 animate-spin" />
 							</div>
 							<div className="text-center space-y-2">
-								<h3 className="text-lg font-medium">Checking for updates...</h3>
+								<h3 className="text-lg font-medium">
+									{t("Checking for updates...")}
+								</h3>
 								<p className="text text-muted-foreground">
-									Please wait while we pull the latest version information from
-									Docker Hub.
+									{t(
+										"Please wait while we pull the latest version information from GitHub.",
+									)}
 								</p>
 							</div>
 						</div>
@@ -240,20 +249,20 @@ export const UpdateServer = ({
 				)}
 
 				{isUpdateAvailable && (
-					<div className="rounded-lg bg-[#16254D] p-4 mb-8">
+					<div className="rounded-lg bg-info/10 p-4 mb-8">
 						<div className="flex gap-2">
-							<Info className="h-5 w-5 shrink-0 text-[#5B9DFF]" />
-							<div className="text-[#5B9DFF]">
-								We recommend reviewing the{" "}
+							<Info className="h-5 w-5 shrink-0 text-info" />
+							<div className="text-info">
+								{t("We recommend reviewing the")}{" "}
 								<a
-									href="https://github.com/Dokploy/dokploy/releases"
+									href="https://github.com/josesfeir/qeterpanel/releases"
 									target="_blank"
-									className="text-white underline hover:text-zinc-200"
+									className="text-foreground underline"
 									rel="noopener"
 								>
 									release notes
 								</a>{" "}
-								for any breaking changes before updating.
+								{t("for any breaking changes before updating.")}
 							</div>
 						</div>
 					</div>
@@ -266,7 +275,7 @@ export const UpdateServer = ({
 				<div className="flex items-center justify-end mt-4">
 					<div className="flex items-center gap-2">
 						<Button variant="outline" onClick={() => onOpenChange?.(false)}>
-							Cancel
+							{t("Cancel")}
 						</Button>
 						{isUpdateAvailable ? (
 							<UpdateWebServer buttonClassName="w-auto" />
@@ -279,12 +288,12 @@ export const UpdateServer = ({
 								{isPending ? (
 									<>
 										<RefreshCcw className="h-4 w-4 animate-spin" />
-										Checking for updates
+										{t("Checking for updates")}
 									</>
 								) : (
 									<>
 										<RefreshCcw className="h-4 w-4" />
-										Check for updates
+										{t("Check for updates")}
 									</>
 								)}
 							</Button>

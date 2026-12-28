@@ -8,12 +8,14 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { useT } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 interface Props {
 	serverId?: string;
 }
 export const ToggleDockerCleanup = ({ serverId }: Props) => {
+	const t = useT();
 	const { data, refetch } = api.settings.getWebServerSettings.useQuery(
 		undefined,
 		{
@@ -50,9 +52,9 @@ export const ToggleDockerCleanup = ({ serverId }: Props) => {
 			} else {
 				await refetch();
 			}
-			toast.success("Docker Cleanup updated");
+			toast.success(t("Docker Cleanup updated"));
 		} catch {
-			toast.error("Docker Cleanup Error");
+			toast.error(t("Docker Cleanup Error"));
 		}
 	};
 
@@ -63,26 +65,25 @@ export const ToggleDockerCleanup = ({ serverId }: Props) => {
 				<Tooltip>
 					<TooltipTrigger asChild>
 						<Label className="text-primary flex items-center gap-1.5 cursor-pointer">
-							Daily Docker Cleanup
+							{t("Daily Docker Cleanup")}
 							<HelpCircle className="size-4 text-muted-foreground" />
 						</Label>
 					</TooltipTrigger>
 					<TooltipContent side="top" className="max-w-sm">
 						<p>
-							Runs a full Docker cleanup daily, pruning stopped containers,
-							unused images, build cache, and system resources. This may remove
-							images built for Compose services that run on-demand (backup
-							runners, cron jobs, one-off tasks).
+							{t(
+								"Runs a full Docker cleanup daily, pruning stopped containers, unused images, build cache, and system resources. This may remove images built for Compose services that run on-demand (backup runners, cron jobs, one-off tasks).",
+							)}
 						</p>
 						<p className="mt-1">
 							For custom cleanup strategies, use{" "}
 							<a
-								href="https://docs.dokploy.com/docs/core/schedule-jobs#example-1-automatic-docker-cleanup"
+								href="https://github.com/josesfeir/qeterpanel/blob/main/docs/ayuda.md#limpieza-de-docker"
 								target="_blank"
 								rel="noopener noreferrer"
 								className="underline text-primary"
 							>
-								Schedule Jobs
+								{t("Schedule Jobs")}
 							</a>{" "}
 							on your web server or remote servers.
 						</p>

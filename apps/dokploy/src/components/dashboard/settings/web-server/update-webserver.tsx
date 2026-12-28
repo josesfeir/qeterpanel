@@ -20,6 +20,7 @@ import {
 	AlertDialogTrigger,
 } from "~/components/ui/alert-dialog";
 import { Button } from "~/components/ui/button";
+import { useT } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
 import { api } from "~/utils/api";
 
@@ -44,9 +45,9 @@ const ServiceStatusItem = ({
 }) => (
 	<div className="flex items-center gap-2">
 		{service.status === "healthy" ? (
-			<CheckCircle2 className="h-4 w-4 text-green-500" />
+			<CheckCircle2 className="h-4 w-4 text-ok-text" />
 		) : (
-			<XCircle className="h-4 w-4 text-red-500" />
+			<XCircle className="h-4 w-4 text-destructive" />
 		)}
 		<span className="text-sm font-medium">{name}</span>
 		{service.status === "unhealthy" && service.message && (
@@ -60,6 +61,7 @@ export const UpdateWebServer = ({
 }: {
 	buttonClassName?: string;
 }) => {
+	const t = useT();
 	const [modalState, setModalState] = useState<ModalState>("idle");
 	const [open, setOpen] = useState(false);
 	const [healthResult, setHealthResult] = useState<HealthResult | null>(null);
@@ -98,7 +100,9 @@ export const UpdateWebServer = ({
 			}
 
 			toast.success(
-				"The server has been updated. The page will be reloaded to reflect the changes...",
+				t(
+					"The server has been updated. The page will be reloaded to reflect the changes...",
+				),
 			);
 
 			setTimeout(() => {
@@ -147,39 +151,42 @@ export const UpdateWebServer = ({
 				>
 					<HardDriveDownload className="h-4 w-4" />
 					<span className="absolute -right-1 -top-2 flex h-3 w-3">
-						<span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
-						<span className="relative inline-flex rounded-full h-3 w-3 bg-green-500" />
+						<span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-ok opacity-75" />
+						<span className="relative inline-flex rounded-full h-3 w-3 bg-ok" />
 					</span>
-					Update Server
+					{t("Update Server")}
 				</Button>
 			</AlertDialogTrigger>
 			<AlertDialogContent>
 				<AlertDialogHeader>
 					<AlertDialogTitle>
-						{modalState === "idle" && "Are you absolutely sure?"}
-						{modalState === "checking" && "Verifying Services..."}
+						{modalState === "idle" && t("Are you absolutely sure?")}
+						{modalState === "checking" && t("Verifying Services...")}
 						{modalState === "results" &&
-							(allHealthy ? "Ready to Update" : "Service Issues Detected")}
-						{modalState === "updating" && "Server update in progress"}
+							(allHealthy
+								? t("Ready to Update")
+								: t("Service Issues Detected"))}
+						{modalState === "updating" && t("Server update in progress")}
 					</AlertDialogTitle>
 					<AlertDialogDescription asChild>
 						<div>
 							{modalState === "idle" && (
 								<span>
-									This will update the web server to the new version. You will
-									not be able to use the panel during the update process. The
-									page will be reloaded once the update is finished.
+									{t(
+										"This will update the web server to the new version. You will not be able to use the panel during the update process. The page will be reloaded once the update is finished.",
+									)}
 									<br />
 									<br />
-									We recommend verifying that all services are running before
-									updating.
+									{t(
+										"We recommend verifying that all services are running before updating.",
+									)}
 								</span>
 							)}
 
 							{modalState === "checking" && (
 								<span className="flex items-center gap-2">
 									<Loader2 className="animate-spin h-4 w-4" />
-									Checking PostgreSQL and Traefik...
+									{t("Checking PostgreSQL and Traefik...")}
 								</span>
 							)}
 
@@ -197,29 +204,33 @@ export const UpdateWebServer = ({
 									</div>
 
 									{!allHealthy && (
-										<div className="flex items-start gap-2 rounded-md border border-yellow-500/30 bg-yellow-500/10 p-3">
-											<AlertTriangle className="h-4 w-4 text-yellow-500 mt-0.5 shrink-0" />
-											<span className="text-sm text-yellow-600 dark:text-yellow-400">
-												Some services are not healthy. You can still proceed
-												with the update.
+										<div className="flex items-start gap-2 rounded-md border border-notice/30 bg-notice/10 p-3">
+											<AlertTriangle className="h-4 w-4 text-notice-text mt-0.5 shrink-0" />
+											<span className="text-sm text-notice-text dark:text-notice-text">
+												{t(
+													"Some services are not healthy. You can still proceed with the update.",
+												)}
 											</span>
 										</div>
 									)}
 
 									{allHealthy && (
 										<span className="text-sm text-muted-foreground">
-											All services are running. You can proceed with the update.
+											{t(
+												"All services are running. You can proceed with the update.",
+											)}
 										</span>
 									)}
 								</div>
 							)}
 
 							{modalState === "results" && !healthResult && (
-								<div className="flex items-start gap-2 rounded-md border border-yellow-500/30 bg-yellow-500/10 p-3">
-									<AlertTriangle className="h-4 w-4 text-yellow-500 mt-0.5 shrink-0" />
-									<span className="text-sm text-yellow-600 dark:text-yellow-400">
-										Could not verify services. You can still proceed with the
-										update.
+								<div className="flex items-start gap-2 rounded-md border border-notice/30 bg-notice/10 p-3">
+									<AlertTriangle className="h-4 w-4 text-notice-text mt-0.5 shrink-0" />
+									<span className="text-sm text-notice-text dark:text-notice-text">
+										{t(
+											"Could not verify services. You can still proceed with the update.",
+										)}
 									</span>
 								</div>
 							)}
@@ -227,7 +238,7 @@ export const UpdateWebServer = ({
 							{modalState === "updating" && (
 								<span className="flex items-center gap-2">
 									<Loader2 className="animate-spin h-4 w-4" />
-									The server is being updated, please wait...
+									{t("The server is being updated, please wait...")}
 								</span>
 							)}
 						</div>
@@ -235,25 +246,29 @@ export const UpdateWebServer = ({
 				</AlertDialogHeader>
 				{modalState === "idle" && (
 					<AlertDialogFooter>
-						<AlertDialogCancel onClick={handleClose}>Cancel</AlertDialogCancel>
+						<AlertDialogCancel onClick={handleClose}>
+							{t("Cancel")}
+						</AlertDialogCancel>
 						<Button variant="secondary" onClick={handleVerify}>
 							<RefreshCw className="h-4 w-4" />
-							Verify Status
+							{t("Verify Status")}
 						</Button>
 						<AlertDialogAction onClick={handleConfirm}>
-							Confirm
+							{t("Confirm")}
 						</AlertDialogAction>
 					</AlertDialogFooter>
 				)}
 				{modalState === "results" && (
 					<AlertDialogFooter>
-						<AlertDialogCancel onClick={handleClose}>Cancel</AlertDialogCancel>
+						<AlertDialogCancel onClick={handleClose}>
+							{t("Cancel")}
+						</AlertDialogCancel>
 						<Button variant="secondary" onClick={handleVerify}>
 							<RefreshCw className="h-4 w-4" />
-							Re-check
+							{t("Re-check")}
 						</Button>
 						<AlertDialogAction onClick={handleConfirm}>
-							{allHealthy ? "Confirm" : "Confirm Anyway"}
+							{allHealthy ? t("Confirm") : t("Confirm Anyway")}
 						</AlertDialogAction>
 					</AlertDialogFooter>
 				)}

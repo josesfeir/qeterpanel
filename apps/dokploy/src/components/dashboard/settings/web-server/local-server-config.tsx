@@ -18,6 +18,7 @@ import {
 	FormMessage,
 } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
+import { useT } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
 
 const Schema = z.object({
@@ -51,6 +52,7 @@ interface Props {
 }
 
 const LocalServerConfig = ({ onSave }: Props) => {
+	const t = useT();
 	const form = useForm<Schema>({
 		defaultValues: getLocalServerData(),
 		resolver: zodResolver(Schema),
@@ -74,7 +76,9 @@ const LocalServerConfig = ({ onSave }: Props) => {
 					<div className="flex flex-row items-center gap-2 justify-between w-full">
 						<div className="flex flex-row gap-2 items-center">
 							<Settings className="h-4 w-4" />
-							<span className="dark:hover:text-white">Connection settings</span>
+							<span className="dark:hover:text-white">
+								{t("Connection settings")}
+							</span>
 						</div>
 					</div>
 				</AccordionTrigger>
@@ -91,7 +95,7 @@ const LocalServerConfig = ({ onSave }: Props) => {
 								name="port"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Port</FormLabel>
+										<FormLabel>{t("Port")}</FormLabel>
 										<FormControl>
 											<Input
 												{...field}
@@ -119,9 +123,9 @@ const LocalServerConfig = ({ onSave }: Props) => {
 								name="username"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Username</FormLabel>
+										<FormLabel>{t("Username")}</FormLabel>
 										<FormControl>
-											<Input placeholder="root" {...field} />
+											<Input placeholder={t("root")} {...field} />
 										</FormControl>
 
 										<FormMessage />
@@ -137,7 +141,7 @@ const LocalServerConfig = ({ onSave }: Props) => {
 						className="ml-auto"
 						disabled={!form.formState.isDirty}
 					>
-						Save
+						{t("Save")}
 					</Button>
 				</AccordionContent>
 			</AccordionItem>

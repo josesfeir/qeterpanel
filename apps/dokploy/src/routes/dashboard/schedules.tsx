@@ -21,7 +21,7 @@ function SchedulesPage() {
 		<ServerFilter>
 			{(serverId) => (
 				<div className="w-full">
-					<Card className="h-full bg-sidebar p-1.5 sm:p-2.5 rounded-xl w-full min-h-[45vh]">
+					<Card className="h-full rounded-md bg-card ring-1 ring-border p-4 w-full min-h-[45vh]">
 						<ShowSchedules
 							scheduleType={serverId ? "server" : "dokploy-server"}
 							id={serverId ?? "dokploy-server"}

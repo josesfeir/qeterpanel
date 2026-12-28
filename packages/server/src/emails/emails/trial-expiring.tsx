@@ -115,15 +115,15 @@ export const TrialExpiringEmail = ({
 							<Text className="text-[#a1a1aa] text-[12px] leading-[18px] m-0">
 								This is an automated email from{" "}
 								<Link
-									href="https://dokploy.com"
+									href="https://github.com/josesfeir/qeterpanel"
 									className="text-[#71717a] underline"
 								>
-									QeterPanel Cloud
+									QeterPanel
 								</Link>
 								. If you have any questions about your billing, please contact
 								our{" "}
 								<Link
-									href="https://discord.gg/2tBnJ3jDJc"
+									href="https://github.com/josesfeir/qeterpanel/issues"
 									className="text-[#71717a] underline"
 								>
 									support team

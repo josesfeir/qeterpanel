@@ -292,7 +292,7 @@ export const DeployScreen = ({ onFinish, onDeployed }: Props) => {
 				{deployment.url && (
 					<div className="flex flex-col overflow-hidden rounded-2xl border">
 						<div className="flex items-center gap-2 border-b bg-muted/30 px-5 py-3">
-							<span className="size-2 shrink-0 rounded-full bg-green-500" />
+							<span className="size-2 shrink-0 rounded-full bg-ok" />
 							<span className="font-mono text-xs text-muted-foreground">
 								Reachable now
 							</span>

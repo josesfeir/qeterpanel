@@ -8,9 +8,11 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { useT } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 export const ToggleEnforceSSO = () => {
+	const t = useT();
 	const { data, refetch } = api.settings.getWebServerSettings.useQuery();
 	const { mutateAsync } = api.settings.updateEnforceSSO.useMutation();
 
@@ -18,9 +20,9 @@ export const ToggleEnforceSSO = () => {
 		try {
 			await mutateAsync({ enforceSSO: checked });
 			await refetch();
-			toast.success("Enforce SSO updated");
+			toast.success(t("Enforce SSO updated"));
 		} catch {
-			toast.error("Error updating Enforce SSO");
+			toast.error(t("Error updating Enforce SSO"));
 		}
 	};
 
@@ -31,14 +33,15 @@ export const ToggleEnforceSSO = () => {
 				<Tooltip>
 					<TooltipTrigger asChild>
 						<Label className="text-primary flex items-center gap-1.5 cursor-pointer">
-							Enforce SSO
+							{t("Enforce SSO")}
 							<HelpCircle className="size-4 text-muted-foreground" />
 						</Label>
 					</TooltipTrigger>
 					<TooltipContent side="top" className="max-w-sm">
 						<p>
-							When enabled, the email/password login form is hidden and users
-							must sign in exclusively through SSO.
+							{t(
+								"When enabled, the email/password login form is hidden and users must sign in exclusively through SSO.",
+							)}
 						</p>
 					</TooltipContent>
 				</Tooltip>

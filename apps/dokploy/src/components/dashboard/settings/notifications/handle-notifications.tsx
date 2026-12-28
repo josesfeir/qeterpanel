@@ -837,9 +837,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 					<Button
 						variant="ghost"
 						size="icon"
-						className="group hover:bg-blue-500/10 "
+						className="group hover:bg-info/10 "
 					>
-						<PenBoxIcon className="size-3.5  text-primary group-hover:text-blue-500" />
+						<PenBoxIcon className="size-3.5  text-primary group-hover:text-info" />
 					</Button>
 				) : (
 					<Button className="cursor-pointer space-x-3">
@@ -907,9 +907,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 									</FormControl>
 									<FormMessage />
 									{activeMutation[field.value].isError && (
-										<div className="flex flex-row gap-4 rounded-lg bg-red-50 p-2 dark:bg-red-950">
-											<AlertTriangle className="text-red-600 dark:text-red-400" />
-											<span className="text-sm text-red-600 dark:text-red-400">
+										<div className="flex flex-row gap-4 rounded-lg bg-destructive/15 p-2 dark:bg-destructive/15">
+											<AlertTriangle className="text-destructive dark:text-destructive" />
+											<span className="text-sm text-destructive dark:text-destructive">
 												{activeMutation[field.value].error?.message}
 											</span>
 										</div>
@@ -1607,7 +1607,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 															variant="ghost"
 															size="sm"
 															onClick={() => removeHeader(index)}
-															className="text-red-500 hover:text-red-700 hover:bg-red-50"
+															className="text-destructive hover:text-destructive hover:bg-destructive/15"
 														>
 															<Trash2 className="h-4 w-4" />
 														</Button>
@@ -1894,7 +1894,8 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 											<div className="space-y-0.5">
 												<FormLabel>QeterPanel Backup</FormLabel>
 												<FormDescription>
-													Trigger the action when a QeterPanel backup is created.
+													Trigger the action when a QeterPanel backup is
+													created.
 												</FormDescription>
 											</div>
 											<FormControl>

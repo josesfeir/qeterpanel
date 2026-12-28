@@ -83,7 +83,7 @@ export const AddBitbucketProvider = () => {
 			<DialogTrigger asChild>
 				<Button
 					variant="secondary"
-					className="flex items-center space-x-1 bg-blue-700 text-white hover:bg-blue-600"
+					className="flex items-center space-x-1 bg-info text-white hover:bg-info"
 				>
 					<BitbucketIcon />
 					<span>Bitbucket</span>

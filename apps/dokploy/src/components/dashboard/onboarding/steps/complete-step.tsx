@@ -121,7 +121,7 @@ export const CompleteStep = ({ projectId, environmentId, onFinish }: Props) => {
 				</Button>
 				<Button variant="ghost" asChild>
 					<a
-						href="https://docs.dokploy.com/docs/core"
+						href="https://github.com/josesfeir/qeterpanel/blob/main/docs/ayuda.md"
 						target="_blank"
 						className="flex items-center gap-1.5"
 						rel="noopener"

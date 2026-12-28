@@ -197,14 +197,14 @@ export const HandleForwardAuth = ({ domainId, applicationId }: Props) => {
 				<Button
 					variant="ghost"
 					size="icon"
-					className="group hover:bg-emerald-500/10"
+					className="group hover:bg-ok/10"
 					title="SSO authentication"
 				>
 					<ShieldCheck
 						className={`size-4 ${
 							isEnabled
-								? "text-emerald-500"
-								: "text-primary group-hover:text-emerald-500"
+								? "text-ok-text"
+								: "text-primary group-hover:text-ok-text"
 						}`}
 					/>
 				</Button>

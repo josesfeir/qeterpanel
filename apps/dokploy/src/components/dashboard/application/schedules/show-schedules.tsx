@@ -222,10 +222,10 @@ export const ShowSchedules = ({ id, scheduleType = "application" }: Props) => {
 											<Button
 												variant="ghost"
 												size="icon"
-												className="group hover:bg-red-500/10"
+												className="group hover:bg-destructive/10"
 												disabled={isDeleting}
 											>
-												<Trash2 className="size-4 text-primary group-hover:text-red-500" />
+												<Trash2 className="size-4 text-primary group-hover:text-destructive" />
 											</Button>
 										</DialogAction>
 									</div>

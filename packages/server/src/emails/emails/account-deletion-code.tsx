@@ -69,7 +69,7 @@ export const AccountDeletionCodeTemplate = ({
 								If you did not request this, someone else may have access to
 								your account. Change your password and contact{" "}
 								<Link
-									href="https://dokploy.com"
+									href="https://github.com/josesfeir/qeterpanel"
 									className="text-[#71717a] underline"
 								>
 									QeterPanel support

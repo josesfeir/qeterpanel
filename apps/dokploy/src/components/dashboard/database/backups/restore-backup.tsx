@@ -514,7 +514,7 @@ export const RestoreBackup = ({
 																				Size: {formatBytes(file.Size)}
 																			</span>
 																			{file.IsDir && (
-																				<span className="text-blue-500">
+																				<span className="text-info">
 																					Directory
 																				</span>
 																			)}

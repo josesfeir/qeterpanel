@@ -27,6 +27,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "~/components/ui/select";
+import { useT } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 // Railpack versions from https://github.com/railwayapp/railpack/releases
@@ -214,6 +215,7 @@ const resetData = (data: ApplicationData): AddTemplate => {
 };
 
 export const ShowBuildChooseForm = ({ applicationId }: Props) => {
+	const t = useT();
 	const { mutateAsync, isPending } =
 		api.application.saveBuildType.useMutation();
 	const { data, refetch } = api.application.one.useQuery(
@@ -286,11 +288,11 @@ export const ShowBuildChooseForm = ({ applicationId }: Props) => {
 					: null,
 		})
 			.then(async () => {
-				toast.success("Build type saved");
+				toast.success(t("Build type saved"));
 				await refetch();
 			})
 			.catch(() => {
-				toast.error("Error saving the build type");
+				toast.error(t("Error saving the build type"));
 			});
 	};
 
@@ -299,9 +301,9 @@ export const ShowBuildChooseForm = ({ applicationId }: Props) => {
 			<CardHeader>
 				<CardTitle className="flex items-start justify-between">
 					<div className="flex flex-col gap-2">
-						<span className="flex flex-col space-y-0.5">Build Type</span>
+						<span className="flex flex-col space-y-0.5">{t("Build Type")}</span>
 						<p className="flex items-center text-sm font-normal text-muted-foreground">
-							Select the way of building your code
+							{t("Select the way of building your code")}
 						</p>
 					</div>
 					<div className="hidden space-y-1 text-sm font-normal md:block">
@@ -316,12 +318,12 @@ export const ShowBuildChooseForm = ({ applicationId }: Props) => {
 						(recommended: 4+ GB RAM and 2+ CPU cores). For production
 						environments, please review our{" "}
 						<a
-							href="https://docs.dokploy.com/docs/core/applications/going-production"
+							href="https://github.com/josesfeir/qeterpanel/blob/main/docs/ayuda.md#apps-en-producción"
 							target="_blank"
 							rel="noreferrer"
 							className="font-medium underline underline-offset-4"
 						>
-							Production Guide
+							{t("Production Guide")}
 						</a>{" "}
 						for best practices and optimization recommendations. Builders are
 						suitable for development and prototyping purposes when you have
@@ -337,7 +339,7 @@ export const ShowBuildChooseForm = ({ applicationId }: Props) => {
 							defaultValue={form.control._defaultValues.buildType}
 							render={({ field }) => (
 								<FormItem className="space-y-3">
-									<FormLabel>Build Type</FormLabel>
+									<FormLabel>{t("Build Type")}</FormLabel>
 									<FormControl>
 										<RadioGroup
 											onValueChange={field.onChange}
@@ -356,7 +358,9 @@ export const ShowBuildChooseForm = ({ applicationId }: Props) => {
 														<FormLabel className="font-normal">
 															{label}
 															{value === BuildType.railpack && (
-																<Badge className="ml-2 px-1 text-xs">New</Badge>
+																<Badge className="ml-2 px-1 text-xs">
+																	{t("New")}
+																</Badge>
 															)}
 														</FormLabel>
 													</FormItem>
@@ -374,10 +378,10 @@ export const ShowBuildChooseForm = ({ applicationId }: Props) => {
 								name="herokuVersion"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Heroku Version (Optional)</FormLabel>
+										<FormLabel>{t("Heroku Version (Optional)")}</FormLabel>
 										<FormControl>
 											<Input
-												placeholder="Heroku Version (Default: 24)"
+												placeholder={t("Heroku Version (Default: 24)")}
 												{...field}
 												value={field.value ?? ""}
 											/>
@@ -395,18 +399,18 @@ export const ShowBuildChooseForm = ({ applicationId }: Props) => {
 									render={({ field }) => (
 										<FormItem>
 											<div className="space-y-0.5">
-												<FormLabel>Docker File</FormLabel>
+												<FormLabel>{t("Docker File")}</FormLabel>
 												<FormDescription>
 													Path relative to the Build Path. If empty,{" "}
 													<code className="bg-muted px-1.5 py-0.5 rounded text-xs">
-														Dockerfile
+														{t("Dockerfile")}
 													</code>{" "}
 													is used.
 												</FormDescription>
 											</div>
 											<FormControl>
 												<Input
-													placeholder="E.g. Dockerfile"
+													placeholder={t("E.g. Dockerfile")}
 													{...field}
 													value={field.value ?? ""}
 												/>
@@ -421,7 +425,7 @@ export const ShowBuildChooseForm = ({ applicationId }: Props) => {
 									render={({ field }) => (
 										<FormItem>
 											<div className="space-y-0.5">
-												<FormLabel>Docker Context Path</FormLabel>
+												<FormLabel>{t("Docker Context Path")}</FormLabel>
 												<FormDescription>
 													If empty, the Dockerfile's folder is used. Use{" "}
 													<code className="bg-muted px-1.5 py-0.5 rounded text-xs">
@@ -432,7 +436,7 @@ export const ShowBuildChooseForm = ({ applicationId }: Props) => {
 											</div>
 											<FormControl>
 												<Input
-													placeholder="E.g. ."
+													placeholder={t("E.g. .")}
 													{...field}
 													value={field.value ?? ""}
 												/>
@@ -447,16 +451,16 @@ export const ShowBuildChooseForm = ({ applicationId }: Props) => {
 									render={({ field }) => (
 										<FormItem>
 											<div className="space-y-0.5">
-												<FormLabel>Docker Build Stage</FormLabel>
+												<FormLabel>{t("Docker Build Stage")}</FormLabel>
 												<FormDescription>
-													Allows you to target a specific stage in a Multi-stage
-													Dockerfile. If empty, Docker defaults to build the
-													last defined stage.
+													{t(
+														"Allows you to target a specific stage in a Multi-stage Dockerfile. If empty, Docker defaults to build the last defined stage.",
+													)}
 												</FormDescription>
 											</div>
 											<FormControl>
 												<Input
-													placeholder="E.g. production"
+													placeholder={t("E.g. production")}
 													{...field}
 													value={field.value ?? ""}
 												/>
@@ -473,16 +477,16 @@ export const ShowBuildChooseForm = ({ applicationId }: Props) => {
 								render={({ field }) => (
 									<FormItem>
 										<div className="space-y-0.5">
-											<FormLabel>Publish Directory</FormLabel>
+											<FormLabel>{t("Publish Directory")}</FormLabel>
 											<FormDescription>
-												Allows you to serve a single directory via NGINX after
-												the build phase. Useful if the final build assets should
-												be served as a static site.
+												{t(
+													"Allows you to serve a single directory via NGINX after the build phase. Useful if the final build assets should be served as a static site.",
+												)}
 											</FormDescription>
 										</div>
 										<FormControl>
 											<Input
-												placeholder="Publish Directory"
+												placeholder={t("Publish Directory")}
 												{...field}
 												value={field.value ?? ""}
 											/>
@@ -507,7 +511,7 @@ export const ShowBuildChooseForm = ({ applicationId }: Props) => {
 													onCheckedChange={field.onChange}
 												/>
 												<FormLabel htmlFor="checkboxIsStaticSpaNixpacks">
-													Single Page Application (SPA)
+													{t("Single Page Application (SPA)")}
 												</FormLabel>
 											</div>
 										</FormControl>
@@ -531,7 +535,7 @@ export const ShowBuildChooseForm = ({ applicationId }: Props) => {
 													onCheckedChange={field.onChange}
 												/>
 												<FormLabel htmlFor="checkboxIsStaticSpa">
-													Single Page Application (SPA)
+													{t("Single Page Application (SPA)")}
 												</FormLabel>
 											</div>
 										</FormControl>
@@ -547,12 +551,14 @@ export const ShowBuildChooseForm = ({ applicationId }: Props) => {
 									name="railpackVersion"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Railpack Version</FormLabel>
+											<FormLabel>{t("Railpack Version")}</FormLabel>
 											<FormControl>
 												{isManualRailpackVersion ? (
 													<div className="space-y-2">
 														<Input
-															placeholder="Enter custom version (e.g., 0.15.4)"
+															placeholder={t(
+																"Enter custom version (e.g., 0.15.4)",
+															)}
 															{...field}
 															value={field.value ?? ""}
 														/>
@@ -565,7 +571,7 @@ export const ShowBuildChooseForm = ({ applicationId }: Props) => {
 																field.onChange("0.15.4");
 															}}
 														>
-															Use predefined versions
+															{t("Use predefined versions")}
 														</Button>
 													</div>
 												) : (
@@ -581,12 +587,14 @@ export const ShowBuildChooseForm = ({ applicationId }: Props) => {
 														value={field.value ?? "0.15.4"}
 													>
 														<SelectTrigger>
-															<SelectValue placeholder="Select Railpack version" />
+															<SelectValue
+																placeholder={t("Select Railpack version")}
+															/>
 														</SelectTrigger>
 														<SelectContent>
 															<SelectItem value="manual">
 																<span className="font-medium">
-																	✏️ Manual (Custom Version)
+																	{t("✏️ Manual (Custom Version)")}
 																</span>
 															</SelectItem>
 															{RAILPACK_VERSIONS.map((version) => (
@@ -597,7 +605,7 @@ export const ShowBuildChooseForm = ({ applicationId }: Props) => {
 																			variant="secondary"
 																			className="ml-2 px-1 text-xs"
 																		>
-																			Latest
+																			{t("Latest")}
 																		</Badge>
 																	)}
 																</SelectItem>
@@ -615,7 +623,7 @@ export const ShowBuildChooseForm = ({ applicationId }: Props) => {
 													rel="noreferrer"
 													className="text-primary underline underline-offset-4"
 												>
-													View releases
+													{t("View releases")}
 												</a>
 											</FormDescription>
 											<FormMessage />
@@ -626,7 +634,7 @@ export const ShowBuildChooseForm = ({ applicationId }: Props) => {
 						)}
 						<div className="flex w-full justify-end">
 							<Button isLoading={isPending} type="submit">
-								Save
+								{t("Save")}
 							</Button>
 						</div>
 					</form>

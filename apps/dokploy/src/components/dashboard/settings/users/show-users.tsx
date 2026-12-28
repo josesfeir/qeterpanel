@@ -53,13 +53,10 @@ export const ShowUsers = () => {
 
 	return (
 		<div className="w-full">
-			<Card className="h-full bg-sidebar  p-1.5 sm:p-2.5 rounded-xl  max-w-5xl mx-auto">
-				<div className="rounded-xl bg-background shadow-md ">
+			<Card className="h-full rounded-md bg-card ring-1 ring-border  max-w-5xl mx-auto">
+				<div className="rounded-md bg-card  ">
 					<CardHeader className="">
-						<CardTitle className="text-xl flex flex-row gap-2">
-							<Users className="size-6 text-muted-foreground self-center" />
-							Users
-						</CardTitle>
+						<CardTitle className="text-xl flex flex-row gap-2">Users</CardTitle>
 						<CardDescription>
 							Add your users to your QeterPanel account.
 						</CardDescription>
@@ -244,7 +241,7 @@ export const ShowUsers = () => {
 																					canSeeAllProjects={canManageRemoval}
 																				>
 																					<DropdownMenuItem
-																						className="w-full cursor-pointer text-red-500 hover:text-red-600!"
+																						className="w-full cursor-pointer text-destructive hover:text-destructive!"
 																						onSelect={(e) => e.preventDefault()}
 																					>
 																						Delete User
@@ -261,7 +258,7 @@ export const ShowUsers = () => {
 																					canSeeAllProjects={canManageRemoval}
 																				>
 																					<DropdownMenuItem
-																						className="w-full cursor-pointer text-red-500 hover:text-red-600!"
+																						className="w-full cursor-pointer text-destructive hover:text-destructive!"
 																						onSelect={(e) => e.preventDefault()}
 																					>
 																						Unlink User

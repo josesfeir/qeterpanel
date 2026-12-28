@@ -132,7 +132,7 @@ function Input({
 				inputElement
 			)}
 			{errorMessage && (
-				<span className="text-sm text-red-600 text-secondary-foreground">
+				<span className="text-sm text-destructive text-secondary-foreground">
 					{errorMessage}
 				</span>
 			)}

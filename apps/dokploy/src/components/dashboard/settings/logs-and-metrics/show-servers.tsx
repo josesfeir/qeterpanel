@@ -156,11 +156,10 @@ export const ShowServers = () => {
 
 	return (
 		<div className="w-full">
-			<Card className="h-full bg-sidebar p-1.5 sm:p-2.5 rounded-xl max-w-5xl mx-auto">
-				<div className="rounded-xl bg-background shadow-md">
+			<Card className="h-full rounded-md bg-card ring-1 ring-border max-w-5xl mx-auto">
+				<div className="rounded-md bg-card ">
 					<CardHeader>
 						<CardTitle className="text-xl flex flex-row gap-2">
-							<Server className="size-6 text-muted-foreground self-center" />
 							Servers
 						</CardTitle>
 						<CardDescription>

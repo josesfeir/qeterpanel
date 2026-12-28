@@ -188,7 +188,7 @@ export const DeployStep = ({ environmentId, onNext, plainTitle }: Props) => {
 				{isDone && deploying.url ? (
 					<div className="flex flex-col rounded-2xl border overflow-hidden max-w-md">
 						<div className="flex items-center gap-2 px-5 py-3 border-b bg-muted/30">
-							<span className="size-2 rounded-full bg-green-500 shrink-0" />
+							<span className="size-2 rounded-full bg-ok shrink-0" />
 							<span className="font-mono text-xs text-muted-foreground">
 								Reachable now
 							</span>

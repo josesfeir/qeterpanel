@@ -151,9 +151,9 @@ export const HandleCertificate = ({ certificateId }: Props) => {
 					<Button
 						variant="ghost"
 						size="icon"
-						className="group hover:bg-blue-500/10"
+						className="group hover:bg-info/10"
 					>
-						<SquarePen className="size-3.5 text-primary group-hover:text-blue-500" />
+						<SquarePen className="size-3.5 text-primary group-hover:text-info" />
 					</Button>
 				) : (
 					<Button>
@@ -253,7 +253,9 @@ export const HandleCertificate = ({ certificateId }: Props) => {
 										>
 											<SelectTrigger>
 												<SelectValue
-													placeholder={!isCloud ? "QeterPanel" : "Select a Server"}
+													placeholder={
+														!isCloud ? "QeterPanel" : "Select a Server"
+													}
 												/>
 											</SelectTrigger>
 											<SelectContent>

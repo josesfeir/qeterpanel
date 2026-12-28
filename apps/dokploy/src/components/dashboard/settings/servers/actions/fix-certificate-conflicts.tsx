@@ -4,6 +4,7 @@ import { DialogAction } from "~/components/shared/dialog-action";
 import { ViewAllDialog } from "~/components/shared/view-all-dialog";
 import { DropdownMenuItem } from "~/components/ui/dropdown-menu";
 import { useHealthCheckAfterMutation } from "~/hooks/use-health-check-after-mutation";
+import { useT } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const INLINE_LIMIT = 3;
@@ -28,6 +29,7 @@ export const FixCertificateConflicts = ({
 }: {
 	serverId?: string;
 }) => {
+	const t = useT();
 	const utils = api.useUtils();
 	const { data: hosts } = api.settings.certificateConflicts.useQuery({
 		serverId,
@@ -45,12 +47,13 @@ export const FixCertificateConflicts = ({
 
 	return (
 		<DialogAction
-			title="Fix Certificate Conflicts"
+			title={t("Fix Certificate Conflicts")}
 			description={
 				<span className="block space-y-4">
 					<AlertBlock type="warning">
-						Traefik will restart. Sites on this server will be down until it is
-						back up.
+						{t(
+							"Traefik will restart. Sites on this server will be down until it is back up.",
+						)}
 					</AlertBlock>
 					<span className="block">
 						An old Let's Encrypt certificate is served instead of the one you
@@ -60,7 +63,7 @@ export const FixCertificateConflicts = ({
 								It will be removed for {hosts.length} hosts.{" "}
 								<ViewAllDialog
 									items={hosts.map((host) => ({ id: host, label: host }))}
-									title="Hosts to fix"
+									title={t("Hosts to fix")}
 									noun={{ one: "host", other: "hosts" }}
 								/>
 							</>
@@ -85,7 +88,7 @@ export const FixCertificateConflicts = ({
 				try {
 					const removed = await mutateAsync({ serverId, hosts });
 					if (removed.length === 0) {
-						toast.info("No certificate conflicts found");
+						toast.info(t("No certificate conflicts found"));
 						await utils.settings.certificateConflicts.invalidate();
 						return;
 					}
@@ -101,7 +104,7 @@ export const FixCertificateConflicts = ({
 				onSelect={(e) => e.preventDefault()}
 				className="cursor-pointer"
 			>
-				<span>Fix Certificate Conflicts</span>
+				<span>{t("Fix Certificate Conflicts")}</span>
 			</DropdownMenuItem>
 		</DialogAction>
 	);

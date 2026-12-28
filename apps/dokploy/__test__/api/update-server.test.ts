@@ -26,6 +26,7 @@ vi.mock("@dokploy/server", () => ({
 	getDokployImageTag: () => "canary",
 	getLogCleanupStatus: noop,
 	getUpdateData: mockGetUpdateData,
+	PANEL_IMAGE: "ghcr.io/josesfeir/qeterpanel",
 	getWebServerSettings: noop,
 	IS_CLOUD: false,
 	parseRawConfig: noop,
@@ -141,9 +142,28 @@ describe("settings.updateServer", () => {
 
 		await expect(caller.updateServer()).resolves.toBe(true);
 
-		expect(mockSpawnAsync).toHaveBeenCalledWith(
+		const image = "ghcr.io/josesfeir/qeterpanel:v9.9.9";
+		expect(mockSpawnAsync).toHaveBeenNthCalledWith(1, "docker", [
+			"pull",
+			image,
+		]);
+		expect(mockSpawnAsync).toHaveBeenNthCalledWith(
+			2,
 			"docker",
-			expect.arrayContaining(["service", "update", "qeterpanel:v9.9.9"]),
+			expect.arrayContaining(["service", "update", image]),
 		);
+	});
+
+	it("leaves the running panel alone when the new image cannot be pulled", async () => {
+		mockGetDockerResourceType.mockResolvedValue("service");
+		mockGetUpdateData.mockResolvedValue({
+			latestVersion: "v9.9.9",
+			updateAvailable: true,
+		});
+		mockSpawnAsync.mockRejectedValue(new Error("denied"));
+
+		await expect(caller.updateServer()).rejects.toThrow("denied");
+
+		expect(mockSpawnAsync).toHaveBeenCalledTimes(1);
 	});
 });

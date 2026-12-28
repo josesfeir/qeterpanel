@@ -1,5 +1,4 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
-import { Box } from "lucide-react";
 import { AddSandbox } from "~/components/dashboard/sandbox/add-sandbox";
 import { ShowSandboxes } from "~/components/dashboard/sandbox/show-sandboxes";
 import { ServerFilter } from "~/components/shared/server-filter";
@@ -34,12 +33,11 @@ function SandboxesPage() {
 		<div className="pb-10">
 			<ServerFilter>
 				{(serverId) => (
-					<Card className="bg-sidebar p-1.5 sm:p-2.5 rounded-xl w-full">
-						<div className="rounded-xl bg-background shadow-md">
+					<Card className="rounded-md bg-card ring-1 ring-border w-full">
+						<div className="rounded-md bg-card ">
 							<CardHeader className="flex flex-row flex-wrap justify-between items-center gap-4">
 								<div className="flex flex-col gap-1">
 									<CardTitle className="text-xl flex items-center gap-2">
-										<Box className="size-6 text-muted-foreground" />
 										Sandboxes
 									</CardTitle>
 									<CardDescription>

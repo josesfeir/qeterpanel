@@ -275,7 +275,7 @@ export const ShowDnsRecords = ({ dnsProviderId, zoneId }: Props) => {
 											<Button
 												variant="ghost"
 												size="icon-sm"
-												className="text-muted-foreground hover:bg-red-500/10 hover:text-red-500"
+												className="text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
 												isLoading={deletingId === record.id}
 											>
 												<Trash2 className="size-4" />
@@ -320,8 +320,8 @@ export const ShowDnsRecords = ({ dnsProviderId, zoneId }: Props) => {
 
 	return (
 		<div className="w-full ">
-			<Card className="h-full bg-sidebar p-1.5 sm:p-2.5 rounded-xl">
-				<div className="rounded-xl bg-background shadow-md">
+			<Card className="h-full rounded-md bg-card ring-1 ring-border">
+				<div className="rounded-md bg-card ">
 					<div className="flex flex-wrap items-center justify-between gap-4 p-4 sm:p-6">
 						<div className="flex flex-1 flex-row items-center gap-3">
 							<Button variant="ghost" size="icon" asChild>

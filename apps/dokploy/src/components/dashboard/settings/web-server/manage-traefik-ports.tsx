@@ -35,6 +35,7 @@ import {
 	SelectValue,
 } from "~/components/ui/select";
 import { useHealthCheckAfterMutation } from "~/hooks/use-health-check-after-mutation";
+import { useT } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 interface Props {
@@ -55,6 +56,7 @@ const TraefikPortsSchema = z.object({
 type TraefikPortsForm = z.infer<typeof TraefikPortsSchema>;
 
 export const ManageTraefikPorts = ({ children, serverId }: Props) => {
+	const t = useT();
 	const [open, setOpen] = useState(false);
 
 	const form = useForm<TraefikPortsForm>({
@@ -127,12 +129,12 @@ export const ManageTraefikPorts = ({ children, serverId }: Props) => {
 				<DialogContent className="sm:max-w-3xl">
 					<DialogHeader>
 						<DialogTitle className="flex items-center gap-2 text-xl">
-							Additional Port Mappings
+							{t("Additional Port Mappings")}
 						</DialogTitle>
 						<DialogDescription className="text-base w-full">
 							<div className="flex items-center justify-between">
 								<div className="flex flex-col gap-1">
-									Add or remove additional ports for Traefik
+									{t("Add or remove additional ports for Traefik")}
 									<span className="text-sm text-muted-foreground">
 										{fields.length} port mapping{fields.length !== 1 ? "s" : ""}{" "}
 										configured
@@ -144,7 +146,7 @@ export const ManageTraefikPorts = ({ children, serverId }: Props) => {
 									className="gap-2"
 								>
 									<Plus className="h-4 w-4" />
-									Add Mapping
+									{t("Add Mapping")}
 								</Button>
 							</div>
 						</DialogDescription>
@@ -157,10 +159,10 @@ export const ManageTraefikPorts = ({ children, serverId }: Props) => {
 									<div className="flex w-full flex-col items-center justify-center gap-3 pt-10">
 										<ArrowRightLeft className="size-8 text-muted-foreground" />
 										<span className="text-base text-muted-foreground text-center">
-											No port mappings configured
+											{t("No port mappings configured")}
 										</span>
 										<p className="text-sm text-muted-foreground text-center">
-											Add one to get started
+											{t("Add one to get started")}
 										</p>
 									</div>
 								) : (
@@ -175,7 +177,7 @@ export const ManageTraefikPorts = ({ children, serverId }: Props) => {
 															render={({ field }) => (
 																<FormItem>
 																	<FormLabel className="text-sm font-medium text-muted-foreground">
-																		Target Port
+																		{t("Target Port")}
 																	</FormLabel>
 																	<FormControl>
 																		<Input
@@ -190,7 +192,7 @@ export const ManageTraefikPorts = ({ children, serverId }: Props) => {
 																				);
 																			}}
 																			value={field.value || ""}
-																			placeholder="e.g. 8080"
+																			placeholder={t("e.g. 8080")}
 																		/>
 																	</FormControl>
 																	<FormMessage />
@@ -204,7 +206,7 @@ export const ManageTraefikPorts = ({ children, serverId }: Props) => {
 															render={({ field }) => (
 																<FormItem>
 																	<FormLabel className="text-sm font-medium text-muted-foreground">
-																		Published Port
+																		{t("Published Port")}
 																	</FormLabel>
 																	<FormControl>
 																		<Input
@@ -219,7 +221,7 @@ export const ManageTraefikPorts = ({ children, serverId }: Props) => {
 																				);
 																			}}
 																			value={field.value || ""}
-																			placeholder="e.g. 80"
+																			placeholder={t("e.g. 80")}
 																		/>
 																	</FormControl>
 																	<FormMessage />
@@ -232,7 +234,7 @@ export const ManageTraefikPorts = ({ children, serverId }: Props) => {
 															render={({ field }) => (
 																<FormItem>
 																	<FormLabel className="text-sm font-medium text-muted-foreground">
-																		Protocol
+																		{t("Protocol")}
 																	</FormLabel>
 																	<FormControl>
 																		<Select
@@ -240,7 +242,9 @@ export const ManageTraefikPorts = ({ children, serverId }: Props) => {
 																			defaultValue={field.value}
 																		>
 																			<SelectTrigger>
-																				<SelectValue placeholder="Select a protocol" />
+																				<SelectValue
+																					placeholder={t("Select a protocol")}
+																				/>
 																			</SelectTrigger>
 																			<SelectContent>
 																				<SelectGroup>
@@ -285,23 +289,28 @@ export const ManageTraefikPorts = ({ children, serverId }: Props) => {
 										<div className="flex flex-col gap-2">
 											<span className="text-sm">
 												<strong>
-													Each port mapping defines how external traffic reaches
-													your containers through Traefik.
+													{t(
+														"Each port mapping defines how external traffic reaches your containers through Traefik.",
+													)}
 												</strong>
 												<ul className="pt-2">
 													<li>
-														<strong>Target Port:</strong> The port inside your
-														container that the service is listening on.
+														<strong>{t("Target Port:")}</strong>{" "}
+														{t(
+															"The port inside your container that the service is listening on.",
+														)}
 													</li>
 													<li>
-														<strong>Published Port:</strong> The port on your
-														host machine that will be mapped to the target port.
+														<strong>{t("Published Port:")}</strong>{" "}
+														{t(
+															"The port on your host machine that will be mapped to the target port.",
+														)}
 													</li>
 												</ul>
 												<p className="mt-2">
-													All ports are bound directly to the host machine,
-													allowing Traefik to handle incoming traffic and route
-													it appropriately to your services.
+													{t(
+														"All ports are bound directly to the host machine, allowing Traefik to handle incoming traffic and route it appropriately to your services.",
+													)}
 												</p>
 											</span>
 										</div>
@@ -309,9 +318,9 @@ export const ManageTraefikPorts = ({ children, serverId }: Props) => {
 								)}
 
 								<AlertBlock type="warning">
-									The Traefik container will be recreated from scratch. This
-									means the container will be deleted and created again, which
-									may cause downtime in your applications.
+									{t(
+										"The Traefik container will be recreated from scratch. This means the container will be deleted and created again, which may cause downtime in your applications.",
+									)}
 								</AlertBlock>
 							</div>
 							<DialogFooter>
@@ -321,7 +330,7 @@ export const ManageTraefikPorts = ({ children, serverId }: Props) => {
 									className="text-sm"
 									isLoading={isPending || isHealthCheckExecuting}
 								>
-									Save
+									{t("Save")}
 								</Button>
 							</DialogFooter>
 						</form>

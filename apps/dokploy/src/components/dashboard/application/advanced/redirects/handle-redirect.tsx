@@ -171,9 +171,9 @@ export const HandleRedirect = ({
 					<Button
 						variant="ghost"
 						size="icon"
-						className="group hover:bg-blue-500/10 "
+						className="group hover:bg-info/10 "
 					>
-						<PenBoxIcon className="size-3.5  text-primary group-hover:text-blue-500" />
+						<PenBoxIcon className="size-3.5  text-primary group-hover:text-info" />
 					</Button>
 				) : (
 					<Button>{children}</Button>

@@ -140,10 +140,10 @@ export const DeleteService = ({ id, type }: Props) => {
 				<Button
 					variant="ghost"
 					size="icon"
-					className="group hover:bg-red-500/10 "
+					className="group hover:bg-destructive/10 "
 					isLoading={isPending}
 				>
-					<Trash2 className="size-4 text-primary group-hover:text-red-500" />
+					<Trash2 className="size-4 text-primary group-hover:text-destructive" />
 				</Button>
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-lg">

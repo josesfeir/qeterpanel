@@ -10,6 +10,7 @@ import {
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 } from "~/components/ui/dropdown-menu";
+import { useT } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { ShowModalLogs } from "../../web-server/show-modal-logs";
 import { TerminalModal } from "../../web-server/terminal-modal";
@@ -17,6 +18,7 @@ import { TogglePanelPort } from "../../web-server/toggle-panel-port";
 import { GPUSupportModal } from "../gpu-support-modal";
 
 export const ShowDokployActions = () => {
+	const t = useT();
 	const { mutateAsync: reloadServer, isPending } =
 		api.settings.reloadServer.useMutation();
 
@@ -27,36 +29,36 @@ export const ShowDokployActions = () => {
 		<DropdownMenu>
 			<DropdownMenuTrigger asChild disabled={isPending}>
 				<Button isLoading={isPending} variant="outline">
-					Server
+					{t("Server")}
 				</Button>
 			</DropdownMenuTrigger>
 			<DropdownMenuContent className="w-56" align="start">
-				<DropdownMenuLabel>Actions</DropdownMenuLabel>
+				<DropdownMenuLabel>{t("Actions")}</DropdownMenuLabel>
 				<DropdownMenuSeparator />
 				<DropdownMenuGroup>
 					<DropdownMenuItem
 						onClick={async () => {
 							await reloadServer()
 								.then(async () => {
-									toast.success("Server Reloaded");
+									toast.success(t("Server Reloaded"));
 								})
 								.catch(() => {
-									toast.success("Server Reloaded");
+									toast.success(t("Server Reloaded"));
 								});
 						}}
 						className="cursor-pointer"
 					>
-						<span>Reload</span>
+						<span>{t("Reload")}</span>
 					</DropdownMenuItem>
 					<TerminalModal serverId="local">
-						<span>Terminal</span>
+						<span>{t("Terminal")}</span>
 					</TerminalModal>
 					<ShowModalLogs appName="dokploy">
 						<DropdownMenuItem
 							className="cursor-pointer"
 							onSelect={(e) => e.preventDefault()}
 						>
-							View Logs
+							{t("View Logs")}
 						</DropdownMenuItem>
 					</ShowModalLogs>
 					<GPUSupportModal />
@@ -65,7 +67,7 @@ export const ShowDokployActions = () => {
 							className="cursor-pointer"
 							onSelect={(e) => e.preventDefault()}
 						>
-							Update Server IP
+							{t("Update Server IP")}
 						</DropdownMenuItem>
 					</UpdateServerIp>
 					<TogglePanelPort />
@@ -75,14 +77,14 @@ export const ShowDokployActions = () => {
 						onClick={async () => {
 							await cleanAllDeploymentQueue()
 								.then(() => {
-									toast.success("Deployment queue cleaned");
+									toast.success(t("Deployment queue cleaned"));
 								})
 								.catch(() => {
-									toast.error("Error cleaning deployment queue");
+									toast.error(t("Error cleaning deployment queue"));
 								});
 						}}
 					>
-						Clean all deployment queue
+						{t("Clean all deployment queue")}
 					</DropdownMenuItem>
 				</DropdownMenuGroup>
 			</DropdownMenuContent>

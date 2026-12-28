@@ -1,11 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import {
-	AlertTriangle,
-	Container,
-	Info,
-	Loader2,
-	RefreshCw,
-} from "lucide-react";
+import { AlertTriangle, Info, Loader2, RefreshCw } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Alert, AlertDescription, AlertTitle } from "~/components/ui/alert";
 import { Button } from "~/components/ui/button";
@@ -260,7 +254,6 @@ export const ShowSwarmContainers = ({ serverId }: Props) => {
 			<header className="flex items-center flex-wrap gap-4 justify-between">
 				<div className="space-y-1">
 					<CardTitle className="text-xl flex flex-row gap-2">
-						<Container className="size-6 text-muted-foreground self-center" />
 						Container Breakdown by Node
 					</CardTitle>
 					<p className="text-sm text-muted-foreground">

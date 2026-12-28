@@ -32,3 +32,10 @@ Las plantillas de un clic viven en otro repositorio: [qeter-templates](https://g
 ## Lo que no se acepta
 
 Cambios que activen o salten las funciones de las carpetas `/proprietary`, que tienen su propia licencia.
+
+## Publicar una versión
+
+1. Cambia `version` en `apps/dokploy/package.json` (por ejemplo `v1.1.0`) y súbelo a `main`.
+2. Crea y sube la etiqueta con el mismo nombre: `git tag v1.1.0 && git push origin v1.1.0`.
+
+GitHub construye las imágenes, las publica en `ghcr.io/josesfeir` y crea la versión. Los paneles instalados la ofrecen en **Servidor web → Buscar actualizaciones**. Las imágenes tienen que ser públicas en GitHub para que se puedan descargar.

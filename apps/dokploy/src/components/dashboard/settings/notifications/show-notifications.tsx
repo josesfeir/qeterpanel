@@ -20,10 +20,12 @@ import {
 	CardHeader,
 	CardTitle,
 } from "~/components/ui/card";
+import { useT } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { HandleNotifications } from "./handle-notifications";
 
 export const ShowNotifications = () => {
+	const t = useT();
 	const { data, isPending, refetch } = api.notification.all.useQuery();
 	const { mutateAsync, isPending: isRemoving } =
 		api.notification.remove.useMutation();
@@ -31,22 +33,22 @@ export const ShowNotifications = () => {
 
 	return (
 		<div className="w-full">
-			<Card className="h-full bg-sidebar  p-1.5 sm:p-2.5 rounded-xl  max-w-5xl mx-auto">
-				<div className="rounded-xl bg-background shadow-md ">
+			<Card className="h-full rounded-md bg-card ring-1 ring-border  max-w-5xl mx-auto">
+				<div className="rounded-md bg-card  ">
 					<CardHeader className="">
 						<CardTitle className="text-xl flex flex-row gap-2">
-							<Bell className="size-6 text-muted-foreground self-center" />
-							Notifications
+							{t("Notifications")}
 						</CardTitle>
 						<CardDescription>
-							Add your providers to receive notifications, like Discord, Slack,
-							Telegram, Teams, Email, Resend, Lark.
+							{t(
+								"Add your providers to receive notifications, like Discord, Slack, Telegram, Teams, Email, Resend, Lark.",
+							)}
 						</CardDescription>
 					</CardHeader>
 					<CardContent className="px-3 sm:px-6 space-y-2 py-8 border-t">
 						{isPending ? (
 							<div className="flex flex-row gap-2 items-center justify-center text-sm text-muted-foreground min-h-[25vh]">
-								<span>Loading...</span>
+								<span>{t("Loading...")}</span>
 								<Loader2 className="animate-spin size-4" />
 							</div>
 						) : (
@@ -55,8 +57,9 @@ export const ShowNotifications = () => {
 									<div className="flex flex-col items-center gap-3  min-h-[25vh] justify-center">
 										<Bell />
 										<span className="text-base text-muted-foreground text-center">
-											To send notifications it is required to set at least 1
-											provider.
+											{t(
+												"To send notifications it is required to set at least 1 provider.",
+											)}
 										</span>
 										{permissions?.notification.create && (
 											<HandleNotifications />
@@ -68,7 +71,7 @@ export const ShowNotifications = () => {
 											{data?.map((notification, _index) => (
 												<div
 													key={notification.notificationId}
-													className="flex items-center justify-between bg-sidebar p-1 w-full rounded-lg"
+													className="flex items-center justify-between bg-muted p-1 w-full rounded-lg"
 												>
 													<div className="flex items-center justify-between p-3.5 rounded-lg bg-background border  w-full">
 														<span className="text-sm flex flex-row items-center gap-4">
@@ -138,8 +141,10 @@ export const ShowNotifications = () => {
 
 															{permissions?.notification.delete && (
 																<DialogAction
-																	title="Delete Notification"
-																	description="Are you sure you want to delete this notification?"
+																	title={t("Delete Notification")}
+																	description={t(
+																		"Are you sure you want to delete this notification?",
+																	)}
 																	type="destructive"
 																	onClick={async () => {
 																		await mutateAsync({
@@ -148,13 +153,15 @@ export const ShowNotifications = () => {
 																		})
 																			.then(() => {
 																				toast.success(
-																					"Notification deleted successfully",
+																					t(
+																						"Notification deleted successfully",
+																					),
 																				);
 																				refetch();
 																			})
 																			.catch(() => {
 																				toast.error(
-																					"Error deleting notification",
+																					t("Error deleting notification"),
 																				);
 																			});
 																	}}
@@ -162,10 +169,10 @@ export const ShowNotifications = () => {
 																	<Button
 																		variant="ghost"
 																		size="icon"
-																		className="group hover:bg-red-500/10 "
+																		className="group hover:bg-destructive/10 "
 																		isLoading={isRemoving}
 																	>
-																		<Trash2 className="size-4 text-primary group-hover:text-red-500" />
+																		<Trash2 className="size-4 text-primary group-hover:text-destructive" />
 																	</Button>
 																</DialogAction>
 															)}

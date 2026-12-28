@@ -38,11 +38,10 @@ export const ShowCertificates = () => {
 
 	return (
 		<div className="w-full">
-			<Card className="h-full bg-sidebar  p-1.5 sm:p-2.5 rounded-xl  max-w-5xl mx-auto">
-				<div className="rounded-xl bg-background shadow-md ">
+			<Card className="h-full rounded-md bg-card ring-1 ring-border  max-w-5xl mx-auto">
+				<div className="rounded-md bg-card  ">
 					<CardHeader className="">
 						<CardTitle className="text-xl flex flex-row gap-2">
-							<ShieldCheck className="size-6 text-muted-foreground self-center" />
 							Certificates
 						</CardTitle>
 						<CardDescription>
@@ -109,7 +108,7 @@ export const ShowCertificates = () => {
 												return (
 													<div
 														key={certificate.certificateId}
-														className="flex items-center justify-between bg-sidebar p-1 w-full rounded-lg"
+														className="flex items-center justify-between bg-muted p-1 w-full rounded-lg"
 													>
 														<div className="flex items-center justify-between p-3.5 rounded-lg bg-background border  w-full">
 															<div className="flex items-center justify-between">
@@ -180,7 +179,7 @@ export const ShowCertificates = () => {
 																		{expiration.message}
 																		{certificate.autoRenew &&
 																			expiration.status !== "valid" && (
-																				<span className="text-xs text-emerald-500 ml-1">
+																				<span className="text-xs text-ok-text ml-1">
 																					(Auto-renewal enabled)
 																				</span>
 																			)}
@@ -221,10 +220,10 @@ export const ShowCertificates = () => {
 																		<Button
 																			variant="ghost"
 																			size="icon"
-																			className="group hover:bg-red-500/10"
+																			className="group hover:bg-destructive/10"
 																			isLoading={isRemoving}
 																		>
-																			<Trash2 className="size-4 text-primary group-hover:text-red-500" />
+																			<Trash2 className="size-4 text-primary group-hover:text-destructive" />
 																		</Button>
 																	</DialogAction>
 																)}

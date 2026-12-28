@@ -96,8 +96,8 @@ function Dashboard() {
 								<SwarmMonitorCard serverId={serverId} />
 							</TabsContent>
 							<TabsContent value="containers">
-								<Card className="h-full bg-sidebar p-1.5 sm:p-2.5 rounded-xl mx-auto w-full">
-									<div className="rounded-xl bg-background shadow-md p-4 sm:p-6">
+								<Card className="h-full rounded-md bg-card ring-1 ring-border mx-auto w-full">
+									<div className="rounded-md bg-card  p-4 sm:p-6">
 										<ShowSwarmContainers serverId={serverId} />
 									</div>
 								</Card>

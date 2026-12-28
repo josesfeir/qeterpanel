@@ -291,8 +291,8 @@ export const Fail2banTab = ({ serverId, canEdit }: Props) => {
 										{(data.panelIps ?? []).length > 0 && (
 											<>
 												{" "}
-												The QeterPanel panel ({(data.panelIps ?? []).join(", ")})
-												is always whitelisted.
+												The QeterPanel panel ({(data.panelIps ?? []).join(", ")}
+												) is always whitelisted.
 											</>
 										)}
 									</FormDescription>

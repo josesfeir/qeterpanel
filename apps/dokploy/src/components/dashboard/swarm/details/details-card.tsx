@@ -55,7 +55,7 @@ export function NodeCard({ node, serverId }: Props) {
 					<div className="flex flex-wrap gap-y-2 items-center justify-between">
 						<div className="flex items-center space-x-4 p-2 rounded-xl border">
 							<div
-								className={`h-2.5 w-2.5 rounded-full ${node.Status === "Ready" ? "bg-green-500" : "bg-red-500"}`}
+								className={`h-2.5 w-2.5 rounded-full ${node.Status === "Ready" ? "bg-ok" : "bg-destructive"}`}
 							/>
 							<div className="font-medium">{node.Hostname}</div>
 							<Badge variant="green">{node.ManagerStatus || "Worker"}</Badge>

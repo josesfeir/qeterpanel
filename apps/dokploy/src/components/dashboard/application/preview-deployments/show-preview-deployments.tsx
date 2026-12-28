@@ -122,10 +122,10 @@ export const ShowPreviewDeployments = ({ applicationId }: Props) => {
 											<div
 												className={`absolute left-0 top-0 w-1 h-full ${
 													status === "done"
-														? "bg-green-500"
+														? "bg-ok"
 														: status === "running"
-															? "bg-yellow-500"
-															: "bg-red-500"
+															? "bg-notice"
+															: "bg-destructive"
 												}`}
 											/>
 
@@ -156,12 +156,12 @@ export const ShowPreviewDeployments = ({ applicationId }: Props) => {
 														<Input
 															value={deploymentUrl}
 															readOnly
-															className="pr-8 text-sm text-blue-500 hover:text-blue-600 cursor-pointer"
+															className="pr-8 text-sm text-info hover:text-info cursor-pointer"
 															onClick={() =>
 																window.open(deploymentUrl, "_blank")
 															}
 														/>
-														<ExternalLink className="absolute right-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
+														<ExternalLink className="absolute right-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
 													</div>
 
 													<div className="flex gap-2 opacity-80 group-hover:opacity-100 transition-opacity">
@@ -282,7 +282,7 @@ export const ShowPreviewDeployments = ({ applicationId }: Props) => {
 																variant="ghost"
 																size="sm"
 																isLoading={isPending}
-																className="text-red-600 hover:text-red-700 hover:bg-red-50"
+																className="text-destructive hover:text-destructive hover:bg-destructive/15"
 															>
 																<Trash2 className="size-4" />
 															</Button>

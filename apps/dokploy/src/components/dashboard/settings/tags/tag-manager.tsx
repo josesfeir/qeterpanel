@@ -22,13 +22,10 @@ export const TagManager = () => {
 
 	return (
 		<div className="w-full">
-			<Card className="h-full bg-sidebar p-1.5 sm:p-2.5 rounded-xl max-w-5xl mx-auto">
-				<div className="rounded-xl bg-background shadow-md">
+			<Card className="h-full rounded-md bg-card ring-1 ring-border max-w-5xl mx-auto">
+				<div className="rounded-md bg-card ">
 					<CardHeader>
-						<CardTitle className="text-xl flex flex-row gap-2">
-							<TagIcon className="size-6 text-muted-foreground self-center" />
-							Tags
-						</CardTitle>
+						<CardTitle className="text-xl flex flex-row gap-2">Tags</CardTitle>
 						<CardDescription>
 							Create and manage tags to organize your projects
 						</CardDescription>
@@ -56,7 +53,7 @@ export const TagManager = () => {
 											{tags.map((tag) => (
 												<div
 													key={tag.tagId}
-													className="flex items-center justify-between bg-sidebar p-1 w-full rounded-lg"
+													className="flex items-center justify-between bg-muted p-1 w-full rounded-lg"
 												>
 													<div className="flex items-center justify-between p-3.5 rounded-lg bg-background border w-full">
 														<div className="flex items-center gap-3">
@@ -94,10 +91,10 @@ export const TagManager = () => {
 																	<Button
 																		variant="ghost"
 																		size="icon"
-																		className="group hover:bg-red-500/10"
+																		className="group hover:bg-destructive/10"
 																		isLoading={isRemoving}
 																	>
-																		<Trash2 className="size-4 text-primary group-hover:text-red-500" />
+																		<Trash2 className="size-4 text-primary group-hover:text-destructive" />
 																	</Button>
 																</DialogAction>
 															)}

@@ -21,6 +21,7 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { useT } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { DockerTerminalModal } from "../../settings/web-server/docker-terminal-modal";
 
@@ -29,6 +30,7 @@ interface Props {
 }
 
 export const ShowGeneralApplication = ({ applicationId }: Props) => {
+	const t = useT();
 	const navigate = useNavigate();
 	const { data: permissions } = api.user.getPermissions.useQuery();
 	const canDeploy = permissions?.deployment.create ?? false;
@@ -56,21 +58,23 @@ export const ShowGeneralApplication = ({ applicationId }: Props) => {
 		<>
 			<Card className="bg-background">
 				<CardHeader>
-					<CardTitle className="text-xl">Deploy Settings</CardTitle>
+					<CardTitle className="text-xl">{t("Deploy Settings")}</CardTitle>
 				</CardHeader>
 				<CardContent className="grid grid-cols-2 lg:flex lg:flex-row lg:flex-wrap gap-4">
 					<TooltipProvider delayDuration={0} disableHoverableContent={false}>
 						{canDeploy && (
 							<DialogAction
-								title="Deploy Application"
-								description="Are you sure you want to deploy this application?"
+								title={t("Deploy Application")}
+								description={t(
+									"Are you sure you want to deploy this application?",
+								)}
 								type="default"
 								onClick={async () => {
 									await deploy({
 										applicationId: applicationId,
 									})
 										.then(() => {
-											toast.success("Application deployed successfully");
+											toast.success(t("Application deployed successfully"));
 											refetch();
 											navigate({
 												to: "/dashboard/project/$projectId/environment/$environmentId/services/application/$applicationId",
@@ -83,7 +87,7 @@ export const ShowGeneralApplication = ({ applicationId }: Props) => {
 											});
 										})
 										.catch(() => {
-											toast.error("Error deploying application");
+											toast.error(t("Error deploying application"));
 										});
 								}}
 							>
@@ -96,14 +100,15 @@ export const ShowGeneralApplication = ({ applicationId }: Props) => {
 										<TooltipTrigger asChild>
 											<div className="flex items-center">
 												<Rocket className="size-4 mr-1" />
-												Deploy
+												{t("Deploy")}
 											</div>
 										</TooltipTrigger>
 										<TooltipPrimitive.Portal>
 											<TooltipContent sideOffset={5} className="z-60">
 												<p>
-													Downloads the source code and performs a complete
-													build
+													{t(
+														"Downloads the source code and performs a complete build",
+													)}
 												</p>
 											</TooltipContent>
 										</TooltipPrimitive.Portal>
@@ -113,8 +118,10 @@ export const ShowGeneralApplication = ({ applicationId }: Props) => {
 						)}
 						{canDeploy && (
 							<DialogAction
-								title="Reload Application"
-								description="Are you sure you want to reload this application?"
+								title={t("Reload Application")}
+								description={t(
+									"Are you sure you want to reload this application?",
+								)}
 								type="default"
 								onClick={async () => {
 									await reload({
@@ -122,11 +129,11 @@ export const ShowGeneralApplication = ({ applicationId }: Props) => {
 										appName: data?.appName || "",
 									})
 										.then(() => {
-											toast.success("Application reloaded successfully");
+											toast.success(t("Application reloaded successfully"));
 											refetch();
 										})
 										.catch(() => {
-											toast.error("Error reloading application");
+											toast.error(t("Error reloading application"));
 										});
 								}}
 							>
@@ -139,12 +146,14 @@ export const ShowGeneralApplication = ({ applicationId }: Props) => {
 										<TooltipTrigger asChild>
 											<div className="flex items-center">
 												<RefreshCcw className="size-4 mr-1" />
-												Reload
+												{t("Reload")}
 											</div>
 										</TooltipTrigger>
 										<TooltipPrimitive.Portal>
 											<TooltipContent sideOffset={5} className="z-60">
-												<p>Reload the application without rebuilding it</p>
+												<p>
+													{t("Reload the application without rebuilding it")}
+												</p>
 											</TooltipContent>
 										</TooltipPrimitive.Portal>
 									</Tooltip>
@@ -153,19 +162,21 @@ export const ShowGeneralApplication = ({ applicationId }: Props) => {
 						)}
 						{canDeploy && (
 							<DialogAction
-								title="Rebuild Application"
-								description="Are you sure you want to rebuild this application?"
+								title={t("Rebuild Application")}
+								description={t(
+									"Are you sure you want to rebuild this application?",
+								)}
 								type="default"
 								onClick={async () => {
 									await redeploy({
 										applicationId: applicationId,
 									})
 										.then(() => {
-											toast.success("Application rebuilt successfully");
+											toast.success(t("Application rebuilt successfully"));
 											refetch();
 										})
 										.catch(() => {
-											toast.error("Error rebuilding application");
+											toast.error(t("Error rebuilding application"));
 										});
 								}}
 							>
@@ -178,14 +189,15 @@ export const ShowGeneralApplication = ({ applicationId }: Props) => {
 										<TooltipTrigger asChild>
 											<div className="flex items-center">
 												<Hammer className="size-4 mr-1" />
-												Rebuild
+												{t("Rebuild")}
 											</div>
 										</TooltipTrigger>
 										<TooltipPrimitive.Portal>
 											<TooltipContent sideOffset={5} className="z-60">
 												<p>
-													Only rebuilds the application without downloading new
-													code
+													{t(
+														"Only rebuilds the application without downloading new code",
+													)}
 												</p>
 											</TooltipContent>
 										</TooltipPrimitive.Portal>
@@ -196,19 +208,21 @@ export const ShowGeneralApplication = ({ applicationId }: Props) => {
 
 						{canDeploy && data?.applicationStatus === "idle" ? (
 							<DialogAction
-								title="Start Application"
-								description="Are you sure you want to start this application?"
+								title={t("Start Application")}
+								description={t(
+									"Are you sure you want to start this application?",
+								)}
 								type="default"
 								onClick={async () => {
 									await start({
 										applicationId: applicationId,
 									})
 										.then(() => {
-											toast.success("Application started successfully");
+											toast.success(t("Application started successfully"));
 											refetch();
 										})
 										.catch(() => {
-											toast.error("Error starting application");
+											toast.error(t("Error starting application"));
 										});
 								}}
 							>
@@ -221,14 +235,15 @@ export const ShowGeneralApplication = ({ applicationId }: Props) => {
 										<TooltipTrigger asChild>
 											<div className="flex items-center">
 												<CheckCircle2 className="size-4 mr-1" />
-												Start
+												{t("Start")}
 											</div>
 										</TooltipTrigger>
 										<TooltipPrimitive.Portal>
 											<TooltipContent sideOffset={5} className="z-60">
 												<p>
-													Start the application (requires a previous successful
-													build)
+													{t(
+														"Start the application (requires a previous successful build)",
+													)}
 												</p>
 											</TooltipContent>
 										</TooltipPrimitive.Portal>
@@ -237,18 +252,20 @@ export const ShowGeneralApplication = ({ applicationId }: Props) => {
 							</DialogAction>
 						) : canDeploy ? (
 							<DialogAction
-								title="Stop Application"
-								description="Are you sure you want to stop this application?"
+								title={t("Stop Application")}
+								description={t(
+									"Are you sure you want to stop this application?",
+								)}
 								onClick={async () => {
 									await stop({
 										applicationId: applicationId,
 									})
 										.then(() => {
-											toast.success("Application stopped successfully");
+											toast.success(t("Application stopped successfully"));
 											refetch();
 										})
 										.catch(() => {
-											toast.error("Error stopping application");
+											toast.error(t("Error stopping application"));
 										});
 								}}
 							>
@@ -261,12 +278,12 @@ export const ShowGeneralApplication = ({ applicationId }: Props) => {
 										<TooltipTrigger asChild>
 											<div className="flex items-center">
 												<Ban className="size-4 mr-1" />
-												Stop
+												{t("Stop")}
 											</div>
 										</TooltipTrigger>
 										<TooltipPrimitive.Portal>
 											<TooltipContent sideOffset={5} className="z-60">
-												<p>Stop the currently running application</p>
+												<p>{t("Stop the currently running application")}</p>
 											</TooltipContent>
 										</TooltipPrimitive.Portal>
 									</Tooltip>
@@ -284,14 +301,14 @@ export const ShowGeneralApplication = ({ applicationId }: Props) => {
 							className="flex items-center gap-1.5 focus-visible:ring-2 focus-visible:ring-offset-2 col-span-2"
 						>
 							<Terminal className="size-4 mr-1" />
-							Open Terminal
+							{t("Open Terminal")}
 						</Button>
 					</DockerTerminalModal>
 					{canUpdateService && (
 						<div className="flex flex-row items-center gap-2 justify-between rounded-md px-4 py-2 border col-span-2 md:col-span-1">
-							<span className="text-sm font-medium">Autodeploy</span>
+							<span className="text-sm font-medium">{t("Autodeploy")}</span>
 							<Switch
-								aria-label="Toggle autodeploy"
+								aria-label={t("Toggle autodeploy")}
 								checked={data?.autoDeploy || false}
 								onCheckedChange={async (enabled) => {
 									await update({
@@ -299,11 +316,11 @@ export const ShowGeneralApplication = ({ applicationId }: Props) => {
 										autoDeploy: enabled,
 									})
 										.then(async () => {
-											toast.success("Auto Deploy Updated");
+											toast.success(t("Auto Deploy Updated"));
 											await refetch();
 										})
 										.catch(() => {
-											toast.error("Error updating Auto Deploy");
+											toast.error(t("Error updating Auto Deploy"));
 										});
 								}}
 								className="flex flex-row gap-2 items-center data-[state=checked]:bg-primary"
@@ -313,9 +330,9 @@ export const ShowGeneralApplication = ({ applicationId }: Props) => {
 
 					{canUpdateService && (
 						<div className="flex flex-row items-center gap-2 justify-between rounded-md px-4 py-2 border col-span-2 md:col-span-1">
-							<span className="text-sm font-medium">Clean Cache</span>
+							<span className="text-sm font-medium">{t("Clean Cache")}</span>
 							<Switch
-								aria-label="Toggle clean cache"
+								aria-label={t("Toggle clean cache")}
 								checked={data?.cleanCache || false}
 								onCheckedChange={async (enabled) => {
 									await update({
@@ -323,11 +340,11 @@ export const ShowGeneralApplication = ({ applicationId }: Props) => {
 										cleanCache: enabled,
 									})
 										.then(async () => {
-											toast.success("Clean Cache Updated");
+											toast.success(t("Clean Cache Updated"));
 											await refetch();
 										})
 										.catch(() => {
-											toast.error("Error updating Clean Cache");
+											toast.error(t("Error updating Clean Cache"));
 										});
 								}}
 								className="flex flex-row gap-2 items-center data-[state=checked]:bg-primary"

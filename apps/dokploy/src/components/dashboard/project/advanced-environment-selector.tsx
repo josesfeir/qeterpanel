@@ -249,7 +249,7 @@ export const AdvancedEnvironmentSelector = ({
 											{environment.name} ({servicesCount})
 										</span>
 										{environment.environmentId === currentEnvironmentId && (
-											<div className="w-2 h-2 bg-blue-500 rounded-full" />
+											<div className="w-2 h-2 bg-info rounded-full" />
 										)}
 									</div>
 								</DropdownMenuItem>
@@ -271,7 +271,7 @@ export const AdvancedEnvironmentSelector = ({
 										<Button
 											variant="ghost"
 											size="sm"
-											className="h-6 w-6 p-0 text-red-600 hover:text-red-700"
+											className="h-6 w-6 p-0 text-destructive hover:text-destructive"
 											onClick={(e) => {
 												e.stopPropagation();
 												openDeleteDialog(environment);

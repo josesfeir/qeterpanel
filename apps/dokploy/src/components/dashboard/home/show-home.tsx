@@ -1,18 +1,22 @@
 import { Link, type LinkProps, linkOptions } from "@tanstack/react-router";
 import { formatDistanceToNow } from "date-fns";
-import { ArrowRight, Server, SquareStack } from "lucide-react";
+import { es } from "date-fns/locale";
+import { ArrowRight, Server } from "lucide-react";
 import { useMemo } from "react";
+import { Contours } from "~/components/shared/contours";
+import { SurveyMark } from "~/components/shared/survey-mark";
 import { Button } from "~/components/ui/button";
 import { Card } from "~/components/ui/card";
+import { useLanguage, useT } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 type DeploymentStatus = "idle" | "running" | "done" | "error";
 
-const statusDotClass: Record<string, string> = {
-	done: "bg-emerald-500",
-	running: "bg-amber-500",
-	error: "bg-red-500",
-	idle: "bg-muted-foreground/40",
+const statusLabel: Record<DeploymentStatus, string> = {
+	done: "Done",
+	running: "Running",
+	error: "Error",
+	idle: "Idle",
 };
 
 function getServiceInfo(d: any) {
@@ -68,15 +72,15 @@ function StatCard({
 }) {
 	const content = (
 		<div
-			className={`rounded-xl border bg-background p-5 min-h-[140px] flex flex-col justify-between h-full ${
-				to ? "transition-colors hover:bg-muted/40 cursor-pointer" : ""
+			className={`flex h-full flex-col gap-3 bg-card p-5 ${
+				to ? "cursor-pointer transition-colors hover:bg-secondary/60" : ""
 			}`}
 		>
-			<span className="text-xs uppercase tracking-wider text-muted-foreground">
-				{label}
-			</span>
+			<span className="q-label text-muted-foreground">{label}</span>
 			<div className="flex flex-col gap-1">
-				<span className="text-3xl font-semibold tracking-tight">{value}</span>
+				<span className="text-4xl font-semibold tracking-[-0.03em] [font-stretch:80%]">
+					{value}
+				</span>
 				{delta && (
 					<span className="text-xs text-muted-foreground">{delta}</span>
 				)}
@@ -100,20 +104,15 @@ function StatusListCard({
 	items,
 }: {
 	label: string;
-	items: { dotClass: string; label: string; count: number }[];
+	items: { status: DeploymentStatus; label: string; count: number }[];
 }) {
 	return (
-		<div className="rounded-xl border bg-background p-5 min-h-[140px] flex flex-col gap-3">
-			<span className="text-xs uppercase tracking-wider text-muted-foreground">
-				{label}
-			</span>
+		<div className="flex h-full flex-col gap-3 bg-card p-5">
+			<span className="q-label text-muted-foreground">{label}</span>
 			<ul className="flex flex-col gap-1.5">
 				{items.map((item) => (
 					<li key={item.label} className="flex items-center gap-2.5 text-sm">
-						<span
-							className={`size-2 rounded-full shrink-0 ${item.dotClass}`}
-							aria-hidden
-						/>
+						<SurveyMark status={item.status} />
 						<span className="font-semibold tabular-nums w-8">{item.count}</span>
 						<span className="text-muted-foreground">{item.label}</span>
 					</li>
@@ -124,6 +123,8 @@ function StatusListCard({
 }
 
 export const ShowHome = () => {
+	const t = useT();
+	const locale = useLanguage() === "es" ? es : undefined;
 	const { data: auth } = api.user.get.useQuery();
 	const { data: homeStats } = api.project.homeStats.useQuery();
 	const { data: permissions } = api.user.getPermissions.useQuery();
@@ -182,96 +183,97 @@ export const ShowHome = () => {
 		let delta: string | undefined;
 		if (prevCount > 0) {
 			const pct = Math.round(((lastCount - prevCount) / prevCount) * 100);
-			delta = `${pct >= 0 ? "+" : ""}${pct}% vs prev 7d`;
+			delta = `${pct >= 0 ? "+" : ""}${pct}% ${t("vs previous 7 days")}`;
 		} else if (lastCount > 0) {
-			delta = "no prior data";
+			delta = t("no prior data");
 		} else {
-			delta = "no activity yet";
+			delta = t("no activity yet");
 		}
 
 		return { value: String(lastCount), delta };
-	}, [deployments]);
+	}, [deployments, t]);
 
 	return (
 		<div className="w-full">
-			<Card className="h-full bg-sidebar p-2.5 rounded-xl min-h-[85vh]">
-				<div className="rounded-xl bg-background shadow-md p-6 flex flex-col gap-6 h-full">
+			<Card className="h-full rounded-md bg-card ring-1 ring-border min-h-[85vh]">
+				<div className="flex h-full flex-col gap-6 p-6">
 					<div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-						<h1 className="text-3xl font-semibold tracking-tight">
-							{firstName ? `Welcome back, ${firstName}` : "Welcome back"}
+						<h1 className="text-2xl font-semibold tracking-[-0.02em] [font-stretch:92%]">
+							{firstName ? `${t("Hello")}, ${firstName}` : t("Hello")}
 						</h1>
 						<Button asChild variant="secondary" className="w-fit">
 							<Link to="/dashboard/projects">
-								Go to projects
+								{t("Go to projects")}
 								<ArrowRight className="size-4" />
 							</Link>
 						</Button>
 					</div>
 
-					<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+					<div className="grid grid-cols-1 gap-px overflow-hidden rounded-md border bg-border sm:grid-cols-2 lg:grid-cols-4">
 						<StatCard
-							label="Projects"
+							label={t("Projects")}
 							value={String(totals.projects)}
-							delta={`${totals.environments} ${totals.environments === 1 ? "environment" : "environments"}`}
+							delta={`${totals.environments} ${t(totals.environments === 1 ? "environment" : "environments")}`}
 							to="/dashboard/projects"
 						/>
 						<StatCard
-							label="Services"
+							label={t("Services")}
 							value={String(totals.services)}
-							delta={`${totals.applications} apps · ${totals.compose} compose · ${totals.databases} db`}
+							delta={`${totals.applications} apps · ${totals.compose} compose · ${totals.databases} ${t("databases")}`}
 						/>
 						<StatCard
-							label="Deploys / 7d"
+							label={t("Deployments in 7 days")}
 							value={deployStats.value}
 							delta={deployStats.delta}
 						/>
 						<StatusListCard
-							label="Status"
+							label={t("Status")}
 							items={[
 								{
-									dotClass: "bg-emerald-500",
-									label: "running",
+									status: "done",
+									label: t("running"),
 									count: statusBreakdown.running,
 								},
 								{
-									dotClass: "bg-red-500",
-									label: "errored",
+									status: "error",
+									label: t("errored"),
 									count: statusBreakdown.error,
 								},
 								{
-									dotClass: "bg-muted-foreground/40",
-									label: "idle",
+									status: "idle",
+									label: t("idle"),
 									count: statusBreakdown.idle,
 								},
 							]}
 						/>
 					</div>
 
-					<div className="rounded-xl border bg-background">
+					<div className="overflow-hidden rounded-md border">
 						<div className="flex items-center justify-between px-5 py-4 border-b">
-							<div className="flex items-center gap-2">
-								<SquareStack className="size-4 text-muted-foreground" />
-								<h2 className="text-sm font-semibold">Recent deployments</h2>
-							</div>
+							<h2 className="q-label">{t("Recent deployments")}</h2>
 							{canReadDeployments && (
 								<Link
 									to="/dashboard/overview"
 									search={{ tab: "deployments" }}
 									className="text-xs text-muted-foreground hover:text-foreground transition-colors"
 								>
-									view all →
+									{t("View all")} →
 								</Link>
 							)}
 						</div>
 						{!canReadDeployments ? (
-							<div className="min-h-[400px] flex flex-col items-center justify-center gap-3 text-center text-sm text-muted-foreground p-10">
-								<SquareStack className="size-8 opacity-40" />
-								<span>You do not have permission to view deployments.</span>
+							<div className="relative min-h-[320px] flex flex-col items-center justify-center gap-3 text-center text-sm text-muted-foreground p-10">
+								<Contours className="opacity-[0.12]" />
+								<SurveyMark status="idle" className="size-4" />
+								<span>
+									{t("You do not have permission to view deployments.")}
+								</span>
 							</div>
 						) : recentDeployments.length === 0 ? (
-							<div className="min-h-[400px] flex flex-col items-center justify-center gap-3 text-center text-sm text-muted-foreground p-10">
-								<SquareStack className="size-8 opacity-40" />
-								<span>No deployments yet.</span>
+							<div className="relative min-h-[320px] flex flex-col items-center justify-center gap-3 text-center text-sm text-muted-foreground p-10">
+								<Contours className="opacity-[0.12]" />
+								<SurveyMark status="idle" className="size-4" />
+								<span>{t("No deployments yet.")}</span>
 							</div>
 						) : (
 							<ul className="divide-y">
@@ -288,10 +290,7 @@ export const ShowHome = () => {
 												{...info.link}
 												className="flex flex-1 min-w-0 items-center gap-4 py-4 pl-5 last:pr-5"
 											>
-												<span
-													className={`size-2 rounded-full shrink-0 ${statusDotClass[status] ?? statusDotClass.idle}`}
-													aria-hidden
-												/>
+												<SurveyMark status={status} />
 												<div className="flex flex-col min-w-0 flex-1">
 													<span className="text-sm truncate">{info.name}</span>
 													<span className="text-xs text-muted-foreground truncate">
@@ -303,11 +302,12 @@ export const ShowHome = () => {
 													<span className="truncate">{info.serverName}</span>
 												</span>
 												<span className="text-xs text-muted-foreground w-20 text-right hidden sm:inline">
-													{status}
+													{t(statusLabel[status] ?? "Idle")}
 												</span>
 												<span className="text-xs text-muted-foreground w-24 text-right hidden md:inline">
 													{formatDistanceToNow(new Date(d.createdAt), {
 														addSuffix: true,
+														locale,
 													})}
 												</span>
 											</Link>
@@ -317,7 +317,7 @@ export const ShowHome = () => {
 													search={{ tab: "logs" }}
 													className="py-4 pl-4 pr-5 text-xs text-muted-foreground hover:text-foreground transition-colors"
 												>
-													logs →
+													{t("Logs")} →
 												</Link>
 											)}
 										</li>

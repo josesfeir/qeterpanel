@@ -194,7 +194,7 @@ export const SetupServer = ({
 											Automatic process
 										</span>
 										<a
-											href="https://docs.dokploy.com/docs/core/remote-servers/instructions#requirements"
+											href="https://github.com/josesfeir/qeterpanel/blob/main/docs/ayuda.md#servidores-remotos"
 											target="_blank"
 											className="text-primary flex flex-row gap-2"
 											rel="noopener"
@@ -342,7 +342,7 @@ export const SetupServer = ({
 										className="outline-hidden ring-0 focus-visible:ring-0 focus-visible:ring-offset-0"
 									>
 										<div className="flex flex-col gap-2 text-sm pt-3">
-											<div className="rounded-xl bg-background shadow-md border">
+											<div className="rounded-md bg-card  border">
 												<SetupMonitoring serverId={serverId} />
 											</div>
 										</div>

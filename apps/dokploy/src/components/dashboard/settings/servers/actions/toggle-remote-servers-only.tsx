@@ -8,9 +8,11 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { useT } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 export const ToggleRemoteServersOnly = () => {
+	const t = useT();
 	const { data, refetch } = api.settings.getWebServerSettings.useQuery();
 
 	const { mutateAsync } = api.settings.updateRemoteServersOnly.useMutation();
@@ -19,9 +21,9 @@ export const ToggleRemoteServersOnly = () => {
 		try {
 			await mutateAsync({ remoteServersOnly: checked });
 			await refetch();
-			toast.success("Remote Servers Only updated");
+			toast.success(t("Remote Servers Only updated"));
 		} catch {
-			toast.error("Error updating Remote Servers Only");
+			toast.error(t("Error updating Remote Servers Only"));
 		}
 	};
 
@@ -35,15 +37,15 @@ export const ToggleRemoteServersOnly = () => {
 				<Tooltip>
 					<TooltipTrigger asChild>
 						<Label className="text-primary flex items-center gap-1.5 cursor-pointer">
-							Remote Servers Only
+							{t("Remote Servers Only")}
 							<HelpCircle className="size-4 text-muted-foreground" />
 						</Label>
 					</TooltipTrigger>
 					<TooltipContent side="top" className="max-w-sm">
 						<p>
-							When enabled, all services (applications, databases, compose) must
-							be deployed to a remote server. Deploying directly to the QeterPanel
-							host VM is not allowed.
+							{t(
+								"When enabled, all services (applications, databases, compose) must be deployed to a remote server. Deploying directly to the QeterPanel host VM is not allowed.",
+							)}
 						</p>
 					</TooltipContent>
 				</Tooltip>

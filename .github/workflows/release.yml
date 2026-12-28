@@ -1,0 +1,47 @@
+# Push a tag like v1.0.0 (same as apps/dokploy/package.json) to publish a release.
+name: Release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - image: qeterpanel
+            file: Dockerfile
+          - image: qeterpanel-monitoring
+            file: Dockerfile.monitoring
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: The tag must match the panel version
+        run: test "$GITHUB_REF_NAME" = "$(node -p "require('./apps/dokploy/package.json').version")"
+      - name: Build and push
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          IMAGE: ghcr.io/${{ github.repository_owner }}/${{ matrix.image }}
+          FILE: ${{ matrix.file }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker build -f "$FILE" \
+            --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
+            -t "$IMAGE:$GITHUB_REF_NAME" -t "$IMAGE:latest" .
+          docker push --all-tags "$IMAGE"
+
+  # Last: the panel offers an update as soon as the release exists.
+  release:
+    needs: images
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --generate-notes

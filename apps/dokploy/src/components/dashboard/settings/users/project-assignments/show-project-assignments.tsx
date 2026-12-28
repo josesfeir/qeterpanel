@@ -1,4 +1,4 @@
-import { Folder, Loader2, Search } from "lucide-react";
+import { Loader2, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { SERVICE_TYPE_OPTIONS } from "~/components/shared/service-type-icon";
 import { toPickerUser, UserPicker } from "~/components/shared/user-picker";
@@ -84,11 +84,10 @@ export const ShowProjectAssignments = () => {
 
 	return (
 		<div className="w-full">
-			<Card className="h-full bg-sidebar p-2.5 rounded-xl max-w-5xl mx-auto">
-				<div className="rounded-xl bg-background shadow-md">
+			<Card className="h-full rounded-md bg-card ring-1 ring-border max-w-5xl mx-auto">
+				<div className="rounded-md bg-card ">
 					<CardHeader>
 						<CardTitle className="text-xl flex flex-row gap-2">
-							<Folder className="size-6 text-muted-foreground self-center" />
 							Project Assignments
 						</CardTitle>
 						<CardDescription>
