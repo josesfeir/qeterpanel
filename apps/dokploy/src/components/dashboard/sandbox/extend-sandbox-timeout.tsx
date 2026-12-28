@@ -23,6 +23,7 @@ import {
 	FormMessage,
 } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const schema = z.object({
@@ -53,15 +54,16 @@ export const ExtendSandboxTimeout = ({
 			<DialogTrigger asChild>
 				<Button variant="outline">
 					<Clock className="size-4" />
-					Extend timeout
+					{t("Extend timeout")}
 				</Button>
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-md">
 				<DialogHeader>
-					<DialogTitle>Extend timeout</DialogTitle>
+					<DialogTitle>{t("Extend timeout")}</DialogTitle>
 					<DialogDescription>
-						The sandbox will be killed this many minutes after its last
-						activity.
+						{t(
+							"The sandbox will be killed this many minutes after its last activity.",
+						)}
 					</DialogDescription>
 				</DialogHeader>
 				<Form {...form}>
@@ -74,11 +76,11 @@ export const ExtendSandboxTimeout = ({
 								timeoutMs: Math.round(values.minutes * 60_000),
 							})
 								.then(async () => {
-									toast.success("Timeout updated");
+									toast.success(t("Timeout updated"));
 									await utils.sandbox.one.invalidate({ sandboxId });
 									setOpen(false);
 								})
-								.catch(() => toast.error("Error updating the timeout"));
+								.catch(() => toast.error(t("Error updating the timeout")));
 						})}
 					>
 						<FormField
@@ -86,7 +88,7 @@ export const ExtendSandboxTimeout = ({
 							name="minutes"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Timeout (minutes)</FormLabel>
+									<FormLabel>{t("Timeout (minutes)")}</FormLabel>
 									<FormControl>
 										<Input
 											type="number"
@@ -111,7 +113,7 @@ export const ExtendSandboxTimeout = ({
 						isLoading={isPending}
 						disabled={isPending}
 					>
-						Save
+						{t("Save")}
 					</Button>
 				</DialogFooter>
 			</DialogContent>

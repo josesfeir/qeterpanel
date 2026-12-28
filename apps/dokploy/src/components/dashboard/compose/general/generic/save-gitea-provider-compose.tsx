@@ -45,6 +45,7 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { t } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
 import { api } from "~/utils/api";
 import type { Repository } from "~/utils/gitea-utils";
@@ -160,11 +161,11 @@ export const SaveGiteaProviderCompose = ({ composeId }: Props) => {
 			enableSubmodules: data.enableSubmodules,
 		} as any)
 			.then(async () => {
-				toast.success("Service Provider Saved");
+				toast.success(t("Service Provider Saved"));
 				await refetch();
 			})
 			.catch(() => {
-				toast.error("Error saving the Gitea provider");
+				toast.error(t("Error saving the Gitea provider"));
 			});
 	};
 
@@ -175,7 +176,7 @@ export const SaveGiteaProviderCompose = ({ composeId }: Props) => {
 					onSubmit={form.handleSubmit(onSubmit)}
 					className="grid w-full gap-4 py-3"
 				>
-					{error && <AlertBlock type="error">{error?.message}</AlertBlock>}
+					{error && <AlertBlock type="error">{t(error?.message)}</AlertBlock>}
 
 					<div className="grid md:grid-cols-2 gap-4">
 						<FormField
@@ -183,7 +184,7 @@ export const SaveGiteaProviderCompose = ({ composeId }: Props) => {
 							name="giteaId"
 							render={({ field }) => (
 								<FormItem className="md:col-span-2 flex flex-col">
-									<FormLabel>Gitea Account</FormLabel>
+									<FormLabel>{t("Gitea Account")}</FormLabel>
 									<Select
 										onValueChange={(value) => {
 											if (!value) {
@@ -200,7 +201,9 @@ export const SaveGiteaProviderCompose = ({ composeId }: Props) => {
 									>
 										<FormControl>
 											<SelectTrigger>
-												<SelectValue placeholder="Select a Gitea Account" />
+												<SelectValue
+													placeholder={t("Select a Gitea Account")}
+												/>
 											</SelectTrigger>
 										</FormControl>
 										<SelectContent>
@@ -225,7 +228,7 @@ export const SaveGiteaProviderCompose = ({ composeId }: Props) => {
 							render={({ field }) => (
 								<FormItem className="md:col-span-2 flex flex-col">
 									<div className="flex items-center justify-between">
-										<FormLabel>Repository</FormLabel>
+										<FormLabel>{t("Repository")}</FormLabel>
 										{field.value.owner && field.value.repo && (
 											<a
 												href={`${giteaUrl}/${field.value.owner}/${field.value.repo}`}
@@ -234,7 +237,7 @@ export const SaveGiteaProviderCompose = ({ composeId }: Props) => {
 												className="flex items-center gap-1 text-sm text-muted-foreground hover:text-primary"
 											>
 												<GiteaIcon className="h-4 w-4" />
-												<span>View Repository</span>
+												<span>{t("View Repository")}</span>
 											</a>
 										)}
 									</div>
@@ -249,14 +252,14 @@ export const SaveGiteaProviderCompose = ({ composeId }: Props) => {
 													)}
 												>
 													{!field.value.owner
-														? "Select repository"
+														? t("Select repository")
 														: isLoadingRepositories
-															? "Loading...."
+															? t("Loading....")
 															: (repositories?.find(
 																	(repo) =>
 																		repo.name === field.value.repo &&
 																		repo.owner.username === field.value.owner,
-																)?.name ?? "Select repository")}
+																)?.name ?? t("Select repository"))}
 													<ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
 												</Button>
 											</FormControl>
@@ -267,19 +270,21 @@ export const SaveGiteaProviderCompose = ({ composeId }: Props) => {
 										>
 											<Command>
 												<CommandInput
-													placeholder="Search repository..."
+													placeholder={t("Search repository...")}
 													className="h-9"
 												/>
 												{!giteaId ? (
 													<span className="py-6 text-center text-sm text-muted-foreground">
-														Select a Gitea account first
+														{t("Select a Gitea account first")}
 													</span>
 												) : isLoadingRepositories ? (
 													<span className="py-6 text-center text-sm">
-														Loading Repositories....
+														{t("Loading Repositories....")}
 													</span>
 												) : null}
-												<CommandEmpty>No repositories found.</CommandEmpty>
+												<CommandEmpty>
+													{t("No repositories found.")}
+												</CommandEmpty>
 												<CommandList className="max-h-96">
 													<CommandGroup>
 														{repositories?.map((repo) => (
@@ -318,7 +323,7 @@ export const SaveGiteaProviderCompose = ({ composeId }: Props) => {
 									</Popover>
 									{form.formState.errors.repository && (
 										<p className={cn("text-sm font-medium text-destructive")}>
-											Repository is required
+											{t("Repository is required")}
 										</p>
 									)}
 								</FormItem>
@@ -330,7 +335,7 @@ export const SaveGiteaProviderCompose = ({ composeId }: Props) => {
 							name="branch"
 							render={({ field }) => (
 								<FormItem className="block w-full">
-									<FormLabel>Branch</FormLabel>
+									<FormLabel>{t("Branch")}</FormLabel>
 									<Popover>
 										<PopoverTrigger asChild>
 											<FormControl>
@@ -342,12 +347,12 @@ export const SaveGiteaProviderCompose = ({ composeId }: Props) => {
 													)}
 												>
 													{status === "pending" && fetchStatus === "fetching"
-														? "Loading...."
+														? t("Loading....")
 														: field.value
 															? branches?.find(
 																	(branch) => branch.name === field.value,
 																)?.name
-															: "Select branch"}
+															: t("Select branch")}
 													<ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
 												</Button>
 											</FormControl>
@@ -358,10 +363,10 @@ export const SaveGiteaProviderCompose = ({ composeId }: Props) => {
 										>
 											<Command>
 												<CommandInput
-													placeholder="Search branches..."
+													placeholder={t("Search branches...")}
 													className="h-9"
 												/>
-												<CommandEmpty>No branches found.</CommandEmpty>
+												<CommandEmpty>{t("No branches found.")}</CommandEmpty>
 												<CommandList className="max-h-96">
 													<CommandGroup>
 														{branches?.map((branch) => (
@@ -394,7 +399,7 @@ export const SaveGiteaProviderCompose = ({ composeId }: Props) => {
 									</Popover>
 									{form.formState.errors.branch && (
 										<p className={cn("text-sm font-medium text-destructive")}>
-											Branch is required
+											{t("Branch is required")}
 										</p>
 									)}
 								</FormItem>
@@ -406,7 +411,7 @@ export const SaveGiteaProviderCompose = ({ composeId }: Props) => {
 							name="composePath"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Compose Path</FormLabel>
+									<FormLabel>{t("Compose Path")}</FormLabel>
 									<FormControl>
 										<Input placeholder="docker-compose.yml" {...field} />
 									</FormControl>
@@ -421,7 +426,7 @@ export const SaveGiteaProviderCompose = ({ composeId }: Props) => {
 							render={({ field }) => (
 								<FormItem className="md:col-span-2">
 									<div className="flex items-center gap-2">
-										<FormLabel>Watch Paths</FormLabel>
+										<FormLabel>{t("Watch Paths")}</FormLabel>
 										<TooltipProvider>
 											<Tooltip>
 												<TooltipTrigger asChild>
@@ -429,8 +434,9 @@ export const SaveGiteaProviderCompose = ({ composeId }: Props) => {
 												</TooltipTrigger>
 												<TooltipContent>
 													<p>
-														Add paths to watch for changes. When files in these
-														paths change, a new deployment will be triggered.
+														{t(
+															"Add paths to watch for changes. When files in these paths change, a new deployment will be triggered.",
+														)}
 													</p>
 												</TooltipContent>
 											</Tooltip>
@@ -442,7 +448,7 @@ export const SaveGiteaProviderCompose = ({ composeId }: Props) => {
 												{path}
 												<button
 													type="button"
-													aria-label="Remove watch path"
+													aria-label={t("Remove watch path")}
 													className="inline-flex items-center focus-visible:ring-2"
 													onClick={() => {
 														const newPaths = [...(field.value || [])];
@@ -458,7 +464,10 @@ export const SaveGiteaProviderCompose = ({ composeId }: Props) => {
 									<FormControl>
 										<div className="flex gap-2">
 											<Input
-												placeholder="Enter a path to watch (e.g., src/**, dist/*.js)"
+												data-add-item
+												placeholder={t(
+													"Enter a path to watch (e.g., src/**, dist/*.js)",
+												)}
 												onKeyDown={(e) => {
 													if (e.key === "Enter") {
 														e.preventDefault();
@@ -478,7 +487,7 @@ export const SaveGiteaProviderCompose = ({ composeId }: Props) => {
 												size="icon"
 												onClick={() => {
 													const input = document.querySelector(
-														'input[placeholder*="Enter a path"]',
+														"input[data-add-item]",
 													) as HTMLInputElement;
 													const path = input.value.trim();
 													if (path) {
@@ -506,7 +515,7 @@ export const SaveGiteaProviderCompose = ({ composeId }: Props) => {
 											onCheckedChange={field.onChange}
 										/>
 									</FormControl>
-									<FormLabel>Enable Submodules</FormLabel>
+									<FormLabel>{t("Enable Submodules")}</FormLabel>
 								</FormItem>
 							)}
 						/>
@@ -514,7 +523,7 @@ export const SaveGiteaProviderCompose = ({ composeId }: Props) => {
 
 					<div className="flex justify-end">
 						<Button type="submit" isLoading={isSavingGiteaProvider}>
-							Save
+							{t("Save")}
 						</Button>
 					</div>
 				</form>

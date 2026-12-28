@@ -15,6 +15,7 @@ import {
 } from "~/components/ui/dialog";
 import { DropdownMenuItem } from "~/components/ui/dropdown-menu";
 import { Label } from "~/components/ui/label";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { isPassphraseValid, PassphraseFields } from "./passphrase-fields";
 
@@ -110,10 +111,12 @@ export const ExportProject = ({
 				passphrase,
 			});
 			downloadFile(filename, content);
-			toast.success("Project exported");
+			toast.success(t("Project exported"));
 			setOpen(false);
 		} catch (error) {
-			toast.error(error instanceof Error ? error.message : "Export failed");
+			toast.error(
+				error instanceof Error ? t(error.message) : t("Export failed"),
+			);
 		}
 	};
 
@@ -125,15 +128,16 @@ export const ExportProject = ({
 					onSelect={(e) => e.preventDefault()}
 				>
 					<Download className="size-4" />
-					<span>Export project</span>
+					<span>{t("Export project")}</span>
 				</DropdownMenuItem>
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-2xl max-h-[85vh] overflow-y-auto">
 				<DialogHeader>
-					<DialogTitle>Export project</DialogTitle>
+					<DialogTitle>{t("Export project")}</DialogTitle>
 					<DialogDescription>
-						Download the configuration of the selected services as an encrypted
-						file you can import into another Dokploy instance.
+						{t(
+							"Download the configuration of the selected services as an encrypted file you can import into another Dokploy instance.",
+						)}
 					</DialogDescription>
 				</DialogHeader>
 
@@ -187,10 +191,9 @@ export const ExportProject = ({
 				</div>
 
 				<AlertBlock type="info">
-					Environment variables and credentials are included, encrypted with the
-					passphrase. Data in volumes and databases, backups, deployments, and
-					resources shared across projects (servers, registries, git providers,
-					destinations) are not.
+					{t(
+						"Environment variables and credentials are included, encrypted with the passphrase. Data in volumes and databases, backups, deployments, and resources shared across projects (servers, registries, git providers, destinations) are not.",
+					)}
 				</AlertBlock>
 
 				<PassphraseFields
@@ -209,7 +212,7 @@ export const ExportProject = ({
 						}
 						onClick={handleExport}
 					>
-						Export
+						{t("Export")}
 					</Button>
 				</DialogFooter>
 			</DialogContent>

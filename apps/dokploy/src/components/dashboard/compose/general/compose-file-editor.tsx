@@ -12,6 +12,7 @@ import {
 	FormItem,
 	FormMessage,
 } from "~/components/ui/form";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { validateAndFormatYAML } from "../../application/advanced/traefik/update-traefik-config";
 
@@ -67,7 +68,7 @@ export const ComposeFileEditor = ({ composeId }: Props) => {
 		if (!valid) {
 			form.setError("composeFile", {
 				type: "manual",
-				message: error || "Invalid YAML",
+				message: error || t("Invalid YAML"),
 			});
 			return;
 		}
@@ -80,7 +81,7 @@ export const ComposeFileEditor = ({ composeId }: Props) => {
 			sourceType: "raw",
 		})
 			.then(async () => {
-				toast.success("Compose config Updated");
+				toast.success(t("Compose config Updated"));
 				setHasUnsavedChanges(false);
 				refetch();
 				await utils.compose.getConvertedCompose.invalidate({
@@ -88,7 +89,7 @@ export const ComposeFileEditor = ({ composeId }: Props) => {
 				});
 			})
 			.catch(() => {
-				toast.error("Error updating the Compose config");
+				toast.error(t("Error updating the Compose config"));
 			});
 	};
 
@@ -112,12 +113,12 @@ export const ComposeFileEditor = ({ composeId }: Props) => {
 			<div className="w-full flex flex-col gap-4 ">
 				<div className="flex items-center justify-between">
 					<div>
-						<h3 className="text-lg font-medium">Compose File</h3>
+						<h3 className="text-lg font-medium">{t("Compose File")}</h3>
 						<p className="text-sm text-muted-foreground">
-							Configure your Docker Compose file for this service.
+							{t("Configure your Docker Compose file for this service.")}
 							{hasUnsavedChanges && (
 								<span className="text-notice-text ml-2">
-									(You have unsaved changes)
+									{t("(You have unsaved changes)")}
 								</span>
 							)}
 						</p>
@@ -142,14 +143,9 @@ export const ComposeFileEditor = ({ composeId }: Props) => {
 												value={field.value}
 												className="font-mono"
 												wrapperClassName="compose-file-editor"
-												placeholder={`version: '3'
-services:
-    web:
-    image: nginx
-    ports:
-        - "80:80"
-    
-    `}
+												placeholder={t(
+													"version: '3'\nservices:\n    web:\n    image: nginx\n    ports:\n        - \"80:80\"\n    \n    ",
+												)}
 												onChange={(value) => {
 													field.onChange(value);
 												}}
@@ -173,7 +169,7 @@ services:
 							isLoading={isPending}
 							className="lg:w-fit w-full"
 						>
-							Save
+							{t("Save")}
 						</Button>
 					)}
 				</div>

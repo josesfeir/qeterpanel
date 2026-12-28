@@ -41,6 +41,7 @@ import {
 	TableHeader,
 	TableRow,
 } from "~/components/ui/table";
+import { t } from "~/lib/i18n";
 import { api, type RouterOutputs } from "~/utils/api";
 import { columns } from "./columns";
 export type Container = NonNullable<
@@ -105,10 +106,10 @@ export const ShowContainers = ({ serverId }: Props) => {
 				<div className="rounded-md bg-card  ">
 					<CardHeader className="">
 						<CardTitle className="text-xl flex flex-row gap-2">
-							Docker Containers
+							{t("Docker Containers")}
 						</CardTitle>
 						<CardDescription>
-							See all the containers of your QeterPanel server
+							{t("See all the containers of your QeterPanel server")}
 						</CardDescription>
 					</CardHeader>
 					<CardContent className="space-y-2 py-8 border-t px-3 sm:px-6">
@@ -116,7 +117,7 @@ export const ShowContainers = ({ serverId }: Props) => {
 							<div className="flex flex-col gap-4  w-full overflow-auto">
 								<div className="flex items-center gap-2 max-sm:flex-wrap">
 									<Input
-										placeholder="Filter by name..."
+										placeholder={t("Filter by name...")}
 										value={
 											(table.getColumn("name")?.getFilterValue() as string) ??
 											""
@@ -140,10 +141,10 @@ export const ShowContainers = ({ serverId }: Props) => {
 										}
 									>
 										<SelectTrigger className="w-40 max-sm:w-full capitalize">
-											<SelectValue placeholder="Filter by state" />
+											<SelectValue placeholder={t("Filter by state")} />
 										</SelectTrigger>
 										<SelectContent>
-											<SelectItem value="all">All states</SelectItem>
+											<SelectItem value="all">{t("All states")}</SelectItem>
 											{CONTAINER_STATES.map((state) => (
 												<SelectItem
 													key={state}
@@ -165,12 +166,12 @@ export const ShowContainers = ({ serverId }: Props) => {
 										<RefreshCw
 											className={`h-4 w-4 ${isRefetching ? "animate-spin" : ""}`}
 										/>
-										<span className="sr-only">Refresh</span>
+										<span className="sr-only">{t("Refresh")}</span>
 									</Button>
 									<DropdownMenu>
 										<DropdownMenuTrigger asChild>
 											<Button variant="outline" className="max-sm:w-full">
-												Columns <ChevronDown className="ml-2 h-4 w-4" />
+												{t("Columns")} <ChevronDown className="ml-2 h-4 w-4" />
 											</Button>
 										</DropdownMenuTrigger>
 										<DropdownMenuContent align="end">
@@ -198,13 +199,13 @@ export const ShowContainers = ({ serverId }: Props) => {
 									{isPending ? (
 										<div className="w-full flex-col gap-2 flex items-center justify-center h-[55vh]">
 											<span className="text-muted-foreground text-lg font-medium">
-												Loading...
+												{t("Loading...")}
 											</span>
 										</div>
 									) : data?.length === 0 ? (
 										<div className="flex-col gap-2 flex items-center justify-center h-[55vh]">
 											<span className="text-muted-foreground text-lg font-medium">
-												No results.
+												{t("No results.")}
 											</span>
 										</div>
 									) : (
@@ -253,11 +254,11 @@ export const ShowContainers = ({ serverId }: Props) => {
 															{isPending ? (
 																<div className="w-full flex-col gap-2 flex items-center justify-center h-[55vh]">
 																	<span className="text-muted-foreground text-lg font-medium">
-																		Loading...
+																		{t("Loading...")}
 																	</span>
 																</div>
 															) : (
-																<>No results.</>
+																<>{t("No results.")}</>
 															)}
 														</TableCell>
 													</TableRow>
@@ -275,7 +276,7 @@ export const ShowContainers = ({ serverId }: Props) => {
 												onClick={() => table.previousPage()}
 												disabled={!table.getCanPreviousPage()}
 											>
-												Previous
+												{t("Previous")}
 											</Button>
 											<Button
 												variant="outline"
@@ -283,7 +284,7 @@ export const ShowContainers = ({ serverId }: Props) => {
 												onClick={() => table.nextPage()}
 												disabled={!table.getCanNextPage()}
 											>
-												Next
+												{t("Next")}
 											</Button>
 										</div>
 									</div>

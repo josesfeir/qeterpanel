@@ -24,6 +24,7 @@ import {
 	FormMessage,
 } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import {
 	type UploadFileToContainer,
@@ -42,12 +43,14 @@ export const UploadFileModal = ({ children, containerId, serverId }: Props) => {
 	const { mutateAsync: uploadFile, isPending: isLoading } =
 		api.docker.uploadFileToContainer.useMutation({
 			onSuccess: () => {
-				toast.success("File uploaded successfully");
+				toast.success(t("File uploaded successfully"));
 				setOpen(false);
 				form.reset();
 			},
 			onError: (error) => {
-				toast.error(error.message || "Failed to upload file to container");
+				toast.error(
+					t(error.message) || t("Failed to upload file to container"),
+				);
 			},
 		});
 
@@ -64,7 +67,7 @@ export const UploadFileModal = ({ children, containerId, serverId }: Props) => {
 
 	const onSubmit = async (values: UploadFileToContainer) => {
 		if (!values.file) {
-			toast.error("Please select a file to upload");
+			toast.error(t("Please select a file to upload"));
 			return;
 		}
 
@@ -93,10 +96,10 @@ export const UploadFileModal = ({ children, containerId, serverId }: Props) => {
 				<DialogHeader>
 					<DialogTitle className="flex items-center gap-2">
 						<Upload className="h-5 w-5" />
-						Upload File to Container
+						{t("Upload File to Container")}
 					</DialogTitle>
 					<DialogDescription>
-						Upload a file directly into the container's filesystem
+						{t("Upload a file directly into the container's filesystem")}
 					</DialogDescription>
 				</DialogHeader>
 
@@ -107,7 +110,7 @@ export const UploadFileModal = ({ children, containerId, serverId }: Props) => {
 							name="destinationPath"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Destination Path</FormLabel>
+									<FormLabel>{t("Destination Path")}</FormLabel>
 									<FormControl>
 										<Input
 											{...field}
@@ -117,8 +120,9 @@ export const UploadFileModal = ({ children, containerId, serverId }: Props) => {
 									</FormControl>
 									<FormMessage />
 									<p className="text-xs text-muted-foreground">
-										Enter the full path where the file should be uploaded in the
-										container (e.g., /app/config.json)
+										{t(
+											"Enter the full path where the file should be uploaded in the container (e.g., /app/config.json)",
+										)}
 									</p>
 								</FormItem>
 							)}
@@ -129,11 +133,11 @@ export const UploadFileModal = ({ children, containerId, serverId }: Props) => {
 							name="file"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>File</FormLabel>
+									<FormLabel>{t("File")}</FormLabel>
 									<FormControl>
 										<Dropzone
 											{...field}
-											dropMessage="Drop file here or click to browse"
+											dropMessage={t("Drop file here or click to browse")}
 											onChange={(files) => {
 												if (files && files.length > 0) {
 													field.onChange(files[0]);
@@ -147,7 +151,7 @@ export const UploadFileModal = ({ children, containerId, serverId }: Props) => {
 									{file instanceof File && (
 										<div className="flex items-center gap-2 p-2 bg-muted rounded-md">
 											<span className="text-sm text-muted-foreground flex-1">
-												{file.name} ({(file.size / 1024).toFixed(2)} KB)
+												{file.name} ({(file.size / 1024).toFixed(2)} {t("KB)")}
 											</span>
 											<Button
 												type="button"
@@ -155,7 +159,7 @@ export const UploadFileModal = ({ children, containerId, serverId }: Props) => {
 												size="sm"
 												onClick={() => field.onChange(null)}
 											>
-												Remove
+												{t("Remove")}
 											</Button>
 										</div>
 									)}
@@ -169,14 +173,14 @@ export const UploadFileModal = ({ children, containerId, serverId }: Props) => {
 								variant="outline"
 								onClick={() => setOpen(false)}
 							>
-								Cancel
+								{t("Cancel")}
 							</Button>
 							<Button
 								type="submit"
 								isLoading={isLoading}
 								disabled={!file || isLoading}
 							>
-								Upload File
+								{t("Upload File")}
 							</Button>
 						</DialogFooter>
 					</form>

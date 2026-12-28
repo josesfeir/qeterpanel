@@ -12,6 +12,7 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "~/components/ui/dialog";
+import { t } from "~/lib/i18n";
 import { type LogLine, parseLogs } from "../../docker/logs/utils";
 import { VirtualLogList } from "../../docker/logs/virtual-log-list";
 
@@ -120,12 +121,12 @@ export const ShowDeployment = ({
 		>
 			<DialogContent className={"sm:max-w-5xl"}>
 				<DialogHeader>
-					<DialogTitle>Deployment</DialogTitle>
+					<DialogTitle>{t("Deployment")}</DialogTitle>
 					<DialogDescription className="flex items-center gap-2">
 						<span className="flex items-center gap-2">
-							See all the details of this deployment |{" "}
+							{t("See all the details of this deployment |")}{" "}
 							<Badge variant="blank" className="text-xs tabular-nums">
-								{filteredLogs.length} lines
+								{filteredLogs.length} {t("lines")}
 							</Badge>
 						</span>
 
@@ -157,7 +158,7 @@ export const ShowDeployment = ({
 									htmlFor="show-extra-logs"
 									className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
 								>
-									Show Extra Logs
+									{t("Show Extra Logs")}
 								</label>
 							</div>
 						)}

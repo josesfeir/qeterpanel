@@ -4,6 +4,7 @@ import { ShowOverviewDeployments } from "~/components/dashboard/overview/show-ov
 import { ShowOverviewDomains } from "~/components/dashboard/overview/show-overview-domains";
 import { ShowOverviewServices } from "~/components/dashboard/overview/show-overview-services";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/components/ui/tabs";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const DEFAULT_TAB = "services";
@@ -53,11 +54,15 @@ function Overview() {
 	return (
 		<Tabs value={activeTab} onValueChange={setTab}>
 			<TabsList>
-				<TabsTrigger value="services">Services</TabsTrigger>
-				{canSeeBackups && <TabsTrigger value="backups">Backups</TabsTrigger>}
-				{canSeeDomains && <TabsTrigger value="domains">Domains</TabsTrigger>}
+				<TabsTrigger value="services">{t("Services")}</TabsTrigger>
+				{canSeeBackups && (
+					<TabsTrigger value="backups">{t("Backups")}</TabsTrigger>
+				)}
+				{canSeeDomains && (
+					<TabsTrigger value="domains">{t("Domains")}</TabsTrigger>
+				)}
 				{canSeeDeployments && (
-					<TabsTrigger value="deployments">Deployments</TabsTrigger>
+					<TabsTrigger value="deployments">{t("Deployments")}</TabsTrigger>
 				)}
 			</TabsList>
 			<TabsContent value="services">

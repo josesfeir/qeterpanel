@@ -113,7 +113,7 @@ export const AddCompose = ({ environmentId, projectName }: Props) => {
 			serverId: data.serverId === "dokploy" ? undefined : data.serverId,
 		})
 			.then(async () => {
-				toast.success("Compose Created");
+				toast.success(t("Compose Created"));
 				setVisible(false);
 				// Invalidate the project query to refresh the environment data
 				await utils.environment.one.invalidate({
@@ -123,7 +123,7 @@ export const AddCompose = ({ environmentId, projectName }: Props) => {
 				await utils.project.all.invalidate();
 			})
 			.catch(() => {
-				toast.error("Error creating the compose");
+				toast.error(t("Error creating the compose"));
 			});
 	};
 
@@ -145,7 +145,7 @@ export const AddCompose = ({ environmentId, projectName }: Props) => {
 						{t("Assign a name and description to your compose")}
 					</DialogDescription>
 				</DialogHeader>
-				{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
+				{isError && <AlertBlock type="error">{t(error?.message)}</AlertBlock>}
 
 				<Form {...form}>
 					<form
@@ -187,8 +187,8 @@ export const AddCompose = ({ environmentId, projectName }: Props) => {
 											<Tooltip>
 												<TooltipTrigger asChild>
 													<FormLabel className="break-all w-fit flex flex-row gap-1 items-center">
-														Select a Server{" "}
-														{showLocalOption ? "(Optional)" : ""}
+														{t("Select a Server")}{" "}
+														{showLocalOption ? t("(Optional)") : ""}
 														<HelpCircle className="size-4 text-muted-foreground" />
 													</FormLabel>
 												</TooltipTrigger>
@@ -215,7 +215,9 @@ export const AddCompose = ({ environmentId, projectName }: Props) => {
 											<SelectTrigger>
 												<SelectValue
 													placeholder={
-														showLocalOption ? "QeterPanel" : "Select a Server"
+														showLocalOption
+															? "QeterPanel"
+															: t("Select a Server")
 													}
 												/>
 											</SelectTrigger>
@@ -245,7 +247,7 @@ export const AddCompose = ({ environmentId, projectName }: Props) => {
 														</SelectItem>
 													))}
 													<SelectLabel>
-														Servers (
+														{t("Servers (")}
 														{servers?.length + (showLocalOption ? 1 : 0)})
 													</SelectLabel>
 												</SelectGroup>

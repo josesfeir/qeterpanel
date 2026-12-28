@@ -12,7 +12,7 @@ import {
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 } from "~/components/ui/dropdown-menu";
-import { LanguageToggle } from "~/components/ui/language-toggle";
+import { LanguageMenu } from "~/components/ui/language-menu";
 import { authClient } from "~/lib/auth-client";
 import { useT } from "~/lib/i18n";
 import { getFallbackAvatarInitials } from "~/lib/utils";
@@ -75,10 +75,7 @@ export const UserNav = () => {
 							{data?.user?.email}
 						</span>
 					</DropdownMenuLabel>
-					<div className="flex items-center gap-1">
-						<LanguageToggle />
-						<ModeToggle />
-					</div>
+					<ModeToggle />
 				</div>
 				<DropdownMenuSeparator />
 				<DropdownMenuGroup>
@@ -155,6 +152,7 @@ export const UserNav = () => {
 					</DropdownMenuItem>
 				)}
 				<DropdownMenuSeparator />
+				<LanguageMenu />
 				<DropdownMenuItem
 					className="cursor-pointer"
 					onClick={async () => {

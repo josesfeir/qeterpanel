@@ -12,6 +12,7 @@ import {
 	AlertDialogTrigger,
 } from "~/components/ui/alert-dialog";
 import { Button } from "~/components/ui/button";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 interface Props {
@@ -29,19 +30,21 @@ export const KillBuild = ({ id, type }: Props) => {
 		<AlertDialog>
 			<AlertDialogTrigger asChild>
 				<Button variant="outline" className="w-fit" isLoading={isPending}>
-					Kill Build
+					{t("Kill Build")}
 					<Scissors className="size-4" />
 				</Button>
 			</AlertDialogTrigger>
 			<AlertDialogContent>
 				<AlertDialogHeader>
-					<AlertDialogTitle>Are you sure to kill the build?</AlertDialogTitle>
+					<AlertDialogTitle>
+						{t("Are you sure to kill the build?")}
+					</AlertDialogTitle>
 					<AlertDialogDescription>
-						This will kill the build process
+						{t("This will kill the build process")}
 					</AlertDialogDescription>
 				</AlertDialogHeader>
 				<AlertDialogFooter>
-					<AlertDialogCancel>Cancel</AlertDialogCancel>
+					<AlertDialogCancel>{t("Cancel")}</AlertDialogCancel>
 					<AlertDialogAction
 						onClick={async () => {
 							await mutateAsync({
@@ -49,14 +52,14 @@ export const KillBuild = ({ id, type }: Props) => {
 								composeId: id || "",
 							})
 								.then(() => {
-									toast.success("Build killed successfully");
+									toast.success(t("Build killed successfully"));
 								})
 								.catch((err) => {
-									toast.error(err.message);
+									toast.error(t(err.message));
 								});
 						}}
 					>
-						Confirm
+						{t("Confirm")}
 					</AlertDialogAction>
 				</AlertDialogFooter>
 			</AlertDialogContent>

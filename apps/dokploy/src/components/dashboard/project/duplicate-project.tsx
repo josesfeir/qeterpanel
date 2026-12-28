@@ -22,6 +22,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "~/components/ui/select";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 export type Services = {
@@ -106,8 +107,8 @@ export const DuplicateProject = ({
 
 				toast.success(
 					duplicateType === "new-project"
-						? "Project duplicated successfully"
-						: "Services duplicated successfully",
+						? t("Project duplicated successfully")
+						: t("Services duplicated successfully"),
 				);
 				setOpen(false);
 				if (duplicateType === "new-project" && newProject) {
@@ -121,23 +122,23 @@ export const DuplicateProject = ({
 				}
 			},
 			onError: (error) => {
-				toast.error(error.message);
+				toast.error(t(error.message));
 			},
 		});
 
 	const handleDuplicate = async () => {
 		if (duplicateType === "new-project" && !name) {
-			toast.error("Project name is required");
+			toast.error(t("Project name is required"));
 			return;
 		}
 
 		if (duplicateType === "existing-environment") {
 			if (!selectedTargetProject) {
-				toast.error("Please select a target project");
+				toast.error(t("Please select a target project"));
 				return;
 			}
 			if (!selectedTargetEnvironment) {
-				toast.error("Please select a target environment");
+				toast.error(t("Please select a target environment"));
 				return;
 			}
 		}
@@ -174,20 +175,20 @@ export const DuplicateProject = ({
 			<DialogTrigger asChild>
 				<Button variant="ghost" className="w-full justify-start">
 					<Copy className="mr-2 h-4 w-4" />
-					Duplicate
+					{t("Duplicate")}
 				</Button>
 			</DialogTrigger>
 			<DialogContent>
 				<DialogHeader>
-					<DialogTitle>Duplicate Services</DialogTitle>
+					<DialogTitle>{t("Duplicate Services")}</DialogTitle>
 					<DialogDescription>
-						Choose where to duplicate the selected services
+						{t("Choose where to duplicate the selected services")}
 					</DialogDescription>
 				</DialogHeader>
 
 				<div className="grid gap-4 py-4">
 					<div className="grid gap-2">
-						<Label>Duplicate to</Label>
+						<Label>{t("Duplicate to")}</Label>
 						<RadioGroup
 							value={duplicateType}
 							onValueChange={(value) => {
@@ -202,7 +203,7 @@ export const DuplicateProject = ({
 						>
 							<div className="flex items-center space-x-2">
 								<RadioGroupItem value="new-project" id="new-project" />
-								<Label htmlFor="new-project">New project</Label>
+								<Label htmlFor="new-project">{t("New project")}</Label>
 							</div>
 							<div className="flex items-center space-x-2">
 								<RadioGroupItem
@@ -210,7 +211,7 @@ export const DuplicateProject = ({
 									id="existing-environment"
 								/>
 								<Label htmlFor="existing-environment">
-									Existing environment
+									{t("Existing environment")}
 								</Label>
 							</div>
 						</RadioGroup>
@@ -219,22 +220,22 @@ export const DuplicateProject = ({
 					{duplicateType === "new-project" && (
 						<>
 							<div className="grid gap-2">
-								<Label htmlFor="name">Name</Label>
+								<Label htmlFor="name">{t("Name")}</Label>
 								<Input
 									id="name"
 									value={name}
 									onChange={(e) => setName(e.target.value)}
-									placeholder="New project name"
+									placeholder={t("New project name")}
 								/>
 							</div>
 
 							<div className="grid gap-2">
-								<Label htmlFor="description">Description</Label>
+								<Label htmlFor="description">{t("Description")}</Label>
 								<Input
 									id="description"
 									value={description}
 									onChange={(e) => setDescription(e.target.value)}
-									placeholder="Project description (optional)"
+									placeholder={t("Project description (optional)")}
 								/>
 							</div>
 						</>
@@ -246,14 +247,16 @@ export const DuplicateProject = ({
 								.length === 0 ? (
 								<div className="flex flex-col items-center justify-center gap-2 py-4 text-center">
 									<p className="text-sm text-muted-foreground">
-										No other projects available. Create a new project first.
+										{t(
+											"No other projects available. Create a new project first.",
+										)}
 									</p>
 								</div>
 							) : (
 								<>
 									{/* Step 1: Select Project */}
 									<div className="grid gap-2">
-										<Label>Target Project</Label>
+										<Label>{t("Target Project")}</Label>
 										<Select
 											value={selectedTargetProject}
 											onValueChange={(value) => {
@@ -262,7 +265,7 @@ export const DuplicateProject = ({
 											}}
 										>
 											<SelectTrigger>
-												<SelectValue placeholder="Select target project" />
+												<SelectValue placeholder={t("Select target project")} />
 											</SelectTrigger>
 											<SelectContent>
 												{allProjects
@@ -282,13 +285,15 @@ export const DuplicateProject = ({
 									{/* Step 2: Select Environment (only show if project is selected) */}
 									{selectedTargetProject && (
 										<div className="grid gap-2">
-											<Label>Target Environment</Label>
+											<Label>{t("Target Environment")}</Label>
 											<Select
 												value={selectedTargetEnvironment}
 												onValueChange={setSelectedTargetEnvironment}
 											>
 												<SelectTrigger>
-													<SelectValue placeholder="Select target environment" />
+													<SelectValue
+														placeholder={t("Select target environment")}
+													/>
 												</SelectTrigger>
 												<SelectContent>
 													{selectedProjectEnvironments?.map((env) => (
@@ -309,7 +314,7 @@ export const DuplicateProject = ({
 					)}
 
 					<div className="grid gap-2">
-						<Label>Selected services to duplicate</Label>
+						<Label>{t("Selected services to duplicate")}</Label>
 						<div className="space-y-2 max-h-[200px] overflow-y-auto border rounded-md p-4">
 							{selectedServices.map((service) => (
 								<div key={service.id} className="flex items-center space-x-2">
@@ -328,7 +333,7 @@ export const DuplicateProject = ({
 						onClick={() => setOpen(false)}
 						disabled={isPending}
 					>
-						Cancel
+						{t("Cancel")}
 					</Button>
 					<Button
 						onClick={handleDuplicate}
@@ -343,13 +348,13 @@ export const DuplicateProject = ({
 							<>
 								<Loader2 className="mr-2 h-4 w-4 animate-spin" />
 								{duplicateType === "new-project"
-									? "Duplicating to new project..."
-									: "Duplicating to environment..."}
+									? t("Duplicating to new project...")
+									: t("Duplicating to environment...")}
 							</>
 						) : duplicateType === "new-project" ? (
-							"Duplicate to new project"
+							t("Duplicate to new project")
 						) : (
-							"Duplicate to environment"
+							t("Duplicate to environment")
 						)}
 					</Button>
 				</DialogFooter>

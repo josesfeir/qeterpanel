@@ -4,6 +4,7 @@ import { ContainerFreeMonitoring } from "~/components/dashboard/monitoring/free/
 import { ShowPaidMonitoring } from "~/components/dashboard/monitoring/paid/servers/show-paid-monitoring";
 import { Card } from "~/components/ui/card";
 import { useLocalStorage } from "~/hooks/useLocalStorage";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const BASE_URL = "http://localhost:3001/metrics";
@@ -49,7 +50,7 @@ function Dashboard() {
 			{isPending ? (
 				<Card className="rounded-md bg-card ring-1 ring-border  mx-auto  items-center">
 					<div className="rounded-md bg-card flex  px-4 w-full min-h-[50vh] justify-center items-center text-muted-foreground">
-						Loading... <Loader2 className="h-4 w-4 animate-spin" />
+						{t("Loading...")} <Loader2 className="h-4 w-4 animate-spin" />
 					</div>
 				</Card>
 			) : (

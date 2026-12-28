@@ -12,6 +12,7 @@ import {
 	CardHeader,
 	CardTitle,
 } from "~/components/ui/card";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { AddApiKey } from "./add-api-key";
 
@@ -27,22 +28,22 @@ export const ShowApiKeys = () => {
 					<CardHeader className="flex flex-row gap-2 flex-wrap justify-between items-center">
 						<div>
 							<CardTitle className="text-xl flex items-center gap-2">
-								API/CLI Keys
+								{t("API/CLI Keys")}
 							</CardTitle>
 							<CardDescription>
-								Generate and manage API keys to access the API/CLI
+								{t("Generate and manage API keys to access the API/CLI")}
 							</CardDescription>
 						</div>
 						<div className="flex flex-row gap-2 max-sm:flex-wrap items-end">
 							<span className="text-sm font-medium text-muted-foreground">
-								Swagger API:
+								{t("Swagger API:")}
 							</span>
 							<Link
 								to="/swagger"
 								target="_blank"
 								className="flex flex-row gap-2 items-center"
 							>
-								<span className="text-sm font-medium">View</span>
+								<span className="text-sm font-medium">{t("View")}</span>
 								<ExternalLinkIcon className="size-4" />
 							</Link>
 						</div>
@@ -61,9 +62,12 @@ export const ShowApiKeys = () => {
 												<div className="flex flex-wrap gap-2 items-center text-sm text-muted-foreground">
 													<span className="flex items-center gap-1">
 														<Clock className="size-3.5" />
-														Created{" "}
-														{formatDistanceToNow(new Date(apiKey.createdAt))}{" "}
-														ago
+														{t("Created {distance}", {
+															distance: formatDistanceToNow(
+																new Date(apiKey.createdAt),
+																{ addSuffix: true },
+															),
+														})}
 													</span>
 													{apiKey.prefix && (
 														<Badge
@@ -80,17 +84,21 @@ export const ShowApiKeys = () => {
 															className="flex items-center gap-1"
 														>
 															<Clock className="size-3.5" />
-															Expires in{" "}
-															{formatDistanceToNow(
-																new Date(apiKey.expiresAt),
-															)}{" "}
+															{t("Expires {distance}", {
+																distance: formatDistanceToNow(
+																	new Date(apiKey.expiresAt),
+																	{ addSuffix: true },
+																),
+															})}
 														</Badge>
 													)}
 												</div>
 											</div>
 											<DialogAction
-												title="Delete API Key"
-												description="Are you sure you want to delete this API key? This action cannot be undone."
+												title={t("Delete API Key")}
+												description={t(
+													"Are you sure you want to delete this API key? This action cannot be undone.",
+												)}
 												type="destructive"
 												onClick={async () => {
 													try {
@@ -98,12 +106,12 @@ export const ShowApiKeys = () => {
 															apiKeyId: apiKey.id,
 														});
 														await refetch();
-														toast.success("API key deleted successfully");
+														toast.success(t("API key deleted successfully"));
 													} catch (error) {
 														toast.error(
 															error instanceof Error
-																? error.message
-																: "Error deleting API key",
+																? t(error.message)
+																: t("Error deleting API key"),
 														);
 													}
 												}}
@@ -123,7 +131,7 @@ export const ShowApiKeys = () => {
 								<div className="flex flex-col items-center gap-3 py-6">
 									<KeyIcon className="size-8 text-muted-foreground" />
 									<span className="text-base text-muted-foreground">
-										No API keys found
+										{t("No API keys found")}
 									</span>
 								</div>
 							)}

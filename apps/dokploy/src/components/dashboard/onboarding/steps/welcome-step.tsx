@@ -1,5 +1,6 @@
 import { GitBranchIcon, PuzzleIcon, ServerIcon } from "lucide-react";
 import { Button } from "~/components/ui/button";
+import { t } from "~/lib/i18n";
 
 interface Props {
 	onNext: () => void;
@@ -8,20 +9,34 @@ interface Props {
 const points = [
 	{
 		icon: GitBranchIcon,
-		title: "Deploy from Git or Docker",
-		description:
-			"Push a repo, a compose file, or a container image and go live.",
+		get title() {
+			return t("Deploy from Git or Docker");
+		},
+		get description() {
+			return t(
+				"Push a repo, a compose file, or a container image and go live.",
+			);
+		},
 	},
 	{
 		icon: PuzzleIcon,
-		title: "One-click templates",
-		description:
-			"WordPress, databases, and dozens of open source apps, pre-wired.",
+		get title() {
+			return t("One-click templates");
+		},
+		get description() {
+			return t(
+				"WordPress, databases, and dozens of open source apps, pre-wired.",
+			);
+		},
 	},
 	{
 		icon: ServerIcon,
-		title: "Your own servers",
-		description: "Runs on infrastructure you control — no vendor lock-in.",
+		get title() {
+			return t("Your own servers");
+		},
+		get description() {
+			return t("Runs on infrastructure you control — no vendor lock-in.");
+		},
 	},
 ];
 
@@ -30,18 +45,20 @@ export const WelcomeStep = ({ onNext }: Props) => {
 		<div className="flex flex-col gap-12">
 			<div className="flex flex-col gap-4">
 				<span className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
-					Welcome
+					{t("Welcome")}
 				</span>
 				<h1
 					className={
 						"font-fraunces text-4xl sm:text-5xl leading-[1.05] tracking-tight"
 					}
 				>
-					Let's get your first app <em className="not-italic">live</em>.
+					{t("Let's get your first app")}{" "}
+					<em className="not-italic">{t("live")}</em>.
 				</h1>
 				<p className="text-muted-foreground text-lg max-w-md leading-relaxed">
-					It just takes a few steps: create a project and ship something. You'll
-					have a working URL by the end.
+					{t(
+						"It just takes a few steps: create a project and ship something. You'll have a working URL by the end.",
+					)}
 				</p>
 			</div>
 
@@ -65,7 +82,7 @@ export const WelcomeStep = ({ onNext }: Props) => {
 			</dl>
 
 			<Button size="lg" onClick={onNext} className="w-fit px-8">
-				Get started
+				{t("Get started")}
 			</Button>
 		</div>
 	);

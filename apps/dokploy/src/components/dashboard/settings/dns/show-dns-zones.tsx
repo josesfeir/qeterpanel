@@ -9,6 +9,8 @@ import {
 	CardHeader,
 	CardTitle,
 } from "~/components/ui/card";
+import { t } from "~/lib/i18n";
+import { pluralize } from "~/lib/utils";
 import { api } from "~/utils/api";
 
 interface Props {
@@ -33,15 +35,15 @@ const RecordCount = ({
 
 	if (isError) {
 		return (
-			<span className="text-xs text-muted-foreground">Records unavailable</span>
+			<span className="text-xs text-muted-foreground">
+				{t("Records unavailable")}
+			</span>
 		);
 	}
 
 	return (
 		<span className="text-xs text-muted-foreground tabular-nums">
-			{data.length === 0
-				? "No records"
-				: `${data.length} record${data.length === 1 ? "" : "s"}`}
+			{data.length === 0 ? t("No records") : pluralize(data.length, "record")}
 		</span>
 	);
 };
@@ -63,26 +65,29 @@ export const ShowDnsZones = ({ dnsProviderId }: Props) => {
 							<Button variant="ghost" size="icon" asChild>
 								<Link to="/dashboard/settings/dns">
 									<ArrowLeft className="size-4" />
-									<span className="sr-only">Back to DNS providers</span>
+									<span className="sr-only">{t("Back to DNS providers")}</span>
 								</Link>
 							</Button>
 							<CardHeader className="flex-1 p-0">
 								<CardTitle className="text-xl">
-									{provider?.name ?? "Domains"}
+									{provider?.name ?? t("Domains")}
 								</CardTitle>
 								<CardDescription>
-									Domains this provider's credentials can manage. Open one to
-									see and edit its DNS records.
+									{t(
+										"Domains this provider's credentials can manage. Open one to see and edit its DNS records.",
+									)}
 								</CardDescription>
 							</CardHeader>
 						</div>
 					</div>
 
 					<CardContent className="px-3 sm:px-6 flex min-h-[60vh] flex-col gap-4 border-t py-8">
-						{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
+						{isError && (
+							<AlertBlock type="error">{t(error?.message)}</AlertBlock>
+						)}
 						{isPending ? (
 							<div className="flex flex-1 flex-row items-center justify-center gap-2 text-sm text-muted-foreground">
-								<span>Loading...</span>
+								<span>{t("Loading...")}</span>
 								<Loader2 className="animate-spin size-4" />
 							</div>
 						) : data?.length === 0 ? (
@@ -91,10 +96,11 @@ export const ShowDnsZones = ({ dnsProviderId }: Props) => {
 									<Globe className="size-10 text-muted-foreground" />
 								</div>
 								<div className="space-y-1 text-center">
-									<p className="text-sm font-medium">No domains found</p>
+									<p className="text-sm font-medium">{t("No domains found")}</p>
 									<p className="max-w-sm text-sm text-muted-foreground">
-										These credentials can't reach any zone. Check that the token
-										has access to at least one domain.
+										{t(
+											"These credentials can't reach any zone. Check that the token has access to at least one domain.",
+										)}
 									</p>
 								</div>
 							</div>

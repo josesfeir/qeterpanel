@@ -8,14 +8,35 @@ import {
 	TableHeader,
 	TableRow,
 } from "~/components/ui/table";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { ErrorState, LoadingState, SectionHeader } from "./section-header";
 
 const RISK_BADGES = {
-	critical: { variant: "red", label: "Critical" },
-	high: { variant: "orange", label: "High" },
-	medium: { variant: "yellow", label: "Review" },
-	info: { variant: "blank", label: "Expected" },
+	critical: {
+		variant: "red",
+		get label() {
+			return t("Critical");
+		},
+	},
+	high: {
+		variant: "orange",
+		get label() {
+			return t("High");
+		},
+	},
+	medium: {
+		variant: "yellow",
+		get label() {
+			return t("Review");
+		},
+	},
+	info: {
+		variant: "blank",
+		get label() {
+			return t("Expected");
+		},
+	},
 } as const;
 
 interface Props {
@@ -26,11 +47,12 @@ export const ExposedPortsTab = ({ serverId }: Props) => {
 	const { data, isPending, isError, error, refetch, isRefetching } =
 		api.serverSecurity.exposedPorts.useQuery({ serverId }, { retry: false });
 
-	if (isPending) return <LoadingState label="Scanning listening ports..." />;
+	if (isPending)
+		return <LoadingState label={t("Scanning listening ports...")} />;
 	if (isError)
 		return (
 			<ErrorState
-				message={error.message}
+				message={t(error.message)}
 				onRetry={() => refetch()}
 				isRetrying={isRefetching}
 			/>
@@ -46,24 +68,24 @@ export const ExposedPortsTab = ({ serverId }: Props) => {
 	return (
 		<div className="flex flex-col gap-4">
 			<SectionHeader
-				title="Exposed Ports"
-				description="Ports listening on a public interface of this server."
+				title={t("Exposed Ports")}
+				description={t("Ports listening on a public interface of this server.")}
 				onRefresh={() => refetch()}
 				isRefreshing={isRefetching}
 			/>
 
 			<div className="flex flex-wrap items-center gap-3 rounded-lg border p-4 text-sm">
-				<span className="font-medium">Firewall (UFW)</span>
+				<span className="font-medium">{t("Firewall (UFW)")}</span>
 				{!ufw?.installed ? (
-					<Badge variant="blank">Not installed</Badge>
+					<Badge variant="blank">{t("Not installed")}</Badge>
 				) : (
 					<>
 						<Badge variant={ufw.active ? "green" : "red"}>
-							{ufw.active ? "Active" : "Inactive"}
+							{ufw.active ? t("Active") : t("Inactive")}
 						</Badge>
 						{ufw.active && ufw.defaultIncoming && (
 							<span className="text-muted-foreground">
-								Default incoming:{" "}
+								{t("Default incoming:")}{" "}
 								<span className="font-medium text-foreground">
 									{ufw.defaultIncoming}
 								</span>
@@ -75,16 +97,18 @@ export const ExposedPortsTab = ({ serverId }: Props) => {
 
 			{risky.length > 0 && (
 				<AlertBlock type="error">
-					{risky.length} sensitive{" "}
-					{risky.length === 1 ? "port is" : "ports are"} reachable from outside.
-					Unless they are meant to be public, stop publishing them or restrict
-					access with a firewall at your cloud provider.
+					{risky.length} {t("sensitive")}{" "}
+					{risky.length === 1 ? t("port is") : t("ports are")}{" "}
+					{t(
+						"reachable from outside. Unless they are meant to be public, stop publishing them or restrict access with a firewall at your cloud provider.",
+					)}
 				</AlertBlock>
 			)}
 			{hasDockerPorts && (
 				<AlertBlock type="warning">
-					Ports published by Docker bypass UFW rules: blocking them in UFW does
-					not make them private.
+					{t(
+						"Ports published by Docker bypass UFW rules: blocking them in UFW does not make them private.",
+					)}
 				</AlertBlock>
 			)}
 
@@ -92,11 +116,11 @@ export const ExposedPortsTab = ({ serverId }: Props) => {
 				<Table>
 					<TableHeader>
 						<TableRow>
-							<TableHead>Port</TableHead>
-							<TableHead>Service</TableHead>
-							<TableHead>Process</TableHead>
-							<TableHead>Listening on</TableHead>
-							<TableHead>Risk</TableHead>
+							<TableHead>{t("Port")}</TableHead>
+							<TableHead>{t("Service")}</TableHead>
+							<TableHead>{t("Process")}</TableHead>
+							<TableHead>{t("Listening on")}</TableHead>
+							<TableHead>{t("Risk")}</TableHead>
 						</TableRow>
 					</TableHeader>
 					<TableBody>
@@ -106,7 +130,7 @@ export const ExposedPortsTab = ({ serverId }: Props) => {
 									colSpan={5}
 									className="text-center text-muted-foreground"
 								>
-									No public ports found
+									{t("No public ports found")}
 								</TableCell>
 							</TableRow>
 						) : (
@@ -117,7 +141,7 @@ export const ExposedPortsTab = ({ serverId }: Props) => {
 										<TableCell className="font-mono">
 											{port.port}/{port.protocol}
 										</TableCell>
-										<TableCell>{port.label ?? "Unknown"}</TableCell>
+										<TableCell>{port.label ?? t("Unknown")}</TableCell>
 										<TableCell>
 											<div className="flex flex-col">
 												<span>{port.dockerName ?? port.process ?? "-"}</span>

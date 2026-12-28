@@ -27,6 +27,7 @@ import {
 	FormLabel,
 	FormMessage,
 } from "~/components/ui/form";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const updateEnvironmentSchema = z.object({
@@ -83,11 +84,11 @@ export const EnvironmentVariables = ({ environmentId, children }: Props) => {
 			environmentId: environmentId,
 		})
 			.then(() => {
-				toast.success("Environment variables updated successfully");
+				toast.success(t("Environment variables updated successfully"));
 				utils.environment.one.invalidate({ environmentId });
 			})
 			.catch(() => {
-				toast.error("Error updating the environment variables");
+				toast.error(t("Error updating the environment variables"));
 			})
 			.finally(() => {});
 	};
@@ -125,24 +126,28 @@ export const EnvironmentVariables = ({ environmentId, children }: Props) => {
 						onSelect={(e) => e.preventDefault()}
 					>
 						<Terminal className="size-4" />
-						<span>Environment Variables</span>
+						<span>{t("Environment Variables")}</span>
 					</DropdownMenuItem>
 				)}
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-6xl">
 				<DialogHeader>
-					<DialogTitle>Environment Variables</DialogTitle>
+					<DialogTitle>{t("Environment Variables")}</DialogTitle>
 					<DialogDescription>
-						Update the environment variables that are accessible to all services
-						in this environment.
+						{t(
+							"Update the environment variables that are accessible to all services in this environment.",
+						)}
 					</DialogDescription>
 				</DialogHeader>
-				{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
+				{isError && <AlertBlock type="error">{t(error?.message)}</AlertBlock>}
 				<AlertBlock type="info">
-					Use this syntax to reference environment-level variables in your
-					service environments:{" "}
-					<code>API_URL=${"{{environment.API_URL}}"}</code>. You can also
-					reference secrets from a configured vault provider:{" "}
+					{t(
+						"Use this syntax to reference environment-level variables in your service environments:",
+					)}{" "}
+					<code>API_URL=${"{{environment.API_URL}}"}</code>
+					{t(
+						". You can also reference secrets from a configured vault provider:",
+					)}{" "}
 					<code>DB_URL=${"{{vault.<provider>.<secret>}}"}</code>
 				</AlertBlock>
 				<div className="grid gap-4">
@@ -158,7 +163,7 @@ export const EnvironmentVariables = ({ environmentId, children }: Props) => {
 									render={({ field }) => (
 										<FormItem>
 											<div className="flex items-center justify-between">
-												<FormLabel>Environment variables</FormLabel>
+												<FormLabel>{t("Environment variables")}</FormLabel>
 												<VaultImportDialog
 													projectId={data?.projectId}
 													environmentId={environmentId}
@@ -175,11 +180,9 @@ export const EnvironmentVariables = ({ environmentId, children }: Props) => {
 													language="properties"
 													readOnly={!canWrite}
 													wrapperClassName="h-140 font-mono"
-													placeholder={`NODE_ENV=development
-DATABASE_URL=postgresql://localhost:5432/mydb
-API_KEY=your-api-key-here
-
-                                                    `}
+													placeholder={t(
+														"NODE_ENV=development\nDATABASE_URL=postgresql://localhost:5432/mydb\nAPI_KEY=your-api-key-here\n\n                                                    ",
+													)}
 													{...field}
 												/>
 											</FormControl>
@@ -193,7 +196,7 @@ API_KEY=your-api-key-here
 								{canWrite && (
 									<DialogFooter>
 										<Button isLoading={isPending} type="submit">
-											Update
+											{t("Update")}
 										</Button>
 									</DialogFooter>
 								)}

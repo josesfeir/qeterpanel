@@ -157,11 +157,13 @@ export const AddTemplate = ({ environmentId, baseUrl }: Props) => {
 						context.previousBookmarks,
 					);
 				}
-				toast.error("Failed to update bookmark");
+				toast.error(t("Failed to update bookmark"));
 			},
 			onSuccess: (data) => {
 				toast.success(
-					data.isBookmarked ? "Added to bookmarks" : "Removed from bookmarks",
+					data.isBookmarked
+						? t("Added to bookmarks")
+						: t("Removed from bookmarks"),
 				);
 			},
 		});
@@ -243,10 +245,12 @@ export const AddTemplate = ({ environmentId, baseUrl }: Props) => {
 											)}
 										>
 											{isLoadingTags
-												? "Loading...."
+												? t("Loading....")
 												: selectedTags.length > 0
-													? `Selected ${selectedTags.length} tags`
-													: "Select tag"}
+													? t("Selected {selectedTags} tags", {
+															selectedTags: selectedTags.length,
+														})
+													: t("Select tag")}
 
 											<ChevronsUpDown className="ml-2 h-4 w-4 opacity-50" />
 										</Button>
@@ -347,7 +351,7 @@ export const AddTemplate = ({ environmentId, baseUrl }: Props) => {
 					<div className="p-6">
 						{isError && (
 							<AlertBlock type="error" className="mb-4">
-								{error?.message}
+								{t(error?.message)}
 							</AlertBlock>
 						)}
 
@@ -369,8 +373,8 @@ export const AddTemplate = ({ environmentId, baseUrl }: Props) => {
 								<SearchIcon className="text-muted-foreground size-6" />
 								<div className="text-xl font-medium text-muted-foreground">
 									{showBookmarksOnly
-										? "No bookmarked templates found"
-										: "No templates found"}
+										? t("No bookmarked templates found")
+										: t("No templates found")}
 								</div>
 								{showBookmarksOnly && (
 									<p className="text-sm text-muted-foreground">
@@ -533,9 +537,9 @@ export const AddTemplate = ({ environmentId, baseUrl }: Props) => {
 															{t("Are you absolutely sure?")}
 														</AlertDialogTitle>
 														<AlertDialogDescription>
-															This will create an application from the{" "}
-															{template?.name} template and add it to your
-															project.
+															{t("This will create an application from the")}{" "}
+															{template?.name}{" "}
+															{t("template and add it to your project.")}
 														</AlertDialogDescription>
 
 														{shouldShowServerDropdown && (
@@ -544,8 +548,8 @@ export const AddTemplate = ({ environmentId, baseUrl }: Props) => {
 																	<Tooltip>
 																		<TooltipTrigger asChild>
 																			<Label className="break-all w-fit flex flex-row gap-1 items-center pb-2 pt-3.5">
-																				Select a Server{" "}
-																				{!isCloud ? "(Optional)" : ""}
+																				{t("Select a Server")}{" "}
+																				{!isCloud ? t("(Optional)") : ""}
 																				<HelpCircle className="size-4 text-muted-foreground" />
 																			</Label>
 																		</TooltipTrigger>
@@ -576,7 +580,7 @@ export const AddTemplate = ({ environmentId, baseUrl }: Props) => {
 																			placeholder={
 																				!isCloud
 																					? "QeterPanel"
-																					: "Select a Server"
+																					: t("Select a Server")
 																			}
 																		/>
 																	</SelectTrigger>
@@ -606,7 +610,7 @@ export const AddTemplate = ({ environmentId, baseUrl }: Props) => {
 																				</SelectItem>
 																			))}
 																			<SelectLabel>
-																				Servers (
+																				{t("Servers (")}
 																				{servers?.length + (!isCloud ? 1 : 0)})
 																			</SelectLabel>
 																		</SelectGroup>
@@ -630,7 +634,7 @@ export const AddTemplate = ({ environmentId, baseUrl }: Props) => {
 																	baseUrl: customBaseUrl,
 																});
 																toast.promise(promise, {
-																	loading: "Setting up...",
+																	loading: t("Setting up..."),
 																	success: ({ skippedDomains }) => {
 																		// Invalidate the project query to refresh the environment data
 																		utils.environment.one.invalidate({
@@ -638,10 +642,16 @@ export const AddTemplate = ({ environmentId, baseUrl }: Props) => {
 																		});
 																		setOpen(false);
 																		warnSkippedDomains(skippedDomains);
-																		return `${template.name} template created successfully`;
+																		return t(
+																			"{name} template created successfully",
+																			{ name: template.name },
+																		);
 																	},
 																	error: () => {
-																		return `An error occurred deploying ${template.name} template`;
+																		return t(
+																			"An error occurred deploying {name} template",
+																			{ name: template.name },
+																		);
 																	},
 																});
 															}}

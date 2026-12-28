@@ -10,6 +10,7 @@ import {
 	CardHeader,
 	CardTitle,
 } from "~/components/ui/card";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { HandleSSHKeys } from "./handle-ssh-keys";
 
@@ -25,17 +26,18 @@ export const ShowDestinations = () => {
 				<div className="rounded-md bg-card  ">
 					<CardHeader className="">
 						<CardTitle className="text-xl flex flex-row gap-2">
-							SSH Keys
+							{t("SSH Keys")}
 						</CardTitle>
 						<CardDescription>
-							Create and manage SSH Keys, you can use them to access your
-							servers, git private repositories, and more.
+							{t(
+								"Create and manage SSH Keys, you can use them to access your servers, git private repositories, and more.",
+							)}
 						</CardDescription>
 					</CardHeader>
 					<CardContent className="px-3 sm:px-6 space-y-2 py-8 border-t">
 						{isPending ? (
 							<div className="flex flex-row gap-2 items-center justify-center text-sm text-muted-foreground min-h-[25vh]">
-								<span>Loading...</span>
+								<span>{t("Loading...")}</span>
 								<Loader2 className="animate-spin size-4" />
 							</div>
 						) : (
@@ -44,7 +46,7 @@ export const ShowDestinations = () => {
 									<div className="flex flex-col items-center gap-3  min-h-[25vh] justify-center">
 										<KeyRound className="size-8 self-center text-muted-foreground" />
 										<span className="text-base text-muted-foreground text-center">
-											You don't have any SSH keys
+											{t("You don't have any SSH keys")}
 										</span>
 										{permissions?.sshKeys.create && <HandleSSHKeys />}
 									</div>
@@ -68,7 +70,7 @@ export const ShowDestinations = () => {
 																			{sshKey.description}
 																		</span>
 																		<div className="text-xs  text-muted-foreground">
-																			Created:{" "}
+																			{t("Created:")}{" "}
 																			{formatDistanceToNow(
 																				new Date(sshKey.createdAt),
 																				{
@@ -86,8 +88,10 @@ export const ShowDestinations = () => {
 
 															{permissions?.sshKeys.delete && (
 																<DialogAction
-																	title="Delete SSH Key"
-																	description="Are you sure you want to delete this SSH Key?"
+																	title={t("Delete SSH Key")}
+																	description={t(
+																		"Are you sure you want to delete this SSH Key?",
+																	)}
 																	type="destructive"
 																	onClick={async () => {
 																		await mutateAsync({
@@ -95,12 +99,14 @@ export const ShowDestinations = () => {
 																		})
 																			.then(() => {
 																				toast.success(
-																					"SSH Key deleted successfully",
+																					t("SSH Key deleted successfully"),
 																				);
 																				refetch();
 																			})
 																			.catch(() => {
-																				toast.error("Error deleting SSH Key");
+																				toast.error(
+																					t("Error deleting SSH Key"),
+																				);
 																			});
 																	}}
 																>

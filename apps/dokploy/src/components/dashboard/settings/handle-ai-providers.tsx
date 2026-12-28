@@ -22,6 +22,7 @@ import {
 	FormMessage,
 } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const Schema = z.object({
@@ -63,11 +64,12 @@ export const HandleAiProviders = () => {
 		try {
 			await mutateAsync({ providers: data.providers });
 			await utils.ai.getCustomProviders.invalidate();
-			toast.success("Custom providers saved successfully");
+			toast.success(t("Custom providers saved successfully"));
 			setOpen(false);
 		} catch (error) {
-			toast.error("Failed to save custom providers", {
-				description: error instanceof Error ? error.message : "Unknown error",
+			toast.error(t("Failed to save custom providers"), {
+				description:
+					error instanceof Error ? t(error.message) : t("Unknown error"),
 			});
 		}
 	};
@@ -77,24 +79,25 @@ export const HandleAiProviders = () => {
 			<DialogTrigger asChild>
 				<Button variant="outline" className="cursor-pointer space-x-3">
 					<ServerIcon className="h-4 w-4" />
-					Custom Presets
+					{t("Custom Presets")}
 				</Button>
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-xl">
 				<DialogHeader>
-					<DialogTitle>Custom AI Providers</DialogTitle>
+					<DialogTitle>{t("Custom AI Providers")}</DialogTitle>
 					<DialogDescription>
-						Define your own AI providers, like an internal LLM platform. When at
-						least one is defined, only these providers can be used in AI
-						configurations.
+						{t(
+							"Define your own AI providers, like an internal LLM platform. When at least one is defined, only these providers can be used in AI configurations.",
+						)}
 					</DialogDescription>
 				</DialogHeader>
 				<Form {...form}>
 					<form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
 						{fields.length === 0 && (
 							<p className="text-sm text-muted-foreground">
-								No custom providers defined. The built-in provider list will be
-								used.
+								{t(
+									"No custom providers defined. The built-in provider list will be used.",
+								)}
 							</p>
 						)}
 						{fields.map((fieldItem, index) => (
@@ -105,7 +108,7 @@ export const HandleAiProviders = () => {
 									render={({ field }) => (
 										<FormItem className="flex-1">
 											<FormControl>
-												<Input placeholder="Internal LLM" {...field} />
+												<Input placeholder={t("Internal LLM")} {...field} />
 											</FormControl>
 											<FormMessage />
 										</FormItem>
@@ -144,10 +147,10 @@ export const HandleAiProviders = () => {
 								onClick={() => append({ name: "", apiUrl: "" })}
 							>
 								<PlusIcon className="h-4 w-4" />
-								Add Provider
+								{t("Add Provider")}
 							</Button>
 							<Button type="submit" isLoading={isPending}>
-								Save
+								{t("Save")}
 							</Button>
 						</div>
 					</form>

@@ -1,6 +1,7 @@
 import * as React from "react";
 import type { TooltipValueType } from "recharts";
 import * as RechartsPrimitive from "recharts";
+import { getLanguage } from "~/lib/i18n";
 
 import { cn } from "~/lib/utils";
 
@@ -253,7 +254,7 @@ function ChartTooltipContent({
 											{item.value != null && (
 												<span className="font-mono font-medium text-foreground tabular-nums">
 													{typeof item.value === "number"
-														? item.value.toLocaleString()
+														? item.value.toLocaleString(getLanguage())
 														: String(item.value)}
 												</span>
 											)}

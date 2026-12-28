@@ -92,16 +92,21 @@ export const UpdateTraefikVersion = ({ children, serverId }: Props) => {
 			if (result.ok) {
 				toast.success(t("Traefik updated"));
 			} else if (result.error) {
-				toast.error(`Traefik update failed: ${result.error}`);
+				toast.error(
+					t("Traefik update failed: {error}", { error: result.error }),
+				);
 			} else {
 				toast.error(
-					`Traefik isn't running v${data?.recommendedVersion} yet. Check View Logs for errors.`,
+					t(
+						"Traefik isn't running v{recommendedVersion} yet. Check View Logs for errors.",
+						{ recommendedVersion: data?.recommendedVersion },
+					),
 				);
 			}
 		} catch (error) {
 			const errorMessage =
 				(error as Error)?.message ||
-				"Failed to update Traefik. Please try again.";
+				t("Failed to update Traefik. Please try again.");
 			toast.error(errorMessage);
 		} finally {
 			setIsWaiting(false);
@@ -124,7 +129,7 @@ export const UpdateTraefikVersion = ({ children, serverId }: Props) => {
 
 				{isError && !isInProgress && (
 					<AlertBlock type="error" icon={<AlertTriangle className="size-4" />}>
-						{error?.message}
+						{t(error?.message)}
 					</AlertBlock>
 				)}
 
@@ -161,7 +166,7 @@ export const UpdateTraefikVersion = ({ children, serverId }: Props) => {
 									type="error"
 									icon={<AlertTriangle className="size-4" />}
 								>
-									Last update failed: {data.lastUpdateError}
+									{t("Last update failed:")} {data.lastUpdateError}
 								</AlertBlock>
 							)}
 							{data.versionStatus !== "not-found" &&
@@ -171,8 +176,19 @@ export const UpdateTraefikVersion = ({ children, serverId }: Props) => {
 										icon={<AlertTriangle className="size-4" />}
 									>
 										{data.state === "restarting"
-											? "Traefik keeps restarting, so your applications are unreachable. Check View Logs for the error."
-											: `Traefik is not running (${data.state ?? "unknown"}), so your applications are unreachable. Use Reload to start it${data.versionStatus === "outdated" ? ", then update it" : ""}.`}
+											? t(
+													"Traefik keeps restarting, so your applications are unreachable. Check View Logs for the error.",
+												)
+											: t(
+													"Traefik is not running ({unknown}), so your applications are unreachable. Use Reload to start it{it}.",
+													{
+														unknown: data.state ?? t("unknown"),
+														it:
+															data.versionStatus === "outdated"
+																? t(", then update it")
+																: "",
+													},
+												)}
 									</AlertBlock>
 								)}
 							{data.versionStatus === "outdated" && (
@@ -180,10 +196,11 @@ export const UpdateTraefikVersion = ({ children, serverId }: Props) => {
 									type="warning"
 									icon={<AlertCircle className="size-4" />}
 								>
-									QeterPanel recommends Traefik v{data.recommendedVersion}.
-									Updating is optional and recreates the Traefik container, so
-									your applications may be unreachable for a few seconds. Env
-									variables and port mappings are kept.
+									{t("QeterPanel recommends Traefik v")}
+									{data.recommendedVersion}
+									{t(
+										". Updating is optional and recreates the Traefik container, so your applications may be unreachable for a few seconds. Env variables and port mappings are kept.",
+									)}
 								</AlertBlock>
 							)}
 							{data.versionStatus === "up-to-date" &&
@@ -214,7 +231,7 @@ export const UpdateTraefikVersion = ({ children, serverId }: Props) => {
 									type="warning"
 									icon={<AlertCircle className="size-4" />}
 								>
-									Couldn't read a version from the Traefik image{" "}
+									{t("Couldn't read a version from the Traefik image")}{" "}
 									<span className="font-mono">{data.image}</span>.
 								</AlertBlock>
 							)}
@@ -253,8 +270,10 @@ export const UpdateTraefikVersion = ({ children, serverId }: Props) => {
 						}
 					>
 						{data?.versionStatus === "outdated"
-							? `Update to v${data.recommendedVersion}`
-							: "Update"}
+							? t("Update to v{recommendedVersion}", {
+									recommendedVersion: data.recommendedVersion,
+								})
+							: t("Update")}
 					</Button>
 				</DialogFooter>
 			</DialogContent>

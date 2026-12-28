@@ -16,6 +16,7 @@ import {
 	TableHeader,
 	TableRow,
 } from "~/components/ui/table";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 interface Props {
@@ -61,30 +62,30 @@ export const ShowContainerNetworks = ({ containerId, serverId }: Props) => {
 					className="w-full cursor-pointer"
 					onSelect={(e) => e.preventDefault()}
 				>
-					View Networks
+					{t("View Networks")}
 				</DropdownMenuItem>
 			</DialogTrigger>
 			<DialogContent className="w-full md:w-[70vw] min-w-[70vw]">
 				<DialogHeader>
-					<DialogTitle>Container Networks</DialogTitle>
+					<DialogTitle>{t("Container Networks")}</DialogTitle>
 					<DialogDescription>
-						Networks attached to this container
+						{t("Networks attached to this container")}
 					</DialogDescription>
 				</DialogHeader>
 				<div className="overflow-auto max-h-[70vh]">
 					{entries.length === 0 ? (
 						<div className="text-center text-muted-foreground py-8">
-							No networks found for this container.
+							{t("No networks found for this container.")}
 						</div>
 					) : (
 						<Table>
 							<TableHeader>
 								<TableRow>
-									<TableHead>Network</TableHead>
-									<TableHead>IP Address</TableHead>
-									<TableHead>Gateway</TableHead>
-									<TableHead>MAC Address</TableHead>
-									<TableHead>Aliases</TableHead>
+									<TableHead>{t("Network")}</TableHead>
+									<TableHead>{t("IP Address")}</TableHead>
+									<TableHead>{t("Gateway")}</TableHead>
+									<TableHead>{t("MAC Address")}</TableHead>
+									<TableHead>{t("Aliases")}</TableHead>
 								</TableRow>
 							</TableHeader>
 							<TableBody>

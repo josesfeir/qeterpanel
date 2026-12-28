@@ -18,16 +18,26 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "~/components/ui/select";
+import { t } from "~/lib/i18n";
+import { pluralize } from "~/lib/utils";
 import { api } from "~/utils/api";
 
 type Requirement = "none" | "two_factor" | "passkey";
 
 const DESCRIPTIONS: Record<Requirement, string> = {
-	none: "Members can sign in with any method enabled on this server.",
-	two_factor:
-		"Members who have a password must set up two-factor authentication before they can use this organization. Members without a password (SSO or social sign-in only) are not affected. Existing API keys keep working.",
-	passkey:
-		"Members must sign in with a passkey or with this organization's SSO to use this organization. Password and social sign-ins are blocked until they sign in again with a passkey. Existing API keys keep working.",
+	get none() {
+		return t("Members can sign in with any method enabled on this server.");
+	},
+	get two_factor() {
+		return t(
+			"Members who have a password must set up two-factor authentication before they can use this organization. Members without a password (SSO or social sign-in only) are not affected. Existing API keys keep working.",
+		);
+	},
+	get passkey() {
+		return t(
+			"Members must sign in with a passkey or with this organization's SSO to use this organization. Password and social sign-ins are blocked until they sign in again with a passkey. Existing API keys keep working.",
+		);
+	},
 };
 
 export const SignInRequirementSettings = () => {
@@ -47,12 +57,12 @@ export const SignInRequirementSettings = () => {
 				utils.organization.active.invalidate(),
 				utils.organization.signInCompliance.invalidate(),
 			]);
-			toast.success("Sign-in requirement updated");
+			toast.success(t("Sign-in requirement updated"));
 		} catch (error) {
 			toast.error(
 				error instanceof Error
-					? error.message
-					: "Error updating the sign-in requirement",
+					? t(error.message)
+					: t("Error updating the sign-in requirement"),
 			);
 		}
 	};
@@ -82,7 +92,7 @@ export const SignInRequirementSettings = () => {
 	return (
 		<div className="flex items-start justify-between gap-6">
 			<div className="flex flex-col gap-1">
-				<Label htmlFor="sign-in-requirement">Sign-in requirement</Label>
+				<Label htmlFor="sign-in-requirement">{t("Sign-in requirement")}</Label>
 				<p className="text-sm text-muted-foreground">{DESCRIPTIONS[current]}</p>
 			</div>
 			<Select
@@ -94,9 +104,11 @@ export const SignInRequirementSettings = () => {
 					<SelectValue />
 				</SelectTrigger>
 				<SelectContent>
-					<SelectItem value="none">None</SelectItem>
-					<SelectItem value="two_factor">Two-factor authentication</SelectItem>
-					<SelectItem value="passkey">Passkey</SelectItem>
+					<SelectItem value="none">{t("None")}</SelectItem>
+					<SelectItem value="two_factor">
+						{t("Two-factor authentication")}
+					</SelectItem>
+					<SelectItem value="passkey">{t("Passkey")}</SelectItem>
 				</SelectContent>
 			</Select>
 
@@ -110,8 +122,8 @@ export const SignInRequirementSettings = () => {
 					<AlertDialogHeader>
 						<AlertDialogTitle>
 							{pending === "passkey"
-								? "Require passkey sign-in?"
-								: "Require two-factor authentication?"}
+								? t("Require passkey sign-in?")
+								: t("Require two-factor authentication?")}
 						</AlertDialogTitle>
 						<AlertDialogDescription asChild>
 							<div className="flex flex-col gap-3 text-sm">
@@ -119,19 +131,19 @@ export const SignInRequirementSettings = () => {
 								{affected.length > 0 ? (
 									<div>
 										<p className="font-medium text-foreground">
-											{affected.length} member
-											{affected.length === 1 ? "" : "s"} will be asked to{" "}
-											{pending === "passkey"
-												? "register a passkey or use SSO"
-												: "set up two-factor authentication"}
-											:
+											{t(
+												pending === "passkey"
+													? "{members} will be asked to register a passkey or use SSO:"
+													: "{members} will be asked to set up two-factor authentication:",
+												{ members: pluralize(affected.length, "member") },
+											)}
 										</p>
 										<ul className="list-disc pl-5">
 											{affected.map((m) => (
 												<li key={m.userId}>
 													{m.email}
 													{m.apiKeysCount > 0
-														? ` (${m.apiKeysCount} API key${m.apiKeysCount === 1 ? "" : "s"})`
+														? ` (${pluralize(m.apiKeysCount, "API key")})`
 														: ""}
 												</li>
 											))}
@@ -140,48 +152,53 @@ export const SignInRequirementSettings = () => {
 								) : (
 									<p>
 										{pending === "passkey"
-											? "All members have a passkey or this organization's SSO."
-											: "All members already meet this requirement."}
+											? t(
+													"All members have a passkey or this organization's SSO.",
+												)
+											: t("All members already meet this requirement.")}
 									</p>
 								)}
 								{pending === "passkey" && (
 									<p>
-										Sessions started any other way are blocked right away,
-										including current ones: members sign in again with their
-										passkey or SSO.
+										{t(
+											"Sessions started any other way are blocked right away, including current ones: members sign in again with their passkey or SSO.",
+										)}
 									</p>
 								)}
 								{affectedKeys > 0 && (
 									<p>
-										API keys keep working. Revoke them if those members should
-										lose access until they comply.
+										{t(
+											"API keys keep working. Revoke them if those members should lose access until they comply.",
+										)}
 									</p>
 								)}
 								{notCovered.length > 0 && (
 									<p>
-										{notCovered.length} member
-										{notCovered.length === 1 ? "" : "s"} sign in without a
-										password (SSO or social) and are not affected.
+										{t(
+											"{members} without a password (SSO or social) not affected.",
+											{ members: pluralize(notCovered.length, "member") },
+										)}
 									</p>
 								)}
 								{pending === "passkey" && (
 									<p>
-										Keep two-factor authentication enabled on your own account:
-										it is how you register a new passkey if you lose yours.
+										{t(
+											"Keep two-factor authentication enabled on your own account: it is how you register a new passkey if you lose yours.",
+										)}
 									</p>
 								)}
 							</div>
 						</AlertDialogDescription>
 					</AlertDialogHeader>
 					<AlertDialogFooter>
-						<AlertDialogCancel>Cancel</AlertDialogCancel>
+						<AlertDialogCancel>{t("Cancel")}</AlertDialogCancel>
 						<AlertDialogAction
 							onClick={() => {
 								if (pending) void apply(pending);
 								setPending(null);
 							}}
 						>
-							Confirm
+							{t("Confirm")}
 						</AlertDialogAction>
 					</AlertDialogFooter>
 				</AlertDialogContent>

@@ -34,6 +34,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "~/components/ui/select";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const providerLabels = {
@@ -199,43 +200,43 @@ const VaultProviderSchema = z
 			Record<ProviderType, [keyof typeof data, string][]>
 		> = {
 			hashicorp: [
-				["url", "Vault URL is required"],
-				["token", "Token is required"],
-				["mount", "Mount is required"],
+				["url", t("Vault URL is required")],
+				["token", t("Token is required")],
+				["mount", t("Mount is required")],
 			],
 			infisical: [
-				["siteUrl", "Site URL is required"],
-				["clientId", "Client ID is required"],
-				["clientSecret", "Client Secret is required"],
-				["projectId", "Project ID is required"],
-				["environmentSlug", "Environment is required"],
+				["siteUrl", t("Site URL is required")],
+				["clientId", t("Client ID is required")],
+				["clientSecret", t("Client Secret is required")],
+				["projectId", t("Project ID is required")],
+				["environmentSlug", t("Environment is required")],
 			],
 			aws: [
-				["region", "Region is required"],
-				["accessKeyId", "Access Key ID is required"],
-				["secretAccessKey", "Secret Access Key is required"],
+				["region", t("Region is required")],
+				["accessKeyId", t("Access Key ID is required")],
+				["secretAccessKey", t("Secret Access Key is required")],
 			],
 			"aws-parameter-store": [
-				["region", "Region is required"],
-				["accessKeyId", "Access Key ID is required"],
-				["secretAccessKey", "Secret Access Key is required"],
+				["region", t("Region is required")],
+				["accessKeyId", t("Access Key ID is required")],
+				["secretAccessKey", t("Secret Access Key is required")],
 			],
-			doppler: [["serviceToken", "Service Token is required"]],
+			doppler: [["serviceToken", t("Service Token is required")]],
 			azure: [
-				["vaultUri", "Vault URI is required"],
-				["tenantId", "Tenant ID is required"],
-				["azureClientId", "Client ID is required"],
-				["azureClientSecret", "Client Secret is required"],
+				["vaultUri", t("Vault URI is required")],
+				["tenantId", t("Tenant ID is required")],
+				["azureClientId", t("Client ID is required")],
+				["azureClientSecret", t("Client Secret is required")],
 			],
 			scaleway: [
-				["scalewayRegion", "Region is required"],
-				["scalewayProjectId", "Project ID is required"],
-				["scalewaySecretKey", "Secret Key is required"],
+				["scalewayRegion", t("Region is required")],
+				["scalewayProjectId", t("Project ID is required")],
+				["scalewaySecretKey", t("Secret Key is required")],
 			],
 			phase: [
-				["phaseToken", "Service Account REST API token is required"],
-				["phaseAppId", "App ID is required"],
-				["phaseEnv", "Environment is required"],
+				["phaseToken", t("Service Account REST API token is required")],
+				["phaseAppId", t("App ID is required")],
+				["phaseEnv", t("Environment is required")],
 			],
 		};
 
@@ -523,7 +524,9 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 		await mutateAsync(payload)
 			.then(() => {
 				toast.success(
-					vaultProviderId ? "Vault provider updated" : "Vault provider created",
+					vaultProviderId
+						? t("Vault provider updated")
+						: t("Vault provider created"),
 				);
 				utils.vaultProvider.all.invalidate();
 				setIsOpen(false);
@@ -542,10 +545,10 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 			...(vaultProviderId && { vaultProviderId }),
 		})
 			.then(() => {
-				toast.success("Connection successful");
+				toast.success(t("Connection successful"));
 			})
 			.catch((err) => {
-				toast.error("Connection failed", {
+				toast.error(t("Connection failed"), {
 					description: extractErrorMessage(err),
 				});
 			});
@@ -565,22 +568,26 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 				) : (
 					<Button className="cursor-pointer space-x-3">
 						<PlusIcon className="h-4 w-4" />
-						Add Provider
+						{t("Add Provider")}
 					</Button>
 				)}
 			</DialogTrigger>
 			<DialogContent className="max-h-screen overflow-y-auto sm:max-w-lg">
 				<DialogHeader>
 					<DialogTitle>
-						{vaultProviderId ? "Update Vault Provider" : "Add Vault Provider"}
+						{vaultProviderId
+							? t("Update Vault Provider")
+							: t("Add Vault Provider")}
 					</DialogTitle>
 					<DialogDescription>
-						Reference secrets in your environment variables with{" "}
-						<code>{"${{vault.<name>.<secret>}}"}</code>. Secrets are fetched at
-						deploy time and never stored in QeterPanel.
+						{t("Reference secrets in your environment variables with")}{" "}
+						<code>{"${{vault.<name>.<secret>}}"}</code>
+						{t(
+							". Secrets are fetched at deploy time and never stored in QeterPanel.",
+						)}
 					</DialogDescription>
 				</DialogHeader>
-				{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
+				{isError && <AlertBlock type="error">{t(error?.message)}</AlertBlock>}
 				<Form {...form}>
 					<form
 						onSubmit={form.handleSubmit(onSubmit)}
@@ -591,7 +598,7 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 							name="name"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Name</FormLabel>
+									<FormLabel>{t("Name")}</FormLabel>
 									<FormControl>
 										<Input placeholder="prod-vault" {...field} />
 									</FormControl>
@@ -604,7 +611,7 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 							name="providerType"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Provider</FormLabel>
+									<FormLabel>{t("Provider")}</FormLabel>
 									<Select
 										onValueChange={field.onChange}
 										value={field.value}
@@ -612,7 +619,7 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 									>
 										<FormControl>
 											<SelectTrigger>
-												<SelectValue placeholder="Select a provider" />
+												<SelectValue placeholder={t("Select a provider")} />
 											</SelectTrigger>
 										</FormControl>
 										<SelectContent>
@@ -642,7 +649,7 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 									name="url"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Vault URL</FormLabel>
+											<FormLabel>{t("Vault URL")}</FormLabel>
 											<FormControl>
 												<Input
 													placeholder="https://vault.example.com:8200"
@@ -658,7 +665,7 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 									name="token"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Token</FormLabel>
+											<FormLabel>{t("Token")}</FormLabel>
 											<FormControl>
 												<Input type="password" {...field} />
 											</FormControl>
@@ -672,7 +679,7 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 										name="mount"
 										render={({ field }) => (
 											<FormItem>
-												<FormLabel>KV Mount</FormLabel>
+												<FormLabel>{t("KV Mount")}</FormLabel>
 												<FormControl>
 													<Input placeholder="secret" {...field} />
 												</FormControl>
@@ -685,7 +692,7 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 										name="namespace"
 										render={({ field }) => (
 											<FormItem>
-												<FormLabel>Namespace (optional)</FormLabel>
+												<FormLabel>{t("Namespace (optional)")}</FormLabel>
 												<FormControl>
 													<Input placeholder="admin" {...field} />
 												</FormControl>
@@ -695,7 +702,7 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 									/>
 								</div>
 								<FormDescription>
-									Reference format:{" "}
+									{t("Reference format:")}{" "}
 									<code>{"${{vault.<name>.path/to/secret:FIELD}}"}</code>
 								</FormDescription>
 							</>
@@ -708,7 +715,7 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 									name="siteUrl"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Site URL</FormLabel>
+											<FormLabel>{t("Site URL")}</FormLabel>
 											<FormControl>
 												<Input
 													placeholder="https://app.infisical.com"
@@ -725,7 +732,7 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 										name="clientId"
 										render={({ field }) => (
 											<FormItem>
-												<FormLabel>Client ID</FormLabel>
+												<FormLabel>{t("Client ID")}</FormLabel>
 												<FormControl>
 													<Input {...field} />
 												</FormControl>
@@ -738,7 +745,7 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 										name="clientSecret"
 										render={({ field }) => (
 											<FormItem>
-												<FormLabel>Client Secret</FormLabel>
+												<FormLabel>{t("Client Secret")}</FormLabel>
 												<FormControl>
 													<Input type="password" {...field} />
 												</FormControl>
@@ -753,7 +760,7 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 										name="projectId"
 										render={({ field }) => (
 											<FormItem>
-												<FormLabel>Project ID</FormLabel>
+												<FormLabel>{t("Project ID")}</FormLabel>
 												<FormControl>
 													<Input {...field} />
 												</FormControl>
@@ -766,7 +773,7 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 										name="environmentSlug"
 										render={({ field }) => (
 											<FormItem>
-												<FormLabel>Environment</FormLabel>
+												<FormLabel>{t("Environment")}</FormLabel>
 												<FormControl>
 													<Input placeholder="prod" {...field} />
 												</FormControl>
@@ -780,7 +787,7 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 									name="secretPath"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Secret Path</FormLabel>
+											<FormLabel>{t("Secret Path")}</FormLabel>
 											<FormControl>
 												<Input placeholder="/" {...field} />
 											</FormControl>
@@ -799,7 +806,7 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 									name="region"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Region</FormLabel>
+											<FormLabel>{t("Region")}</FormLabel>
 											<FormControl>
 												<Input placeholder="us-east-1" {...field} />
 											</FormControl>
@@ -812,7 +819,7 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 									name="accessKeyId"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Access Key ID</FormLabel>
+											<FormLabel>{t("Access Key ID")}</FormLabel>
 											<FormControl>
 												<Input {...field} />
 											</FormControl>
@@ -825,7 +832,7 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 									name="secretAccessKey"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Secret Access Key</FormLabel>
+											<FormLabel>{t("Secret Access Key")}</FormLabel>
 											<FormControl>
 												<Input type="password" {...field} />
 											</FormControl>
@@ -838,13 +845,14 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 									name="awsEndpoint"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Endpoint (optional)</FormLabel>
+											<FormLabel>{t("Endpoint (optional)")}</FormLabel>
 											<FormControl>
 												<Input placeholder="http://localhost:4566" {...field} />
 											</FormControl>
 											<FormDescription>
-												Custom endpoint for VPC endpoints or API-compatible
-												emulators
+												{t(
+													"Custom endpoint for VPC endpoints or API-compatible emulators",
+												)}
 											</FormDescription>
 											<FormMessage />
 										</FormItem>
@@ -856,14 +864,14 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 										name="parameterPath"
 										render={({ field }) => (
 											<FormItem>
-												<FormLabel>Discovery path (optional)</FormLabel>
+												<FormLabel>{t("Discovery path (optional)")}</FormLabel>
 												<FormControl>
 													<Input placeholder="/production/my-app" {...field} />
 												</FormControl>
 												<FormDescription>
-													Limits parameter browsing and autocomplete to this
-													hierarchy. IAM permissions remain the security
-													boundary.
+													{t(
+														"Limits parameter browsing and autocomplete to this hierarchy. IAM permissions remain the security boundary.",
+													)}
 												</FormDescription>
 												<FormMessage />
 											</FormItem>
@@ -872,19 +880,22 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 								)}
 								{providerType === "aws" ? (
 									<FormDescription>
-										Reference format:{" "}
-										<code>{"${{vault.<name>.secret-name}}"}</code> or{" "}
-										<code>{"${{vault.<name>.secret-name:field}}"}</code> for
-										JSON secrets
+										{t("Reference format:")}{" "}
+										<code>{"${{vault.<name>.secret-name}}"}</code> {t("or")}{" "}
+										<code>{"${{vault.<name>.secret-name:field}}"}</code>{" "}
+										{t("for JSON secrets")}
 									</FormDescription>
 								) : (
 									<FormDescription>
-										Reference format:{" "}
-										<code>{"${{vault.<name>./path/to/parameter}}"}</code>.
-										SecureString parameters are decrypted automatically.
-										Resolution requires <code>ssm:GetParameters</code>.
-										Discovery requires <code>ssm:DescribeParameters</code>.
-										Customer-managed KMS keys also require{" "}
+										{t("Reference format:")}{" "}
+										<code>{"${{vault.<name>./path/to/parameter}}"}</code>
+										{t(
+											". SecureString parameters are decrypted automatically. Resolution requires",
+										)}{" "}
+										<code>ssm:GetParameters</code>
+										{t(". Discovery requires")}{" "}
+										<code>ssm:DescribeParameters</code>
+										{t(". Customer-managed KMS keys also require")}{" "}
 										<code>kms:Decrypt</code>.
 									</FormDescription>
 								)}
@@ -898,7 +909,7 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 									name="vaultUri"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Vault URI</FormLabel>
+											<FormLabel>{t("Vault URI")}</FormLabel>
 											<FormControl>
 												<Input
 													placeholder="https://my-vault.vault.azure.net"
@@ -914,7 +925,7 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 									name="tenantId"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Tenant ID</FormLabel>
+											<FormLabel>{t("Tenant ID")}</FormLabel>
 											<FormControl>
 												<Input {...field} />
 											</FormControl>
@@ -928,7 +939,7 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 										name="azureClientId"
 										render={({ field }) => (
 											<FormItem>
-												<FormLabel>Client ID</FormLabel>
+												<FormLabel>{t("Client ID")}</FormLabel>
 												<FormControl>
 													<Input {...field} />
 												</FormControl>
@@ -941,7 +952,7 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 										name="azureClientSecret"
 										render={({ field }) => (
 											<FormItem>
-												<FormLabel>Client Secret</FormLabel>
+												<FormLabel>{t("Client Secret")}</FormLabel>
 												<FormControl>
 													<Input type="password" {...field} />
 												</FormControl>
@@ -951,8 +962,9 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 									/>
 								</div>
 								<FormDescription>
-									App Registration with the "Key Vault Secrets User" role on the
-									vault. Reference format:{" "}
+									{t(
+										'App Registration with the "Key Vault Secrets User" role on the vault. Reference format:',
+									)}{" "}
 									<code>{"${{vault.<name>.secret-name}}"}</code>
 								</FormDescription>
 							</>
@@ -965,7 +977,7 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 									name="serviceToken"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Token</FormLabel>
+											<FormLabel>{t("Token")}</FormLabel>
 											<FormControl>
 												<Input
 													type="password"
@@ -974,8 +986,9 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 												/>
 											</FormControl>
 											<FormDescription>
-												Service tokens (dp.st.) are recommended: read-only and
-												scoped to a single project + config
+												{t(
+													"Service tokens (dp.st.) are recommended: read-only and scoped to a single project + config",
+												)}
 											</FormDescription>
 											<FormMessage />
 										</FormItem>
@@ -987,7 +1000,7 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 										name="dopplerProject"
 										render={({ field }) => (
 											<FormItem>
-												<FormLabel>Project (optional)</FormLabel>
+												<FormLabel>{t("Project (optional)")}</FormLabel>
 												<FormControl>
 													<Input placeholder="my-project" {...field} />
 												</FormControl>
@@ -1000,7 +1013,7 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 										name="dopplerConfig"
 										render={({ field }) => (
 											<FormItem>
-												<FormLabel>Config (optional)</FormLabel>
+												<FormLabel>{t("Config (optional)")}</FormLabel>
 												<FormControl>
 													<Input placeholder="prd" {...field} />
 												</FormControl>
@@ -1010,8 +1023,9 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 									/>
 								</div>
 								<FormDescription>
-									Only needed for personal (dp.pt.) or CLI (dp.ct.) tokens —
-									service tokens already carry them
+									{t(
+										"Only needed for personal (dp.pt.) or CLI (dp.ct.) tokens — service tokens already carry them",
+									)}
 								</FormDescription>
 							</>
 						)}
@@ -1024,7 +1038,7 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 										name="scalewayRegion"
 										render={({ field }) => (
 											<FormItem>
-												<FormLabel>Region</FormLabel>
+												<FormLabel>{t("Region")}</FormLabel>
 												<Select
 													onValueChange={field.onChange}
 													value={field.value}
@@ -1051,7 +1065,7 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 										name="scalewayProjectId"
 										render={({ field }) => (
 											<FormItem>
-												<FormLabel>Project ID</FormLabel>
+												<FormLabel>{t("Project ID")}</FormLabel>
 												<FormControl>
 													<Input
 														placeholder="00000000-0000-0000-0000-000000000000"
@@ -1068,13 +1082,13 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 									name="scalewaySecretKey"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Secret Key</FormLabel>
+											<FormLabel>{t("Secret Key")}</FormLabel>
 											<FormControl>
 												<Input type="password" {...field} />
 											</FormControl>
 											<FormDescription>
-												The secret key of an API key with the{" "}
-												<code>SecretManagerReadOnly</code> permission set
+												{t("The secret key of an API key with the")}{" "}
+												<code>SecretManagerReadOnly</code> {t("permission set")}
 											</FormDescription>
 											<FormMessage />
 										</FormItem>
@@ -1085,7 +1099,7 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 									name="scalewayApiUrl"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>API URL</FormLabel>
+											<FormLabel>{t("API URL")}</FormLabel>
 											<FormControl>
 												<Input
 													placeholder="https://api.scaleway.com"
@@ -1097,12 +1111,12 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 									)}
 								/>
 								<FormDescription>
-									Reference format:{" "}
+									{t("Reference format:")}{" "}
 									<code>{"${{vault.<name>.secret-name}}"}</code>,{" "}
-									<code>{"${{vault.<name>.folder/secret-name}}"}</code> for
-									secrets in a path, or{" "}
-									<code>{"${{vault.<name>.secret-name:field}}"}</code> for JSON
-									secrets
+									<code>{"${{vault.<name>.folder/secret-name}}"}</code>{" "}
+									{t("for secrets in a path, or")}{" "}
+									<code>{"${{vault.<name>.secret-name:field}}"}</code>{" "}
+									{t("for JSON secrets")}
 								</FormDescription>
 							</>
 						)}
@@ -1114,16 +1128,22 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 									name="phaseToken"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Service Account REST API Token</FormLabel>
+											<FormLabel>
+												{t("Service Account REST API Token")}
+											</FormLabel>
 											<FormControl>
 												<Input type="password" {...field} />
 											</FormControl>
 											<FormDescription>
-												Use the REST API token from a Service Account — not the
-												CLI/SDK <code>pss_*</code> token. Paste the token only,
-												without the <code>ServiceAccount</code> prefix. The
-												Phase App must have Server-side Encryption (SSE)
-												enabled.
+												{t(
+													"Use the REST API token from a Service Account — not the CLI/SDK",
+												)}{" "}
+												<code>pss_*</code>{" "}
+												{t("token. Paste the token only, without the")}{" "}
+												<code>ServiceAccount</code>{" "}
+												{t(
+													"prefix. The Phase App must have Server-side Encryption (SSE) enabled.",
+												)}
 											</FormDescription>
 											<FormMessage />
 										</FormItem>
@@ -1135,7 +1155,7 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 										name="phaseAppId"
 										render={({ field }) => (
 											<FormItem>
-												<FormLabel>App ID</FormLabel>
+												<FormLabel>{t("App ID")}</FormLabel>
 												<FormControl>
 													<Input
 														placeholder="00000000-0000-0000-0000-000000000000"
@@ -1151,9 +1171,9 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 										name="phaseEnv"
 										render={({ field }) => (
 											<FormItem>
-												<FormLabel>Environment</FormLabel>
+												<FormLabel>{t("Environment")}</FormLabel>
 												<FormControl>
-													<Input placeholder="Production" {...field} />
+													<Input placeholder={t("Production")} {...field} />
 												</FormControl>
 												<FormMessage />
 											</FormItem>
@@ -1165,7 +1185,7 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 									name="phasePath"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Secret Path</FormLabel>
+											<FormLabel>{t("Secret Path")}</FormLabel>
 											<FormControl>
 												<Input placeholder="/" {...field} />
 											</FormControl>
@@ -1178,12 +1198,12 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 									name="phaseApiUrl"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>API URL</FormLabel>
+											<FormLabel>{t("API URL")}</FormLabel>
 											<FormControl>
 												<Input placeholder="https://api.phase.dev" {...field} />
 											</FormControl>
 											<FormDescription>
-												Self-hosted Phase defaults to{" "}
+												{t("Self-hosted Phase defaults to")}{" "}
 												<code>{"${HTTP_PROTOCOL}${HOST}/service/public"}</code>
 											</FormDescription>
 											<FormMessage />
@@ -1191,7 +1211,7 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 									)}
 								/>
 								<FormDescription>
-									Reference format:{" "}
+									{t("Reference format:")}{" "}
 									<code>{"${{vault.<name>.SECRET_KEY}}"}</code>
 								</FormDescription>
 							</>
@@ -1199,7 +1219,7 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 
 						<div className="flex flex-col gap-2 rounded-lg border p-3">
 							<div className="flex flex-row items-center justify-between">
-								<FormLabel>Access</FormLabel>
+								<FormLabel>{t("Access")}</FormLabel>
 								<Button
 									type="button"
 									variant="ghost"
@@ -1217,14 +1237,14 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 									}
 								>
 									{assignments.length === orgProjects?.length
-										? "Clear all"
-										: "Access all"}
+										? t("Clear all")
+										: t("Access all")}
 								</Button>
 							</div>
 							<FormDescription>
-								This provider can only be referenced from the selected projects.
-								Pick environments to narrow it further — none selected means all
-								environments of that project.
+								{t(
+									"This provider can only be referenced from the selected projects. Pick environments to narrow it further — none selected means all environments of that project.",
+								)}
 							</FormDescription>
 							<div className="flex flex-col gap-2">
 								{orgProjects?.map((project) => {
@@ -1268,7 +1288,7 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 													))}
 													{assignment.environmentIds.length === 0 && (
 														<span className="text-xs text-muted-foreground italic self-center">
-															All environments
+															{t("All environments")}
 														</span>
 													)}
 												</div>
@@ -1291,10 +1311,10 @@ export const HandleVaultProvider = ({ vaultProviderId }: Props) => {
 								isLoading={isTesting}
 								onClick={onTestConnection}
 							>
-								Test Connection
+								{t("Test Connection")}
 							</Button>
 							<Button type="submit" isLoading={isPending}>
-								{vaultProviderId ? "Update" : "Create"}
+								{vaultProviderId ? t("Update") : t("Create")}
 							</Button>
 						</DialogFooter>
 					</form>

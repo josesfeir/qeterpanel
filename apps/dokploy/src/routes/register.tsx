@@ -144,9 +144,9 @@ const Register = () => {
 
 		if (error) {
 			setIsError(true);
-			setError(error.message || "An error occurred");
+			setError(error.message || t("An error occurred"));
 		} else {
-			toast.success("User registered successfully", {
+			toast.success(t("User registered successfully"), {
 				duration: 2000,
 			});
 			if (!isCloud) {
@@ -178,12 +178,16 @@ const Register = () => {
 								}
 							/>
 						</Link>
-						{isCloud ? "Create your QeterPanel account" : "Setup the server"}
+						{isCloud
+							? t("Create your QeterPanel account")
+							: t("Setup the server")}
 					</CardTitle>
 					<CardDescription className="text-center">
 						{isCloud
-							? "Deploy apps to a server you own. Setup takes about 5 minutes."
-							: "Enter your email and password to setup the server"}
+							? t(
+									"Deploy apps to a server you own. Setup takes about 5 minutes.",
+								)
+							: t("Enter your email and password to setup the server")}
 					</CardDescription>
 					<div className="mx-auto w-full max-w-lg bg-transparent">
 						{isError && (
@@ -305,7 +309,7 @@ const Register = () => {
 											isLoading={form.formState.isSubmitting}
 											className="w-full"
 										>
-											{isCloud ? "Create account" : "Register"}
+											{isCloud ? t("Create account") : t("Register")}
 										</Button>
 									</div>
 								</form>

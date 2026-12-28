@@ -19,6 +19,7 @@ import {
 	TableHeader,
 	TableRow,
 } from "~/components/ui/table";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { EditPatchDialog } from "./edit-patch-dialog";
 import { PatchEditor } from "./patch-editor";
@@ -75,7 +76,7 @@ export const ShowPatches = ({ id, type }: Props) => {
 				setRepoPath(result);
 			})
 			.catch((err) => {
-				toast.error(err.message);
+				toast.error(t(err.message));
 			})
 			.finally(() => {
 				setIsLoadingRepo(false);
@@ -86,17 +87,18 @@ export const ShowPatches = ({ id, type }: Props) => {
 		<Card className="bg-background">
 			<CardHeader className="flex flex-row items-center flex-wrap gap-4 justify-between">
 				<div className="flex flex-col gap-1">
-					<CardTitle className="text-xl">Patches</CardTitle>
+					<CardTitle className="text-xl">{t("Patches")}</CardTitle>
 					<CardDescription>
-						Apply code patches to your repository during build. Patches are
-						applied after cloning the repository and before building.
+						{t(
+							"Apply code patches to your repository during build. Patches are applied after cloning the repository and before building.",
+						)}
 					</CardDescription>
 				</div>
 				{patches && patches?.length > 0 && (
 					<Button onClick={handleOpenEditor} disabled={isLoadingRepo}>
 						{isLoadingRepo && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
 						<FilePlus2 className="mr-2 h-4 w-4" />
-						Create Patch
+						{t("Create Patch")}
 					</Button>
 				)}
 			</CardHeader>
@@ -111,10 +113,11 @@ export const ShowPatches = ({ id, type }: Props) => {
 							<FilePlus2 className="h-10 w-10 text-muted-foreground" />
 						</div>
 						<div className="space-y-1 text-center">
-							<p className="text-sm font-medium">No patches yet</p>
+							<p className="text-sm font-medium">{t("No patches yet")}</p>
 							<p className="max-w-sm text-sm text-muted-foreground">
-								Add file patches to modify your repo before each build—configs,
-								env, or code. Create your first patch to get started.
+								{t(
+									"Add file patches to modify your repo before each build—configs, env, or code. Create your first patch to get started.",
+								)}
 							</p>
 						</div>
 						<Button onClick={handleOpenEditor} disabled={isLoadingRepo}>
@@ -122,17 +125,17 @@ export const ShowPatches = ({ id, type }: Props) => {
 								<Loader2 className="mr-2 h-4 w-4 animate-spin" />
 							)}
 							<FilePlus2 className="mr-2 h-4 w-4" />
-							Create Patch
+							{t("Create Patch")}
 						</Button>
 					</div>
 				) : (
 					<Table>
 						<TableHeader>
 							<TableRow>
-								<TableHead>File Path</TableHead>
-								<TableHead className="w-[80px]">Type</TableHead>
-								<TableHead className="w-[100px]">Enabled</TableHead>
-								<TableHead className="w-[100px]">Actions</TableHead>
+								<TableHead>{t("File Path")}</TableHead>
+								<TableHead className="w-[80px]">{t("Type")}</TableHead>
+								<TableHead className="w-[100px]">{t("Enabled")}</TableHead>
+								<TableHead className="w-[100px]">{t("Actions")}</TableHead>
 							</TableRow>
 						</TableHeader>
 						<TableBody>
@@ -168,14 +171,14 @@ export const ShowPatches = ({ id, type }: Props) => {
 														enabled: checked,
 													})
 													.then(() => {
-														toast.success("Patch updated");
+														toast.success(t("Patch updated"));
 														utils.patch.byEntityId.invalidate({
 															id,
 															type,
 														});
 													})
 													.catch((err) => {
-														toast.error(err.message);
+														toast.error(t(err.message));
 													})
 													.finally(() => {
 														setIsLoadingRepo(false);
@@ -198,17 +201,17 @@ export const ShowPatches = ({ id, type }: Props) => {
 												onClick={() => {
 													mutateAsync({ patchId: patch.patchId })
 														.then(() => {
-															toast.success("Patch deleted");
+															toast.success(t("Patch deleted"));
 															utils.patch.byEntityId.invalidate({
 																id,
 																type,
 															});
 														})
 														.catch((err) => {
-															toast.error(err.message);
+															toast.error(t(err.message));
 														});
 												}}
-												title="Delete patch"
+												title={t("Delete patch")}
 											>
 												<Trash2 className="h-4 w-4 text-destructive" />
 											</Button>

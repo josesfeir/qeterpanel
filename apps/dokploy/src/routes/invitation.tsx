@@ -29,6 +29,7 @@ import {
 import { Input } from "~/components/ui/input";
 import { pushToDataLayer } from "~/lib/analytics";
 import { authClient } from "~/lib/auth-client";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { useWhitelabelingPublic } from "~/utils/hooks/use-whitelabeling";
 
@@ -161,7 +162,7 @@ const Invitation = () => {
 			});
 
 			if (error) {
-				toast.error(error.message);
+				toast.error(t(error.message));
 				return;
 			}
 
@@ -169,13 +170,13 @@ const Invitation = () => {
 				invitationId: token,
 			});
 
-			toast.success("Account created successfully");
+			toast.success(t("Account created successfully"));
 			if (isCloud) {
 				pushToDataLayer("sign_up", { method: "invitation" });
 			}
 			navigate({ to: "/dashboard/home" });
 		} catch {
-			toast.error("An error occurred while creating your account");
+			toast.error(t("An error occurred while creating your account"));
 		}
 	};
 
@@ -199,28 +200,29 @@ const Invitation = () => {
 								}
 							/>
 						</Link>
-						Invitation
+						{t("Invitation")}
 					</CardTitle>
 					{userAlreadyExists ? (
 						<div className="flex flex-col gap-4 justify-center items-center">
 							<AlertBlock type="success">
 								<div className="flex flex-col gap-2">
-									<span className="font-medium">Valid Invitation!</span>
+									<span className="font-medium">{t("Valid Invitation!")}</span>
 									<span className="text-sm text-ok-text dark:text-ok-text">
-										We detected that you already have an account with this
-										email. Please sign in to accept the invitation.
+										{t(
+											"We detected that you already have an account with this email. Please sign in to accept the invitation.",
+										)}
 									</span>
 								</div>
 							</AlertBlock>
 
 							<Button asChild variant="default" className="w-full">
-								<Link to="/">Sign In</Link>
+								<Link to="/">{t("Sign In")}</Link>
 							</Button>
 						</div>
 					) : (
 						<>
 							<CardDescription>
-								Fill the form below to create your account
+								{t("Fill the form below to create your account")}
 							</CardDescription>
 							<div className="w-full">
 								<div className="p-3" />
@@ -246,9 +248,9 @@ const Invitation = () => {
 													name="name"
 													render={({ field }) => (
 														<FormItem>
-															<FormLabel>First Name</FormLabel>
+															<FormLabel>{t("First Name")}</FormLabel>
 															<FormControl>
-																<Input placeholder="John" {...field} />
+																<Input placeholder={t("John")} {...field} />
 															</FormControl>
 															<FormMessage />
 														</FormItem>
@@ -259,9 +261,9 @@ const Invitation = () => {
 													name="lastName"
 													render={({ field }) => (
 														<FormItem>
-															<FormLabel>Last Name</FormLabel>
+															<FormLabel>{t("Last Name")}</FormLabel>
 															<FormControl>
-																<Input placeholder="Doe" {...field} />
+																<Input placeholder={t("Doe")} {...field} />
 															</FormControl>
 															<FormMessage />
 														</FormItem>
@@ -272,11 +274,11 @@ const Invitation = () => {
 													name="email"
 													render={({ field }) => (
 														<FormItem>
-															<FormLabel>Email</FormLabel>
+															<FormLabel>{t("Email")}</FormLabel>
 															<FormControl>
 																<Input
 																	disabled
-																	placeholder="Email"
+																	placeholder={t("Email")}
 																	{...field}
 																/>
 															</FormControl>
@@ -289,11 +291,11 @@ const Invitation = () => {
 													name="password"
 													render={({ field }) => (
 														<FormItem>
-															<FormLabel>Password</FormLabel>
+															<FormLabel>{t("Password")}</FormLabel>
 															<FormControl>
 																<Input
 																	type="password"
-																	placeholder="Password"
+																	placeholder={t("Password")}
 																	{...field}
 																/>
 															</FormControl>
@@ -307,11 +309,11 @@ const Invitation = () => {
 													name="confirmPassword"
 													render={({ field }) => (
 														<FormItem>
-															<FormLabel>Confirm Password</FormLabel>
+															<FormLabel>{t("Confirm Password")}</FormLabel>
 															<FormControl>
 																<Input
 																	type="password"
-																	placeholder="Confirm Password"
+																	placeholder={t("Confirm Password")}
 																	{...field}
 																/>
 															</FormControl>
@@ -325,7 +327,7 @@ const Invitation = () => {
 													isLoading={form.formState.isSubmitting}
 													className="w-full"
 												>
-													Register
+													{t("Register")}
 												</Button>
 											</div>
 
@@ -336,13 +338,13 @@ const Invitation = () => {
 															className="hover:underline text-muted-foreground"
 															to="/"
 														>
-															Login
+															{t("Login")}
 														</Link>
 														<Link
 															className="hover:underline text-muted-foreground"
 															to="/send-reset-password"
 														>
-															Lost your password?
+															{t("Lost your password?")}
 														</Link>
 													</>
 												)}

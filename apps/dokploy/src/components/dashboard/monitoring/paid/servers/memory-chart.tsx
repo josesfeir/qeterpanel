@@ -11,6 +11,7 @@ import {
 	ChartContainer,
 	ChartTooltip,
 } from "~/components/ui/chart";
+import { t } from "~/lib/i18n";
 import { formatTimestamp } from "~/lib/utils";
 
 interface MemoryChartProps {
@@ -19,7 +20,9 @@ interface MemoryChartProps {
 
 const chartConfig = {
 	Memory: {
-		label: "Memory",
+		get label() {
+			return t("Memory");
+		},
 		color: "hsl(var(--chart-2))",
 	},
 } satisfies ChartConfig;
@@ -30,9 +33,10 @@ export function MemoryChart({ data }: MemoryChartProps) {
 	return (
 		<Card className="bg-transparent">
 			<CardHeader className="border-b py-5">
-				<CardTitle>Memory</CardTitle>
+				<CardTitle>{t("Memory")}</CardTitle>
 				<CardDescription>
-					Memory Usage: {latestData.memUsedGB} GB of {latestData.memTotal} GB (
+					{t("Memory Usage:")} {latestData.memUsedGB} {t("GB of")}{" "}
+					{latestData.memTotal} {t("GB (")}
 					{latestData.memUsed}%)
 				</CardDescription>
 			</CardHeader>
@@ -90,7 +94,7 @@ export function MemoryChart({ data }: MemoryChartProps) {
 											<div className="grid grid-cols-2 gap-2">
 												<div className="flex flex-col">
 													<span className="text-[0.70rem] uppercase text-muted-foreground">
-														Time
+														{t("Time")}
 													</span>
 													<span className="font-bold">
 														{formatTimestamp(label)}
@@ -98,10 +102,10 @@ export function MemoryChart({ data }: MemoryChartProps) {
 												</div>
 												<div className="flex flex-col">
 													<span className="text-[0.70rem] uppercase text-muted-foreground">
-														Memory
+														{t("Memory")}
 													</span>
 													<span className="font-bold">
-														{data.memUsed}% ({data.memUsedGB} GB)
+														{data.memUsed}% ({data.memUsedGB} {t("GB)")}
 													</span>
 												</div>
 											</div>

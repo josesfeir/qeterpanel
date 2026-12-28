@@ -9,6 +9,7 @@ import {
 	ChartTooltip,
 	ChartTooltipContent,
 } from "~/components/ui/chart";
+import { t } from "~/lib/i18n";
 import type { DockerStatsJSON } from "./show-free-container-monitoring";
 
 interface Props {
@@ -17,11 +18,15 @@ interface Props {
 
 const chartConfig = {
 	readMb: {
-		label: "Read (MB)",
+		get label() {
+			return t("Read (MB)");
+		},
 		color: "hsl(var(--chart-1))",
 	},
 	writeMb: {
-		label: "Write (MB)",
+		get label() {
+			return t("Write (MB)");
+		},
 		color: "hsl(var(--chart-2))",
 	},
 } satisfies ChartConfig;
@@ -77,7 +82,7 @@ export const DockerBlockChart = ({ accumulativeData }: Props) => {
 								return time ? format(new Date(time), "PPpp") : "";
 							}}
 							formatter={(value, name) => {
-								const label = name === "readMb" ? "Read" : "Write";
+								const label = name === "readMb" ? t("Read") : t("Write");
 								return [formatMb(Number(value)), label];
 							}}
 						/>

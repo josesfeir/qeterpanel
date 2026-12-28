@@ -10,6 +10,7 @@ import { DialogAction } from "~/components/shared/dialog-action";
 import { Alert, AlertDescription } from "~/components/ui/alert";
 import { Button } from "~/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card";
+import { t } from "~/lib/i18n";
 import type { RouterOutputs } from "~/utils/api";
 
 interface Props {
@@ -81,10 +82,10 @@ export const UnauthorizedGitProvider = ({ service, onDisconnect }: Props) => {
 			<Alert>
 				<AlertCircle className="h-4 w-4" />
 				<AlertDescription>
-					This application is connected to a {service.sourceType} repository
-					through a git provider that you don't have access to. You can see
-					basic repository information below, but cannot modify the
-					configuration.
+					{t("This application is connected to a")} {service.sourceType}{" "}
+					{t(
+						"repository through a git provider that you don't have access to. You can see basic repository information below, but cannot modify the configuration.",
+					)}
 				</AlertDescription>
 			</Alert>
 
@@ -93,7 +94,7 @@ export const UnauthorizedGitProvider = ({ service, onDisconnect }: Props) => {
 					<CardTitle className="flex items-center gap-2">
 						{getProviderIcon(service.sourceType)}
 						<span className="capitalize text-sm font-medium">
-							{service.sourceType} Repository
+							{service.sourceType} {t("Repository")}
 						</span>
 					</CardTitle>
 				</CardHeader>
@@ -101,7 +102,7 @@ export const UnauthorizedGitProvider = ({ service, onDisconnect }: Props) => {
 					{owner && (
 						<div>
 							<span className="text-sm font-medium text-muted-foreground">
-								Owner:
+								{t("Owner:")}
 							</span>
 							<p className="text-sm">{owner}</p>
 						</div>
@@ -109,7 +110,7 @@ export const UnauthorizedGitProvider = ({ service, onDisconnect }: Props) => {
 					{repo && (
 						<div>
 							<span className="text-sm font-medium text-muted-foreground">
-								Repository:
+								{t("Repository:")}
 							</span>
 							<p className="text-sm">{repo}</p>
 						</div>
@@ -117,7 +118,7 @@ export const UnauthorizedGitProvider = ({ service, onDisconnect }: Props) => {
 					{branch && (
 						<div>
 							<span className="text-sm font-medium text-muted-foreground">
-								Branch:
+								{t("Branch:")}
 							</span>
 							<p className="text-sm">{branch}</p>
 						</div>
@@ -125,8 +126,10 @@ export const UnauthorizedGitProvider = ({ service, onDisconnect }: Props) => {
 
 					<div className="pt-4 border-t">
 						<DialogAction
-							title="Disconnect Repository"
-							description="Are you sure you want to disconnect this repository?"
+							title={t("Disconnect Repository")}
+							description={t(
+								"Are you sure you want to disconnect this repository?",
+							)}
 							type="default"
 							onClick={async () => {
 								onDisconnect();
@@ -134,12 +137,13 @@ export const UnauthorizedGitProvider = ({ service, onDisconnect }: Props) => {
 						>
 							<Button variant="secondary" className="w-full">
 								<Unlink className="size-4 mr-2" />
-								Disconnect Repository
+								{t("Disconnect Repository")}
 							</Button>
 						</DialogAction>
 						<p className="text-xs text-muted-foreground mt-2">
-							Disconnecting will allow you to configure a new repository with
-							your own git providers.
+							{t(
+								"Disconnecting will allow you to configure a new repository with your own git providers.",
+							)}
 						</p>
 					</div>
 				</CardContent>

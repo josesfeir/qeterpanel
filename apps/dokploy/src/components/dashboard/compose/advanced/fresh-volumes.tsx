@@ -28,6 +28,7 @@ import {
 	FormMessage,
 } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const freshVolumesSchema = z.object({
@@ -64,13 +65,15 @@ export const FreshVolumes = ({ composeId }: Props) => {
 	const onSubmit = async (formData: FreshVolumesForm) => {
 		if (formData.confirmName !== expectedName) {
 			form.setError("confirmName", {
-				message: `Compose name must match "${expectedName}"`,
+				message: t('Compose name must match "{expectedName}"', {
+					expectedName,
+				}),
 			});
 			return;
 		}
 		await deploy({ composeId, freshVolumes: true })
 			.then(() => {
-				toast.success("Compose deployed with fresh volumes");
+				toast.success(t("Compose deployed with fresh volumes"));
 				setIsOpen(false);
 				form.reset();
 				refetch();
@@ -85,7 +88,7 @@ export const FreshVolumes = ({ composeId }: Props) => {
 				});
 			})
 			.catch(() => {
-				toast.error("Error deploying compose");
+				toast.error(t("Error deploying compose"));
 			});
 	};
 
@@ -95,19 +98,19 @@ export const FreshVolumes = ({ composeId }: Props) => {
 		<Card className="bg-background border-destructive/50">
 			<CardHeader>
 				<CardTitle className="text-xl flex items-center gap-2">
-					Danger Zone
+					{t("Danger Zone")}
 				</CardTitle>
 			</CardHeader>
 			<CardContent>
 				<div className="flex flex-col gap-4">
 					<div className="flex flex-col gap-2">
 						<h3 className="text-base font-semibold">
-							Deploy with Fresh Volumes
+							{t("Deploy with Fresh Volumes")}
 						</h3>
 						<p className="text-sm text-muted-foreground">
-							Permanently wipes every volume of this compose and redeploys it
-							from a clean state. All persistent data (databases, uploads,
-							caches) will be lost.
+							{t(
+								"Permanently wipes every volume of this compose and redeploys it from a clean state. All persistent data (databases, uploads, caches) will be lost.",
+							)}
 						</p>
 					</div>
 					<Dialog
@@ -124,25 +127,25 @@ export const FreshVolumes = ({ composeId }: Props) => {
 								className="w-full border-destructive/50 hover:bg-destructive/10 hover:text-destructive text-destructive"
 							>
 								<HardDriveDownload className="mr-2 h-4 w-4" />
-								Deploy with Fresh Volumes
+								{t("Deploy with Fresh Volumes")}
 							</Button>
 						</DialogTrigger>
 						<DialogContent className="sm:max-w-lg">
 							<DialogHeader>
 								<DialogTitle className="flex items-center gap-2">
 									<AlertTriangle className="h-5 w-5 text-destructive" />
-									Are you absolutely sure?
+									{t("Are you absolutely sure?")}
 								</DialogTitle>
 								<DialogDescription asChild>
 									<div className="space-y-2">
-										<p>This action will:</p>
+										<p>{t("This action will:")}</p>
 										<ul className="list-disc list-inside space-y-1">
-											<li>Stop the current compose</li>
-											<li>Delete all volumes and their data</li>
-											<li>Redeploy the compose with empty volumes</li>
+											<li>{t("Stop the current compose")}</li>
+											<li>{t("Delete all volumes and their data")}</li>
+											<li>{t("Redeploy the compose with empty volumes")}</li>
 										</ul>
 										<p className="font-medium text-destructive mt-4">
-											This action cannot be undone.
+											{t("This action cannot be undone.")}
 										</p>
 									</div>
 								</DialogDescription>
@@ -160,7 +163,7 @@ export const FreshVolumes = ({ composeId }: Props) => {
 											<FormItem>
 												<FormLabel className="flex items-center gap-2">
 													<span>
-														To confirm, type{" "}
+														{t("To confirm, type")}{" "}
 														<Badge
 															className="p-2 rounded-md ml-1 mr-1 hover:border-primary hover:text-primary-foreground hover:bg-primary hover:cursor-pointer"
 															variant="outline"
@@ -168,7 +171,7 @@ export const FreshVolumes = ({ composeId }: Props) => {
 																if (data?.name && data?.appName) {
 																	copy(expectedName);
 																	toast.success(
-																		"Copied to clipboard. Be careful!",
+																		t("Copied to clipboard. Be careful!"),
 																	);
 																}
 															}}
@@ -176,12 +179,12 @@ export const FreshVolumes = ({ composeId }: Props) => {
 															{expectedName}&nbsp;
 															<Copy className="h-4 w-4 ml-1 text-muted-foreground" />
 														</Badge>{" "}
-														in the box below:
+														{t("in the box below:")}
 													</span>
 												</FormLabel>
 												<FormControl>
 													<Input
-														placeholder="Enter compose name to confirm"
+														placeholder={t("Enter compose name to confirm")}
 														autoComplete="off"
 														{...field}
 													/>
@@ -194,13 +197,14 @@ export const FreshVolumes = ({ composeId }: Props) => {
 							</Form>
 							{isRunning && (
 								<AlertBlock type="warning" className="w-full">
-									Cannot deploy with fresh volumes while a deployment is
-									running. Please wait for it to finish and then try again.
+									{t(
+										"Cannot deploy with fresh volumes while a deployment is running. Please wait for it to finish and then try again.",
+									)}
 								</AlertBlock>
 							)}
 							<DialogFooter>
 								<Button variant="secondary" onClick={() => setIsOpen(false)}>
-									Cancel
+									{t("Cancel")}
 								</Button>
 								<Button
 									isLoading={isPending}
@@ -209,7 +213,7 @@ export const FreshVolumes = ({ composeId }: Props) => {
 									type="submit"
 									variant="destructive"
 								>
-									Wipe volumes and deploy
+									{t("Wipe volumes and deploy")}
 								</Button>
 							</DialogFooter>
 						</DialogContent>

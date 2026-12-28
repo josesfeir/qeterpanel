@@ -13,6 +13,7 @@ import {
 } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
 import { Textarea } from "~/components/ui/textarea";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const schema = z.object({
@@ -44,14 +45,16 @@ export const ProjectStep = ({ onNext, plainTitle }: Props) => {
 		try {
 			const result = await mutateAsync(data);
 			await utils.project.all.invalidate();
-			toast.success("Project created");
+			toast.success(t("Project created"));
 			onNext({
 				projectId: result.project.projectId,
 				environmentId: result.environment?.environmentId ?? "",
 			});
 		} catch (error) {
 			toast.error(
-				error instanceof Error ? error.message : "Error creating the project",
+				error instanceof Error
+					? t(error.message)
+					: t("Error creating the project"),
 			);
 		}
 	};
@@ -60,11 +63,11 @@ export const ProjectStep = ({ onNext, plainTitle }: Props) => {
 		<div className="flex flex-col gap-10">
 			<div className="flex flex-col gap-4">
 				<span className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
-					Workspace
+					{t("Workspace")}
 				</span>
-				<h1 className={titleClassName}>Create your first project.</h1>
+				<h1 className={titleClassName}>{t("Create your first project.")}</h1>
 				<p className="text-muted-foreground text-lg max-w-md leading-relaxed">
-					Projects group your apps, databases, and environments together.
+					{t("Projects group your apps, databases, and environments together.")}
 				</p>
 			</div>
 
@@ -78,9 +81,9 @@ export const ProjectStep = ({ onNext, plainTitle }: Props) => {
 						name="name"
 						render={({ field }) => (
 							<FormItem>
-								<FormLabel>Name</FormLabel>
+								<FormLabel>{t("Name")}</FormLabel>
 								<FormControl>
-									<Input placeholder="My First Project" {...field} />
+									<Input placeholder={t("My First Project")} {...field} />
 								</FormControl>
 								<FormMessage />
 							</FormItem>
@@ -91,10 +94,10 @@ export const ProjectStep = ({ onNext, plainTitle }: Props) => {
 						name="description"
 						render={({ field }) => (
 							<FormItem>
-								<FormLabel>Description (optional)</FormLabel>
+								<FormLabel>{t("Description (optional)")}</FormLabel>
 								<FormControl>
 									<Textarea
-										placeholder="What is this project for?"
+										placeholder={t("What is this project for?")}
 										className="resize-none"
 										{...field}
 									/>
@@ -108,7 +111,7 @@ export const ProjectStep = ({ onNext, plainTitle }: Props) => {
 						isLoading={isPending}
 						className="w-fit px-8 mt-2"
 					>
-						Create project
+						{t("Create project")}
 					</Button>
 				</form>
 			</Form>

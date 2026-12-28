@@ -45,6 +45,7 @@ import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "~/components/ui/radio-group";
 import { Switch } from "~/components/ui/switch";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const notificationBaseSchema = z.object({
@@ -199,39 +200,57 @@ export const notificationsMap = {
 	},
 	lark: {
 		icon: <LarkIcon className="text-muted-foreground" />,
-		label: "Lark",
+		get label() {
+			return t("Lark");
+		},
 	},
 	teams: {
 		icon: <TeamsIcon className="text-muted-foreground" />,
-		label: "Microsoft Teams",
+		get label() {
+			return t("Microsoft Teams");
+		},
 	},
 	email: {
 		icon: <Mail size={29} className="text-muted-foreground" />,
-		label: "Email",
+		get label() {
+			return t("Email");
+		},
 	},
 	resend: {
 		icon: <ResendIcon className="text-muted-foreground" />,
-		label: "Resend",
+		get label() {
+			return t("Resend");
+		},
 	},
 	gotify: {
 		icon: <GotifyIcon />,
-		label: "Gotify",
+		get label() {
+			return t("Gotify");
+		},
 	},
 	ntfy: {
 		icon: <NtfyIcon />,
-		label: "ntfy",
+		get label() {
+			return t("ntfy");
+		},
 	},
 	mattermost: {
 		icon: <MattermostIcon />,
-		label: "Mattermost",
+		get label() {
+			return t("Mattermost");
+		},
 	},
 	pushover: {
 		icon: <PushoverIcon />,
-		label: "Pushover",
+		get label() {
+			return t("Pushover");
+		},
 	},
 	custom: {
 		icon: <PenBoxIcon size={29} className="text-muted-foreground" />,
-		label: "Custom",
+		get label() {
+			return t("Custom");
+		},
 	},
 };
 
@@ -782,7 +801,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 			});
 		} else if (data.type === "pushover") {
 			if (data.priority === 2 && (data.retry == null || data.expire == null)) {
-				toast.error("Retry and expire are required for emergency priority (2)");
+				toast.error(
+					t("Retry and expire are required for emergency priority (2)"),
+				);
 				return;
 			}
 			promise = pushoverMutation.mutateAsync({
@@ -809,7 +830,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 			await promise
 				.then(async () => {
 					toast.success(
-						notificationId ? "Notification Updated" : "Notification Created",
+						notificationId
+							? t("Notification Updated")
+							: t("Notification Created"),
 					);
 					form.reset({
 						type: "slack",
@@ -824,8 +847,8 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 				.catch(() => {
 					toast.error(
 						notificationId
-							? "Error updating a notification"
-							: "Error creating a notification",
+							? t("Error updating a notification")
+							: t("Error creating a notification"),
 					);
 				});
 		}
@@ -844,19 +867,19 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 				) : (
 					<Button className="cursor-pointer space-x-3">
 						<PlusIcon className="h-4 w-4" />
-						Add Notification
+						{t("Add Notification")}
 					</Button>
 				)}
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-3xl">
 				<DialogHeader>
 					<DialogTitle>
-						{notificationId ? "Update" : "Add"} Notification
+						{notificationId ? t("Update") : t("Add")} {t("Notification")}
 					</DialogTitle>
 					<DialogDescription>
 						{notificationId
-							? "Update your notification providers for multiple channels."
-							: "Create new notification providers for multiple channels."}
+							? t("Update your notification providers for multiple channels.")
+							: t("Create new notification providers for multiple channels.")}
 					</DialogDescription>
 				</DialogHeader>
 				<Form {...form}>
@@ -872,7 +895,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 							render={({ field }) => (
 								<FormItem className="space-y-3">
 									<FormLabel className="text-muted-foreground">
-										Select a provider
+										{t("Select a provider")}
 									</FormLabel>
 									<FormControl>
 										<RadioGroup
@@ -910,7 +933,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 										<div className="flex flex-row gap-4 rounded-lg bg-destructive/15 p-2 dark:bg-destructive/15">
 											<AlertTriangle className="text-destructive dark:text-destructive" />
 											<span className="text-sm text-destructive dark:text-destructive">
-												{activeMutation[field.value].error?.message}
+												{t(activeMutation[field.value].error?.message)}
 											</span>
 										</div>
 									)}
@@ -920,7 +943,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 
 						<div className="flex flex-col gap-4">
 							<FormLabel className="text-lg font-semibold leading-none tracking-tight">
-								Fill the next fields.
+								{t("Fill the next fields.")}
 							</FormLabel>
 							<div className="flex flex-col gap-2">
 								<FormField
@@ -928,9 +951,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 									name="name"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Name</FormLabel>
+											<FormLabel>{t("Name")}</FormLabel>
 											<FormControl>
-												<Input placeholder="Name" {...field} />
+												<Input placeholder={t("Name")} {...field} />
 											</FormControl>
 
 											<FormMessage />
@@ -945,7 +968,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 											name="webhookUrl"
 											render={({ field }) => (
 												<FormItem>
-													<FormLabel>Webhook URL</FormLabel>
+													<FormLabel>{t("Webhook URL")}</FormLabel>
 													<FormControl>
 														<Input
 															placeholder="https://hooks.slack.com/services/T00000000/B00000000/XXXXXXXXXXXXXXXXXXXXXXXX"
@@ -963,9 +986,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 											name="channel"
 											render={({ field }) => (
 												<FormItem>
-													<FormLabel>Channel</FormLabel>
+													<FormLabel>{t("Channel")}</FormLabel>
 													<FormControl>
-														<Input placeholder="Channel" {...field} />
+														<Input placeholder={t("Channel")} {...field} />
 													</FormControl>
 
 													<FormMessage />
@@ -982,7 +1005,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 											name="botToken"
 											render={({ field }) => (
 												<FormItem>
-													<FormLabel>Bot Token</FormLabel>
+													<FormLabel>{t("Bot Token")}</FormLabel>
 													<FormControl>
 														<Input
 															placeholder="6660491268:AAFMGmajZOVewpMNZCgJr5H7cpXpoZPgvXw"
@@ -1000,7 +1023,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 											name="chatId"
 											render={({ field }) => (
 												<FormItem>
-													<FormLabel>Chat ID</FormLabel>
+													<FormLabel>{t("Chat ID")}</FormLabel>
 													<FormControl>
 														<Input placeholder="431231869" {...field} />
 													</FormControl>
@@ -1014,15 +1037,16 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 											name="messageThreadId"
 											render={({ field }) => (
 												<FormItem>
-													<FormLabel>Message Thread ID</FormLabel>
+													<FormLabel>{t("Message Thread ID")}</FormLabel>
 													<FormControl>
 														<Input placeholder="11" {...field} />
 													</FormControl>
 
 													<FormMessage />
 													<FormDescription>
-														Optional. Use it when you want to send notifications
-														to a specific topic in a group.
+														{t(
+															"Optional. Use it when you want to send notifications to a specific topic in a group.",
+														)}
 													</FormDescription>
 												</FormItem>
 											)}
@@ -1037,7 +1061,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 											name="webhookUrl"
 											render={({ field }) => (
 												<FormItem>
-													<FormLabel>Webhook URL</FormLabel>
+													<FormLabel>{t("Webhook URL")}</FormLabel>
 													<FormControl>
 														<Input
 															placeholder="https://discord.com/api/webhooks/123456789/ABCDEFGHIJKLMNOPQRSTUVWXYZ"
@@ -1057,9 +1081,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 											render={({ field }) => (
 												<FormItem className="flex items-center justify-between rounded-lg border p-3 shadow-xs">
 													<div className="space-y-0.5">
-														<FormLabel>Decoration</FormLabel>
+														<FormLabel>{t("Decoration")}</FormLabel>
 														<FormDescription>
-															Decorate the notification with emojis.
+															{t("Decorate the notification with emojis.")}
 														</FormDescription>
 													</div>
 													<FormControl>
@@ -1082,7 +1106,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 												name="smtpServer"
 												render={({ field }) => (
 													<FormItem className="w-full">
-														<FormLabel>SMTP Server</FormLabel>
+														<FormLabel>{t("SMTP Server")}</FormLabel>
 														<FormControl>
 															<Input placeholder="smtp.gmail.com" {...field} />
 														</FormControl>
@@ -1096,7 +1120,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 												name="smtpPort"
 												render={({ field }) => (
 													<FormItem className="w-full">
-														<FormLabel>SMTP Port</FormLabel>
+														<FormLabel>{t("SMTP Port")}</FormLabel>
 														<FormControl>
 															<Input
 																placeholder="587"
@@ -1129,7 +1153,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 												name="username"
 												render={({ field }) => (
 													<FormItem className="w-full">
-														<FormLabel>Username</FormLabel>
+														<FormLabel>{t("Username")}</FormLabel>
 														<FormControl>
 															<Input placeholder="username" {...field} />
 														</FormControl>
@@ -1144,7 +1168,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 												name="password"
 												render={({ field }) => (
 													<FormItem className="w-full">
-														<FormLabel>Password</FormLabel>
+														<FormLabel>{t("Password")}</FormLabel>
 														<FormControl>
 															<Input
 																type="password"
@@ -1164,7 +1188,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 											name="fromAddress"
 											render={({ field }) => (
 												<FormItem>
-													<FormLabel>From Address</FormLabel>
+													<FormLabel>{t("From Address")}</FormLabel>
 													<FormControl>
 														<Input placeholder="from@example.com" {...field} />
 													</FormControl>
@@ -1173,7 +1197,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 											)}
 										/>
 										<div className="flex flex-col gap-2 pt-2">
-											<FormLabel>To Addresses</FormLabel>
+											<FormLabel>{t("To Addresses")}</FormLabel>
 
 											{fields.map((field, index) => (
 												<div
@@ -1204,7 +1228,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 															remove(index);
 														}}
 													>
-														Remove
+														{t("Remove")}
 													</Button>
 												</div>
 											))}
@@ -1223,7 +1247,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 												append("");
 											}}
 										>
-											Add
+											{t("Add")}
 										</Button>
 									</>
 								)}
@@ -1235,7 +1259,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 											name="apiKey"
 											render={({ field }) => (
 												<FormItem>
-													<FormLabel>API Key</FormLabel>
+													<FormLabel>{t("API Key")}</FormLabel>
 													<FormControl>
 														<Input
 															type="password"
@@ -1253,7 +1277,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 											name="fromAddress"
 											render={({ field }) => (
 												<FormItem>
-													<FormLabel>From Address</FormLabel>
+													<FormLabel>{t("From Address")}</FormLabel>
 													<FormControl>
 														<Input placeholder="from@example.com" {...field} />
 													</FormControl>
@@ -1263,7 +1287,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 										/>
 
 										<div className="flex flex-col gap-2 pt-2">
-											<FormLabel>To Addresses</FormLabel>
+											<FormLabel>{t("To Addresses")}</FormLabel>
 
 											{fields.map((field, index) => (
 												<div
@@ -1294,7 +1318,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 															remove(index);
 														}}
 													>
-														Remove
+														{t("Remove")}
 													</Button>
 												</div>
 											))}
@@ -1313,7 +1337,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 												append("");
 											}}
 										>
-											Add
+											{t("Add")}
 										</Button>
 									</>
 								)}
@@ -1325,7 +1349,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 											name="serverUrl"
 											render={({ field }) => (
 												<FormItem>
-													<FormLabel>Server URL</FormLabel>
+													<FormLabel>{t("Server URL")}</FormLabel>
 													<FormControl>
 														<Input
 															placeholder="https://gotify.example.com"
@@ -1341,10 +1365,10 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 											name="appToken"
 											render={({ field }) => (
 												<FormItem>
-													<FormLabel>App Token</FormLabel>
+													<FormLabel>{t("App Token")}</FormLabel>
 													<FormControl>
 														<Input
-															placeholder="AzxcvbnmKjhgfdsa..."
+															placeholder={t("AzxcvbnmKjhgfdsa...")}
 															{...field}
 														/>
 													</FormControl>
@@ -1358,7 +1382,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 											defaultValue={5}
 											render={({ field }) => (
 												<FormItem className="w-full">
-													<FormLabel>Priority</FormLabel>
+													<FormLabel>{t("Priority")}</FormLabel>
 													<FormControl>
 														<Input
 															placeholder="5"
@@ -1376,7 +1400,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 														/>
 													</FormControl>
 													<FormDescription>
-														Message priority (1-10, default: 5)
+														{t("Message priority (1-10, default: 5)")}
 													</FormDescription>
 													<FormMessage />
 												</FormItem>
@@ -1389,9 +1413,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 											render={({ field }) => (
 												<FormItem className="flex items-center justify-between rounded-lg border p-3 shadow-xs">
 													<div className="space-y-0.5">
-														<FormLabel>Decoration</FormLabel>
+														<FormLabel>{t("Decoration")}</FormLabel>
 														<FormDescription>
-															Decorate the notification with emojis.
+															{t("Decorate the notification with emojis.")}
 														</FormDescription>
 													</div>
 													<FormControl>
@@ -1413,7 +1437,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 											name="serverUrl"
 											render={({ field }) => (
 												<FormItem>
-													<FormLabel>Server URL</FormLabel>
+													<FormLabel>{t("Server URL")}</FormLabel>
 													<FormControl>
 														<Input placeholder="https://ntfy.sh" {...field} />
 													</FormControl>
@@ -1426,7 +1450,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 											name="topic"
 											render={({ field }) => (
 												<FormItem>
-													<FormLabel>Topic</FormLabel>
+													<FormLabel>{t("Topic")}</FormLabel>
 													<FormControl>
 														<Input placeholder="deployments" {...field} />
 													</FormControl>
@@ -1439,16 +1463,16 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 											name="accessToken"
 											render={({ field }) => (
 												<FormItem>
-													<FormLabel>Access Token</FormLabel>
+													<FormLabel>{t("Access Token")}</FormLabel>
 													<FormControl>
 														<Input
-															placeholder="AzxcvbnmKjhgfdsa..."
+															placeholder={t("AzxcvbnmKjhgfdsa...")}
 															{...field}
 															value={field.value ?? ""}
 														/>
 													</FormControl>
 													<FormDescription>
-														Optional. Leave blank for public topics.
+														{t("Optional. Leave blank for public topics.")}
 													</FormDescription>
 													<FormMessage />
 												</FormItem>
@@ -1460,7 +1484,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 											defaultValue={3}
 											render={({ field }) => (
 												<FormItem className="w-full">
-													<FormLabel>Priority</FormLabel>
+													<FormLabel>{t("Priority")}</FormLabel>
 													<FormControl>
 														<Input
 															placeholder="3"
@@ -1478,7 +1502,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 														/>
 													</FormControl>
 													<FormDescription>
-														Message priority (1-5, default: 3)
+														{t("Message priority (1-5, default: 3)")}
 													</FormDescription>
 													<FormMessage />
 												</FormItem>
@@ -1494,7 +1518,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 											name="webhookUrl"
 											render={({ field }) => (
 												<FormItem>
-													<FormLabel>Webhook URL</FormLabel>
+													<FormLabel>{t("Webhook URL")}</FormLabel>
 													<FormControl>
 														<Input
 															placeholder="https://your-mattermost.com/hooks/xxx-generatedkey-xxx"
@@ -1511,12 +1535,12 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 											name="channel"
 											render={({ field }) => (
 												<FormItem>
-													<FormLabel>Channel</FormLabel>
+													<FormLabel>{t("Channel")}</FormLabel>
 													<FormControl>
 														<Input placeholder="deployments" {...field} />
 													</FormControl>
 													<FormDescription>
-														Optional. Channel to post to (without #).
+														{t("Optional. Channel to post to (without #).")}
 													</FormDescription>
 													<FormMessage />
 												</FormItem>
@@ -1528,12 +1552,12 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 											name="username"
 											render={({ field }) => (
 												<FormItem>
-													<FormLabel>Username</FormLabel>
+													<FormLabel>{t("Username")}</FormLabel>
 													<FormControl>
 														<Input placeholder="QeterPanel" {...field} />
 													</FormControl>
 													<FormDescription>
-														Optional. Display name for the webhook.
+														{t("Optional. Display name for the webhook.")}
 													</FormDescription>
 													<FormMessage />
 												</FormItem>
@@ -1549,7 +1573,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 											name="endpoint"
 											render={({ field }) => (
 												<FormItem>
-													<FormLabel>Webhook URL</FormLabel>
+													<FormLabel>{t("Webhook URL")}</FormLabel>
 													<FormControl>
 														<Input
 															placeholder="https://api.example.com/webhook"
@@ -1557,8 +1581,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 														/>
 													</FormControl>
 													<FormDescription>
-														The URL where POST requests will be sent with
-														notification data.
+														{t(
+															"The URL where POST requests will be sent with notification data.",
+														)}
 													</FormDescription>
 													<FormMessage />
 												</FormItem>
@@ -1567,10 +1592,11 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 
 										<div className="space-y-3">
 											<div>
-												<FormLabel>Headers</FormLabel>
+												<FormLabel>{t("Headers")}</FormLabel>
 												<FormDescription>
-													Optional. Custom headers for your POST request (e.g.,
-													Authorization, Content-Type).
+													{t(
+														"Optional. Custom headers for your POST request (e.g., Authorization, Content-Type).",
+													)}
 												</FormDescription>
 											</div>
 
@@ -1586,7 +1612,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 															render={({ field }) => (
 																<FormItem className="flex-1">
 																	<FormControl>
-																		<Input placeholder="Key" {...field} />
+																		<Input placeholder={t("Key")} {...field} />
 																	</FormControl>
 																</FormItem>
 															)}
@@ -1597,7 +1623,10 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 															render={({ field }) => (
 																<FormItem className="flex-2">
 																	<FormControl>
-																		<Input placeholder="Value" {...field} />
+																		<Input
+																			placeholder={t("Value")}
+																			{...field}
+																		/>
 																	</FormControl>
 																</FormItem>
 															)}
@@ -1623,7 +1652,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 												className="w-full"
 											>
 												<PlusIcon className="h-4 w-4 mr-2" />
-												Add header
+												{t("Add header")}
 											</Button>
 										</div>
 									</div>
@@ -1636,7 +1665,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 											name="webhookUrl"
 											render={({ field }) => (
 												<FormItem>
-													<FormLabel>Webhook URL</FormLabel>
+													<FormLabel>{t("Webhook URL")}</FormLabel>
 													<FormControl>
 														<Input
 															placeholder="https://open.larksuite.com/open-apis/bot/v2/hook/xxxxxxxxxxxxxxxxxxxxxxxx"
@@ -1657,7 +1686,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 											name="webhookUrl"
 											render={({ field }) => (
 												<FormItem>
-													<FormLabel>Webhook URL</FormLabel>
+													<FormLabel>{t("Webhook URL")}</FormLabel>
 													<FormControl>
 														<Input
 															placeholder="https://xxx.webhook.office.com/webhookb2/..."
@@ -1665,9 +1694,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 														/>
 													</FormControl>
 													<FormDescription>
-														Incoming Webhook URL from a Teams channel. Add an
-														Incoming Webhook in your channel settings to get the
-														URL.
+														{t(
+															"Incoming Webhook URL from a Teams channel. Add an Incoming Webhook in your channel settings to get the URL.",
+														)}
 													</FormDescription>
 													<FormMessage />
 												</FormItem>
@@ -1682,7 +1711,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 											name="userKey"
 											render={({ field }) => (
 												<FormItem>
-													<FormLabel>User Key</FormLabel>
+													<FormLabel>{t("User Key")}</FormLabel>
 													<FormControl>
 														<Input placeholder="ub3de9kl2q..." {...field} />
 													</FormControl>
@@ -1695,7 +1724,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 											name="apiToken"
 											render={({ field }) => (
 												<FormItem>
-													<FormLabel>API Token</FormLabel>
+													<FormLabel>{t("API Token")}</FormLabel>
 													<FormControl>
 														<Input placeholder="a3d9k2q7m4..." {...field} />
 													</FormControl>
@@ -1709,7 +1738,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 											defaultValue={0}
 											render={({ field }) => (
 												<FormItem className="w-full">
-													<FormLabel>Priority</FormLabel>
+													<FormLabel>{t("Priority")}</FormLabel>
 													<FormControl>
 														<Input
 															placeholder="0"
@@ -1735,7 +1764,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 														/>
 													</FormControl>
 													<FormDescription>
-														Message priority (-2 to 2, default: 0, emergency: 2)
+														{t(
+															"Message priority (-2 to 2, default: 0, emergency: 2)",
+														)}
 													</FormDescription>
 													<FormMessage />
 												</FormItem>
@@ -1748,7 +1779,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 													name="retry"
 													render={({ field }) => (
 														<FormItem className="w-full">
-															<FormLabel>Retry (seconds)</FormLabel>
+															<FormLabel>{t("Retry (seconds)")}</FormLabel>
 															<FormControl>
 																<Input
 																	placeholder="30"
@@ -1770,8 +1801,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 																/>
 															</FormControl>
 															<FormDescription>
-																How often (in seconds) to retry. Minimum 30
-																seconds.
+																{t(
+																	"How often (in seconds) to retry. Minimum 30 seconds.",
+																)}
 															</FormDescription>
 															<FormMessage />
 														</FormItem>
@@ -1782,7 +1814,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 													name="expire"
 													render={({ field }) => (
 														<FormItem className="w-full">
-															<FormLabel>Expire (seconds)</FormLabel>
+															<FormLabel>{t("Expire (seconds)")}</FormLabel>
 															<FormControl>
 																<Input
 																	placeholder="3600"
@@ -1805,8 +1837,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 																/>
 															</FormControl>
 															<FormDescription>
-																How long to keep retrying (max 10800 seconds / 3
-																hours).
+																{t(
+																	"How long to keep retrying (max 10800 seconds / 3 hours).",
+																)}
 															</FormDescription>
 															<FormMessage />
 														</FormItem>
@@ -1820,7 +1853,7 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 						</div>
 						<div className="flex flex-col gap-4">
 							<FormLabel className="text-lg font-semibold leading-none tracking-tight">
-								Select the actions.
+								{t("Select the actions.")}
 							</FormLabel>
 
 							<div className="grid md:grid-cols-2 gap-4">
@@ -1830,9 +1863,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 									render={({ field }) => (
 										<FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-xs gap-2">
 											<div className="">
-												<FormLabel>App Deploy</FormLabel>
+												<FormLabel>{t("App Deploy")}</FormLabel>
 												<FormDescription>
-													Trigger the action when an app is deployed.
+													{t("Trigger the action when an app is deployed.")}
 												</FormDescription>
 											</div>
 											<FormControl>
@@ -1850,9 +1883,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 									render={({ field }) => (
 										<FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-xs gap-2">
 											<div className="space-y-0.5">
-												<FormLabel>App Build Error</FormLabel>
+												<FormLabel>{t("App Build Error")}</FormLabel>
 												<FormDescription>
-													Trigger the action when the build fails.
+													{t("Trigger the action when the build fails.")}
 												</FormDescription>
 											</div>
 											<FormControl>
@@ -1871,9 +1904,11 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 									render={({ field }) => (
 										<FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-xs gap-2">
 											<div className="space-y-0.5">
-												<FormLabel>Database Backup</FormLabel>
+												<FormLabel>{t("Database Backup")}</FormLabel>
 												<FormDescription>
-													Trigger the action when a database backup is created.
+													{t(
+														"Trigger the action when a database backup is created.",
+													)}
 												</FormDescription>
 											</div>
 											<FormControl>
@@ -1892,10 +1927,11 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 									render={({ field }) => (
 										<FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-xs gap-2">
 											<div className="space-y-0.5">
-												<FormLabel>QeterPanel Backup</FormLabel>
+												<FormLabel>{t("QeterPanel Backup")}</FormLabel>
 												<FormDescription>
-													Trigger the action when a QeterPanel backup is
-													created.
+													{t(
+														"Trigger the action when a QeterPanel backup is created.",
+													)}
 												</FormDescription>
 											</div>
 											<FormControl>
@@ -1914,9 +1950,11 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 									render={({ field }) => (
 										<FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-xs gap-2">
 											<div className="space-y-0.5">
-												<FormLabel>Volume Backup</FormLabel>
+												<FormLabel>{t("Volume Backup")}</FormLabel>
 												<FormDescription>
-													Trigger the action when a volume backup is created.
+													{t(
+														"Trigger the action when a volume backup is created.",
+													)}
 												</FormDescription>
 											</div>
 											<FormControl>
@@ -1935,9 +1973,11 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 									render={({ field }) => (
 										<FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-xs gap-2">
 											<div className="space-y-0.5">
-												<FormLabel>Docker Cleanup</FormLabel>
+												<FormLabel>{t("Docker Cleanup")}</FormLabel>
 												<FormDescription>
-													Trigger the action when Docker cleanup is performed.
+													{t(
+														"Trigger the action when Docker cleanup is performed.",
+													)}
 												</FormDescription>
 											</div>
 											<FormControl>
@@ -1957,9 +1997,11 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 										render={({ field }) => (
 											<FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-xs gap-2">
 												<div className="space-y-0.5">
-													<FormLabel>QeterPanel Restart</FormLabel>
+													<FormLabel>{t("QeterPanel Restart")}</FormLabel>
 													<FormDescription>
-														Trigger the action when QeterPanel is restarted.
+														{t(
+															"Trigger the action when QeterPanel is restarted.",
+														)}
 													</FormDescription>
 												</div>
 												<FormControl>
@@ -1980,10 +2022,11 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 										render={({ field }) => (
 											<FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-xs gap-2">
 												<div className="space-y-0.5">
-													<FormLabel>Server Threshold</FormLabel>
+													<FormLabel>{t("Server Threshold")}</FormLabel>
 													<FormDescription>
-														Trigger the action when the server threshold is
-														reached.
+														{t(
+															"Trigger the action when the server threshold is reached.",
+														)}
 													</FormDescription>
 												</div>
 												<FormControl>
@@ -2105,7 +2148,9 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 											(data.retry == null || data.expire == null)
 										) {
 											throw new Error(
-												"Retry and expire are required for emergency priority (2)",
+												t(
+													"Retry and expire are required for emergency priority (2)",
+												),
 											);
 										}
 										await testPushoverConnection({
@@ -2116,22 +2161,27 @@ export const HandleNotifications = ({ notificationId }: Props) => {
 											expire: data.priority === 2 ? data.expire : undefined,
 										});
 									}
-									toast.success("Connection Success");
+									toast.success(t("Connection Success"));
 								} catch (error) {
 									toast.error(
-										`Error testing the provider: ${error instanceof Error ? error.message : "Unknown error"}`,
+										t("Error testing the provider: {error}", {
+											error:
+												error instanceof Error
+													? error.message
+													: t("Unknown error"),
+										}),
 									);
 								}
 							}}
 						>
-							Test Notification
+							{t("Test Notification")}
 						</Button>
 						<Button
 							isLoading={form.formState.isSubmitting}
 							form="hook-form"
 							type="submit"
 						>
-							{notificationId ? "Update" : "Create"}
+							{notificationId ? t("Update") : t("Create")}
 						</Button>
 					</DialogFooter>
 				</Form>

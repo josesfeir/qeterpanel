@@ -13,6 +13,7 @@ import {
 	ChartLegendContent,
 	ChartTooltip,
 } from "~/components/ui/chart";
+import { t } from "~/lib/i18n";
 import { formatTimestamp } from "~/lib/utils";
 
 interface ContainerMetric {
@@ -46,7 +47,9 @@ export const ContainerCPUChart = ({ data }: Props) => {
 		<Card className="bg-transparent">
 			<CardHeader className="border-b py-5">
 				<CardTitle>CPU</CardTitle>
-				<CardDescription>CPU Usage: {latestData.cpu}%</CardDescription>
+				<CardDescription>
+					{t("CPU Usage:")} {latestData.cpu}%
+				</CardDescription>
 			</CardHeader>
 			<CardContent className="px-2 pt-4 sm:px-6 sm:pt-6">
 				<ChartContainer
@@ -88,7 +91,7 @@ export const ContainerCPUChart = ({ data }: Props) => {
 											<div className="grid grid-cols-2 gap-2">
 												<div className="flex flex-col">
 													<span className="text-[0.70rem] uppercase text-muted-foreground">
-														Time
+														{t("Time")}
 													</span>
 													<span className="font-bold">
 														{formatTimestamp(label)}

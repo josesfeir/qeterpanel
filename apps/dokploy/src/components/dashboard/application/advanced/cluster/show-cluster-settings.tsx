@@ -32,6 +32,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "~/components/ui/select";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { AddSwarmSettings } from "./modify-swarm-settings";
 
@@ -122,11 +123,11 @@ export const ShowClusterSettings = ({ id, type }: Props) => {
 			replicas: data?.replicas,
 		})
 			.then(async () => {
-				toast.success("Command Updated");
+				toast.success(t("Command Updated"));
 				await refetch();
 			})
 			.catch(() => {
-				toast.error("Error updating the command");
+				toast.error(t("Error updating the command"));
 			});
 	};
 
@@ -134,17 +135,18 @@ export const ShowClusterSettings = ({ id, type }: Props) => {
 		<Card className="bg-background">
 			<CardHeader className="flex flex-row justify-between">
 				<div>
-					<CardTitle className="text-xl">Cluster Settings</CardTitle>
+					<CardTitle className="text-xl">{t("Cluster Settings")}</CardTitle>
 					<CardDescription>
-						Modify swarm settings for the service.
+						{t("Modify swarm settings for the service.")}
 					</CardDescription>
 				</div>
 				<AddSwarmSettings id={id} type={type} />
 			</CardHeader>
 			<CardContent className="flex flex-col gap-4">
 				<AlertBlock type="info">
-					Please remember to click Redeploy after modify the cluster settings to
-					apply the changes.
+					{t(
+						"Please remember to click Redeploy after modify the cluster settings to apply the changes.",
+					)}
 				</AlertBlock>
 				<Form {...form}>
 					<form
@@ -157,7 +159,7 @@ export const ShowClusterSettings = ({ id, type }: Props) => {
 								name="replicas"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Replicas</FormLabel>
+										<FormLabel>{t("Replicas")}</FormLabel>
 										<FormControl>
 											<Input
 												placeholder="1"
@@ -184,16 +186,17 @@ export const ShowClusterSettings = ({ id, type }: Props) => {
 										<div className="flex flex-col items-center gap-3">
 											<Server className="size-8 text-muted-foreground" />
 											<span className="text-base text-muted-foreground">
-												To use a cluster feature, you need to configure at least
-												a registry first. Please, go to{" "}
+												{t(
+													"To use a cluster feature, you need to configure at least a registry first. Please, go to",
+												)}{" "}
 												<Link
 													to="/dashboard/docker"
 													search={{ tab: "swarm", subtab: "nodes" }}
 													className="text-foreground"
 												>
-													Settings
+													{t("Settings")}
 												</Link>{" "}
-												to do so.
+												{t("to do so.")}
 											</span>
 										</div>
 									</div>
@@ -204,13 +207,15 @@ export const ShowClusterSettings = ({ id, type }: Props) => {
 											name="registryId"
 											render={({ field }) => (
 												<FormItem>
-													<FormLabel>Select a registry</FormLabel>
+													<FormLabel>{t("Select a registry")}</FormLabel>
 													<Select
 														onValueChange={field.onChange}
 														value={field.value}
 													>
 														<SelectTrigger>
-															<SelectValue placeholder="Select a registry" />
+															<SelectValue
+																placeholder={t("Select a registry")}
+															/>
 														</SelectTrigger>
 														<SelectContent>
 															<SelectGroup>
@@ -222,9 +227,12 @@ export const ShowClusterSettings = ({ id, type }: Props) => {
 																		{registry.registryName}
 																	</SelectItem>
 																))}
-																<SelectItem value={"none"}>None</SelectItem>
+																<SelectItem value={"none"}>
+																	{t("None")}
+																</SelectItem>
 																<SelectLabel>
-																	Registries ({registries?.length})
+																	{t("Registries (")}
+																	{registries?.length})
 																</SelectLabel>
 															</SelectGroup>
 														</SelectContent>
@@ -239,7 +247,7 @@ export const ShowClusterSettings = ({ id, type }: Props) => {
 
 						<div className="flex justify-end">
 							<Button isLoading={isPending} type="submit" className="w-fit">
-								Save
+								{t("Save")}
 							</Button>
 						</div>
 					</form>

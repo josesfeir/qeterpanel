@@ -41,6 +41,7 @@ import {
 	TableHeader,
 	TableRow,
 } from "~/components/ui/table";
+import { getLanguage, t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 type DeploymentRow =
@@ -189,7 +190,7 @@ export function ShowDeploymentsTable({
 						className="-ml-3 h-8"
 						onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
 					>
-						Service
+						{t("Service")}
 						<ArrowUpDown className="ml-2 size-4" />
 					</Button>
 				),
@@ -236,7 +237,7 @@ export function ShowDeploymentsTable({
 						className="-ml-3 h-8"
 						onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
 					>
-						Project
+						{t("Project")}
 						<ArrowUpDown className="ml-2 size-4" />
 					</Button>
 				),
@@ -266,7 +267,7 @@ export function ShowDeploymentsTable({
 						className="-ml-3 h-8"
 						onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
 					>
-						Environment
+						{t("Environment")}
 						<ArrowUpDown className="ml-2 size-4" />
 					</Button>
 				),
@@ -299,7 +300,7 @@ export function ShowDeploymentsTable({
 						className="-ml-3 h-8"
 						onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
 					>
-						Server
+						{t("Server")}
 						<ArrowUpDown className="ml-2 size-4" />
 					</Button>
 				),
@@ -344,7 +345,7 @@ export function ShowDeploymentsTable({
 							)}
 							{showBuild && buildServerName && (
 								<div className="flex items-center gap-1.5 text-muted-foreground flex-wrap">
-									<span className="text-[10px]">Build:</span>
+									<span className="text-[10px]">{t("Build:")}</span>
 									<span className="truncate text-xs">{buildServerName}</span>
 									{buildServerType && (
 										<Badge
@@ -375,7 +376,7 @@ export function ShowDeploymentsTable({
 						className="-ml-3 h-8"
 						onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
 					>
-						Title
+						{t("Title")}
 						<ArrowUpDown className="ml-2 size-4" />
 					</Button>
 				),
@@ -400,7 +401,7 @@ export function ShowDeploymentsTable({
 						className="-ml-3 h-8"
 						onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
 					>
-						Status
+						{t("Status")}
 						<ArrowUpDown className="ml-2 size-4" />
 					</Button>
 				),
@@ -428,14 +429,14 @@ export function ShowDeploymentsTable({
 						className="-ml-3 h-8"
 						onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
 					>
-						Created
+						{t("Created")}
 						<ArrowUpDown className="ml-2 size-4" />
 					</Button>
 				),
 				cell: ({ row }: { row: { original: DeploymentRow } }) => (
 					<span className="text-muted-foreground text-sm whitespace-nowrap">
 						{row.original.createdAt
-							? new Date(row.original.createdAt).toLocaleString()
+							? new Date(row.original.createdAt).toLocaleString(getLanguage())
 							: "—"}
 					</span>
 				),
@@ -451,7 +452,7 @@ export function ShowDeploymentsTable({
 						<Button variant="ghost" size="sm" asChild>
 							<Link {...info.link} className="gap-1">
 								<ExternalLink className="size-4" />
-								Open
+								{t("Open")}
 							</Link>
 						</Button>
 					);
@@ -480,7 +481,7 @@ export function ShowDeploymentsTable({
 			{isLoading ? (
 				<div className="flex gap-4 w-full items-center justify-center min-h-[45vh] text-muted-foreground">
 					<Loader2 className="size-4 animate-spin" />
-					<span>Loading deployments...</span>
+					<span>{t("Loading deployments...")}</span>
 				</div>
 			) : (
 				<>
@@ -524,10 +525,13 @@ export function ShowDeploymentsTable({
 										>
 											<div className="flex flex-col min-h-[45vh] items-center justify-center gap-2 text-muted-foreground">
 												<SquareStack className="size-8" />
-												<p className="font-medium">No deployments found</p>
+												<p className="font-medium">
+													{t("No deployments found")}
+												</p>
 												<p className="text-sm">
-													Deployments from applications and compose will appear
-													here.
+													{t(
+														"Deployments from applications and compose will appear here.",
+													)}
 												</p>
 											</div>
 										</TableCell>
@@ -539,7 +543,7 @@ export function ShowDeploymentsTable({
 					<div className="flex flex-col gap-4 px-4 py-4 border-t sm:flex-row sm:items-center sm:justify-between">
 						<div className="flex items-center gap-2 flex-wrap">
 							<span className="text-sm text-muted-foreground whitespace-nowrap">
-								Rows per page
+								{t("Rows per page")}
 							</span>
 							<Select
 								value={String(pagination.pageSize)}
@@ -563,16 +567,16 @@ export function ShowDeploymentsTable({
 								</SelectContent>
 							</Select>
 							<span className="text-sm text-muted-foreground whitespace-nowrap">
-								Showing{" "}
+								{t("Showing")}{" "}
 								{filteredData.length === 0
 									? 0
 									: pagination.pageIndex * pagination.pageSize + 1}{" "}
-								to{" "}
+								{t("to")}{" "}
 								{Math.min(
 									(pagination.pageIndex + 1) * pagination.pageSize,
 									filteredData.length,
 								)}{" "}
-								of {filteredData.length} entries
+								{t("of")} {filteredData.length} {t("entries")}
 							</span>
 						</div>
 						<div className="flex items-center gap-2">
@@ -584,7 +588,7 @@ export function ShowDeploymentsTable({
 								disabled={!table.getCanPreviousPage()}
 							>
 								<ChevronLeft className="size-4" />
-								Previous
+								{t("Previous")}
 							</Button>
 							<Button
 								variant="outline"
@@ -593,7 +597,7 @@ export function ShowDeploymentsTable({
 								onClick={() => table.nextPage()}
 								disabled={!table.getCanNextPage()}
 							>
-								Next
+								{t("Next")}
 								<ChevronRight className="size-4" />
 							</Button>
 						</div>

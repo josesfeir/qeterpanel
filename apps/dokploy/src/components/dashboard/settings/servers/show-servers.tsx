@@ -30,6 +30,7 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { t } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
 import { api } from "~/utils/api";
 import { TerminalModal } from "../web-server/terminal-modal";
@@ -58,10 +59,10 @@ export const ShowServers = () => {
 				<div className="rounded-md bg-card  ">
 					<CardHeader className="">
 						<CardTitle className="text-xl flex flex-row gap-2">
-							Servers
+							{t("Servers")}
 						</CardTitle>
 						<CardDescription>
-							Add servers to deploy your applications remotely.
+							{t("Add servers to deploy your applications remotely.")}
 						</CardDescription>
 
 						{isCloud && (
@@ -74,14 +75,14 @@ export const ShowServers = () => {
 									});
 								}}
 							>
-								Reset Onboarding
+								{t("Reset Onboarding")}
 							</span>
 						)}
 					</CardHeader>
 					<CardContent className="px-3 sm:px-6 space-y-2 py-8 border-t">
 						{isPending ? (
 							<div className="flex flex-row gap-2 items-center justify-center text-sm text-muted-foreground min-h-[25vh]">
-								<span>Loading...</span>
+								<span>{t("Loading...")}</span>
 								<Loader2 className="animate-spin size-4" />
 							</div>
 						) : (
@@ -95,7 +96,9 @@ export const ShowServers = () => {
 									<>
 										<ServerIcon className="size-8 self-center text-muted-foreground" />
 										<span className="text-base text-muted-foreground">
-											Start adding servers to deploy your applications remotely.
+											{t(
+												"Start adding servers to deploy your applications remotely.",
+											)}
 										</span>
 									</>
 								) : (
@@ -145,11 +148,9 @@ export const ShowServers = () => {
 																					side="bottom"
 																				>
 																					<p className="text-sm">
-																						This server is deactivated due to
-																						lack of payment. Please pay your
-																						invoice to reactivate it. If you
-																						think this is an error, please
-																						contact support.
+																						{t(
+																							"This server is deactivated due to lack of payment. Please pay your invoice to reactivate it. If you think this is an error, please contact support.",
+																						)}
 																					</p>
 																				</TooltipContent>
 																			</Tooltip>
@@ -169,19 +170,21 @@ export const ShowServers = () => {
 													<CardContent className="space-y-3 flex-1 flex flex-col">
 														<div className="flex items-center gap-2 text-sm">
 															<Network className="size-4 text-muted-foreground" />
-															<span className="text-muted-foreground">IP:</span>
+															<span className="text-muted-foreground">
+																{t("IP:")}
+															</span>
 															<Badge variant="outline">
 																{server.ipAddress}
 															</Badge>
 															<span className="text-muted-foreground">
-																Port:
+																{t("Port:")}
 															</span>
 															<span className="font-medium">{server.port}</span>
 														</div>
 														<div className="flex items-center gap-2 text-sm">
 															<User className="size-4 text-muted-foreground" />
 															<span className="text-muted-foreground">
-																User:
+																{t("User:")}
 															</span>
 															<span className="font-medium">
 																{server.username}
@@ -190,16 +193,16 @@ export const ShowServers = () => {
 														<div className="flex items-center gap-2 text-sm">
 															<Key className="size-4 text-muted-foreground" />
 															<span className="text-muted-foreground">
-																SSH Key:
+																{t("SSH Key:")}
 															</span>
 															<span className="font-medium">
-																{server.sshKeyId ? "Yes" : "No"}
+																{server.sshKeyId ? t("Yes") : t("No")}
 															</span>
 														</div>
 														<div className="flex items-center gap-2 text-sm pt-2 border-t">
 															<Clock className="size-4 text-muted-foreground" />
 															<span className="text-xs text-muted-foreground">
-																Created{" "}
+																{t("Created")}{" "}
 																{format(new Date(server.createdAt), "PPp")}
 															</span>
 														</div>
@@ -215,7 +218,7 @@ export const ShowServers = () => {
 																					className="w-full cursor-pointer "
 																					size="sm"
 																				>
-																					Setup Server{" "}
+																					{t("Setup Server")}{" "}
 																					<Settings className="size-4" />
 																				</Button>
 																			</TooltipTrigger>
@@ -226,12 +229,12 @@ export const ShowServers = () => {
 																		>
 																			<div className="space-y-1">
 																				<p className="font-semibold">
-																					Setup Server
+																					{t("Setup Server")}
 																				</p>
 																				<p className="text-xs text-muted-foreground">
-																					Configure and initialize your server
-																					with Docker, Traefik, and other
-																					essential services
+																					{t(
+																						"Configure and initialize your server with Docker, Traefik, and other essential services",
+																					)}
 																				</p>
 																			</div>
 																		</TooltipContent>
@@ -260,7 +263,7 @@ export const ShowServers = () => {
 																					</TooltipTrigger>
 																				</TerminalModal>
 																				<TooltipContent>
-																					<p>Terminal</p>
+																					<p>{t("Terminal")}</p>
 																				</TooltipContent>
 																			</Tooltip>
 																		)}
@@ -282,7 +285,7 @@ export const ShowServers = () => {
 																					</TooltipTrigger>
 																				</ShowServerSecurity>
 																				<TooltipContent>
-																					<p>Security</p>
+																					<p>{t("Security")}</p>
 																				</TooltipContent>
 																			</Tooltip>
 																		)}
@@ -300,7 +303,7 @@ export const ShowServers = () => {
 																			</TooltipTrigger>
 																		</HandleServers>
 																		<TooltipContent>
-																			<p>Edit Server</p>
+																			<p>{t("Edit Server")}</p>
 																		</TooltipContent>
 																	</Tooltip>
 
@@ -320,7 +323,7 @@ export const ShowServers = () => {
 																				</TooltipTrigger>
 																			</ShowServerActions>
 																			<TooltipContent>
-																				<p>Web Server Actions</p>
+																				<p>{t("Web Server Actions")}</p>
 																			</TooltipContent>
 																		</Tooltip>
 																	)}
@@ -346,7 +349,7 @@ export const ShowServers = () => {
 																					</TooltipTrigger>
 																				</ShowMonitoringModal>
 																				<TooltipContent>
-																					<p>Monitoring</p>
+																					<p>{t("Monitoring")}</p>
 																				</TooltipContent>
 																			</Tooltip>
 																		)}
@@ -370,8 +373,9 @@ export const ShowServers = () => {
 																				</TooltipTrigger>
 																				<TooltipContent>
 																					<p>
-																						Cloud Server: terminate it in
-																						Billing → Cloud Servers
+																						{t(
+																							"Cloud Server: terminate it in Billing → Cloud Servers",
+																						)}
 																					</p>
 																				</TooltipContent>
 																			</Tooltip>
@@ -394,7 +398,7 @@ export const ShowServers = () => {
 																					</TooltipTrigger>
 																				</DeleteServerModal>
 																				<TooltipContent>
-																					<p>Delete Server</p>
+																					<p>{t("Delete Server")}</p>
 																				</TooltipContent>
 																			</Tooltip>
 																		)}

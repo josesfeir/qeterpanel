@@ -9,6 +9,7 @@ import {
 	CardTitle,
 } from "~/components/ui/card";
 import { pageTitle } from "~/lib/head";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 export const Route = createFileRoute("/dashboard/settings/deployments")({
@@ -26,7 +27,7 @@ export const Route = createFileRoute("/dashboard/settings/deployments")({
 	loader: async ({ context }) => {
 		await context.trpc.server.all.prefetch();
 	},
-	head: ({ matches }) => pageTitle(matches, "Deployments"),
+	head: ({ matches }) => pageTitle(matches, t("Deployments")),
 	component: Page,
 });
 
@@ -39,30 +40,31 @@ function Page() {
 				<Card className="h-full rounded-md bg-card ring-1 ring-border mx-auto w-full">
 					<div className="rounded-md bg-card ">
 						<CardHeader>
-							<CardTitle className="text-xl">Concurrent Builds</CardTitle>
+							<CardTitle className="text-xl">
+								{t("Concurrent Builds")}
+							</CardTitle>
 							<CardDescription>
-								Configure how many deployments can build at the same time on
-								each server. Builds of the same service are always serialized.
+								{t(
+									"Configure how many deployments can build at the same time on each server. Builds of the same service are always serialized.",
+								)}
 							</CardDescription>
 						</CardHeader>
 						<CardContent className="flex flex-col gap-6">
 							<AlertBlock type="warning">
-								Running multiple builds at once increases CPU, memory and disk
-								usage on each server. Each concurrent build runs its own builder
-								and image build, so set this based on the resources the machine
-								can handle — too high a value can exhaust memory and make
-								deployments fail.
+								{t(
+									"Running multiple builds at once increases CPU, memory and disk usage on each server. Each concurrent build runs its own builder and image build, so set this based on the resources the machine can handle — too high a value can exhaust memory and make deployments fail.",
+								)}
 							</AlertBlock>
 							<div className="flex flex-col gap-2">
 								<p className="text-sm font-medium text-muted-foreground">
-									QeterPanel Server
+									{t("QeterPanel Server")}
 								</p>
 								<BuildsConcurrency />
 							</div>
 
 							<div className="flex flex-col gap-2">
 								<p className="text-sm font-medium text-muted-foreground">
-									Remote Servers
+									{t("Remote Servers")}
 								</p>
 								{servers && servers.length > 0 ? (
 									<div className="flex flex-col gap-3">
@@ -76,7 +78,7 @@ function Page() {
 									</div>
 								) : (
 									<p className="text-sm text-muted-foreground rounded-lg border border-dashed p-4 text-center">
-										No remote servers added yet.
+										{t("No remote servers added yet.")}
 									</p>
 								)}
 							</div>

@@ -40,6 +40,7 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 type Domain = z.infer<typeof domain>;
@@ -121,12 +122,14 @@ export const AddPreviewDomain = ({
 	}, [form, isOpen, domainId, domainRestriction]);
 
 	const dictionary = {
-		success: domainId ? "Domain Updated" : "Domain Created",
-		error: domainId ? "Error updating the domain" : "Error creating the domain",
-		submit: domainId ? "Update" : "Create",
+		success: domainId ? t("Domain Updated") : t("Domain Created"),
+		error: domainId
+			? t("Error updating the domain")
+			: t("Error creating the domain"),
+		submit: domainId ? t("Update") : t("Create"),
 		dialogDescription: domainId
-			? "In this section you can edit a domain"
-			: "In this section you can add domains",
+			? t("In this section you can edit a domain")
+			: t("In this section you can add domains"),
 	};
 
 	const onSubmit = async (data: Domain) => {
@@ -157,10 +160,10 @@ export const AddPreviewDomain = ({
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-2xl">
 				<DialogHeader>
-					<DialogTitle>Domain</DialogTitle>
+					<DialogTitle>{t("Domain")}</DialogTitle>
 					<DialogDescription>{dictionary.dialogDescription}</DialogDescription>
 				</DialogHeader>
-				{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
+				{isError && <AlertBlock type="error">{t(error?.message)}</AlertBlock>}
 
 				<Form {...form}>
 					<form
@@ -177,12 +180,13 @@ export const AddPreviewDomain = ({
 										<FormItem>
 											{isTraefikMeDomain && (
 												<AlertBlock type="info">
-													<strong>Note:</strong> sslip.io is a public HTTP
-													service and does not support SSL/HTTPS. HTTPS and
-													certificate options will not have any effect.
+													<strong>{t("Note:")}</strong>{" "}
+													{t(
+														"sslip.io is a public HTTP service and does not support SSL/HTTPS. HTTPS and certificate options will not have any effect.",
+													)}
 												</AlertBlock>
 											)}
-											<FormLabel>Host</FormLabel>
+											<FormLabel>{t("Host")}</FormLabel>
 											<div className="flex gap-2">
 												<FormControl>
 													<Input placeholder="api.example.com" {...field} />
@@ -206,7 +210,7 @@ export const AddPreviewDomain = ({
 																				field.onChange(domain);
 																			})
 																			.catch((err) => {
-																				toast.error(err.message);
+																				toast.error(t(err.message));
 																			});
 																	}}
 																>
@@ -218,7 +222,7 @@ export const AddPreviewDomain = ({
 																sideOffset={5}
 																className="max-w-40"
 															>
-																<p>Generate sslip.io domain</p>
+																<p>{t("Generate sslip.io domain")}</p>
 															</TooltipContent>
 														</Tooltip>
 													</TooltipProvider>
@@ -226,9 +230,10 @@ export const AddPreviewDomain = ({
 											</div>
 											{domainRestriction && (
 												<FormDescription>
-													Allowed: {domainRestriction.patterns.join(", ")}
+													{t("Allowed:")}{" "}
+													{domainRestriction.patterns.join(", ")}
 													{domainRestriction.requireHttps &&
-														" (HTTPS required)"}
+														t(" (HTTPS required)")}
 												</FormDescription>
 											)}
 
@@ -243,7 +248,7 @@ export const AddPreviewDomain = ({
 									render={({ field }) => {
 										return (
 											<FormItem>
-												<FormLabel>Path</FormLabel>
+												<FormLabel>{t("Path")}</FormLabel>
 												<FormControl>
 													<Input placeholder={"/"} {...field} />
 												</FormControl>
@@ -259,7 +264,7 @@ export const AddPreviewDomain = ({
 									render={({ field }) => {
 										return (
 											<FormItem>
-												<FormLabel>Container Port</FormLabel>
+												<FormLabel>{t("Container Port")}</FormLabel>
 												<FormControl>
 													<NumberInput placeholder={"3000"} {...field} />
 												</FormControl>
@@ -277,7 +282,7 @@ export const AddPreviewDomain = ({
 											<div className="space-y-0.5">
 												<FormLabel>HTTPS</FormLabel>
 												<FormDescription>
-													Automatically provision SSL Certificate.
+													{t("Automatically provision SSL Certificate.")}
 												</FormDescription>
 												<FormMessage />
 											</div>
@@ -297,19 +302,21 @@ export const AddPreviewDomain = ({
 										name="certificateType"
 										render={({ field }) => (
 											<FormItem className="col-span-2">
-												<FormLabel>Certificate Provider</FormLabel>
+												<FormLabel>{t("Certificate Provider")}</FormLabel>
 												<Select
 													onValueChange={field.onChange}
 													defaultValue={field.value || ""}
 												>
 													<FormControl>
 														<SelectTrigger>
-															<SelectValue placeholder="Select a certificate provider" />
+															<SelectValue
+																placeholder={t("Select a certificate provider")}
+															/>
 														</SelectTrigger>
 													</FormControl>
 
 													<SelectContent>
-														<SelectItem value="none">None</SelectItem>
+														<SelectItem value="none">{t("None")}</SelectItem>
 														<SelectItem value={"letsencrypt"}>
 															Let's Encrypt
 														</SelectItem>

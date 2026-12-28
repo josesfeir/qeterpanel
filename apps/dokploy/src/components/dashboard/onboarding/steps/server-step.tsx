@@ -22,6 +22,7 @@ import {
 	FormMessage,
 } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const schema = z.object({
@@ -83,7 +84,7 @@ export const ServerStep = ({ onNext, plainTitle }: Props) => {
 				const keys = await generateSSHKey.mutateAsync({ type: "rsa" });
 				await createSSHKey.mutateAsync({
 					name: "dokploy-onboarding-ssh-key",
-					description: "Used during onboarding",
+					description: t("Used during onboarding"),
 					privateKey: keys.privateKey,
 					publicKey: keys.publicKey,
 					organizationId: "",
@@ -144,7 +145,9 @@ export const ServerStep = ({ onNext, plainTitle }: Props) => {
 		const timeout = setTimeout(() => {
 			setIsSettingUp(false);
 			toast.error(
-				"Setup is taking too long — check the server is reachable, then try again.",
+				t(
+					"Setup is taking too long — check the server is reachable, then try again.",
+				),
 			);
 		}, 120_000);
 		return () => clearTimeout(timeout);
@@ -162,7 +165,7 @@ export const ServerStep = ({ onNext, plainTitle }: Props) => {
 			},
 			onError(error) {
 				setIsSettingUp(false);
-				toast.error("Error setting up the server");
+				toast.error(t("Error setting up the server"));
 				console.error(error);
 			},
 		},
@@ -175,7 +178,7 @@ export const ServerStep = ({ onNext, plainTitle }: Props) => {
 
 	const onSubmit = async (data: Schema) => {
 		if (!cloudSSHKey) {
-			toast.error("Still generating your SSH key, try again in a moment");
+			toast.error(t("Still generating your SSH key, try again in a moment"));
 			return;
 		}
 		try {
@@ -192,7 +195,9 @@ export const ServerStep = ({ onNext, plainTitle }: Props) => {
 			setCreatedServerId(server.serverId);
 		} catch (error) {
 			toast.error(
-				error instanceof Error ? error.message : "Error creating the server",
+				error instanceof Error
+					? t(error.message)
+					: t("Error creating the server"),
 			);
 		}
 	};
@@ -201,20 +206,22 @@ export const ServerStep = ({ onNext, plainTitle }: Props) => {
 		<div className="flex flex-col gap-10">
 			<div className="flex flex-col gap-4">
 				<span className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
-					Infrastructure
+					{t("Infrastructure")}
 				</span>
-				<h1 className={titleClassName}>Connect a server.</h1>
+				<h1 className={titleClassName}>{t("Connect a server.")}</h1>
 				<p className="text-muted-foreground text-lg max-w-md leading-relaxed">
-					QeterPanel deploys to servers you own. Buy one from any VPS provider
-					(Hetzner, DigitalOcean, Hostinger...) and paste its IP below.
+					{t(
+						"QeterPanel deploys to servers you own. Buy one from any VPS provider (Hetzner, DigitalOcean, Hostinger...) and paste its IP below.",
+					)}
 				</p>
 				<div className="flex items-start gap-2.5 rounded-lg border p-3 max-w-md">
 					<InfoIcon className="size-4 text-muted-foreground shrink-0 mt-0.5" />
 					<div className="flex flex-col gap-0.5">
-						<span className="text-sm font-medium">Requirements</span>
+						<span className="text-sm font-medium">{t("Requirements")}</span>
 						<span className="text-sm text-muted-foreground">
-							To ensure a smooth experience with QeterPanel, your server should
-							have at least 1GB of RAM and 30GB of disk space.
+							{t(
+								"To ensure a smooth experience with QeterPanel, your server should have at least 1GB of RAM and 30GB of disk space.",
+							)}
 						</span>
 					</div>
 				</div>
@@ -224,13 +231,14 @@ export const ServerStep = ({ onNext, plainTitle }: Props) => {
 				<div className="flex flex-col gap-4 max-w-sm">
 					{canCreateMoreServers === false && (
 						<AlertBlock type="warning">
-							You'll need a plan before connecting a server — go back to the
-							"Pick a plan" step.
+							{t(
+								'You\'ll need a plan before connecting a server — go back to the "Pick a plan" step.',
+							)}
 						</AlertBlock>
 					)}
 					<div className="flex flex-col gap-2 rounded-lg border p-3">
 						<span className="text-xs font-medium text-muted-foreground">
-							1. Run this on your server to authorize QeterPanel
+							{t("1. Run this on your server to authorize QeterPanel")}
 						</span>
 						<div className="flex items-center gap-2">
 							<code className="flex-1 min-w-0 truncate rounded bg-muted px-2 py-1.5 text-xs">
@@ -245,7 +253,7 @@ export const ServerStep = ({ onNext, plainTitle }: Props) => {
 										copy(
 											`echo "${cloudSSHKey.publicKey}" >> ~/.ssh/authorized_keys`,
 										);
-										toast.success("Copied to clipboard");
+										toast.success(t("Copied to clipboard"));
 									}}
 								>
 									<CopyIcon className="size-4 text-muted-foreground" />
@@ -264,9 +272,9 @@ export const ServerStep = ({ onNext, plainTitle }: Props) => {
 								name="name"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Server name</FormLabel>
+										<FormLabel>{t("Server name")}</FormLabel>
 										<FormControl>
-											<Input placeholder="My First Server" {...field} />
+											<Input placeholder={t("My First Server")} {...field} />
 										</FormControl>
 										<FormMessage />
 									</FormItem>
@@ -277,7 +285,7 @@ export const ServerStep = ({ onNext, plainTitle }: Props) => {
 								name="ipAddress"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>2. IP address</FormLabel>
+										<FormLabel>{t("2. IP address")}</FormLabel>
 										<FormControl>
 											<Input placeholder="192.168.1.100" {...field} />
 										</FormControl>
@@ -291,7 +299,7 @@ export const ServerStep = ({ onNext, plainTitle }: Props) => {
 								disabled={!cloudSSHKey || canCreateMoreServers === false}
 								className="mt-2"
 							>
-								Connect server
+								{t("Connect server")}
 							</Button>
 						</form>
 					</Form>
@@ -302,22 +310,24 @@ export const ServerStep = ({ onNext, plainTitle }: Props) => {
 						{isSettingUp ? (
 							<div className="flex items-center justify-center gap-3 py-4 text-sm text-muted-foreground">
 								<Loader2 className="size-4 animate-spin shrink-0" />
-								Setting up your server – installing Docker and dependencies…
+								{t(
+									"Setting up your server – installing Docker and dependencies…",
+								)}
 							</div>
 						) : isValidating && !validation ? (
 							<div className="flex items-center justify-center gap-2 py-4 text-sm text-muted-foreground">
 								<Loader2 className="size-4 animate-spin" />
-								Checking your server...
+								{t("Checking your server...")}
 							</div>
 						) : (
 							<>
 								<StatusRow
-									label="Docker installed"
+									label={t("Docker installed")}
 									ok={validation?.docker?.enabled}
 									pending={!validation?.docker?.enabled && !isReady}
 								/>
 								<StatusRow
-									label="QeterPanel network created"
+									label={t("QeterPanel network created")}
 									ok={validation?.isDokployNetworkInstalled}
 									pending={!validation?.isDokployNetworkInstalled && !isReady}
 								/>
@@ -326,9 +336,9 @@ export const ServerStep = ({ onNext, plainTitle }: Props) => {
 					</div>
 					{!isReady && !isSettingUp && (
 						<AlertBlock type="info">
-							Setup runs after the server boots and this page checks for it
-							automatically. You can retry setup, or use "Skip for now" above to
-							continue and come back to this later.
+							{t(
+								'Setup runs after the server boots and this page checks for it automatically. You can retry setup, or use "Skip for now" above to continue and come back to this later.',
+							)}
 						</AlertBlock>
 					)}
 					<div className="flex gap-2">
@@ -344,14 +354,14 @@ export const ServerStep = ({ onNext, plainTitle }: Props) => {
 								}
 							}}
 						>
-							{!isReady && !isSettingUp ? "Retry setup" : "Check now"}
+							{!isReady && !isSettingUp ? t("Retry setup") : t("Check now")}
 						</Button>
 						<Button
 							className="flex-1"
 							disabled={!isReady || isSettingUp}
 							onClick={onNext}
 						>
-							Continue
+							{t("Continue")}
 						</Button>
 					</div>
 				</div>

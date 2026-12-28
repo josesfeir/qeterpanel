@@ -12,6 +12,7 @@ import { Logo } from "~/components/shared/logo";
 import { ViewAllDialog } from "~/components/shared/view-all-dialog";
 import { Button } from "~/components/ui/button";
 import { CardDescription, CardTitle } from "~/components/ui/card";
+import { getLanguage, t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { useWhitelabelingPublic } from "~/utils/hooks/use-whitelabeling";
 
@@ -69,58 +70,69 @@ function OwnershipTransfer() {
 							}
 						/>
 					</Link>
-					Ownership Transfer
+					{t("Ownership Transfer")}
 				</CardTitle>
 
 				{isLoading ? (
-					<CardDescription>Loading ownership transfer...</CardDescription>
+					<CardDescription>
+						{t("Loading ownership transfer...")}
+					</CardDescription>
 				) : !transfer ? (
 					<div className="flex flex-col gap-4 w-full">
 						<AlertBlock type="info">
-							You don't have a pending ownership transfer.
+							{t("You don't have a pending ownership transfer.")}
 						</AlertBlock>
 						<Button asChild className="w-full">
-							<Link to="/dashboard/home">Go to Dashboard</Link>
+							<Link to="/dashboard/home">{t("Go to Dashboard")}</Link>
 						</Button>
 					</div>
 				) : (
 					<div className="flex flex-col gap-4 w-full">
 						<CardDescription>
 							<strong className="break-words">{transfer.fromUser.email}</strong>{" "}
-							wants to make you the owner of this QeterPanel instance
+							{t("wants to make you the owner of this QeterPanel instance")}
 							{transfer.organizations.length === 0
 								? "."
 								: transfer.organizations.length === 1
-									? " and its organization. They will stay in it as a member."
-									: ` and all ${transfer.organizations.length} of its organizations. They will stay in them as a member.`}{" "}
+									? t(
+											" and its organization. They will stay in it as a member.",
+										)
+									: t(
+											" and all {organizations} of its organizations. They will stay in them as a member.",
+											{ organizations: transfer.organizations.length },
+										)}{" "}
 							<ViewAllDialog
 								items={transfer.organizations.map((org) => ({
 									id: org.id,
 									label: org.name,
 								}))}
-								title="Organizations to transfer"
-								noun={{ one: "organization", other: "organizations" }}
+								title={t("Organizations to transfer")}
+								noun={{ one: t("organization"), other: t("organizations") }}
 							/>
 						</CardDescription>
 						<CardDescription>
-							Expires on {new Date(transfer.expiresAt).toLocaleString()}.
+							{t("Expires on")}{" "}
+							{new Date(transfer.expiresAt).toLocaleString(getLanguage())}.
 						</CardDescription>
 
 						<div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
 							<DialogAction
-								title="Decline Ownership Transfer"
-								description="The current owner will keep ownership of the instance."
+								title={t("Decline Ownership Transfer")}
+								description={t(
+									"The current owner will keep ownership of the instance.",
+								)}
 								type="destructive"
 								onClick={async () => {
 									await declineTransfer()
 										.then(async () => {
-											toast.success("Ownership transfer declined");
+											toast.success(t("Ownership transfer declined"));
 											await utils.ownershipTransfer.invalidate();
 											navigate({ to: "/dashboard/home" });
 										})
 										.catch((err) => {
 											toast.error(
-												err?.message || "Error declining ownership transfer",
+												t(err?.message) ||
+													t("Error declining ownership transfer"),
 											);
 										});
 								}}
@@ -130,29 +142,34 @@ function OwnershipTransfer() {
 									variant="secondary"
 									isLoading={isDeclining}
 								>
-									Decline
+									{t("Decline")}
 								</Button>
 							</DialogAction>
 							<DialogAction
-								title="Accept Ownership Transfer"
-								description="You will become the owner of this instance and of every organization listed."
+								title={t("Accept Ownership Transfer")}
+								description={t(
+									"You will become the owner of this instance and of every organization listed.",
+								)}
 								type="default"
 								onClick={async () => {
 									await acceptTransfer()
 										.then(async () => {
-											toast.success("You are now the owner of this instance");
+											toast.success(
+												t("You are now the owner of this instance"),
+											);
 											await utils.invalidate();
 											navigate({ to: "/dashboard/home" });
 										})
 										.catch((err) => {
 											toast.error(
-												err?.message || "Error accepting ownership transfer",
+												t(err?.message) ||
+													t("Error accepting ownership transfer"),
 											);
 										});
 								}}
 							>
 								<Button className="w-full sm:w-auto" isLoading={isAccepting}>
-									Accept Ownership
+									{t("Accept Ownership")}
 								</Button>
 							</DialogAction>
 						</div>

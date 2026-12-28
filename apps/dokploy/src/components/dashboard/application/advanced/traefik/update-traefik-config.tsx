@@ -26,6 +26,7 @@ import {
 	FormMessage,
 } from "~/components/ui/form";
 import { Label } from "~/components/ui/label";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const UpdateTraefikConfigSchema = z.object({
@@ -54,7 +55,7 @@ export const validateAndFormatYAML = (yamlText: string) => {
 		return {
 			valid: false,
 			formattedYaml: yamlText,
-			error: "An unexpected error occurred while processing the YAML.",
+			error: t("An unexpected error occurred while processing the YAML."),
 		};
 	}
 };
@@ -95,7 +96,7 @@ export const UpdateTraefikConfig = ({ applicationId }: Props) => {
 			if (!valid) {
 				form.setError("traefikConfig", {
 					type: "manual",
-					message: (error as string) || "Invalid YAML",
+					message: (error as string) || t("Invalid YAML"),
 				});
 				return;
 			}
@@ -106,13 +107,13 @@ export const UpdateTraefikConfig = ({ applicationId }: Props) => {
 			traefikConfig: data.traefikConfig,
 		})
 			.then(async () => {
-				toast.success("Traefik config Updated");
+				toast.success(t("Traefik config Updated"));
 				refetch();
 				setOpen(false);
 				form.reset();
 			})
 			.catch(() => {
-				toast.error("Error updating the Traefik config");
+				toast.error(t("Error updating the Traefik config"));
 			});
 	};
 
@@ -129,15 +130,17 @@ export const UpdateTraefikConfig = ({ applicationId }: Props) => {
 		>
 			{canWrite && (
 				<DialogTrigger asChild>
-					<Button isLoading={isPending}>Modify</Button>
+					<Button isLoading={isPending}>{t("Modify")}</Button>
 				</DialogTrigger>
 			)}
 			<DialogContent className="sm:max-w-4xl">
 				<DialogHeader>
-					<DialogTitle>Update traefik config</DialogTitle>
-					<DialogDescription>Update the traefik config</DialogDescription>
+					<DialogTitle>{t("Update traefik config")}</DialogTitle>
+					<DialogDescription>
+						{t("Update the traefik config")}
+					</DialogDescription>
 				</DialogHeader>
-				{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
+				{isError && <AlertBlock type="error">{t(error?.message)}</AlertBlock>}
 
 				<Form {...form}>
 					<form
@@ -151,21 +154,14 @@ export const UpdateTraefikConfig = ({ applicationId }: Props) => {
 								name="traefikConfig"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Traefik config</FormLabel>
+										<FormLabel>{t("Traefik config")}</FormLabel>
 										<FormControl>
 											<CodeEditor
 												lineWrapping
 												wrapperClassName="h-140 font-mono"
-												placeholder={`http:
-routers:
-    router-name:
-        rule: Host('domain.com')
-        service: container-name
-        entryPoints:
-            - web
-        tls: false
-        middlewares: []
-                                                    `}
+												placeholder={t(
+													"http:\nrouters:\n    router-name:\n        rule: Host('domain.com')\n        service: container-name\n        entryPoints:\n            - web\n        tls: false\n        middlewares: []\n                                                    ",
+												)}
 												{...field}
 											/>
 										</FormControl>
@@ -193,11 +189,11 @@ routers:
 									htmlFor="skip-yaml-validation-app"
 									className="text-sm font-normal cursor-pointer"
 								>
-									Skip YAML validation (for Go templating)
+									{t("Skip YAML validation (for Go templating)")}
 								</Label>
 							</div>
 							<p className="text-sm text-muted-foreground">
-								Check to save configs with Go templating (e.g.{" "}
+								{t("Check to save configs with Go templating (e.g.")}{" "}
 								<code className="text-xs">{"{{range}}"}</code>).
 							</p>
 						</div>
@@ -206,7 +202,7 @@ routers:
 							form="hook-form-update-traefik-config"
 							type="submit"
 						>
-							Update
+							{t("Update")}
 						</Button>
 					</DialogFooter>
 				</Form>

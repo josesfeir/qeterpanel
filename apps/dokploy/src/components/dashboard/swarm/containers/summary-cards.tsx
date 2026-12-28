@@ -1,5 +1,6 @@
 import { Container, Cpu, Server } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card";
+import { t } from "~/lib/i18n";
 
 interface SummaryCardsProps {
 	nodeCount: number;
@@ -19,7 +20,9 @@ export const SummaryCards = ({
 	<div className="grid gap-4 md:grid-cols-3">
 		<Card className="bg-background">
 			<CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-				<CardTitle className="text-sm font-medium">Swarm Nodes</CardTitle>
+				<CardTitle className="text-sm font-medium">
+					{t("Swarm Nodes")}
+				</CardTitle>
 				<div className="p-2 bg-ok/20 text-ok-text rounded-md">
 					<Server className="h-4 w-4 text-muted-foreground dark:text-ok-text" />
 				</div>
@@ -28,7 +31,7 @@ export const SummaryCards = ({
 				<div className="text-2xl font-bold">{nodeCount}</div>
 				{downNodeCount > 0 && (
 					<p className="text-xs text-destructive mt-1">
-						{downNodeCount} node(s) down or drained
+						{downNodeCount} {t("node(s) down or drained")}
 					</p>
 				)}
 			</CardContent>
@@ -36,7 +39,7 @@ export const SummaryCards = ({
 
 		<Card className="bg-background">
 			<CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-				<CardTitle className="text-sm font-medium">Services</CardTitle>
+				<CardTitle className="text-sm font-medium">{t("Services")}</CardTitle>
 				<div className="p-2 bg-ok/20 text-ok-text rounded-md">
 					<Cpu className="h-4 w-4 text-muted-foreground dark:text-ok-text" />
 				</div>
@@ -45,7 +48,7 @@ export const SummaryCards = ({
 				<div className="text-2xl font-bold">{serviceCount}</div>
 				{unscheduledCount > 0 && (
 					<p className="text-xs text-muted-foreground mt-1">
-						{unscheduledCount} with no running tasks
+						{unscheduledCount} {t("with no running tasks")}
 					</p>
 				)}
 			</CardContent>
@@ -54,7 +57,7 @@ export const SummaryCards = ({
 		<Card className="bg-background">
 			<CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
 				<CardTitle className="text-sm font-medium">
-					Running Containers
+					{t("Running Containers")}
 				</CardTitle>
 				<div className="p-2 bg-ok/20 text-ok-text rounded-md">
 					<Container className="h-4 w-4 text-muted-foreground dark:text-ok-text" />

@@ -9,6 +9,7 @@ import {
 	ChartTooltip,
 	ChartTooltipContent,
 } from "~/components/ui/chart";
+import { t } from "~/lib/i18n";
 import type { DockerStatsJSON } from "./show-free-container-monitoring";
 
 interface Props {
@@ -17,11 +18,15 @@ interface Props {
 
 const chartConfig = {
 	inMB: {
-		label: "In (MB)",
+		get label() {
+			return t("In (MB)");
+		},
 		color: "hsl(var(--chart-1))",
 	},
 	outMB: {
-		label: "Out (MB)",
+		get label() {
+			return t("Out (MB)");
+		},
 		color: "hsl(var(--chart-2))",
 	},
 } satisfies ChartConfig;
@@ -73,7 +78,7 @@ export const DockerNetworkChart = ({ accumulativeData }: Props) => {
 								return time ? format(new Date(time), "PPpp") : "";
 							}}
 							formatter={(value, name) => {
-								const label = name === "inMB" ? "In" : "Out";
+								const label = name === "inMB" ? t("In") : t("Out");
 								return [formatMb(Number(value)), label];
 							}}
 						/>

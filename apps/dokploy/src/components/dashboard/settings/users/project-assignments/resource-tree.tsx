@@ -6,6 +6,7 @@ import { StatusTooltip } from "~/components/shared/status-tooltip";
 import { userName } from "~/components/shared/user-picker";
 import { Button } from "~/components/ui/button";
 import { Checkbox } from "~/components/ui/checkbox";
+import { t } from "~/lib/i18n";
 import { cn, pluralize } from "~/lib/utils";
 import { api, type RouterOutputs } from "~/utils/api";
 import { extractServices, type Services } from "../add-permissions";
@@ -50,8 +51,8 @@ const toProjectTree = (projects: OrganizationProject[]): TreeProject[] =>
 type AssigneeNames = Map<string, string>;
 
 const assigneeLabel = (assignedTo: string | null, names: AssigneeNames) => {
-	if (!assignedTo) return "Unassigned";
-	return names.get(assignedTo) ?? "Removed user";
+	if (!assignedTo) return t("Unassigned");
+	return names.get(assignedTo) ?? t("Removed user");
 };
 
 /** The organization's projects with member names; shared by the Project Assignments card and the remove-user popup. */
@@ -221,7 +222,9 @@ export const ResourceTree = ({
 		</div>
 	);
 	const assignedToText = (assignedTo: string | null | undefined) =>
-		`assigned to ${assigneeLabel(assignedTo ?? null, assigneeNames)}`;
+		t("assigned to {name}", {
+			name: assigneeLabel(assignedTo ?? null, assigneeNames),
+		});
 
 	return (
 		<div className="flex max-h-[60vh] flex-col gap-2 overflow-y-auto pr-1">
@@ -250,7 +253,7 @@ export const ResourceTree = ({
 									variant="ghost"
 									size="icon"
 									className="size-6 shrink-0"
-									aria-label={isExpanded ? "Collapse" : "Expand"}
+									aria-label={isExpanded ? t("Collapse") : t("Expand")}
 									onClick={() => toggleExpanded(project.projectId)}
 								>
 									{isExpanded ? (

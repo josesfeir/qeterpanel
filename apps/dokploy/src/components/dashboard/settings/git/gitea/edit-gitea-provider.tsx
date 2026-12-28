@@ -24,6 +24,7 @@ import {
 	FormMessage,
 } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { getGiteaOAuthUrl } from "~/utils/gitea-utils";
 import { useUrl } from "~/utils/hooks/use-url";
@@ -60,8 +61,8 @@ export const EditGiteaProvider = ({ giteaId }: Props) => {
 
 	useEffect(() => {
 		if (connected) {
-			toast.success("Successfully connected to Gitea", {
-				description: "Your Gitea provider has been authorized.",
+			toast.success(t("Successfully connected to Gitea"), {
+				description: t("Your Gitea provider has been authorized."),
 				id: "gitea-connection-success",
 			});
 			refetch();
@@ -73,7 +74,7 @@ export const EditGiteaProvider = ({ giteaId }: Props) => {
 		}
 
 		if (error) {
-			toast.error("Gitea Connection Failed", {
+			toast.error(t("Gitea Connection Failed"), {
 				description: decodeURIComponent(error as string),
 				id: "gitea-connection-error",
 			});
@@ -120,29 +121,30 @@ export const EditGiteaProvider = ({ giteaId }: Props) => {
 		})
 			.then(async () => {
 				await utils.gitProvider.getAll.invalidate();
-				toast.success("Gitea provider updated successfully");
+				toast.success(t("Gitea provider updated successfully"));
 				await refetch();
 				setOpen(false);
 			})
 			.catch(() => {
-				toast.error("Error updating Gitea provider");
+				toast.error(t("Error updating Gitea provider"));
 			});
 	};
 
 	const handleTestConnection = async () => {
 		try {
 			const result = await testConnection({ giteaId });
-			toast.success("Gitea Connection Verified", {
+			toast.success(t("Gitea Connection Verified"), {
 				description: result,
 			});
 		} catch (error: any) {
 			const authUrl = getGiteaOAuthUrl(giteaId);
 
-			toast.error("Gitea Not Connected", {
+			toast.error(t("Gitea Not Connected"), {
 				description:
-					error.message || "Please complete the OAuth authorization process.",
+					t(error.message) ||
+					t("Please complete the OAuth authorization process."),
 				action: {
-					label: "Authorize Now",
+					label: t("Authorize Now"),
 					onClick: () => window.open(authUrl, "_blank"),
 				},
 			});
@@ -171,9 +173,9 @@ export const EditGiteaProvider = ({ giteaId }: Props) => {
 			</DialogTrigger>
 			<DialogContent>
 				<DialogHeader>
-					<DialogTitle>Edit Gitea Provider</DialogTitle>
+					<DialogTitle>{t("Edit Gitea Provider")}</DialogTitle>
 					<DialogDescription>
-						Update your Gitea provider details.
+						{t("Update your Gitea provider details.")}
 					</DialogDescription>
 				</DialogHeader>
 				<Form {...form}>
@@ -183,10 +185,10 @@ export const EditGiteaProvider = ({ giteaId }: Props) => {
 							name="name"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Name</FormLabel>
+									<FormLabel>{t("Name")}</FormLabel>
 									<FormControl>
 										<Input
-											placeholder="My Gitea"
+											placeholder={t("My Gitea")}
 											{...field}
 											autoFocus={false}
 										/>
@@ -200,7 +202,7 @@ export const EditGiteaProvider = ({ giteaId }: Props) => {
 							name="giteaUrl"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Gitea URL</FormLabel>
+									<FormLabel>{t("Gitea URL")}</FormLabel>
 									<FormControl>
 										<Input placeholder="https://gitea.example.com" {...field} />
 									</FormControl>
@@ -213,7 +215,7 @@ export const EditGiteaProvider = ({ giteaId }: Props) => {
 							name="giteaInternalUrl"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Internal URL (Optional)</FormLabel>
+									<FormLabel>{t("Internal URL (Optional)")}</FormLabel>
 									<FormControl>
 										<Input
 											placeholder="http://gitea:3000"
@@ -222,9 +224,9 @@ export const EditGiteaProvider = ({ giteaId }: Props) => {
 										/>
 									</FormControl>
 									<FormDescription>
-										Use when Gitea runs on the same instance as QeterPanel. Used
-										for OAuth token exchange to reach Gitea via internal network
-										(e.g. Docker service name).
+										{t(
+											"Use when Gitea runs on the same instance as QeterPanel. Used for OAuth token exchange to reach Gitea via internal network (e.g. Docker service name).",
+										)}
 									</FormDescription>
 									<FormMessage />
 								</FormItem>
@@ -235,9 +237,9 @@ export const EditGiteaProvider = ({ giteaId }: Props) => {
 							name="clientId"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Client ID</FormLabel>
+									<FormLabel>{t("Client ID")}</FormLabel>
 									<FormControl>
-										<Input placeholder="Client ID" {...field} />
+										<Input placeholder={t("Client ID")} {...field} />
 									</FormControl>
 									<FormMessage />
 								</FormItem>
@@ -248,11 +250,11 @@ export const EditGiteaProvider = ({ giteaId }: Props) => {
 							name="clientSecret"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Client Secret</FormLabel>
+									<FormLabel>{t("Client Secret")}</FormLabel>
 									<FormControl>
 										<Input
 											type="password"
-											placeholder="Client Secret"
+											placeholder={t("Client Secret")}
 											{...field}
 										/>
 									</FormControl>
@@ -268,7 +270,7 @@ export const EditGiteaProvider = ({ giteaId }: Props) => {
 								onClick={handleTestConnection}
 								isLoading={isTesting}
 							>
-								Test Connection
+								{t("Test Connection")}
 							</Button>
 
 							<Button
@@ -276,11 +278,11 @@ export const EditGiteaProvider = ({ giteaId }: Props) => {
 								variant="outline"
 								onClick={() => window.open(getGiteaOAuthUrl(giteaId), "_blank")}
 							>
-								Connect to Gitea
+								{t("Connect to Gitea")}
 							</Button>
 
 							<Button type="submit" isLoading={isUpdating}>
-								Save
+								{t("Save")}
 							</Button>
 						</div>
 					</form>

@@ -19,6 +19,7 @@ import {
 } from "~/components/ui/input-otp";
 import { Label } from "~/components/ui/label";
 import { authClient } from "~/lib/auth-client";
+import { t } from "~/lib/i18n";
 import {
 	clearReauthContext,
 	isSensitiveVerificationPending,
@@ -41,7 +42,9 @@ const useRestoreOrganizationAfterReauth = () => {
 			if (!data) return;
 			if (data.user.id !== context.userId) {
 				toast.error(
-					"You signed in with a different account. The action was not verified.",
+					t(
+						"You signed in with a different account. The action was not verified.",
+					),
 				);
 				return;
 			}
@@ -112,7 +115,7 @@ export const SensitiveActionDialog = () => {
 			if (error) {
 				const code = "code" in error ? error.code : undefined;
 				if (code !== "AUTH_CANCELLED" && code !== "ERROR_CEREMONY_ABORTED") {
-					toast.error(error.message || "Passkey verification failed");
+					toast.error(t(error.message) || t("Passkey verification failed"));
 				}
 				clearReauthContext();
 				setIsRedirecting(false);
@@ -120,7 +123,7 @@ export const SensitiveActionDialog = () => {
 			}
 			window.location.reload();
 		} catch {
-			toast.error("Passkey verification failed");
+			toast.error(t("Passkey verification failed"));
 			clearReauthContext();
 			setIsRedirecting(false);
 		}
@@ -135,14 +138,14 @@ export const SensitiveActionDialog = () => {
 				callbackURL: window.location.pathname + window.location.search,
 			});
 			if (error || !data?.url) {
-				toast.error(error?.message || "Failed to start SSO sign-in");
+				toast.error(t(error?.message) || t("Failed to start SSO sign-in"));
 				clearReauthContext();
 				setIsRedirecting(false);
 				return;
 			}
 			window.location.href = data.url;
 		} catch {
-			toast.error("Failed to start SSO sign-in");
+			toast.error(t("Failed to start SSO sign-in"));
 			clearReauthContext();
 			setIsRedirecting(false);
 		}
@@ -159,12 +162,12 @@ export const SensitiveActionDialog = () => {
 				errorCallbackURL: returnTo,
 			});
 			if (error) {
-				toast.error(error.message || "Failed to start sign-in");
+				toast.error(t(error.message) || t("Failed to start sign-in"));
 				clearReauthContext();
 				setIsRedirecting(false);
 			}
 		} catch {
-			toast.error("Failed to start sign-in");
+			toast.error(t("Failed to start sign-in"));
 			clearReauthContext();
 			setIsRedirecting(false);
 		}
@@ -187,31 +190,35 @@ export const SensitiveActionDialog = () => {
 				<DialogHeader>
 					<DialogTitle className="flex items-center gap-2">
 						<ShieldCheck className="size-5 text-muted-foreground" />
-						Confirm your identity
+						{t("Confirm your identity")}
 					</DialogTitle>
 					<DialogDescription>
-						This action is sensitive. Confirm it's you to continue. You won't be
-						asked again for the next 5 minutes.
+						{t(
+							"This action is sensitive. Confirm it's you to continue. You won't be asked again for the next 5 minutes.",
+						)}
 					</DialogDescription>
 				</DialogHeader>
 
 				{isLoading ? (
-					<p className="text-sm text-muted-foreground">Loading...</p>
+					<p className="text-sm text-muted-foreground">{t("Loading...")}</p>
 				) : isError ? (
 					<p className="text-sm text-destructive">
-						Could not load your verification methods. Try again.
+						{t("Could not load your verification methods. Try again.")}
 					</p>
 				) : !hasAnyMethod ? (
 					<p className="text-sm text-muted-foreground">
-						No verification method is available for your account. Sign out and
-						sign in again, then retry the action.
+						{t(
+							"No verification method is available for your account. Sign out and sign in again, then retry the action.",
+						)}
 					</p>
 				) : (
 					<div className="flex flex-col gap-4">
 						{methods?.password && (
 							<form onSubmit={onPasswordSubmit} className="flex flex-col gap-3">
 								<div className="flex flex-col gap-2">
-									<Label htmlFor="sensitive-action-password">Password</Label>
+									<Label htmlFor="sensitive-action-password">
+										{t("Password")}
+									</Label>
 									<Input
 										id="sensitive-action-password"
 										type="password"
@@ -223,7 +230,7 @@ export const SensitiveActionDialog = () => {
 								</div>
 								{methods.requiresTotp && (
 									<div className="flex flex-col gap-2">
-										<Label>Authenticator code</Label>
+										<Label>{t("Authenticator code")}</Label>
 										<InputOTP
 											maxLength={6}
 											value={totpCode}
@@ -242,13 +249,13 @@ export const SensitiveActionDialog = () => {
 											</InputOTPGroup>
 										</InputOTP>
 										<p className="text-xs text-muted-foreground">
-											Backup codes are not accepted here.
+											{t("Backup codes are not accepted here.")}
 										</p>
 									</div>
 								)}
 								{verifyPassword.error && (
 									<p className="text-sm text-destructive">
-										{verifyPassword.error.message}
+										{t(verifyPassword.error.message)}
 									</p>
 								)}
 								<Button
@@ -259,7 +266,7 @@ export const SensitiveActionDialog = () => {
 									}
 								>
 									<KeyRound className="size-4" />
-									Confirm
+									{t("Confirm")}
 								</Button>
 							</form>
 						)}
@@ -267,7 +274,7 @@ export const SensitiveActionDialog = () => {
 						{methods?.password && hasRelogin && (
 							<div className="flex items-center gap-2 text-xs text-muted-foreground">
 								<div className="h-px flex-1 bg-border" />
-								or
+								{t("or")}
 								<div className="h-px flex-1 bg-border" />
 							</div>
 						)}
@@ -279,7 +286,7 @@ export const SensitiveActionDialog = () => {
 								disabled={isRedirecting}
 							>
 								<Fingerprint className="size-4" />
-								Use a passkey
+								{t("Use a passkey")}
 							</Button>
 						)}
 
@@ -289,7 +296,7 @@ export const SensitiveActionDialog = () => {
 								onClick={() => onSSO(methods.ssoProviderId as string)}
 								disabled={isRedirecting}
 							>
-								Continue with SSO
+								{t("Continue with SSO")}
 							</Button>
 						)}
 
@@ -300,13 +307,16 @@ export const SensitiveActionDialog = () => {
 								onClick={() => onSocial(provider)}
 								disabled={isRedirecting}
 							>
-								Continue with {provider === "github" ? "GitHub" : "Google"}
+								{t("Continue with")}{" "}
+								{provider === "github" ? "GitHub" : t("Google")}
 							</Button>
 						))}
 
 						{hasRelogin && (
 							<p className="text-xs text-muted-foreground">
-								Signing in again reloads the page. Retry the action afterwards.
+								{t(
+									"Signing in again reloads the page. Retry the action afterwards.",
+								)}
 							</p>
 						)}
 					</div>
@@ -318,7 +328,7 @@ export const SensitiveActionDialog = () => {
 						onClick={() => resolveSensitiveVerification(false)}
 						disabled={isRedirecting}
 					>
-						Cancel
+						{t("Cancel")}
 					</Button>
 				</DialogFooter>
 			</DialogContent>

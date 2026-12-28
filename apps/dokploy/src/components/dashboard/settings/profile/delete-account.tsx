@@ -24,6 +24,7 @@ import {
 import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
 import { authClient } from "~/lib/auth-client";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const errorMessage = (error: unknown, fallback: string) =>
@@ -64,7 +65,7 @@ export const DeleteAccount = () => {
 			setExpiresInMinutes(result.expiresInMinutes);
 			setCode("");
 			setStep("confirm");
-			toast.success(`We sent a confirmation code to ${email}`);
+			toast.success(t("We sent a confirmation code to {email}", { email }));
 		} catch (error) {
 			toast.error(errorMessage(error, "Error sending the confirmation code"));
 		}
@@ -73,7 +74,7 @@ export const DeleteAccount = () => {
 	const handleDelete = async () => {
 		try {
 			await deleteAccount.mutateAsync({ code });
-			toast.success("Your account has been deleted");
+			toast.success(t("Your account has been deleted"));
 			await authClient.signOut().catch(() => undefined);
 			queryClient.clear();
 			navigate({ to: "/" });
@@ -86,35 +87,40 @@ export const DeleteAccount = () => {
 		<Card className="bg-transparent border-destructive/40">
 			<CardHeader>
 				<CardTitle className="text-xl flex items-center gap-2 text-destructive">
-					Delete account
+					{t("Delete account")}
 				</CardTitle>
 				<CardDescription>
-					Permanently remove your account and all the data associated with it.
+					{t(
+						"Permanently remove your account and all the data associated with it.",
+					)}
 				</CardDescription>
 			</CardHeader>
 			<CardContent className="flex flex-col gap-4">
 				<ul className="text-sm text-muted-foreground list-disc pl-5 space-y-1">
 					<li>
-						Active subscriptions are cancelled immediately. Invoices already
-						issued are kept for accounting.
+						{t(
+							"Active subscriptions are cancelled immediately. Invoices already issued are kept for accounting.",
+						)}
 					</li>
 					<li>
-						Every organization you own is deleted, including its projects,
-						services, environments, domains and server connections.
+						{t(
+							"Every organization you own is deleted, including its projects, services, environments, domains and server connections.",
+						)}
 					</li>
 					<li>
-						In organizations you belong to but do not own, only your membership,
-						API keys and the Git providers you connected are removed.
-						Applications using those providers keep running but must be
-						reconnected to redeploy.
+						{t(
+							"In organizations you belong to but do not own, only your membership, API keys and the Git providers you connected are removed. Applications using those providers keep running but must be reconnected to redeploy.",
+						)}
 					</li>
-					<li>Containers already running on your servers are not touched.</li>
 					<li>
-						We will email a confirmation code to{" "}
-						<span className="font-medium text-foreground">{email}</span> before
-						anything is deleted.
+						{t("Containers already running on your servers are not touched.")}
 					</li>
-					<li>This action cannot be undone.</li>
+					<li>
+						{t("We will email a confirmation code to")}{" "}
+						<span className="font-medium text-foreground">{email}</span>{" "}
+						{t("before anything is deleted.")}
+					</li>
+					<li>{t("This action cannot be undone.")}</li>
 				</ul>
 				<div>
 					<AlertDialog
@@ -125,26 +131,34 @@ export const DeleteAccount = () => {
 						}}
 					>
 						<AlertDialogTrigger asChild>
-							<Button variant="destructive">Delete account</Button>
+							<Button variant="destructive">{t("Delete account")}</Button>
 						</AlertDialogTrigger>
 						<AlertDialogContent>
 							<AlertDialogHeader>
-								<AlertDialogTitle>Delete your account?</AlertDialogTitle>
+								<AlertDialogTitle>{t("Delete your account?")}</AlertDialogTitle>
 								<AlertDialogDescription>
 									{step === "request"
-										? `This will permanently delete your account and every organization you own. We will send a confirmation code to ${email}.`
-										: `Enter the ${expiresInMinutes}-minute code we sent to ${email} to confirm the deletion.`}
+										? t(
+												"This will permanently delete your account and every organization you own. We will send a confirmation code to {email}.",
+												{ email },
+											)
+										: t(
+												"Enter the {expiresInMinutes}-minute code we sent to {email} to confirm the deletion.",
+												{ expiresInMinutes, email },
+											)}
 								</AlertDialogDescription>
 							</AlertDialogHeader>
 							<div className="flex flex-col gap-2">
 								{step === "request" && hasPassword && (
 									<>
-										<Label htmlFor="delete-account-password">Password</Label>
+										<Label htmlFor="delete-account-password">
+											{t("Password")}
+										</Label>
 										<Input
 											id="delete-account-password"
 											type="password"
 											autoComplete="current-password"
-											placeholder="Enter your password"
+											placeholder={t("Enter your password")}
 											value={password}
 											onChange={(e) => setPassword(e.target.value)}
 										/>
@@ -153,7 +167,7 @@ export const DeleteAccount = () => {
 								{step === "confirm" && (
 									<>
 										<Label htmlFor="delete-account-code">
-											Confirmation code
+											{t("Confirmation code")}
 										</Label>
 										<Input
 											id="delete-account-code"
@@ -174,13 +188,15 @@ export const DeleteAccount = () => {
 											disabled={isBusy}
 											onClick={handleRequestCode}
 										>
-											Resend code
+											{t("Resend code")}
 										</Button>
 									</>
 								)}
 							</div>
 							<AlertDialogFooter>
-								<AlertDialogCancel disabled={isBusy}>Cancel</AlertDialogCancel>
+								<AlertDialogCancel disabled={isBusy}>
+									{t("Cancel")}
+								</AlertDialogCancel>
 								{step === "request" ? (
 									<Button
 										type="button"
@@ -191,7 +207,7 @@ export const DeleteAccount = () => {
 										{requestCode.isPending && (
 											<Loader2 className="size-4 animate-spin" />
 										)}
-										Send confirmation code
+										{t("Send confirmation code")}
 									</Button>
 								) : (
 									<Button
@@ -203,7 +219,7 @@ export const DeleteAccount = () => {
 										{deleteAccount.isPending && (
 											<Loader2 className="size-4 animate-spin" />
 										)}
-										Delete account
+										{t("Delete account")}
 									</Button>
 								)}
 							</AlertDialogFooter>

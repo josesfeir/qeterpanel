@@ -127,12 +127,18 @@ function Home() {
 
 		setError(
 			normalized.includes("account not linked")
-				? "This account already exists but isn't linked to that sign-in provider yet. Contact your administrator to link it."
+				? t(
+						"This account already exists but isn't linked to that sign-in provider yet. Contact your administrator to link it.",
+					)
 				: normalized.includes("account deactivated")
-					? "Your account was deactivated after 6 months without an active plan. Open an issue at https://github.com/josesfeir/qeterpanel/issues to reactivate it."
+					? t(
+							"Your account was deactivated after 6 months without an active plan. Open an issue at https://github.com/josesfeir/qeterpanel/issues to reactivate it.",
+						)
 					: normalized.includes("access denied")
-						? "Access was denied by the identity provider."
-						: "We couldn't complete sign-in. Please try again or contact your administrator.",
+						? t("Access was denied by the identity provider.")
+						: t(
+								"We couldn't complete sign-in. Please try again or contact your administrator.",
+							),
 		);
 
 		navigate({
@@ -160,28 +166,29 @@ function Home() {
 					error.code === "EMAIL_NOT_VERIFIED" ||
 					error.message?.toLowerCase().includes("email not verified");
 				if (isEmailNotVerified) {
-					const msg =
-						"Your email is not verified. We've sent a new verification link to your email.";
+					const msg = t(
+						"Your email is not verified. We've sent a new verification link to your email.",
+					);
 					toast.info(msg);
 					setError(msg);
 					return;
 				}
-				toast.error(error.message);
-				setError(error.message || "An error occurred while logging in");
+				toast.error(t(error.message));
+				setError(error.message || t("An error occurred while logging in"));
 				return;
 			}
 
 			if (data && "twoFactorRedirect" in data && data.twoFactorRedirect) {
 				setTwoFactorCode("");
 				setIsTwoFactor(true);
-				toast.info("Please enter your 2FA code");
+				toast.info(t("Please enter your 2FA code"));
 				return;
 			}
 
-			toast.success("Logged in successfully");
+			toast.success(t("Logged in successfully"));
 			await goToDashboard();
 		} catch {
-			toast.error("An error occurred while logging in");
+			toast.error(t("An error occurred while logging in"));
 		} finally {
 			setIsLoginLoading(false);
 		}
@@ -197,18 +204,18 @@ function Home() {
 					errorCode !== "AUTH_CANCELLED" &&
 					errorCode !== "ERROR_CEREMONY_ABORTED"
 				) {
-					toast.error(error.message || "Failed to sign in with passkey");
-					setError(error.message || "Failed to sign in with passkey");
+					toast.error(t(error.message) || t("Failed to sign in with passkey"));
+					setError(error.message || t("Failed to sign in with passkey"));
 				}
 				return;
 			}
 
 			if (data) {
-				toast.success("Logged in successfully");
+				toast.success(t("Logged in successfully"));
 				await goToDashboard();
 			}
 		} catch {
-			toast.error("An error occurred while signing in with passkey");
+			toast.error(t("An error occurred while signing in with passkey"));
 		} finally {
 			setIsPasskeyLoading(false);
 		}
@@ -217,7 +224,7 @@ function Home() {
 	const onTwoFactorSubmit = async (e: React.FormEvent) => {
 		e.preventDefault();
 		if (twoFactorCode.length !== 6) {
-			toast.error("Please enter a valid 6-digit code");
+			toast.error(t("Please enter a valid 6-digit code"));
 			return;
 		}
 		await verifyTwoFactorCode(twoFactorCode);
@@ -231,15 +238,17 @@ function Home() {
 			const { error } = await authClient.twoFactor.verifyTotp({ code });
 
 			if (error) {
-				toast.error(error.message);
-				setError(error.message || "An error occurred while verifying 2FA code");
+				toast.error(t(error.message));
+				setError(
+					error.message || t("An error occurred while verifying 2FA code"),
+				);
 				return;
 			}
 
-			toast.success("Logged in successfully");
+			toast.success(t("Logged in successfully"));
 			await goToDashboard();
 		} catch {
-			toast.error("An error occurred while verifying 2FA code");
+			toast.error(t("An error occurred while verifying 2FA code"));
 		} finally {
 			setIsTwoFactorLoading(false);
 		}
@@ -248,7 +257,7 @@ function Home() {
 	const onBackupCodeSubmit = async (e: React.FormEvent) => {
 		e.preventDefault();
 		if (backupCode.length < 8) {
-			toast.error("Please enter a valid backup code");
+			toast.error(t("Please enter a valid backup code"));
 			return;
 		}
 
@@ -259,17 +268,17 @@ function Home() {
 			});
 
 			if (error) {
-				toast.error(error.message);
+				toast.error(t(error.message));
 				setError(
-					error.message || "An error occurred while verifying backup code",
+					error.message || t("An error occurred while verifying backup code"),
 				);
 				return;
 			}
 
-			toast.success("Logged in successfully");
+			toast.success(t("Logged in successfully"));
 			await goToDashboard();
 		} catch {
-			toast.error("An error occurred while verifying backup code");
+			toast.error(t("An error occurred while verifying backup code"));
 		} finally {
 			setIsBackupCodeLoading(false);
 		}
@@ -338,7 +347,9 @@ function Home() {
 		<div className="flex flex-col gap-4">
 			<p className="text-sm text-muted-foreground whitespace-pre-line">
 				{whitelabeling?.passwordResetGuide ||
-					"To reset your password, please contact your administrator. They will help you regain access to your account."}
+					t(
+						"To reset your password, please contact your administrator. They will help you regain access to your account.",
+					)}
 			</p>
 			<Button className="w-full" asChild>
 				<a href={`mailto:${whitelabeling?.supportEmail}`}>{t("Get Support")}</a>
@@ -559,8 +570,8 @@ function Home() {
 								onClick={() => setShowForgotPassword((prev) => !prev)}
 							>
 								{showForgotPassword
-									? "Go back to login"
-									: "Lost your password?"}
+									? t("Go back to login")
+									: t("Lost your password?")}
 							</button>
 						) : !hasCustomPasswordReset ? (
 							<a

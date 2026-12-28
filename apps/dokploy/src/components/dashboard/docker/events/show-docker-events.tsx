@@ -35,6 +35,7 @@ import {
 	TableHeader,
 	TableRow,
 } from "~/components/ui/table";
+import { getLanguage, t } from "~/lib/i18n";
 import { api, type RouterOutputs } from "~/utils/api";
 
 interface Props {
@@ -45,11 +46,36 @@ type DockerEvent = RouterOutputs["docker"]["getEvents"]["events"][number];
 type EventRow = DockerEvent & { key: string };
 
 const RANGE_OPTIONS = [
-	{ label: "Last 5 minutes", value: 5 },
-	{ label: "Last 15 minutes", value: 15 },
-	{ label: "Last hour", value: 60 },
-	{ label: "Last 6 hours", value: 360 },
-	{ label: "Last 24 hours", value: 1440 },
+	{
+		get label() {
+			return t("Last 5 minutes");
+		},
+		value: 5,
+	},
+	{
+		get label() {
+			return t("Last 15 minutes");
+		},
+		value: 15,
+	},
+	{
+		get label() {
+			return t("Last hour");
+		},
+		value: 60,
+	},
+	{
+		get label() {
+			return t("Last 6 hours");
+		},
+		value: 360,
+	},
+	{
+		get label() {
+			return t("Last 24 hours");
+		},
+		value: 1440,
+	},
 ];
 
 type BadgeVariant = "blue" | "green" | "yellow" | "orange" | "red" | "blank";
@@ -158,11 +184,15 @@ export const ShowDockerEvents = ({ serverId }: Props) => {
 			{
 				id: "time",
 				accessorFn: (event) => event.time ?? 0,
-				header: ({ column }) => <SortableHeader column={column} title="Time" />,
+				header: ({ column }) => (
+					<SortableHeader column={column} title={t("Time")} />
+				),
 				cell: ({ row }) => (
 					<span className="text-xs text-muted-foreground whitespace-nowrap">
 						{row.original.time
-							? new Date(row.original.time * 1000).toLocaleTimeString()
+							? new Date(row.original.time * 1000).toLocaleTimeString(
+									getLanguage(),
+								)
 							: "-"}
 					</span>
 				),
@@ -170,10 +200,12 @@ export const ShowDockerEvents = ({ serverId }: Props) => {
 			{
 				id: "type",
 				accessorFn: (event) => event.Type ?? "",
-				header: ({ column }) => <SortableHeader column={column} title="Type" />,
+				header: ({ column }) => (
+					<SortableHeader column={column} title={t("Type")} />
+				),
 				cell: ({ row }) => (
 					<Badge variant={getTypeVariant(row.original.Type)}>
-						{row.original.Type ?? "unknown"}
+						{row.original.Type ?? t("unknown")}
 					</Badge>
 				),
 			},
@@ -181,7 +213,7 @@ export const ShowDockerEvents = ({ serverId }: Props) => {
 				id: "action",
 				accessorFn: (event) => event.Action ?? "",
 				header: ({ column }) => (
-					<SortableHeader column={column} title="Action" />
+					<SortableHeader column={column} title={t("Action")} />
 				),
 				cell: ({ row }) => (
 					<Badge variant={getActionVariant(row.original.Action)}>
@@ -193,7 +225,7 @@ export const ShowDockerEvents = ({ serverId }: Props) => {
 				id: "resource",
 				accessorFn: (event) => getResource(event),
 				header: ({ column }) => (
-					<SortableHeader column={column} title="Resource" />
+					<SortableHeader column={column} title={t("Resource")} />
 				),
 				cell: ({ row }) => {
 					const resource = getResource(row.original);
@@ -210,7 +242,7 @@ export const ShowDockerEvents = ({ serverId }: Props) => {
 			{
 				id: "attributes",
 				accessorFn: (event) => getAttributesText(event),
-				header: "Attributes",
+				header: t("Attributes"),
 				enableSorting: false,
 				cell: ({ row }) => {
 					const attributesText = getAttributesText(row.original);
@@ -251,11 +283,12 @@ export const ShowDockerEvents = ({ serverId }: Props) => {
 						<div className="flex flex-wrap items-center justify-between gap-2">
 							<div>
 								<CardTitle className="text-xl flex flex-row gap-2">
-									Docker Events
+									{t("Docker Events")}
 								</CardTitle>
 								<CardDescription>
-									Events reported by the Docker daemon, equivalent to running
-									"docker events".
+									{t(
+										'Events reported by the Docker daemon, equivalent to running "docker events".',
+									)}
 								</CardDescription>
 							</div>
 							<Button
@@ -267,17 +300,17 @@ export const ShowDockerEvents = ({ serverId }: Props) => {
 								<RefreshCw
 									className={`size-4 mr-1 ${isRefetching ? "animate-spin" : ""}`}
 								/>
-								Refresh
+								{t("Refresh")}
 							</Button>
 						</div>
 					</CardHeader>
 					<CardContent className="space-y-4 py-8 border-t px-3 sm:px-6">
 						{error && (
-							<p className="text-sm text-destructive">{error.message}</p>
+							<p className="text-sm text-destructive">{t(error.message)}</p>
 						)}
 						<div className="flex flex-wrap items-center gap-2">
 							<Input
-								placeholder="Filter by type, action or name..."
+								placeholder={t("Filter by type, action or name...")}
 								value={search}
 								onChange={(e) => {
 									setSearch(e.target.value);
@@ -327,7 +360,7 @@ export const ShowDockerEvents = ({ serverId }: Props) => {
 												className="h-24 text-center text-muted-foreground"
 											>
 												<div className="flex flex-row items-center justify-center gap-2">
-													<span>Loading events...</span>
+													<span>{t("Loading events...")}</span>
 													<Loader2 className="size-4 animate-spin" />
 												</div>
 											</TableCell>
@@ -351,7 +384,7 @@ export const ShowDockerEvents = ({ serverId }: Props) => {
 												colSpan={columns.length}
 												className="h-24 text-center text-muted-foreground"
 											>
-												No events found in the selected time range.
+												{t("No events found in the selected time range.")}
 											</TableCell>
 										</TableRow>
 									)}
@@ -361,11 +394,13 @@ export const ShowDockerEvents = ({ serverId }: Props) => {
 						{table.getPageCount() > 1 && (
 							<div className="flex items-center justify-end gap-4">
 								<span className="text-sm text-muted-foreground">
-									Page {table.getState().pagination.pageIndex + 1} of{" "}
-									{table.getPageCount()}
+									{t("Page")} {table.getState().pagination.pageIndex + 1}{" "}
+									{t("of")} {table.getPageCount()}
 								</span>
 								<div className="flex items-center gap-2">
-									<span className="text-sm text-muted-foreground">Go to</span>
+									<span className="text-sm text-muted-foreground">
+										{t("Go to")}
+									</span>
 									<Input
 										type="number"
 										min={1}
@@ -403,7 +438,7 @@ export const ShowDockerEvents = ({ serverId }: Props) => {
 										onClick={() => table.previousPage()}
 										disabled={!table.getCanPreviousPage()}
 									>
-										Previous
+										{t("Previous")}
 									</Button>
 									<Button
 										variant="outline"
@@ -411,7 +446,7 @@ export const ShowDockerEvents = ({ serverId }: Props) => {
 										onClick={() => table.nextPage()}
 										disabled={!table.getCanNextPage()}
 									>
-										Next
+										{t("Next")}
 									</Button>
 								</div>
 							</div>

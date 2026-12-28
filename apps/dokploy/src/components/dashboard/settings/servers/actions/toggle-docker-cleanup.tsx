@@ -76,7 +76,7 @@ export const ToggleDockerCleanup = ({ serverId }: Props) => {
 							)}
 						</p>
 						<p className="mt-1">
-							For custom cleanup strategies, use{" "}
+							{t("For custom cleanup strategies, use")}{" "}
 							<a
 								href="https://github.com/josesfeir/qeterpanel/blob/main/docs/ayuda.md#limpieza-de-docker"
 								target="_blank"
@@ -85,7 +85,7 @@ export const ToggleDockerCleanup = ({ serverId }: Props) => {
 							>
 								{t("Schedule Jobs")}
 							</a>{" "}
-							on your web server or remote servers.
+							{t("on your web server or remote servers.")}
 						</p>
 					</TooltipContent>
 				</Tooltip>

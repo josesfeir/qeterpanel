@@ -4,10 +4,11 @@ import {
 	HeadContent,
 	Outlet,
 	Scripts,
+	useRouter,
 	useRouterState,
 } from "@tanstack/react-router";
 import { ThemeProvider } from "next-themes";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode, useEffect, useRef } from "react";
 import { SearchCommand } from "~/components/dashboard/search-command";
 import { Analytics } from "~/components/shared/analytics";
 import { ErrorPage } from "~/components/shared/error-page";
@@ -16,6 +17,7 @@ import { Toaster } from "~/components/ui/sonner";
 import { TooltipProvider } from "~/components/ui/tooltip";
 import { fetchDocumentProps } from "~/lib/api-fetch";
 import type { DocumentProps } from "~/lib/endpoints";
+import { t, useLanguage } from "~/lib/i18n";
 import type { RouterContext } from "~/router";
 import appCss from "../styles.css?url";
 
@@ -31,6 +33,7 @@ const NavigationProgress = () => {
 };
 
 const Providers = ({ children }: { children: ReactNode }) => {
+	const language = useLanguage();
 	return (
 		<TooltipProvider>
 			<ThemeProvider
@@ -42,12 +45,30 @@ const Providers = ({ children }: { children: ReactNode }) => {
 				<NavigationProgress />
 				<Analytics />
 				<Toaster richColors />
-				<SearchCommand />
-				<SensitiveActionDialog />
+				<Fragment key={language}>
+					<SearchCommand />
+					<SensitiveActionDialog />
+				</Fragment>
 				{children}
 			</ThemeProvider>
 		</TooltipProvider>
 	);
+};
+
+// Strings outside components are read while rendering, so a language change remounts the page.
+const RootOutlet = () => {
+	const language = useLanguage();
+	const router = useRouter();
+	const titlesLanguage = useRef(language);
+
+	useEffect(() => {
+		if (titlesLanguage.current === language) return;
+		titlesLanguage.current = language;
+		// Recomputes the document titles.
+		router.invalidate();
+	}, [language, router]);
+
+	return <Outlet key={language} />;
 };
 
 const RootDocument = ({ children }: { children: ReactNode }) => (
@@ -74,7 +95,7 @@ const documentHead = (props: DocumentProps | undefined) => {
 	return {
 		meta: [
 			{ charSet: "utf-8" },
-			{ name: "viewport", content: "width=device-width, initial-scale=1" },
+			{ name: "viewport", content: t("width=device-width, initial-scale=1") },
 			{ title },
 			{ property: "og:title", content: title },
 			{ property: "og:description", content: description },
@@ -123,7 +144,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 	shouldReload: false,
 	head: ({ loaderData }) => documentHead(loaderData),
 	shellComponent: RootDocument,
-	component: Outlet,
+	component: RootOutlet,
 	notFoundComponent: () => <ErrorPage statusCode={404} />,
 	errorComponent: () => <ErrorPage statusCode={500} />,
 });

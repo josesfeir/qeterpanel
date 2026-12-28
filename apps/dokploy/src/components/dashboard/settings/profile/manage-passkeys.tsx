@@ -16,6 +16,7 @@ import {
 import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
 import { authClient } from "~/lib/auth-client";
+import { t } from "~/lib/i18n";
 import { withSensitiveVerification } from "~/lib/sensitive-action";
 import { api } from "~/utils/api";
 
@@ -35,7 +36,7 @@ export const ManagePasskeys = () => {
 	const passkeyOrgNames = requiringOrgs?.passkey.map((o) => o.name) ?? [];
 	const lastPasskeyWarning =
 		passkeys?.length === 1 && passkeyOrgNames.length > 0
-			? ` ${passkeyOrgNames.join(", ")} ${passkeyOrgNames.length === 1 ? "requires" : "require"} signing in with a passkey.`
+			? ` ${t("Signing in with a passkey is required by: {organizations}.", { organizations: passkeyOrgNames.join(", ") })}`
 			: "";
 	const [name, setName] = useState("");
 	const [isAdding, setIsAdding] = useState(false);
@@ -52,15 +53,15 @@ export const ManagePasskeys = () => {
 			);
 
 			if (result?.error) {
-				toast.error(result.error.message);
+				toast.error(t(result.error.message));
 				return;
 			}
 
-			toast.success("Passkey added successfully");
+			toast.success(t("Passkey added successfully"));
 			setName("");
 			utils.user.listPasskeys.invalidate();
 		} catch {
-			toast.error("Failed to add passkey");
+			toast.error(t("Failed to add passkey"));
 		} finally {
 			setIsAdding(false);
 		}
@@ -74,14 +75,14 @@ export const ManagePasskeys = () => {
 			);
 
 			if (result?.error) {
-				toast.error(result.error.message);
+				toast.error(t(result.error.message));
 				return;
 			}
 
-			toast.success("Passkey removed");
+			toast.success(t("Passkey removed"));
 			utils.user.listPasskeys.invalidate();
 		} catch {
-			toast.error("Failed to remove passkey");
+			toast.error(t("Failed to remove passkey"));
 		} finally {
 			setDeletingId(null);
 		}
@@ -92,22 +93,23 @@ export const ManagePasskeys = () => {
 			<DialogTrigger asChild>
 				<Button variant="secondary">
 					<Fingerprint className="size-4 text-muted-foreground" />
-					Passkeys
+					{t("Passkeys")}
 				</Button>
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-xl">
 				<DialogHeader>
-					<DialogTitle>Passkeys</DialogTitle>
+					<DialogTitle>{t("Passkeys")}</DialogTitle>
 					<DialogDescription>
-						Sign in without a password using your device's biometrics, security
-						key, or password manager.
+						{t(
+							"Sign in without a password using your device's biometrics, security key, or password manager.",
+						)}
 					</DialogDescription>
 				</DialogHeader>
 
 				<div className="space-y-4">
 					{isLoading ? (
 						<div className="flex flex-row gap-2 items-center justify-center text-sm text-muted-foreground min-h-[10vh]">
-							<span>Loading...</span>
+							<span>{t("Loading...")}</span>
 							<Loader2 className="animate-spin size-4" />
 						</div>
 					) : passkeys && passkeys.length > 0 ? (
@@ -121,12 +123,12 @@ export const ManagePasskeys = () => {
 										<span className="font-medium flex items-center gap-2">
 											<Fingerprint className="size-4 text-muted-foreground shrink-0" />
 											<span className="truncate">
-												{passkey.name || "Unnamed passkey"}
+												{passkey.name || t("Unnamed passkey")}
 											</span>
 											<Badge variant="outline">
 												{passkey.deviceType === "singleDevice"
-													? "Device"
-													: "Synced"}
+													? t("Device")
+													: t("Synced")}
 											</Badge>
 										</span>
 										{passkey.createdAt && (
@@ -134,13 +136,16 @@ export const ManagePasskeys = () => {
 												date={passkey.createdAt.toString()}
 												className="text-sm"
 											>
-												Added
+												{t("Added")}
 											</DateTooltip>
 										)}
 									</div>
 									<DialogAction
-										title="Remove this passkey?"
-										description={`You will no longer be able to sign in with it. This action cannot be undone.${lastPasskeyWarning}`}
+										title={t("Remove this passkey?")}
+										description={t(
+											"You will no longer be able to sign in with it. This action cannot be undone.{lastPasskeyWarning}",
+											{ lastPasskeyWarning },
+										)}
 										onClick={() => handleDeletePasskey(passkey.id)}
 									>
 										<Button
@@ -158,22 +163,22 @@ export const ManagePasskeys = () => {
 					) : (
 						<div className="flex flex-col items-center gap-2 py-6 text-sm text-muted-foreground border rounded-lg">
 							<Fingerprint className="size-6" />
-							<span>No passkeys registered yet</span>
+							<span>{t("No passkeys registered yet")}</span>
 						</div>
 					)}
 
 					<form onSubmit={handleAddPasskey} className="flex flex-col gap-2">
-						<Label htmlFor="passkey-name">Passkey Name</Label>
+						<Label htmlFor="passkey-name">{t("Passkey Name")}</Label>
 						<div className="flex gap-2">
 							<Input
 								id="passkey-name"
-								placeholder="e.g. MacBook Touch ID"
+								placeholder={t("e.g. MacBook Touch ID")}
 								value={name}
 								onChange={(e) => setName(e.target.value)}
 							/>
 							<Button type="submit" isLoading={isAdding}>
 								<Plus className="size-4" />
-								Add Passkey
+								{t("Add Passkey")}
 							</Button>
 						</div>
 					</form>

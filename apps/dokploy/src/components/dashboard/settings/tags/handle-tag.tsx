@@ -26,6 +26,7 @@ import {
 	FormMessage,
 } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const TagSchema = z.object({
@@ -111,12 +112,12 @@ export const HandleTag = ({ tagId, onCreated }: HandleTagProps) => {
 				if (!tagId && result?.tagId) {
 					onCreated?.(result.tagId);
 				}
-				toast.success(tagId ? "Tag Updated" : "Tag Created");
+				toast.success(tagId ? t("Tag Updated") : t("Tag Created"));
 				setIsOpen(false);
 				form.reset();
 			})
 			.catch(() => {
-				toast.error(tagId ? "Error updating tag" : "Error creating tag");
+				toast.error(tagId ? t("Error updating tag") : t("Error creating tag"));
 			});
 	};
 
@@ -132,20 +133,22 @@ export const HandleTag = ({ tagId, onCreated }: HandleTagProps) => {
 				) : (
 					<Button>
 						<PlusIcon className="h-4 w-4" />
-						Create Tag
+						{t("Create Tag")}
 					</Button>
 				)}
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-lg">
 				<DialogHeader>
-					<DialogTitle>{tagId ? "Update" : "Create"} Tag</DialogTitle>
+					<DialogTitle>
+						{tagId ? t("Update") : t("Create")} {t("Tag")}
+					</DialogTitle>
 					<DialogDescription>
 						{tagId
-							? "Update the tag name and color"
-							: "Create a new tag to organize your projects"}
+							? t("Update the tag name and color")
+							: t("Create a new tag to organize your projects")}
 					</DialogDescription>
 				</DialogHeader>
-				{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
+				{isError && <AlertBlock type="error">{t(error?.message)}</AlertBlock>}
 				<Form {...form}>
 					{/*
 					 * This dialog can be rendered inside another form (e.g. the tag
@@ -166,10 +169,10 @@ export const HandleTag = ({ tagId, onCreated }: HandleTagProps) => {
 							name="name"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Name</FormLabel>
+									<FormLabel>{t("Name")}</FormLabel>
 									<FormControl>
 										<Input
-											placeholder="e.g., Production, Client, Internal"
+											placeholder={t("e.g., Production, Client, Internal")}
 											{...field}
 										/>
 									</FormControl>
@@ -183,7 +186,7 @@ export const HandleTag = ({ tagId, onCreated }: HandleTagProps) => {
 							name="color"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Color (Optional)</FormLabel>
+									<FormLabel>{t("Color (Optional)")}</FormLabel>
 									<FormControl>
 										<div className="flex items-center gap-3">
 											<FormLabel
@@ -219,7 +222,7 @@ export const HandleTag = ({ tagId, onCreated }: HandleTagProps) => {
 													}}
 												/>
 												<FormDescription className="mt-1">
-													Choose a color to easily identify this tag
+													{t("Choose a color to easily identify this tag")}
 												</FormDescription>
 											</div>
 										</div>
@@ -231,7 +234,9 @@ export const HandleTag = ({ tagId, onCreated }: HandleTagProps) => {
 
 						{colorValue && (
 							<div className="flex items-center gap-2">
-								<span className="text-sm text-muted-foreground">Preview:</span>
+								<span className="text-sm text-muted-foreground">
+									{t("Preview:")}
+								</span>
 								<TagBadge
 									name={form.watch("name") || "Tag Name"}
 									color={colorValue}
@@ -247,7 +252,7 @@ export const HandleTag = ({ tagId, onCreated }: HandleTagProps) => {
 						form="hook-form-tag"
 						type="submit"
 					>
-						{tagId ? "Update" : "Create"}
+						{tagId ? t("Update") : t("Create")}
 					</Button>
 				</DialogFooter>
 			</DialogContent>

@@ -21,6 +21,7 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { getLanguage, t } from "~/lib/i18n";
 import type { RouterOutputs } from "~/utils/api";
 import { DnsHelperModal } from "./dns-helper-modal";
 import { AddDomain } from "./handle-domain";
@@ -61,7 +62,7 @@ export const createColumns = ({
 		? [
 				{
 					accessorKey: "serviceName",
-					header: "Service",
+					header: t("Service"),
 					cell: ({ row }: { row: { getValue: (key: string) => unknown } }) => {
 						const serviceName = row.getValue("serviceName") as string | null;
 						if (!serviceName) return null;
@@ -83,7 +84,7 @@ export const createColumns = ({
 					variant="ghost"
 					onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
 				>
-					Host
+					{t("Host")}
 					<ArrowUpDown className="ml-2 h-4 w-4" />
 				</Button>
 			);
@@ -111,7 +112,7 @@ export const createColumns = ({
 					variant="ghost"
 					onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
 				>
-					Path
+					{t("Path")}
 					<ArrowUpDown className="ml-2 h-4 w-4" />
 				</Button>
 			);
@@ -129,7 +130,7 @@ export const createColumns = ({
 					variant="ghost"
 					onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
 				>
-					Port
+					{t("Port")}
 					<ArrowUpDown className="ml-2 h-4 w-4" />
 				</Button>
 			);
@@ -141,7 +142,7 @@ export const createColumns = ({
 	},
 	{
 		accessorKey: "customEntrypoint",
-		header: "Entrypoint",
+		header: t("Entrypoint"),
 		cell: ({ row }) => {
 			const entrypoint = row.getValue("customEntrypoint") as string | null;
 			if (!entrypoint) return <span className="text-muted-foreground">-</span>;
@@ -150,7 +151,7 @@ export const createColumns = ({
 	},
 	{
 		accessorKey: "https",
-		header: "Protocol",
+		header: t("Protocol"),
 		cell: ({ row }) => {
 			const https = row.getValue("https") as boolean;
 			return (
@@ -162,7 +163,7 @@ export const createColumns = ({
 	},
 	{
 		id: "certificate",
-		header: "Certificate",
+		header: t("Certificate"),
 		cell: ({ row }) => {
 			const domain = row.original;
 			const validationState = validationStates[domain.host];
@@ -194,29 +195,29 @@ export const createColumns = ({
 										{validationState?.isLoading ? (
 											<>
 												<Loader2 className="size-3 mr-1 animate-spin" />
-												Checking...
+												{t("Checking...")}
 											</>
 										) : validationState?.ipMismatch ? (
 											<>
 												<AlertTriangle className="size-3 mr-1" />
-												IP mismatch
+												{t("IP mismatch")}
 											</>
 										) : validationState?.isValid ? (
 											<>
 												<CheckCircle2 className="size-3 mr-1" />
 												{validationState.message && validationState.cdnProvider
 													? `${validationState.cdnProvider}`
-													: "Valid"}
+													: t("Valid")}
 											</>
 										) : validationState?.error ? (
 											<>
 												<XCircle className="size-3 mr-1" />
-												Invalid
+												{t("Invalid")}
 											</>
 										) : (
 											<>
 												<RefreshCw className="size-3 mr-1" />
-												Validate
+												{t("Validate")}
 											</>
 										)}
 									</Badge>
@@ -226,11 +227,13 @@ export const createColumns = ({
 										<p>{validationState.message}</p>
 									) : validationState?.error ? (
 										<div className="flex flex-col gap-1">
-											<p className="font-medium text-destructive">Error:</p>
+											<p className="font-medium text-destructive">
+												{t("Error:")}
+											</p>
 											<p>{validationState.error}</p>
 										</div>
 									) : (
-										"Click to validate DNS configuration"
+										t("Click to validate DNS configuration")
 									)}
 								</TooltipContent>
 							</Tooltip>
@@ -248,7 +251,7 @@ export const createColumns = ({
 					variant="ghost"
 					onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
 				>
-					Created
+					{t("Created")}
 					<ArrowUpDown className="ml-2 h-4 w-4" />
 				</Button>
 			);
@@ -257,20 +260,20 @@ export const createColumns = ({
 			const createdAt = row.getValue("createdAt") as string;
 			return (
 				<div className="text-sm text-muted-foreground">
-					{new Date(createdAt).toLocaleDateString()}
+					{new Date(createdAt).toLocaleDateString(getLanguage())}
 				</div>
 			);
 		},
 	},
 	{
 		id: "status",
-		header: "Status",
+		header: t("Status"),
 		cell: ({ row }) => {
 			const domain = row.original;
 			if (!canCreateDomain) {
 				return (
 					<Badge variant={domain.enabled ? "outline" : "secondary"}>
-						{domain.enabled ? "Enabled" : "Disabled"}
+						{domain.enabled ? t("Enabled") : t("Disabled")}
 					</Badge>
 				);
 			}
@@ -289,8 +292,12 @@ export const createColumns = ({
 						<TooltipContent>
 							<p>
 								{domain.enabled
-									? "Domain is active. Toggle to disable routing without deleting it."
-									: "Domain is disabled and not routed. Toggle to enable it again."}
+									? t(
+											"Domain is active. Toggle to disable routing without deleting it.",
+										)
+									: t(
+											"Domain is disabled and not routed. Toggle to enable it again.",
+										)}
 							</p>
 						</TooltipContent>
 					</Tooltip>
@@ -300,7 +307,7 @@ export const createColumns = ({
 	},
 	{
 		id: "actions",
-		header: "Actions",
+		header: t("Actions"),
 		enableHiding: false,
 		cell: ({ row }) => {
 			const domain = row.original;
@@ -330,8 +337,8 @@ export const createColumns = ({
 					)}
 					{canDeleteDomain && (
 						<DialogAction
-							title="Delete Domain"
-							description="Are you sure you want to delete this domain?"
+							title={t("Delete Domain")}
+							description={t("Are you sure you want to delete this domain?")}
 							type="destructive"
 							onClick={async () => {
 								await handleDeleteDomain(domain.domainId);

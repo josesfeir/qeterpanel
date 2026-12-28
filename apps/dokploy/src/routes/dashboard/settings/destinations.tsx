@@ -1,6 +1,7 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { ShowDestinations } from "~/components/dashboard/settings/destination/show-destinations";
 import { pageTitle } from "~/lib/head";
+import { t } from "~/lib/i18n";
 
 export const Route = createFileRoute("/dashboard/settings/destinations")({
 	beforeLoad: async ({ context }) => {
@@ -12,7 +13,7 @@ export const Route = createFileRoute("/dashboard/settings/destinations")({
 	loader: async ({ context }) => {
 		await context.trpc.settings.isCloud.prefetch();
 	},
-	head: ({ matches }) => pageTitle(matches, "S3 Destinations"),
+	head: ({ matches }) => pageTitle(matches, t("S3 Destinations")),
 	component: Page,
 });
 

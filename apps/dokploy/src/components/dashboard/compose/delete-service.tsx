@@ -29,6 +29,7 @@ import {
 	FormMessage,
 } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const deleteComposeSchema = z.object({
@@ -113,15 +114,17 @@ export const DeleteService = ({ id, type }: Props) => {
 							environmentId: result?.environment?.environmentId ?? "",
 						},
 					});
-					toast.success("Service deleted successfully");
+					toast.success(t("Service deleted successfully"));
 					setIsOpen(false);
 				})
 				.catch(() => {
-					toast.error("Error deleting the service");
+					toast.error(t("Error deleting the service"));
 				});
 		} else {
 			form.setError("projectName", {
-				message: `Project name must match "${expectedName}"`,
+				message: t('Project name must match "{expectedName}"', {
+					expectedName,
+				}),
 			});
 		}
 	};
@@ -148,11 +151,11 @@ export const DeleteService = ({ id, type }: Props) => {
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-lg">
 				<DialogHeader>
-					<DialogTitle>Are you absolutely sure?</DialogTitle>
+					<DialogTitle>{t("Are you absolutely sure?")}</DialogTitle>
 					<DialogDescription>
-						This action cannot be undone. This will permanently delete the
-						service. If you are sure please enter the service name to delete
-						this service.
+						{t(
+							"This action cannot be undone. This will permanently delete the service. If you are sure please enter the service name to delete this service.",
+						)}
 					</DialogDescription>
 				</DialogHeader>
 				<div className="grid gap-4">
@@ -169,26 +172,28 @@ export const DeleteService = ({ id, type }: Props) => {
 									<FormItem>
 										<FormLabel className="flex items-center gap-2">
 											<span>
-												To confirm, type{" "}
+												{t("To confirm, type")}{" "}
 												<Badge
 													className="p-2 rounded-md ml-1 mr-1 hover:border-primary hover:text-primary-foreground hover:bg-primary hover:cursor-pointer"
 													variant="outline"
 													onClick={() => {
 														if (data?.name && data?.appName) {
 															copy(`${data.name}/${data.appName}`);
-															toast.success("Copied to clipboard. Be careful!");
+															toast.success(
+																t("Copied to clipboard. Be careful!"),
+															);
 														}
 													}}
 												>
 													{data?.name}/{data?.appName}&nbsp;
 													<Copy className="h-4 w-4 ml-1 text-muted-foreground" />
 												</Badge>{" "}
-												in the box below:
+												{t("in the box below:")}
 											</span>
 										</FormLabel>
 										<FormControl>
 											<Input
-												placeholder="Enter compose name to confirm"
+												placeholder={t("Enter compose name to confirm")}
 												{...field}
 											/>
 										</FormControl>
@@ -211,7 +216,7 @@ export const DeleteService = ({ id, type }: Props) => {
 												</FormControl>
 
 												<FormLabel className="ml-2">
-													Delete volumes associated with this compose
+													{t("Delete volumes associated with this compose")}
 												</FormLabel>
 											</div>
 											<FormMessage />
@@ -224,8 +229,9 @@ export const DeleteService = ({ id, type }: Props) => {
 				</div>
 				{isDisabled && (
 					<AlertBlock type="warning" className="w-full mt-5">
-						Cannot delete the service while it is running. Please wait for the
-						build to finish and then try again.
+						{t(
+							"Cannot delete the service while it is running. Please wait for the build to finish and then try again.",
+						)}
 					</AlertBlock>
 				)}
 				<DialogFooter>
@@ -235,7 +241,7 @@ export const DeleteService = ({ id, type }: Props) => {
 							setIsOpen(false);
 						}}
 					>
-						Cancel
+						{t("Cancel")}
 					</Button>
 
 					<Button
@@ -245,7 +251,7 @@ export const DeleteService = ({ id, type }: Props) => {
 						type="submit"
 						variant="destructive"
 					>
-						Confirm
+						{t("Confirm")}
 					</Button>
 				</DialogFooter>
 			</DialogContent>

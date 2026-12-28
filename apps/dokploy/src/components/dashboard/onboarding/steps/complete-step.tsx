@@ -9,6 +9,7 @@ import {
 import { useEffect, useState } from "react";
 import ConfettiExplosion from "react-confetti-explosion";
 import { Button } from "~/components/ui/button";
+import { t } from "~/lib/i18n";
 
 interface Props {
 	projectId?: string;
@@ -19,23 +20,37 @@ interface Props {
 const features = [
 	{
 		icon: DatabaseIcon,
-		title: "Databases",
-		description: "Postgres, MySQL, MongoDB, Redis and more, one click away.",
+		get title() {
+			return t("Databases");
+		},
+		get description() {
+			return t("Postgres, MySQL, MongoDB, Redis and more, one click away.");
+		},
 	},
 	{
 		icon: GlobeIcon,
-		title: "Custom domains",
-		description: "Attach your own domains and get automatic HTTPS.",
+		get title() {
+			return t("Custom domains");
+		},
+		get description() {
+			return t("Attach your own domains and get automatic HTTPS.");
+		},
 	},
 	{
 		icon: GitMergeIcon,
 		title: "CI/CD",
-		description: "Auto-deploy on every push from GitHub, GitLab or Bitbucket.",
+		get description() {
+			return t("Auto-deploy on every push from GitHub, GitLab or Bitbucket.");
+		},
 	},
 	{
 		icon: UsersIcon,
-		title: "Team collaboration",
-		description: "Invite teammates with fine-grained permissions.",
+		get title() {
+			return t("Team collaboration");
+		},
+		get description() {
+			return t("Invite teammates with fine-grained permissions.");
+		},
 	},
 ];
 
@@ -77,17 +92,19 @@ export const CompleteStep = ({ projectId, environmentId, onFinish }: Props) => {
 
 			<div className="flex flex-col gap-4">
 				<span className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
-					Done
+					{t("Done")}
 				</span>
 				<h1
 					className={
 						"font-fraunces text-4xl sm:text-5xl leading-[1.05] tracking-tight"
 					}
 				>
-					You're all set.
+					{t("You're all set.")}
 				</h1>
 				<p className="text-muted-foreground text-lg max-w-md leading-relaxed">
-					This is just the beginning — here's some of what else you can do.
+					{t(
+						"This is just the beginning — here's some of what else you can do.",
+					)}
 				</p>
 			</div>
 
@@ -117,7 +134,7 @@ export const CompleteStep = ({ projectId, environmentId, onFinish }: Props) => {
 					isLoading={isFinishing}
 					onClick={handleFinish}
 				>
-					Go to my project
+					{t("Go to my project")}
 				</Button>
 				<Button variant="ghost" asChild>
 					<a
@@ -127,7 +144,7 @@ export const CompleteStep = ({ projectId, environmentId, onFinish }: Props) => {
 						rel="noopener"
 					>
 						<BookIcon size={14} />
-						Read the docs
+						{t("Read the docs")}
 					</a>
 				</Button>
 			</div>

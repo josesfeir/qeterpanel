@@ -8,6 +8,7 @@ import {
 } from "~/components/ui/card";
 import { Label } from "~/components/ui/label";
 import { Switch } from "~/components/ui/switch";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { SignInRequirementSettings } from "./sign-in-requirement-settings";
 
@@ -22,14 +23,14 @@ export const SecuritySettings = () => {
 			await refetch();
 			toast.success(
 				enabled
-					? "Identity verification enabled"
-					: "Identity verification disabled",
+					? t("Identity verification enabled")
+					: t("Identity verification disabled"),
 			);
 		} catch (error) {
 			toast.error(
 				error instanceof Error
-					? error.message
-					: "Error updating identity verification",
+					? t(error.message)
+					: t("Error updating identity verification"),
 			);
 		}
 	};
@@ -40,23 +41,22 @@ export const SecuritySettings = () => {
 				<div className="rounded-md bg-card ">
 					<CardHeader>
 						<CardTitle className="text-xl flex flex-row gap-2">
-							Security
+							{t("Security")}
 						</CardTitle>
 						<CardDescription>
-							Security settings for this organization.
+							{t("Security settings for this organization.")}
 						</CardDescription>
 					</CardHeader>
 					<CardContent className="py-6 border-t">
 						<div className="flex items-start justify-between gap-6">
 							<div className="flex flex-col gap-1">
 								<Label htmlFor="sensitive-action-verification">
-									Require identity verification for sensitive actions
+									{t("Require identity verification for sensitive actions")}
 								</Label>
 								<p className="text-sm text-muted-foreground">
-									Members must confirm their identity (password, passkey or
-									signing in again) before deleting resources or changing
-									access. Verification lasts 5 minutes. API keys are not
-									affected.
+									{t(
+										"Members must confirm their identity (password, passkey or signing in again) before deleting resources or changing access. Verification lasts 5 minutes. API keys are not affected.",
+									)}
 								</p>
 							</div>
 							<Switch

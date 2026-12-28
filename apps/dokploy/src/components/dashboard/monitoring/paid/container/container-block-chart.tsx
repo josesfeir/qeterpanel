@@ -13,6 +13,7 @@ import {
 	ChartLegendContent,
 	ChartTooltip,
 } from "~/components/ui/chart";
+import { t } from "~/lib/i18n";
 import { formatTimestamp } from "~/lib/utils";
 
 interface ContainerMetric {
@@ -31,11 +32,15 @@ interface Props {
 
 const chartConfig = {
 	read: {
-		label: "Read",
+		get label() {
+			return t("Read");
+		},
 		color: "hsl(217, 91%, 60%)", // Azul brillante
 	},
 	write: {
-		label: "Write",
+		get label() {
+			return t("Write");
+		},
 		color: "hsl(142, 71%, 45%)", // Verde brillante
 	},
 } satisfies ChartConfig;
@@ -60,9 +65,9 @@ export const ContainerBlockChart = ({ data }: Props) => {
 	return (
 		<Card className="bg-transparent">
 			<CardHeader className="border-b py-5">
-				<CardTitle>Block I/O</CardTitle>
+				<CardTitle>{t("Block I/O")}</CardTitle>
 				<CardDescription>
-					Read: {latestData.read}
+					{t("Read:")} {latestData.read}
 					{latestData.readUnit} / Write: {latestData.write}
 					{latestData.writeUnit}
 				</CardDescription>
@@ -119,7 +124,7 @@ export const ContainerBlockChart = ({ data }: Props) => {
 											<div className="grid grid-cols-2 gap-2">
 												<div className="flex flex-col">
 													<span className="text-[0.70rem] uppercase text-muted-foreground">
-														Time
+														{t("Time")}
 													</span>
 													<span className="font-bold">
 														{formatTimestamp(label)}
@@ -127,7 +132,7 @@ export const ContainerBlockChart = ({ data }: Props) => {
 												</div>
 												<div className="flex flex-col">
 													<span className="text-[0.70rem] uppercase text-muted-foreground">
-														Read
+														{t("Read")}
 													</span>
 													<span className="font-bold">
 														{data.read}
@@ -136,7 +141,7 @@ export const ContainerBlockChart = ({ data }: Props) => {
 												</div>
 												<div className="flex flex-col">
 													<span className="text-[0.70rem] uppercase text-muted-foreground">
-														Write
+														{t("Write")}
 													</span>
 													<span className="font-bold">
 														{data.write}

@@ -14,6 +14,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "~/components/ui/select";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const DOKPLOY_SERVER = "dokploy-server";
@@ -60,7 +61,7 @@ export const ServerFilter = ({ children }: Props) => {
 			<Card className="rounded-md bg-card ring-1 ring-border w-full">
 				<div className="rounded-md bg-card  flex flex-col gap-2 items-center justify-center min-h-[60vh]">
 					<span className="text-muted-foreground text-lg font-medium">
-						Loading...
+						{t("Loading...")}
 					</span>
 					<Loader2 className="animate-spin size-8 text-muted-foreground" />
 				</div>
@@ -76,18 +77,22 @@ export const ServerFilter = ({ children }: Props) => {
 						<ServerIcon className="size-8 text-muted-foreground" />
 					</div>
 					<div className="flex flex-col items-center gap-1.5 text-center max-w-md">
-						<span className="text-lg font-medium">No servers yet</span>
+						<span className="text-lg font-medium">{t("No servers yet")}</span>
 						<span className="text-sm text-muted-foreground">
 							{permissions?.server.create
-								? "This section works on your remote servers. Add your first server to start managing it from here."
-								: "This section works on your remote servers. Ask an administrator to add a server to your organization."}
+								? t(
+										"This section works on your remote servers. Add your first server to start managing it from here.",
+									)
+								: t(
+										"This section works on your remote servers. Ask an administrator to add a server to your organization.",
+									)}
 						</span>
 					</div>
 					{permissions?.server.create && (
 						<Button asChild>
 							<Link to="/dashboard/settings/servers">
 								<PlusIcon className="size-4" />
-								Add Server
+								{t("Add Server")}
 							</Link>
 						</Button>
 					)}
@@ -104,7 +109,7 @@ export const ServerFilter = ({ children }: Props) => {
 						htmlFor="server-filter"
 						className="text-sm text-muted-foreground whitespace-nowrap"
 					>
-						Viewing server
+						{t("Viewing server")}
 					</Label>
 					<Select
 						value={serverId ?? DOKPLOY_SERVER}
@@ -113,21 +118,21 @@ export const ServerFilter = ({ children }: Props) => {
 						<SelectTrigger id="server-filter" className="w-fit min-w-[220px]">
 							<div className="flex items-center gap-2">
 								<ServerIcon className="size-4 text-muted-foreground" />
-								<SelectValue placeholder="Select a server" />
+								<SelectValue placeholder={t("Select a server")} />
 							</div>
 						</SelectTrigger>
 						<SelectContent>
 							<SelectGroup>
-								<SelectLabel>Servers</SelectLabel>
+								<SelectLabel>{t("Servers")}</SelectLabel>
 								{!isCloud && (
 									<SelectItem value={DOKPLOY_SERVER}>
 										<div className="flex items-center gap-2">
-											<span>QeterPanel Server</span>
+											<span>{t("QeterPanel Server")}</span>
 											<Badge
 												variant="secondary"
 												className="text-[10px] px-1.5 py-0"
 											>
-												Local
+												{t("Local")}
 											</Badge>
 										</div>
 									</SelectItem>

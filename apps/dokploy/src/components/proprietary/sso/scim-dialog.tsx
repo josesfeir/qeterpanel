@@ -17,6 +17,7 @@ import {
 } from "~/components/ui/dialog";
 import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { useUrl } from "~/utils/hooks/use-url";
 
@@ -58,7 +59,9 @@ export const ScimDialog = ({ children }: Props) => {
 			await utils.scim.listProviders.invalidate();
 		} catch (err) {
 			toast.error(
-				err instanceof Error ? err.message : "Failed to generate SCIM token",
+				err instanceof Error
+					? t(err.message)
+					: t("Failed to generate SCIM token"),
 			);
 		}
 	};
@@ -66,18 +69,20 @@ export const ScimDialog = ({ children }: Props) => {
 	const handleDelete = async (providerId: string) => {
 		try {
 			await deleteProvider({ providerId });
-			toast.success("SCIM provider removed");
+			toast.success(t("SCIM provider removed"));
 			await utils.scim.listProviders.invalidate();
 		} catch (err) {
 			toast.error(
-				err instanceof Error ? err.message : "Failed to delete SCIM provider",
+				err instanceof Error
+					? t(err.message)
+					: t("Failed to delete SCIM provider"),
 			);
 		}
 	};
 
 	const handleCopy = (value: string, label: string) => {
 		copy(value);
-		toast.success(`${label} copied`);
+		toast.success(t("{label} copied", { label }));
 	};
 
 	const handleOpenChange = (next: boolean) => {
@@ -92,18 +97,18 @@ export const ScimDialog = ({ children }: Props) => {
 				<DialogHeader>
 					<DialogTitle className="flex items-center gap-2">
 						<KeyRound className="size-5" />
-						SCIM provisioning
+						{t("SCIM provisioning")}
 					</DialogTitle>
 					<DialogDescription>
-						Automatically provision, update, and deactivate users from your
-						identity provider (Okta, Entra ID, etc.). Configure the SCIM
-						endpoint below in your IdP.
+						{t(
+							"Automatically provision, update, and deactivate users from your identity provider (Okta, Entra ID, etc.). Configure the SCIM endpoint below in your IdP.",
+						)}
 					</DialogDescription>
 				</DialogHeader>
 				<div className="space-y-4 py-2">
 					<div className="grid gap-1">
 						<Label className="text-xs font-medium text-muted-foreground">
-							SCIM 2.0 endpoint URL
+							{t("SCIM 2.0 endpoint URL")}
 						</Label>
 						<div className="flex items-center gap-2">
 							<p className="flex-1 break-all rounded-md bg-muted px-2 py-1.5 font-mono text-xs">
@@ -113,7 +118,7 @@ export const ScimDialog = ({ children }: Props) => {
 								variant="outline"
 								size="icon"
 								className="size-8 shrink-0"
-								onClick={() => handleCopy(scimUrl, "Endpoint URL")}
+								onClick={() => handleCopy(scimUrl, t("Endpoint URL"))}
 								disabled={!baseURL}
 							>
 								<Copy className="size-3.5" />
@@ -124,11 +129,12 @@ export const ScimDialog = ({ children }: Props) => {
 					{justCreatedToken && (
 						<div className="rounded-md border border-amber-500/40 bg-amber-500/10 p-3">
 							<p className="text-sm font-medium">
-								Bearer token for {justCreatedToken.providerId}
+								{t("Bearer token for")} {justCreatedToken.providerId}
 							</p>
 							<p className="mt-1 text-xs text-muted-foreground">
-								Copy this token now — it will not be shown again. Paste it into
-								your IdP's SCIM configuration.
+								{t(
+									"Copy this token now — it will not be shown again. Paste it into your IdP's SCIM configuration.",
+								)}
 							</p>
 							<div className="mt-2 flex items-center gap-2">
 								{/* ph-no-capture keeps the token out of session replay. */}
@@ -140,7 +146,7 @@ export const ScimDialog = ({ children }: Props) => {
 									size="icon"
 									className="size-8 shrink-0"
 									onClick={() =>
-										handleCopy(justCreatedToken.token, "Bearer token")
+										handleCopy(justCreatedToken.token, t("Bearer token"))
 									}
 								>
 									<Copy className="size-3.5" />
@@ -151,13 +157,13 @@ export const ScimDialog = ({ children }: Props) => {
 
 					<div className="space-y-2">
 						<Label className="text-sm font-medium">
-							Generate token for a new provider
+							{t("Generate token for a new provider")}
 						</Label>
 						<div className="flex gap-2">
 							<Input
 								value={newProviderId}
 								onChange={(e) => setNewProviderId(e.target.value)}
-								placeholder="okta, entra, jumpcloud..."
+								placeholder={t("okta, entra, jumpcloud...")}
 								className="font-mono text-sm"
 								onKeyDown={(e) => {
 									if (e.key === "Enter") {
@@ -172,27 +178,30 @@ export const ScimDialog = ({ children }: Props) => {
 								disabled={!newProviderId.trim() || isGenerating}
 							>
 								<Plus className="mr-1 size-4" />
-								Generate
+								{t("Generate")}
 							</Button>
 						</div>
 						<p className="text-xs text-muted-foreground">
-							Choose a unique identifier for this IdP connection (lowercase,
-							alphanumeric, dashes).
+							{t(
+								"Choose a unique identifier for this IdP connection (lowercase, alphanumeric, dashes).",
+							)}
 						</p>
 					</div>
 
 					<div className="space-y-2">
-						<Label className="text-sm font-medium">Existing providers</Label>
+						<Label className="text-sm font-medium">
+							{t("Existing providers")}
+						</Label>
 						{isPending ? (
 							<div className="flex items-center gap-2 justify-center py-4">
 								<Loader2 className="size-4 animate-spin text-muted-foreground" />
 								<span className="text-sm text-muted-foreground">
-									Loading...
+									{t("Loading...")}
 								</span>
 							</div>
 						) : providers.length === 0 ? (
 							<p className="rounded-md border border-dashed bg-muted/30 px-3 py-4 text-center text-sm text-muted-foreground">
-								No SCIM providers configured yet.
+								{t("No SCIM providers configured yet.")}
 							</p>
 						) : (
 							<ul className="flex flex-col gap-2">
@@ -205,8 +214,11 @@ export const ScimDialog = ({ children }: Props) => {
 											{provider.providerId}
 										</span>
 										<DialogAction
-											title="Remove SCIM provider"
-											description={`Remove "${provider.providerId}"? Existing provisioned users will stay but the IdP will no longer be able to sync.`}
+											title={t("Remove SCIM provider")}
+											description={t(
+												'Remove "{providerId}"? Existing provisioned users will stay but the IdP will no longer be able to sync.',
+												{ providerId: provider.providerId },
+											)}
 											type="destructive"
 											onClick={() => handleDelete(provider.providerId)}
 										>
@@ -227,7 +239,7 @@ export const ScimDialog = ({ children }: Props) => {
 				</div>
 				<DialogFooter>
 					<Button variant="outline" onClick={() => handleOpenChange(false)}>
-						Close
+						{t("Close")}
 					</Button>
 				</DialogFooter>
 			</DialogContent>

@@ -34,6 +34,7 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const GitProviderSchema = z.object({
@@ -100,11 +101,11 @@ export const SaveGitProvider = ({ applicationId }: Props) => {
 			enableSubmodules: values.enableSubmodules,
 		})
 			.then(async () => {
-				toast.success("Git Provider Saved");
+				toast.success(t("Git Provider Saved"));
 				await refetch();
 			})
 			.catch(() => {
-				toast.error("Error saving the Git provider");
+				toast.error(t("Error saving the Git provider"));
 			});
 	};
 
@@ -118,7 +119,7 @@ export const SaveGitProvider = ({ applicationId }: Props) => {
 						render={({ field }) => (
 							<FormItem className="col-span-2 lg:col-span-3">
 								<div className="flex items-center justify-between h-5">
-									<FormLabel>Repository URL</FormLabel>
+									<FormLabel>{t("Repository URL")}</FormLabel>
 									{field.value?.startsWith("https://") && (
 										<a
 											href={field.value}
@@ -127,12 +128,12 @@ export const SaveGitProvider = ({ applicationId }: Props) => {
 											className="flex items-center gap-1 text-sm text-muted-foreground hover:text-primary"
 										>
 											<GitIcon className="h-4 w-4" />
-											<span>View Repository</span>
+											<span>{t("View Repository")}</span>
 										</a>
 									)}
 								</div>
 								<FormControl>
-									<Input placeholder="Repository URL" {...field} />
+									<Input placeholder={t("Repository URL")} {...field} />
 								</FormControl>
 								<FormMessage />
 							</FormItem>
@@ -145,7 +146,7 @@ export const SaveGitProvider = ({ applicationId }: Props) => {
 							render={({ field }) => (
 								<FormItem className="col-span-2 lg:col-span-1">
 									<FormLabel className="w-full inline-flex justify-between">
-										SSH Key
+										{t("SSH Key")}
 										<LockIcon className="size-4 text-muted-foreground" />
 									</FormLabel>
 									<FormControl>
@@ -156,7 +157,7 @@ export const SaveGitProvider = ({ applicationId }: Props) => {
 											value={field.value}
 										>
 											<SelectTrigger>
-												<SelectValue placeholder="Select a key" />
+												<SelectValue placeholder={t("Select a key")} />
 											</SelectTrigger>
 											<SelectContent>
 												<SelectGroup>
@@ -168,8 +169,11 @@ export const SaveGitProvider = ({ applicationId }: Props) => {
 															{sshKey.name}
 														</SelectItem>
 													))}
-													<SelectItem value="none">None</SelectItem>
-													<SelectLabel>Keys ({sshKeys?.length})</SelectLabel>
+													<SelectItem value="none">{t("None")}</SelectItem>
+													<SelectLabel>
+														{t("Keys (")}
+														{sshKeys?.length})
+													</SelectLabel>
 												</SelectGroup>
 											</SelectContent>
 										</Select>
@@ -184,7 +188,7 @@ export const SaveGitProvider = ({ applicationId }: Props) => {
 							type="button"
 							className="col-span-2 lg:col-span-1 lg:mt-7"
 						>
-							<KeyRoundIcon className="size-4" /> Add SSH Key
+							<KeyRoundIcon className="size-4" /> {t("Add SSH Key")}
 						</Button>
 					)}
 
@@ -193,9 +197,9 @@ export const SaveGitProvider = ({ applicationId }: Props) => {
 						name="branch"
 						render={({ field }) => (
 							<FormItem className="col-span-2">
-								<FormLabel>Branch</FormLabel>
+								<FormLabel>{t("Branch")}</FormLabel>
 								<FormControl>
-									<Input placeholder="Branch" {...field} />
+									<Input placeholder={t("Branch")} {...field} />
 								</FormControl>
 								<FormMessage />
 							</FormItem>
@@ -207,7 +211,7 @@ export const SaveGitProvider = ({ applicationId }: Props) => {
 						name="buildPath"
 						render={({ field }) => (
 							<FormItem className="col-span-2">
-								<FormLabel>Build Path</FormLabel>
+								<FormLabel>{t("Build Path")}</FormLabel>
 								<FormControl>
 									<Input placeholder="/" {...field} />
 								</FormControl>
@@ -221,7 +225,7 @@ export const SaveGitProvider = ({ applicationId }: Props) => {
 						render={({ field }) => (
 							<FormItem className="col-span-2 lg:col-span-4">
 								<div className="flex items-center gap-2">
-									<FormLabel>Watch Paths</FormLabel>
+									<FormLabel>{t("Watch Paths")}</FormLabel>
 									<TooltipProvider>
 										<Tooltip>
 											<TooltipTrigger asChild>
@@ -229,9 +233,9 @@ export const SaveGitProvider = ({ applicationId }: Props) => {
 											</TooltipTrigger>
 											<TooltipContent className="max-w-[300px]">
 												<p>
-													Add paths to watch for changes. When files in these
-													paths change, a new deployment will be triggered. This
-													will work only when manual webhook is setup.
+													{t(
+														"Add paths to watch for changes. When files in these paths change, a new deployment will be triggered. This will work only when manual webhook is setup.",
+													)}
 												</p>
 											</TooltipContent>
 										</Tooltip>
@@ -243,7 +247,7 @@ export const SaveGitProvider = ({ applicationId }: Props) => {
 											{path}
 											<button
 												type="button"
-												aria-label="Remove watch path"
+												aria-label={t("Remove watch path")}
 												className="inline-flex items-center focus-visible:ring-2"
 												onClick={() => {
 													const newPaths = [...(field.value || [])];
@@ -259,7 +263,10 @@ export const SaveGitProvider = ({ applicationId }: Props) => {
 								<FormControl>
 									<div className="flex gap-2">
 										<Input
-											placeholder="Enter a path to watch (e.g., src/**, dist/*.js)"
+											data-add-item
+											placeholder={t(
+												"Enter a path to watch (e.g., src/**, dist/*.js)",
+											)}
 											onKeyDown={(e) => {
 												if (e.key === "Enter") {
 													e.preventDefault();
@@ -278,7 +285,7 @@ export const SaveGitProvider = ({ applicationId }: Props) => {
 											variant="secondary"
 											onClick={() => {
 												const input = document.querySelector(
-													'input[placeholder="Enter a path to watch (e.g., src/**, dist/*.js)"]',
+													"input[data-add-item]",
 												) as HTMLInputElement;
 												const value = input.value.trim();
 												if (value) {
@@ -288,7 +295,7 @@ export const SaveGitProvider = ({ applicationId }: Props) => {
 												}
 											}}
 										>
-											Add
+											{t("Add")}
 										</Button>
 									</div>
 								</FormControl>
@@ -308,7 +315,7 @@ export const SaveGitProvider = ({ applicationId }: Props) => {
 										onCheckedChange={field.onChange}
 									/>
 								</FormControl>
-								<FormLabel>Enable Submodules</FormLabel>
+								<FormLabel>{t("Enable Submodules")}</FormLabel>
 							</FormItem>
 						)}
 					/>
@@ -316,7 +323,7 @@ export const SaveGitProvider = ({ applicationId }: Props) => {
 
 				<div className="flex flex-row justify-end">
 					<Button type="submit" className="w-fit" isLoading={isPending}>
-						Save
+						{t("Save")}
 					</Button>
 				</div>
 			</form>

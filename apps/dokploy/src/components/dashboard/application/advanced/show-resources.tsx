@@ -39,6 +39,7 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const CPU_STEP = 0.25;
@@ -82,19 +83,84 @@ const addResourcesSchema = z.object({
 });
 
 const ULIMIT_PRESETS = [
-	{ value: "nofile", label: "nofile (Open Files)" },
-	{ value: "nproc", label: "nproc (Processes)" },
-	{ value: "memlock", label: "memlock (Locked Memory)" },
-	{ value: "stack", label: "stack (Stack Size)" },
-	{ value: "core", label: "core (Core File Size)" },
-	{ value: "cpu", label: "cpu (CPU Time)" },
-	{ value: "data", label: "data (Data Segment)" },
-	{ value: "fsize", label: "fsize (File Size)" },
-	{ value: "locks", label: "locks (File Locks)" },
-	{ value: "msgqueue", label: "msgqueue (Message Queues)" },
-	{ value: "nice", label: "nice (Nice Priority)" },
-	{ value: "rtprio", label: "rtprio (Real-time Priority)" },
-	{ value: "sigpending", label: "sigpending (Pending Signals)" },
+	{
+		value: "nofile",
+		get label() {
+			return t("nofile (Open Files)");
+		},
+	},
+	{
+		value: "nproc",
+		get label() {
+			return t("nproc (Processes)");
+		},
+	},
+	{
+		value: "memlock",
+		get label() {
+			return t("memlock (Locked Memory)");
+		},
+	},
+	{
+		value: "stack",
+		get label() {
+			return t("stack (Stack Size)");
+		},
+	},
+	{
+		value: "core",
+		get label() {
+			return t("core (Core File Size)");
+		},
+	},
+	{
+		value: "cpu",
+		get label() {
+			return t("cpu (CPU Time)");
+		},
+	},
+	{
+		value: "data",
+		get label() {
+			return t("data (Data Segment)");
+		},
+	},
+	{
+		value: "fsize",
+		get label() {
+			return t("fsize (File Size)");
+		},
+	},
+	{
+		value: "locks",
+		get label() {
+			return t("locks (File Locks)");
+		},
+	},
+	{
+		value: "msgqueue",
+		get label() {
+			return t("msgqueue (Message Queues)");
+		},
+	},
+	{
+		value: "nice",
+		get label() {
+			return t("nice (Nice Priority)");
+		},
+	},
+	{
+		value: "rtprio",
+		get label() {
+			return t("rtprio (Real-time Priority)");
+		},
+	},
+	{
+		value: "sigpending",
+		get label() {
+			return t("sigpending (Pending Signals)");
+		},
+	},
 ];
 
 export type ServiceType =
@@ -194,27 +260,29 @@ export const ShowResources = ({ id, type }: Props) => {
 					: null,
 		})
 			.then(async () => {
-				toast.success("Resources Updated");
+				toast.success(t("Resources Updated"));
 				await refetch();
 			})
 			.catch(() => {
-				toast.error("Error updating the resources");
+				toast.error(t("Error updating the resources"));
 			});
 	};
 
 	return (
 		<Card className="bg-background">
 			<CardHeader>
-				<CardTitle className="text-xl">Resources</CardTitle>
+				<CardTitle className="text-xl">{t("Resources")}</CardTitle>
 				<CardDescription>
-					If you want to decrease or increase the resources to a specific.
-					application or database
+					{t(
+						"If you want to decrease or increase the resources to a specific. application or database",
+					)}
 				</CardDescription>
 			</CardHeader>
 			<CardContent className="flex flex-col gap-4">
 				<AlertBlock type="info">
-					Please remember to click Redeploy after modify the resources to apply
-					the changes.
+					{t(
+						"Please remember to click Redeploy after modify the resources to apply the changes.",
+					)}
 				</AlertBlock>
 				<Form {...form}>
 					<form
@@ -233,7 +301,7 @@ export const ShowResources = ({ id, type }: Props) => {
 												className="flex items-center gap-2"
 												onClick={(e) => e.preventDefault()}
 											>
-												<FormLabel>Memory Limit</FormLabel>
+												<FormLabel>{t("Memory Limit")}</FormLabel>
 												<TooltipProvider>
 													<Tooltip delayDuration={0}>
 														<TooltipTrigger type="button">
@@ -241,9 +309,9 @@ export const ShowResources = ({ id, type }: Props) => {
 														</TooltipTrigger>
 														<TooltipContent>
 															<p>
-																Memory hard limit in bytes. Example: 1GB =
-																1073741824 bytes. Use +/- buttons to adjust by
-																256 MB.
+																{t(
+																	"Memory hard limit in bytes. Example: 1GB = 1073741824 bytes. Use +/- buttons to adjust by 256 MB.",
+																)}
 															</p>
 														</TooltipContent>
 													</Tooltip>
@@ -253,7 +321,7 @@ export const ShowResources = ({ id, type }: Props) => {
 												<NumberInputWithSteps
 													value={field.value}
 													onChange={field.onChange}
-													placeholder="1073741824 (1GB in bytes)"
+													placeholder={t("1073741824 (1GB in bytes)")}
 													step={MEMORY_STEP_MB}
 													converter={memoryConverter}
 												/>
@@ -272,7 +340,7 @@ export const ShowResources = ({ id, type }: Props) => {
 											className="flex items-center gap-2"
 											onClick={(e) => e.preventDefault()}
 										>
-											<FormLabel>Memory Reservation</FormLabel>
+											<FormLabel>{t("Memory Reservation")}</FormLabel>
 											<TooltipProvider>
 												<Tooltip delayDuration={0}>
 													<TooltipTrigger type="button">
@@ -280,9 +348,9 @@ export const ShowResources = ({ id, type }: Props) => {
 													</TooltipTrigger>
 													<TooltipContent>
 														<p>
-															Memory soft limit in bytes. Example: 256MB =
-															268435456 bytes. Use +/- buttons to adjust by 256
-															MB.
+															{t(
+																"Memory soft limit in bytes. Example: 256MB = 268435456 bytes. Use +/- buttons to adjust by 256 MB.",
+															)}
 														</p>
 													</TooltipContent>
 												</Tooltip>
@@ -292,7 +360,7 @@ export const ShowResources = ({ id, type }: Props) => {
 											<NumberInputWithSteps
 												value={field.value}
 												onChange={field.onChange}
-												placeholder="268435456 (256MB in bytes)"
+												placeholder={t("268435456 (256MB in bytes)")}
 												step={MEMORY_STEP_MB}
 												converter={memoryConverter}
 											/>
@@ -312,7 +380,7 @@ export const ShowResources = ({ id, type }: Props) => {
 												className="flex items-center gap-2"
 												onClick={(e) => e.preventDefault()}
 											>
-												<FormLabel>CPU Limit</FormLabel>
+												<FormLabel>{t("CPU Limit")}</FormLabel>
 												<TooltipProvider>
 													<Tooltip delayDuration={0}>
 														<TooltipTrigger type="button">
@@ -320,9 +388,9 @@ export const ShowResources = ({ id, type }: Props) => {
 														</TooltipTrigger>
 														<TooltipContent>
 															<p>
-																CPU quota in units of 10^-9 CPUs. Example: 2
-																CPUs = 2000000000. Use +/- buttons to adjust by
-																0.25 CPU.
+																{t(
+																	"CPU quota in units of 10^-9 CPUs. Example: 2 CPUs = 2000000000. Use +/- buttons to adjust by 0.25 CPU.",
+																)}
 															</p>
 														</TooltipContent>
 													</Tooltip>
@@ -332,7 +400,7 @@ export const ShowResources = ({ id, type }: Props) => {
 												<NumberInputWithSteps
 													value={field.value}
 													onChange={field.onChange}
-													placeholder="2000000000 (2 CPUs)"
+													placeholder={t("2000000000 (2 CPUs)")}
 													step={CPU_STEP}
 													converter={cpuConverter}
 												/>
@@ -352,7 +420,7 @@ export const ShowResources = ({ id, type }: Props) => {
 												className="flex items-center gap-2"
 												onClick={(e) => e.preventDefault()}
 											>
-												<FormLabel>CPU Reservation</FormLabel>
+												<FormLabel>{t("CPU Reservation")}</FormLabel>
 												<TooltipProvider>
 													<Tooltip delayDuration={0}>
 														<TooltipTrigger type="button">
@@ -360,9 +428,9 @@ export const ShowResources = ({ id, type }: Props) => {
 														</TooltipTrigger>
 														<TooltipContent>
 															<p>
-																CPU shares (relative weight). Example: 1 CPU =
-																1000000000. Use +/- buttons to adjust by 0.25
-																CPU.
+																{t(
+																	"CPU shares (relative weight). Example: 1 CPU = 1000000000. Use +/- buttons to adjust by 0.25 CPU.",
+																)}
 															</p>
 														</TooltipContent>
 													</Tooltip>
@@ -372,7 +440,7 @@ export const ShowResources = ({ id, type }: Props) => {
 												<NumberInputWithSteps
 													value={field.value}
 													onChange={field.onChange}
-													placeholder="1000000000 (1 CPU)"
+													placeholder={t("1000000000 (1 CPU)")}
 													step={CPU_STEP}
 													converter={cpuConverter}
 												/>
@@ -395,7 +463,7 @@ export const ShowResources = ({ id, type }: Props) => {
 												className="flex items-center gap-2"
 												onClick={(e) => e.preventDefault()}
 											>
-												<FormLabel>SHM Size</FormLabel>
+												<FormLabel>{t("SHM Size")}</FormLabel>
 												<TooltipProvider>
 													<Tooltip delayDuration={0}>
 														<TooltipTrigger>
@@ -403,9 +471,9 @@ export const ShowResources = ({ id, type }: Props) => {
 														</TooltipTrigger>
 														<TooltipContent>
 															<p>
-																Size of /dev/shm (shared memory) in bytes.
-																Default is 64MB. Use +/- buttons to adjust by
-																256 MB.
+																{t(
+																	"Size of /dev/shm (shared memory) in bytes. Default is 64MB. Use +/- buttons to adjust by 256 MB.",
+																)}
 															</p>
 														</TooltipContent>
 													</Tooltip>
@@ -415,7 +483,7 @@ export const ShowResources = ({ id, type }: Props) => {
 												<NumberInputWithSteps
 													value={field.value}
 													onChange={field.onChange}
-													placeholder="67108864 (64MB in bytes)"
+													placeholder={t("67108864 (64MB in bytes)")}
 													step={MEMORY_STEP_MB}
 													converter={memoryConverter}
 												/>
@@ -431,7 +499,7 @@ export const ShowResources = ({ id, type }: Props) => {
 						<div className="space-y-4">
 							<div className="flex items-center justify-between">
 								<div className="flex items-center gap-2">
-									<FormLabel className="text-base">Ulimits</FormLabel>
+									<FormLabel className="text-base">{t("Ulimits")}</FormLabel>
 									<TooltipProvider>
 										<Tooltip delayDuration={0}>
 											<TooltipTrigger type="button">
@@ -439,9 +507,9 @@ export const ShowResources = ({ id, type }: Props) => {
 											</TooltipTrigger>
 											<TooltipContent className="max-w-xs">
 												<p>
-													Set resource limits for the container. Each ulimit has
-													a soft limit (warning threshold) and hard limit
-													(maximum allowed). Use -1 for unlimited.
+													{t(
+														"Set resource limits for the container. Each ulimit has a soft limit (warning threshold) and hard limit (maximum allowed). Use -1 for unlimited.",
+													)}
 												</p>
 											</TooltipContent>
 										</Tooltip>
@@ -456,7 +524,7 @@ export const ShowResources = ({ id, type }: Props) => {
 									}
 								>
 									<Plus className="h-4 w-4 mr-1" />
-									Add Ulimit
+									{t("Add Ulimit")}
 								</Button>
 							</div>
 
@@ -472,14 +540,18 @@ export const ShowResources = ({ id, type }: Props) => {
 												name={`ulimitsSwarm.${index}.Name`}
 												render={({ field }) => (
 													<FormItem className="flex-1">
-														<FormLabel className="text-xs">Type</FormLabel>
+														<FormLabel className="text-xs">
+															{t("Type")}
+														</FormLabel>
 														<Select
 															onValueChange={field.onChange}
 															value={field.value}
 														>
 															<FormControl>
 																<SelectTrigger>
-																	<SelectValue placeholder="Select ulimit" />
+																	<SelectValue
+																		placeholder={t("Select ulimit")}
+																	/>
 																</SelectTrigger>
 															</FormControl>
 															<SelectContent>
@@ -503,7 +575,7 @@ export const ShowResources = ({ id, type }: Props) => {
 												render={({ field }) => (
 													<FormItem className="w-32">
 														<FormLabel className="text-xs">
-															Soft Limit
+															{t("Soft Limit")}
 														</FormLabel>
 														<FormControl>
 															<Input
@@ -531,7 +603,7 @@ export const ShowResources = ({ id, type }: Props) => {
 												render={({ field }) => (
 													<FormItem className="w-32">
 														<FormLabel className="text-xs">
-															Hard Limit
+															{t("Hard Limit")}
 														</FormLabel>
 														<FormControl>
 															<Input
@@ -569,15 +641,16 @@ export const ShowResources = ({ id, type }: Props) => {
 
 							{fields.length === 0 && (
 								<p className="text-sm text-muted-foreground">
-									No ulimits configured. Click &quot;Add Ulimit&quot; to set
-									resource limits.
+									{t(
+										'No ulimits configured. Click "Add Ulimit" to set resource limits.',
+									)}
 								</p>
 							)}
 						</div>
 
 						<div className="flex w-full justify-end">
 							<Button isLoading={isPending} type="submit">
-								Save
+								{t("Save")}
 							</Button>
 						</div>
 					</form>

@@ -28,6 +28,7 @@ import {
 } from "~/components/ui/select";
 import { Switch } from "~/components/ui/switch";
 import { Textarea } from "~/components/ui/textarea";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const Schema = z.object({
@@ -66,7 +67,7 @@ export const useConnectServer = () => {
 
 	useEffect(() => {
 		if (connected) {
-			toast.success("Server connected");
+			toast.success(t("Server connected"));
 			utils.server.all.invalidate();
 			utils.stripe.canCreateMoreServers.invalidate();
 			utils.sshKey.all.invalidate();
@@ -125,12 +126,17 @@ export const ConnectServer = ({ session, onCompleteSetup, onClose }: Props) => {
 					<CheckCircle2 className="mt-0.5 h-5 w-5 text-ok-text" />
 					<div className="flex flex-col gap-1 text-sm">
 						<span className="font-medium">
-							{connected.name} is connected ({connected.ipAddress})
+							{connected.name} {t("is connected (")}
+							{connected.ipAddress})
 						</span>
 						<span className="text-muted-foreground">
 							{pending.runSetup
-								? "QeterPanel is installing Docker, Traefik and the rest of the server requirements. This takes a few minutes."
-								: "Complete the setup to install Docker, Traefik and the rest of the server requirements. If the IP address is not right, fix it with Edit Server first."}
+								? t(
+										"QeterPanel is installing Docker, Traefik and the rest of the server requirements. This takes a few minutes.",
+									)
+								: t(
+										"Complete the setup to install Docker, Traefik and the rest of the server requirements. If the IP address is not right, fix it with Edit Server first.",
+									)}
 						</span>
 					</div>
 				</div>
@@ -143,7 +149,7 @@ export const ConnectServer = ({ session, onCompleteSetup, onClose }: Props) => {
 							onClose();
 						}}
 					>
-						Close
+						{t("Close")}
 					</Button>
 					{!pending.runSetup && (
 						<Button
@@ -153,7 +159,7 @@ export const ConnectServer = ({ session, onCompleteSetup, onClose }: Props) => {
 								onCompleteSetup(connected.serverId);
 							}}
 						>
-							Complete setup <Settings className="size-4" />
+							{t("Complete setup")} <Settings className="size-4" />
 						</Button>
 					)}
 				</div>
@@ -166,21 +172,22 @@ export const ConnectServer = ({ session, onCompleteSetup, onClose }: Props) => {
 			<div className="flex flex-col gap-4">
 				<div className="flex flex-col gap-2 text-sm">
 					<span>
-						Run this command on your server as root. It adds QeterPanel&apos;s
-						SSH key and registers the server
+						{t(
+							"Run this command on your server as root. It adds QeterPanel's SSH key and registers the server",
+						)}
 						{pending.runSetup
-							? ", then QeterPanel installs its requirements"
+							? t(", then QeterPanel installs its requirements")
 							: ""}
-						. It works once and expires in 1 hour.
+						{t(". It works once and expires in 1 hour.")}
 					</span>
 					<div className="flex items-start justify-between gap-2 rounded-lg bg-muted p-3 font-mono text-xs break-all">
 						<span>{pending.command}</span>
 						<button
 							type="button"
-							aria-label="Copy command"
+							aria-label={t("Copy command")}
 							onClick={() => {
 								copy(pending.command);
-								toast.success("Copied to clipboard");
+								toast.success(t("Copied to clipboard"));
 							}}
 						>
 							<CopyIcon className="h-4 w-4 shrink-0 cursor-pointer" />
@@ -189,15 +196,17 @@ export const ConnectServer = ({ session, onCompleteSetup, onClose }: Props) => {
 				</div>
 				{isExpired(pending) ? (
 					<AlertBlock type="warning">
-						This command expired. Start over to generate a new one.
+						{t("This command expired. Start over to generate a new one.")}
 					</AlertBlock>
 				) : (
 					<div className="flex items-center gap-3 rounded-lg border p-4 text-sm">
 						<Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
 						<div className="flex flex-col">
-							<span className="font-medium">Waiting for your server…</span>
+							<span className="font-medium">
+								{t("Waiting for your server…")}
+							</span>
 							<span className="text-muted-foreground">
-								This updates by itself when the command runs.
+								{t("This updates by itself when the command runs.")}
 							</span>
 						</div>
 					</div>
@@ -207,7 +216,7 @@ export const ConnectServer = ({ session, onCompleteSetup, onClose }: Props) => {
 					className="self-start text-sm text-muted-foreground underline"
 					onClick={() => setPending(null)}
 				>
-					Start over
+					{t("Start over")}
 				</button>
 			</div>
 		);
@@ -217,13 +226,13 @@ export const ConnectServer = ({ session, onCompleteSetup, onClose }: Props) => {
 		<Form {...form}>
 			{canCreateMoreServers === false && (
 				<AlertBlock type="warning">
-					You cannot create more servers,{" "}
+					{t("You cannot create more servers,")}{" "}
 					<Link to="/dashboard/settings/billing" className="text-primary">
-						Please upgrade your plan
+						{t("Please upgrade your plan")}
 					</Link>
 				</AlertBlock>
 			)}
-			{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
+			{isError && <AlertBlock type="error">{t(error?.message)}</AlertBlock>}
 			<form
 				id="hook-form-connect-server"
 				onSubmit={form.handleSubmit(onSubmit)}
@@ -234,9 +243,9 @@ export const ConnectServer = ({ session, onCompleteSetup, onClose }: Props) => {
 					name="name"
 					render={({ field }) => (
 						<FormItem>
-							<FormLabel>Name</FormLabel>
+							<FormLabel>{t("Name")}</FormLabel>
 							<FormControl>
-								<Input placeholder="Hostinger Server" {...field} />
+								<Input placeholder={t("Hostinger Server")} {...field} />
 							</FormControl>
 							<FormMessage />
 						</FormItem>
@@ -247,10 +256,10 @@ export const ConnectServer = ({ session, onCompleteSetup, onClose }: Props) => {
 					name="description"
 					render={({ field }) => (
 						<FormItem>
-							<FormLabel>Description</FormLabel>
+							<FormLabel>{t("Description")}</FormLabel>
 							<FormControl>
 								<Textarea
-									placeholder="This server is for databases..."
+									placeholder={t("This server is for databases...")}
 									className="resize-none"
 									maxLength={200}
 									{...field}
@@ -265,31 +274,30 @@ export const ConnectServer = ({ session, onCompleteSetup, onClose }: Props) => {
 					name="serverType"
 					render={({ field }) => (
 						<FormItem>
-							<FormLabel>Server Type</FormLabel>
+							<FormLabel>{t("Server Type")}</FormLabel>
 							<Select onValueChange={field.onChange} defaultValue={field.value}>
 								<SelectTrigger>
-									<SelectValue placeholder="Select a server type" />
+									<SelectValue placeholder={t("Select a server type")} />
 								</SelectTrigger>
 								<SelectContent>
 									<SelectGroup>
-										<SelectItem value="deploy">Deploy Server</SelectItem>
-										<SelectItem value="build">Build Server</SelectItem>
+										<SelectItem value="deploy">{t("Deploy Server")}</SelectItem>
+										<SelectItem value="build">{t("Build Server")}</SelectItem>
 									</SelectGroup>
 								</SelectContent>
 							</Select>
 							<FormMessage />
 							{field.value === "deploy" ? (
 								<AlertBlock type="info" className="mt-2">
-									Deploy servers are used to run your applications, databases,
-									and services. They handle the deployment and execution of your
-									projects.
+									{t(
+										"Deploy servers are used to run your applications, databases, and services. They handle the deployment and execution of your projects.",
+									)}
 								</AlertBlock>
 							) : (
 								<AlertBlock type="info" className="mt-2">
-									Build servers are dedicated to building your applications.
-									They handle the compilation and build process, offloading this
-									work from your deployment servers. Build servers won't appear
-									in deployment options.
+									{t(
+										"Build servers are dedicated to building your applications. They handle the compilation and build process, offloading this work from your deployment servers. Build servers won't appear in deployment options.",
+									)}
 								</AlertBlock>
 							)}
 						</FormItem>
@@ -301,10 +309,11 @@ export const ConnectServer = ({ session, onCompleteSetup, onClose }: Props) => {
 					render={({ field }) => (
 						<FormItem className="flex flex-row items-center justify-between rounded-lg border p-3">
 							<div className="space-y-0.5">
-								<FormLabel>Enable Docker Cleanup</FormLabel>
+								<FormLabel>{t("Enable Docker Cleanup")}</FormLabel>
 								<FormDescription>
-									Automatically prune unused Docker images daily. Keeps disk
-									usage in check on this remote server.
+									{t(
+										"Automatically prune unused Docker images daily. Keeps disk usage in check on this remote server.",
+									)}
 								</FormDescription>
 							</div>
 							<FormControl>
@@ -322,10 +331,11 @@ export const ConnectServer = ({ session, onCompleteSetup, onClose }: Props) => {
 					render={({ field }) => (
 						<FormItem className="flex flex-row items-center justify-between rounded-lg border p-3">
 							<div className="space-y-0.5">
-								<FormLabel>Run the server setup</FormLabel>
+								<FormLabel>{t("Run the server setup")}</FormLabel>
 								<FormDescription>
-									QeterPanel installs Docker, Traefik and the rest of the server
-									requirements as soon as the server connects.
+									{t(
+										"QeterPanel installs Docker, Traefik and the rest of the server requirements as soon as the server connects.",
+									)}
 								</FormDescription>
 							</div>
 							<FormControl>
@@ -343,7 +353,7 @@ export const ConnectServer = ({ session, onCompleteSetup, onClose }: Props) => {
 						isLoading={isPending}
 						disabled={!canCreateMoreServers}
 					>
-						Generate command
+						{t("Generate command")}
 					</Button>
 				</div>
 			</form>

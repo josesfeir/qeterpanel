@@ -17,6 +17,7 @@ import {
 	SelectValue,
 } from "~/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/components/ui/tabs";
+import { t } from "~/lib/i18n";
 
 const SUBTAB_VALUES = ["deployments", "queue"] as const;
 type SubtabValue = (typeof SUBTAB_VALUES)[number];
@@ -57,10 +58,10 @@ export const ShowOverviewDeployments = () => {
 					<div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
 						<div>
 							<CardTitle className="text-xl font-bold flex items-center gap-2">
-								Deployments
+								{t("Deployments")}
 							</CardTitle>
 							<CardDescription>
-								All application and compose deployments in one place.
+								{t("All application and compose deployments in one place.")}
 							</CardDescription>
 						</div>
 					</div>
@@ -71,37 +72,45 @@ export const ShowOverviewDeployments = () => {
 					>
 						<div className="flex flex-col lg:flex-row lg:items-center gap-y-4 gap-x-3 mt-2">
 							<TabsList className="self-start shrink-0">
-								<TabsTrigger value="deployments">Deployments</TabsTrigger>
-								<TabsTrigger value="queue">Queue</TabsTrigger>
+								<TabsTrigger value="deployments">
+									{t("Deployments")}
+								</TabsTrigger>
+								<TabsTrigger value="queue">{t("Queue")}</TabsTrigger>
 							</TabsList>
 							{subtab === "deployments" && (
 								<div className="flex flex-wrap lg:flex-nowrap items-center gap-2 lg:ml-auto">
 									<Input
-										placeholder="Search by name, project, environment, server..."
+										placeholder={t(
+											"Search by name, project, environment, server...",
+										)}
 										value={globalFilter}
 										onChange={(e) => setGlobalFilter(e.target.value)}
 										className="max-w-xs"
 									/>
 									<Select value={statusFilter} onValueChange={setStatusFilter}>
 										<SelectTrigger className="w-[140px]">
-											<SelectValue placeholder="Status" />
+											<SelectValue placeholder={t("Status")} />
 										</SelectTrigger>
 										<SelectContent>
-											<SelectItem value="all">All statuses</SelectItem>
-											<SelectItem value="running">Running</SelectItem>
-											<SelectItem value="done">Done</SelectItem>
-											<SelectItem value="error">Error</SelectItem>
-											<SelectItem value="cancelled">Cancelled</SelectItem>
+											<SelectItem value="all">{t("All statuses")}</SelectItem>
+											<SelectItem value="running">{t("Running")}</SelectItem>
+											<SelectItem value="done">{t("Done")}</SelectItem>
+											<SelectItem value="error">{t("Error")}</SelectItem>
+											<SelectItem value="cancelled">
+												{t("Cancelled")}
+											</SelectItem>
 										</SelectContent>
 									</Select>
 									<Select value={typeFilter} onValueChange={setTypeFilter}>
 										<SelectTrigger className="w-[140px]">
-											<SelectValue placeholder="Type" />
+											<SelectValue placeholder={t("Type")} />
 										</SelectTrigger>
 										<SelectContent>
-											<SelectItem value="all">All types</SelectItem>
-											<SelectItem value="application">Application</SelectItem>
-											<SelectItem value="compose">Compose</SelectItem>
+											<SelectItem value="all">{t("All types")}</SelectItem>
+											<SelectItem value="application">
+												{t("Application")}
+											</SelectItem>
+											<SelectItem value="compose">{t("Compose")}</SelectItem>
 										</SelectContent>
 									</Select>
 								</div>

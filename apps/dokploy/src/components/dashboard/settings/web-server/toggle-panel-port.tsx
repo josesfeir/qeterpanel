@@ -36,12 +36,12 @@ export const TogglePanelPort = () => {
 					{data?.enabled ? (
 						<>
 							<p>
-								The panel will stop being reachable at{" "}
+								{t("The panel will stop being reachable at")}{" "}
 								<code className="rounded bg-muted px-1 py-0.5 text-xs">
 									http://&lt;server-ip&gt;:3000
 								</code>{" "}
-								and will only be available through{" "}
-								<strong>{data.panelHost ?? "your domain"}</strong>.
+								{t("and will only be available through")}{" "}
+								<strong>{data.panelHost ?? t("your domain")}</strong>.
 							</p>
 							{!data.panelHost && (
 								<AlertBlock
@@ -56,14 +56,14 @@ export const TogglePanelPort = () => {
 									type="error"
 									className="items-center [&>div:first-child]:mt-0"
 								>
-									You must be accessing the panel through{" "}
-									<strong>{data.panelHost}</strong> to disable port 3000.
+									{t("You must be accessing the panel through")}{" "}
+									<strong>{data.panelHost}</strong> {t("to disable port 3000.")}
 								</AlertBlock>
 							)}
 						</>
 					) : (
 						<p>
-							The panel will be reachable again at{" "}
+							{t("The panel will be reachable again at")}{" "}
 							<code className="rounded bg-muted px-1 py-0.5 text-xs">
 								http://&lt;server-ip&gt;:3000
 							</code>
@@ -111,7 +111,7 @@ export const TogglePanelPort = () => {
 					await execute(() => mutateAsync({ enable: !data?.enabled }));
 				} catch (error) {
 					toast.error(
-						(error as Error)?.message || "Failed to update port 3000",
+						(error as Error)?.message || t("Failed to update port 3000"),
 					);
 				}
 			}}
@@ -123,7 +123,7 @@ export const TogglePanelPort = () => {
 				className="cursor-pointer"
 				disabled={isPending || isExecuting}
 			>
-				{data?.enabled ? t("Disable") : t("Enable")} Port 3000
+				{data?.enabled ? t("Disable") : t("Enable")} {t("Port 3000")}
 			</DropdownMenuItem>
 		</DialogAction>
 	);

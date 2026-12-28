@@ -81,12 +81,12 @@ export const BuildsConcurrency = ({ serverId, label }: Props) => {
 				<div className="space-y-0.5">
 					<div className="flex items-center gap-2">
 						<p className="text-sm font-medium">
-							{label ?? serverQuery.data?.name ?? "QeterPanel Server"}
+							{label ?? serverQuery.data?.name ?? t("QeterPanel Server")}
 						</p>
 						<span className="text-xs text-muted-foreground rounded border px-1.5 py-0.5">
 							{serverId
-								? (serverQuery.data?.ipAddress ?? "remote server")
-								: "local host"}
+								? (serverQuery.data?.ipAddress ?? t("remote server"))
+								: t("local host")}
 						</span>
 					</div>
 				</div>

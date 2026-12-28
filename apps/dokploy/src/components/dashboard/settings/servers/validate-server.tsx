@@ -9,6 +9,7 @@ import {
 	CardHeader,
 	CardTitle,
 } from "~/components/ui/card";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { StatusRow } from "./gpu-support";
 
@@ -42,10 +43,12 @@ export const ValidateServer = ({ serverId }: Props) => {
 							<div className="flex flex-col gap-1">
 								<div className="flex items-center gap-2">
 									<PcCase className="size-5" />
-									<CardTitle className="text-xl">Setup Validation</CardTitle>
+									<CardTitle className="text-xl">
+										{t("Setup Validation")}
+									</CardTitle>
 								</div>
 								<CardDescription>
-									Check if your server is ready for deployment
+									{t("Check if your server is ready for deployment")}
 								</CardDescription>
 							</div>
 							<Button
@@ -57,13 +60,13 @@ export const ValidateServer = ({ serverId }: Props) => {
 								}}
 							>
 								<RefreshCw className="size-4" />
-								Refresh
+								{t("Refresh")}
 							</Button>
 						</div>
 						<div className="flex items-center gap-2 w-full">
 							{isError && (
 								<AlertBlock type="error" className="w-full">
-									{error.message}
+									{t(error.message)}
 								</AlertBlock>
 							)}
 						</div>
@@ -73,126 +76,138 @@ export const ValidateServer = ({ serverId }: Props) => {
 						{isPending ? (
 							<div className="flex items-center justify-center text-muted-foreground py-4">
 								<Loader2 className="mr-2 h-4 w-4 animate-spin" />
-								<span>Checking Server configuration</span>
+								<span>{t("Checking Server configuration")}</span>
 							</div>
 						) : (
 							<div className="grid w-full gap-4">
 								<div className="border rounded-lg p-4">
-									<h3 className="text-lg font-semibold mb-1">Status</h3>
+									<h3 className="text-lg font-semibold mb-1">{t("Status")}</h3>
 									<p className="text-sm text-muted-foreground mb-4">
 										{isBuildServer
-											? "Shows the build server configuration status"
-											: "Shows the server configuration status"}
+											? t("Shows the build server configuration status")
+											: t("Shows the server configuration status")}
 									</p>
 									<div className="grid gap-2.5">
 										<StatusRow
-											label="Docker Installed"
+											label={t("Docker Installed")}
 											isEnabled={data?.docker?.enabled}
 											description={
 												data?.docker?.enabled
-													? `Installed: ${data?.docker?.version}`
+													? t("Installed: {version}", {
+															version: data?.docker?.version,
+														})
 													: undefined
 											}
 										/>
 										{!isBuildServer && (
 											<StatusRow
-												label="RClone Installed"
+												label={t("RClone Installed")}
 												isEnabled={data?.rclone?.enabled}
 												description={
 													data?.rclone?.enabled
-														? `Installed: ${data?.rclone?.version}`
+														? t("Installed: {version}", {
+																version: data?.rclone?.version,
+															})
 														: undefined
 												}
 											/>
 										)}
 										<StatusRow
-											label="Nixpacks Installed"
+											label={t("Nixpacks Installed")}
 											isEnabled={data?.nixpacks?.enabled}
 											description={
 												data?.nixpacks?.enabled
-													? `Installed: ${data?.nixpacks?.version}`
+													? t("Installed: {version}", {
+															version: data?.nixpacks?.version,
+														})
 													: undefined
 											}
 										/>
 										<StatusRow
-											label="Buildpacks Installed"
+											label={t("Buildpacks Installed")}
 											isEnabled={data?.buildpacks?.enabled}
 											description={
 												data?.buildpacks?.enabled
-													? `Installed: ${data?.buildpacks?.version}`
+													? t("Installed: {version}", {
+															version: data?.buildpacks?.version,
+														})
 													: undefined
 											}
 										/>
 										<StatusRow
-											label="Railpack Installed"
+											label={t("Railpack Installed")}
 											isEnabled={data?.railpack?.enabled}
 											description={
 												data?.railpack?.enabled
-													? `Installed: ${data?.railpack?.version}`
+													? t("Installed: {version}", {
+															version: data?.railpack?.version,
+														})
 													: undefined
 											}
 										/>
 										{!isBuildServer && (
 											<>
 												<StatusRow
-													label="Docker Swarm Initialized"
+													label={t("Docker Swarm Initialized")}
 													isEnabled={data?.isSwarmInstalled}
 													description={
 														data?.isSwarmInstalled
-															? "Initialized"
-															: "Not Initialized"
+															? t("Initialized")
+															: t("Not Initialized")
 													}
 												/>
 												<StatusRow
-													label="QeterPanel Network Created"
+													label={t("QeterPanel Network Created")}
 													isEnabled={data?.isDokployNetworkInstalled}
 													description={
 														data?.isDokployNetworkInstalled
-															? "Created"
-															: "Not Created"
+															? t("Created")
+															: t("Not Created")
 													}
 												/>
 												<StatusRow
-													label="Traefik Installed"
+													label={t("Traefik Installed")}
 													isEnabled={data?.traefik?.enabled}
 													description={
 														data?.traefik?.enabled
-															? `Installed: ${data?.traefik?.version}`
+															? t("Installed: {version}", {
+																	version: data?.traefik?.version,
+																})
 															: undefined
 													}
 												/>
 											</>
 										)}
 										<StatusRow
-											label="Main Directory Created"
+											label={t("Main Directory Created")}
 											isEnabled={data?.isMainDirectoryInstalled}
 											description={
 												data?.isMainDirectoryInstalled
-													? "Created"
-													: "Not Created"
+													? t("Created")
+													: t("Not Created")
 											}
 										/>
 										<StatusRow
-											label="Privilege Mode"
+											label={t("Privilege Mode")}
 											isEnabled={
 												data?.privilegeMode === "root" ||
 												data?.privilegeMode === "sudo"
 											}
 											description={
 												data?.privilegeMode === "root"
-													? "Running as root"
+													? t("Running as root")
 													: data?.privilegeMode === "sudo"
-														? "Running with sudo"
-														: "No sudo access (required for non-root)"
+														? t("Running with sudo")
+														: t("No sudo access (required for non-root)")
 											}
 										/>
 										<StatusRow
-											label="Docker Group"
+											label={t("Docker Group")}
 											isEnabled={data?.dockerGroupMember}
 											description={
 												data?.dockerGroupMember
-													? "User is in docker group"
-													: "User is not in docker group"
+													? t("User is in docker group")
+													: t("User is not in docker group")
 											}
 										/>
 									</div>

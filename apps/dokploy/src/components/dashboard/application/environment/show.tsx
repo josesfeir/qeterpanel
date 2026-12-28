@@ -16,6 +16,7 @@ import {
 } from "~/components/ui/form";
 import { Secrets } from "~/components/ui/secrets";
 import { Switch } from "~/components/ui/switch";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const addEnvironmentSchema = z.object({
@@ -97,7 +98,7 @@ export const ShowEnvironment = ({ applicationId }: Props) => {
 			applicationId,
 		})
 			.then(async () => {
-				toast.success("Environments Added");
+				toast.success(t("Environments Added"));
 				// Otherwise the reset effect re-applies the pre-save cached value
 				utils.application.one.setData({ applicationId }, (prev) =>
 					prev ? { ...prev, ...formData } : prev,
@@ -106,7 +107,7 @@ export const ShowEnvironment = ({ applicationId }: Props) => {
 				await refetch();
 			})
 			.catch(() => {
-				toast.error("Error adding environment");
+				toast.error(t("Error adding environment"));
 			});
 	};
 
@@ -143,13 +144,13 @@ export const ShowEnvironment = ({ applicationId }: Props) => {
 				>
 					<Secrets
 						name="env"
-						title="Environment Settings"
+						title={t("Environment Settings")}
 						description={
 							<span>
-								You can add environment variables to your resource.
+								{t("You can add environment variables to your resource.")}
 								{hasChanges && (
 									<span className="text-notice-text ml-2">
-										(You have unsaved changes)
+										{t("(You have unsaved changes)")}
 									</span>
 								)}
 							</span>
@@ -162,18 +163,19 @@ export const ShowEnvironment = ({ applicationId }: Props) => {
 					{data?.buildType === "dockerfile" && (
 						<Secrets
 							name="buildArgs"
-							title="Build-time Arguments"
+							title={t("Build-time Arguments")}
 							description={
 								<span>
-									Arguments are available only at build-time. See
-									documentation&nbsp;
+									{t(
+										"Arguments are available only at build-time. See documentation ",
+									)}
 									<a
 										className="text-primary"
 										href="https://docs.docker.com/build/building/variables/"
 										target="_blank"
 										rel="noopener noreferrer"
 									>
-										here
+										{t("here")}
 									</a>
 									.
 								</span>
@@ -185,18 +187,19 @@ export const ShowEnvironment = ({ applicationId }: Props) => {
 					{data?.buildType === "dockerfile" && (
 						<Secrets
 							name="buildSecrets"
-							title="Build-time Secrets"
+							title={t("Build-time Secrets")}
 							description={
 								<span>
-									Secrets are specially designed for sensitive information and
-									are only available at build-time. See documentation&nbsp;
+									{t(
+										"Secrets are specially designed for sensitive information and are only available at build-time. See documentation ",
+									)}
 									<a
 										className="text-primary"
 										href="https://docs.docker.com/build/building/secrets/"
 										target="_blank"
 										rel="noopener noreferrer"
 									>
-										here
+										{t("here")}
 									</a>
 									.
 								</span>
@@ -212,12 +215,11 @@ export const ShowEnvironment = ({ applicationId }: Props) => {
 							render={({ field }) => (
 								<FormItem className="flex flex-row items-center justify-between p-3 border rounded-lg shadow-xs">
 									<div className="space-y-0.5">
-										<FormLabel>Create Environment File</FormLabel>
+										<FormLabel>{t("Create Environment File")}</FormLabel>
 										<FormDescription>
-											When enabled, an .env file will be created in the same
-											directory as your Dockerfile during the build process.
-											Disable this if you don't want to generate an environment
-											file.
+											{t(
+												"When enabled, an .env file will be created in the same directory as your Dockerfile during the build process. Disable this if you don't want to generate an environment file.",
+											)}
 										</FormDescription>
 									</div>
 									<FormControl>
@@ -235,7 +237,7 @@ export const ShowEnvironment = ({ applicationId }: Props) => {
 						<div className="flex flex-row justify-end gap-2">
 							{hasChanges && (
 								<Button type="button" variant="outline" onClick={handleCancel}>
-									Cancel
+									{t("Cancel")}
 								</Button>
 							)}
 							<Button
@@ -244,7 +246,7 @@ export const ShowEnvironment = ({ applicationId }: Props) => {
 								type="submit"
 								disabled={!hasChanges}
 							>
-								Save
+								{t("Save")}
 							</Button>
 						</div>
 					)}

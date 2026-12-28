@@ -35,6 +35,7 @@ import {
 } from "~/components/ui/select";
 import { Separator } from "~/components/ui/separator";
 import { Switch } from "~/components/ui/switch";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const AddRedirectSchema = z.object({
@@ -57,7 +58,9 @@ const redirectPresets = [
 	// },
 	{
 		id: "to-www",
-		label: "Redirect to www",
+		get label() {
+			return t("Redirect to www");
+		},
 		redirect: {
 			regex: "^https?://(?:www.)?(.+)",
 			permanent: true,
@@ -66,7 +69,9 @@ const redirectPresets = [
 	},
 	{
 		id: "to-non-www",
-		label: "Redirect to non-www",
+		get label() {
+			return t("Redirect to non-www");
+		},
 		redirect: {
 			regex: "^https?://www.(.+)",
 			permanent: true,
@@ -128,7 +133,9 @@ export const HandleRedirect = ({
 			redirectId: redirectId || "",
 		})
 			.then(async () => {
-				toast.success(redirectId ? "Redirect Updated" : "Redirect Created");
+				toast.success(
+					redirectId ? t("Redirect Updated") : t("Redirect Created"),
+				);
 				await utils.application.one.invalidate({
 					applicationId,
 				});
@@ -141,8 +148,8 @@ export const HandleRedirect = ({
 			.catch(() => {
 				toast.error(
 					redirectId
-						? "Error updating the redirect"
-						: "Error creating the redirect",
+						? t("Error updating the redirect")
+						: t("Error creating the redirect"),
 				);
 			});
 	};
@@ -181,18 +188,18 @@ export const HandleRedirect = ({
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-lg">
 				<DialogHeader>
-					<DialogTitle>Redirects</DialogTitle>
+					<DialogTitle>{t("Redirects")}</DialogTitle>
 					<DialogDescription>
-						Redirects are used to redirect requests to another url.
+						{t("Redirects are used to redirect requests to another url.")}
 					</DialogDescription>
 				</DialogHeader>
-				{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
+				{isError && <AlertBlock type="error">{t(error?.message)}</AlertBlock>}
 
 				<div className="md:col-span-2">
-					<Label>Presets</Label>
+					<Label>{t("Presets")}</Label>
 					<Select onValueChange={onPresetSelect} value={presetSelected}>
 						<SelectTrigger>
-							<SelectValue placeholder="No preset selected" />
+							<SelectValue placeholder={t("No preset selected")} />
 						</SelectTrigger>
 						<SelectContent>
 							{redirectPresets.map((preset) => (
@@ -218,7 +225,7 @@ export const HandleRedirect = ({
 								name="regex"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Regex</FormLabel>
+										<FormLabel>{t("Regex")}</FormLabel>
 										<FormControl>
 											<Input placeholder="^http://localhost/(.*)" {...field} />
 										</FormControl>
@@ -232,7 +239,7 @@ export const HandleRedirect = ({
 								name="replacement"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Replacement</FormLabel>
+										<FormLabel>{t("Replacement")}</FormLabel>
 										<FormControl>
 											<Input placeholder="http://mydomain/$1" {...field} />
 										</FormControl>
@@ -248,10 +255,11 @@ export const HandleRedirect = ({
 								render={({ field }) => (
 									<FormItem className="flex flex-row items-center justify-between p-3 mt-4 border rounded-lg shadow-xs">
 										<div className="space-y-0.5">
-											<FormLabel>Permanent</FormLabel>
+											<FormLabel>{t("Permanent")}</FormLabel>
 											<FormDescription>
-												Set the permanent option to true to apply a permanent
-												redirection.
+												{t(
+													"Set the permanent option to true to apply a permanent redirection.",
+												)}
 											</FormDescription>
 										</div>
 										<FormControl>
@@ -272,7 +280,7 @@ export const HandleRedirect = ({
 							form="hook-form-add-redirect"
 							type="submit"
 						>
-							{redirectId ? "Update" : "Create"}
+							{redirectId ? t("Update") : t("Create")}
 						</Button>
 					</DialogFooter>
 				</Form>

@@ -32,6 +32,7 @@ import {
 } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
 import { Textarea } from "~/components/ui/textarea";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { useUrl } from "~/utils/hooks/use-url";
 
@@ -201,15 +202,17 @@ export function RegisterSamlDialog({
 
 			toast.success(
 				isEdit
-					? "SAML provider updated successfully"
-					: "SAML provider registered successfully",
+					? t("SAML provider updated successfully")
+					: t("SAML provider registered successfully"),
 			);
 			form.reset(formDefaultValues);
 			setOpen(false);
 			await utils.sso.listProviders.invalidate();
 		} catch (err) {
 			toast.error(
-				err instanceof Error ? err.message : "Failed to register SAML provider",
+				err instanceof Error
+					? t(err.message)
+					: t("Failed to register SAML provider"),
 			);
 		}
 	};
@@ -220,12 +223,16 @@ export function RegisterSamlDialog({
 			<DialogContent className="sm:max-w-[500px] max-h-[90vh] overflow-y-auto">
 				<DialogHeader>
 					<DialogTitle>
-						{isEdit ? "Update SAML provider" : "Register SAML provider"}
+						{isEdit ? t("Update SAML provider") : t("Register SAML provider")}
 					</DialogTitle>
 					<DialogDescription>
 						{isEdit
-							? "Change issuer, domains, entry point or certificate. Provider ID cannot be changed."
-							: "Add a SAML 2.0 identity provider (e.g. Okta SAML, Azure AD SAML, OneLogin). You need the IdP's SSO URL and signing certificate."}
+							? t(
+									"Change issuer, domains, entry point or certificate. Provider ID cannot be changed.",
+								)
+							: t(
+									"Add a SAML 2.0 identity provider (e.g. Okta SAML, Azure AD SAML, OneLogin). You need the IdP's SSO URL and signing certificate.",
+								)}
 					</DialogDescription>
 				</DialogHeader>
 				<Form {...form}>
@@ -235,10 +242,10 @@ export function RegisterSamlDialog({
 							name="providerId"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Provider ID</FormLabel>
+									<FormLabel>{t("Provider ID")}</FormLabel>
 									<FormControl>
 										<Input
-											placeholder="e.g. okta-saml or azure-saml"
+											placeholder={t("e.g. okta-saml or azure-saml")}
 											{...field}
 											readOnly={isEdit}
 											className={isEdit ? "bg-muted" : undefined}
@@ -246,13 +253,13 @@ export function RegisterSamlDialog({
 									</FormControl>
 									{isEdit && (
 										<FormDescription>
-											Cannot be changed when editing.
+											{t("Cannot be changed when editing.")}
 										</FormDescription>
 									)}
 									{baseURL && (
 										<div className="rounded-md bg-muted px-3 py-2 text-xs">
 											<p className="font-medium text-muted-foreground">
-												Callback URL (configure in your IdP)
+												{t("Callback URL (configure in your IdP)")}
 											</p>
 											<p className="mt-0.5 break-all font-mono">
 												{baseURL}/api/auth/sso/saml2/callback/
@@ -269,7 +276,7 @@ export function RegisterSamlDialog({
 							name="issuer"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Issuer URL</FormLabel>
+									<FormLabel>{t("Issuer URL")}</FormLabel>
 									<FormControl>
 										<Input placeholder="https://idp.example.com" {...field} />
 									</FormControl>
@@ -279,7 +286,7 @@ export function RegisterSamlDialog({
 						/>
 						<div className="space-y-2">
 							<div className="flex items-center justify-between">
-								<FormLabel>Domains</FormLabel>
+								<FormLabel>{t("Domains")}</FormLabel>
 								<Button
 									type="button"
 									variant="outline"
@@ -288,12 +295,13 @@ export function RegisterSamlDialog({
 									onClick={() => append("")}
 								>
 									<Plus className="mr-1 size-4" />
-									Add domain
+									{t("Add domain")}
 								</Button>
 							</div>
 							<FormDescription>
-								Email domains that use this provider (sign-in by email and org
-								assignment; subdomains matched automatically).
+								{t(
+									"Email domains that use this provider (sign-in by email and org assignment; subdomains matched automatically).",
+								)}
 							</FormDescription>
 							{fields.map((field, index) => (
 								<FormField
@@ -343,7 +351,7 @@ export function RegisterSamlDialog({
 							name="entryPoint"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>IdP SSO URL (Entry point)</FormLabel>
+									<FormLabel>{t("IdP SSO URL (Entry point)")}</FormLabel>
 									<FormControl>
 										<Input
 											placeholder="https://idp.example.com/sso"
@@ -351,7 +359,7 @@ export function RegisterSamlDialog({
 										/>
 									</FormControl>
 									<FormDescription>
-										Single Sign-On URL from your IdP&apos;s SAML setup.
+										{t("Single Sign-On URL from your IdP's SAML setup.")}
 									</FormDescription>
 									<FormMessage />
 								</FormItem>
@@ -362,10 +370,12 @@ export function RegisterSamlDialog({
 							name="cert"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>IdP signing certificate (X.509)</FormLabel>
+									<FormLabel>{t("IdP signing certificate (X.509)")}</FormLabel>
 									<FormControl>
 										<Textarea
-											placeholder="Paste IdP signing certificate (PEM, BEGIN CERTIFICATE / END CERTIFICATE)"
+											placeholder={t(
+												"Paste IdP signing certificate (PEM, BEGIN CERTIFICATE / END CERTIFICATE)",
+											)}
 											rows={4}
 											className="font-mono text-xs"
 											{...field}
@@ -381,18 +391,21 @@ export function RegisterSamlDialog({
 							name="idpMetadataXml"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>IdP metadata XML (optional)</FormLabel>
+									<FormLabel>{t("IdP metadata XML (optional)")}</FormLabel>
 									<FormControl>
 										<Textarea
-											placeholder="Paste full IdP metadata XML if you have it (EntityDescriptor). Otherwise leave empty and use Issuer, IdP SSO URL and certificate above."
+											placeholder={t(
+												"Paste full IdP metadata XML if you have it (EntityDescriptor). Otherwise leave empty and use Issuer, IdP SSO URL and certificate above.",
+											)}
 											rows={5}
 											className="font-mono text-xs"
 											{...field}
 										/>
 									</FormControl>
 									<FormDescription>
-										Some IdPs require full metadata; paste the XML here to
-										override issuer/entry point/cert.
+										{t(
+											"Some IdPs require full metadata; paste the XML here to override issuer/entry point/cert.",
+										)}
 									</FormDescription>
 									<FormMessage />
 								</FormItem>
@@ -405,10 +418,10 @@ export function RegisterSamlDialog({
 								onClick={() => setOpen(false)}
 								disabled={isSubmitting}
 							>
-								Cancel
+								{t("Cancel")}
 							</Button>
 							<Button type="submit" isLoading={isPending}>
-								{isEdit ? "Update provider" : "Register provider"}
+								{isEdit ? t("Update provider") : t("Register provider")}
 							</Button>
 						</DialogFooter>
 					</form>

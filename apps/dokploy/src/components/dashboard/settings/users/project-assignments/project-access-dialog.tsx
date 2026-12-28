@@ -11,6 +11,7 @@ import {
 	DialogTrigger,
 } from "~/components/ui/dialog";
 import { Input } from "~/components/ui/input";
+import { t } from "~/lib/i18n";
 import { matchesSearch, pluralize } from "~/lib/utils";
 import { api } from "~/utils/api";
 
@@ -50,8 +51,8 @@ export const ProjectAccessDialog = ({ projectId, projectName }: Props) => {
 					variant="ghost"
 					size="icon"
 					className="size-8 shrink-0"
-					title="View access"
-					aria-label="View access"
+					title={t("View access")}
+					aria-label={t("View access")}
 				>
 					<Users className="size-4" />
 				</Button>
@@ -59,12 +60,14 @@ export const ProjectAccessDialog = ({ projectId, projectName }: Props) => {
 			<DialogContent className="sm:max-w-md">
 				<DialogHeader>
 					<DialogTitle className="truncate">
-						Access to {projectName}
+						{t("Access to")} {projectName}
 					</DialogTitle>
 					<DialogDescription>
 						{isPending
-							? "Loading..."
-							: `${pluralize(withAccess.length, "user")}. Owners and admins can access every project.`}
+							? t("Loading...")
+							: t("{pluralize}. Owners and admins can access every project.", {
+									pluralize: pluralize(withAccess.length, "user"),
+								})}
 					</DialogDescription>
 				</DialogHeader>
 				{!isPending && (
@@ -73,7 +76,7 @@ export const ProjectAccessDialog = ({ projectId, projectName }: Props) => {
 							<Input
 								value={search}
 								onChange={(event) => setSearch(event.target.value)}
-								placeholder="Search by name or email"
+								placeholder={t("Search by name or email")}
 							/>
 						)}
 						<ul className="max-h-64 divide-y overflow-y-auto rounded-md border">
@@ -99,8 +102,8 @@ export const ProjectAccessDialog = ({ projectId, projectName }: Props) => {
 							{visible.length === 0 && (
 								<li className="h-9 truncate px-3 text-sm leading-9 text-muted-foreground">
 									{search.trim()
-										? `Nothing matches "${search.trim()}"`
-										: "No users"}
+										? t('Nothing matches "{trim}"', { trim: search.trim() })
+										: t("No users")}
 								</li>
 							)}
 						</ul>

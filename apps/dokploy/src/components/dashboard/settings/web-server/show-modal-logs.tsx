@@ -67,7 +67,9 @@ export const ShowModalLogs = ({
 			<DialogContent className="max-h-[85vh]  sm:max-w-7xl">
 				<DialogHeader>
 					<DialogTitle>{t("View Logs")}</DialogTitle>
-					<DialogDescription>View the logs for {appName}</DialogDescription>
+					<DialogDescription>
+						{t("View the logs for")} {appName}
+					</DialogDescription>
 				</DialogHeader>
 				<div className="flex flex-col gap-4 pt-2.5">
 					<Label>{t("Select a container to view logs")}</Label>
@@ -95,7 +97,10 @@ export const ShowModalLogs = ({
 										</Badge>
 									</SelectItem>
 								))}
-								<SelectLabel>Containers ({data?.length})</SelectLabel>
+								<SelectLabel>
+									{t("Containers (")}
+									{data?.length})
+								</SelectLabel>
 							</SelectGroup>
 						</SelectContent>
 					</Select>

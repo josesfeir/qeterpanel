@@ -38,6 +38,7 @@ import {
 	TooltipContent,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const providerLabels = {
@@ -227,7 +228,7 @@ export const HandleDnsProvider = ({ dnsProviderId }: Props) => {
 		await mutateAsync(payload)
 			.then(() => {
 				toast.success(
-					dnsProviderId ? "DNS provider updated" : "DNS provider created",
+					dnsProviderId ? t("DNS provider updated") : t("DNS provider created"),
 				);
 				utils.dnsProvider.all.invalidate();
 				setIsOpen(false);
@@ -246,10 +247,10 @@ export const HandleDnsProvider = ({ dnsProviderId }: Props) => {
 			...(dnsProviderId && { dnsProviderId }),
 		})
 			.then(() => {
-				toast.success("Connection successful");
+				toast.success(t("Connection successful"));
 			})
 			.catch((err) => {
-				toast.error("Connection failed", {
+				toast.error(t("Connection failed"), {
 					description: extractErrorMessage(err),
 				});
 			});
@@ -267,31 +268,32 @@ export const HandleDnsProvider = ({ dnsProviderId }: Props) => {
 								className="text-muted-foreground"
 							>
 								<PenBoxIcon className="size-4" />
-								<span className="sr-only">Edit provider</span>
+								<span className="sr-only">{t("Edit provider")}</span>
 							</Button>
 						</DialogTrigger>
 					</TooltipTrigger>
-					<TooltipContent>Edit provider</TooltipContent>
+					<TooltipContent>{t("Edit provider")}</TooltipContent>
 				</Tooltip>
 			) : (
 				<DialogTrigger asChild>
 					<Button>
 						<PlusIcon className="size-4" />
-						Add Provider
+						{t("Add Provider")}
 					</Button>
 				</DialogTrigger>
 			)}
 			<DialogContent className="max-h-screen overflow-y-auto sm:max-w-lg">
 				<DialogHeader>
 					<DialogTitle>
-						{dnsProviderId ? "Update DNS Provider" : "Add DNS Provider"}
+						{dnsProviderId ? t("Update DNS Provider") : t("Add DNS Provider")}
 					</DialogTitle>
 					<DialogDescription>
-						Connect a DNS provider to create records for your domains
-						automatically instead of setting them up by hand.
+						{t(
+							"Connect a DNS provider to create records for your domains automatically instead of setting them up by hand.",
+						)}
 					</DialogDescription>
 				</DialogHeader>
-				{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
+				{isError && <AlertBlock type="error">{t(error?.message)}</AlertBlock>}
 				<Form {...form}>
 					<form
 						onSubmit={form.handleSubmit(onSubmit)}
@@ -302,7 +304,7 @@ export const HandleDnsProvider = ({ dnsProviderId }: Props) => {
 							name="name"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Name</FormLabel>
+									<FormLabel>{t("Name")}</FormLabel>
 									<FormControl>
 										<Input placeholder="prod-cloudflare" {...field} />
 									</FormControl>
@@ -315,7 +317,7 @@ export const HandleDnsProvider = ({ dnsProviderId }: Props) => {
 							name="providerType"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Provider</FormLabel>
+									<FormLabel>{t("Provider")}</FormLabel>
 									<Select
 										onValueChange={field.onChange}
 										value={field.value}
@@ -323,7 +325,7 @@ export const HandleDnsProvider = ({ dnsProviderId }: Props) => {
 									>
 										<FormControl>
 											<SelectTrigger>
-												<SelectValue placeholder="Select a provider" />
+												<SelectValue placeholder={t("Select a provider")} />
 											</SelectTrigger>
 										</FormControl>
 										<SelectContent>
@@ -352,13 +354,14 @@ export const HandleDnsProvider = ({ dnsProviderId }: Props) => {
 								name="apiToken"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>API Token</FormLabel>
+										<FormLabel>{t("API Token")}</FormLabel>
 										<FormControl>
 											<Input type="password" {...field} />
 										</FormControl>
 										<FormDescription>
-											Create a token scoped to Zone → DNS → Edit for the zones
-											you want QeterPanel to manage. Avoid the Global API Key.
+											{t(
+												"Create a token scoped to Zone → DNS → Edit for the zones you want QeterPanel to manage. Avoid the Global API Key.",
+											)}
 										</FormDescription>
 										<FormMessage />
 									</FormItem>
@@ -373,7 +376,7 @@ export const HandleDnsProvider = ({ dnsProviderId }: Props) => {
 									name="accessKeyId"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Access Key ID</FormLabel>
+											<FormLabel>{t("Access Key ID")}</FormLabel>
 											<FormControl>
 												<Input {...field} />
 											</FormControl>
@@ -386,16 +389,16 @@ export const HandleDnsProvider = ({ dnsProviderId }: Props) => {
 									name="secretAccessKey"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Secret Access Key</FormLabel>
+											<FormLabel>{t("Secret Access Key")}</FormLabel>
 											<FormControl>
 												<Input type="password" {...field} />
 											</FormControl>
 											<FormDescription>
-												Use an IAM user/role scoped to{" "}
+												{t("Use an IAM user/role scoped to")}{" "}
 												<code>route53:ListHostedZones</code>,{" "}
-												<code>route53:ListResourceRecordSets</code> and{" "}
-												<code>route53:ChangeResourceRecordSets</code> — avoid
-												root account credentials.
+												<code>route53:ListResourceRecordSets</code> {t("and")}{" "}
+												<code>route53:ChangeResourceRecordSets</code>{" "}
+												{t("— avoid root account credentials.")}
 											</FormDescription>
 											<FormMessage />
 										</FormItem>
@@ -411,7 +414,7 @@ export const HandleDnsProvider = ({ dnsProviderId }: Props) => {
 									name="apiKey"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>API Key</FormLabel>
+											<FormLabel>{t("API Key")}</FormLabel>
 											<FormControl>
 												<Input {...field} />
 											</FormControl>
@@ -424,14 +427,14 @@ export const HandleDnsProvider = ({ dnsProviderId }: Props) => {
 									name="secretApiKey"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Secret API Key</FormLabel>
+											<FormLabel>{t("Secret API Key")}</FormLabel>
 											<FormControl>
 												<Input type="password" {...field} />
 											</FormControl>
 											<FormDescription>
-												Create API keys at porkbun.com/account/api and make sure
-												API access is enabled for the domains you want
-												QeterPanel to manage.
+												{t(
+													"Create API keys at porkbun.com/account/api and make sure API access is enabled for the domains you want QeterPanel to manage.",
+												)}
 											</FormDescription>
 											<FormMessage />
 										</FormItem>
@@ -446,14 +449,14 @@ export const HandleDnsProvider = ({ dnsProviderId }: Props) => {
 								name="apiToken"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>API Token</FormLabel>
+										<FormLabel>{t("API Token")}</FormLabel>
 										<FormControl>
 											<Input type="password" {...field} />
 										</FormControl>
 										<FormDescription>
-											Create a token at manager.infomaniak.com with the{" "}
-											<code>domain:read</code>, <code>dns:read</code> and{" "}
-											<code>dns:write</code> scopes.
+											{t("Create a token at manager.infomaniak.com with the")}{" "}
+											<code>domain:read</code>, <code>dns:read</code> {t("and")}{" "}
+											<code>dns:write</code> {t("scopes.")}
 										</FormDescription>
 										<FormMessage />
 									</FormItem>
@@ -468,14 +471,16 @@ export const HandleDnsProvider = ({ dnsProviderId }: Props) => {
 									name="endpoint"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>API Endpoint</FormLabel>
+											<FormLabel>{t("API Endpoint")}</FormLabel>
 											<Select
 												onValueChange={field.onChange}
 												value={field.value}
 											>
 												<FormControl>
 													<SelectTrigger>
-														<SelectValue placeholder="Select an endpoint" />
+														<SelectValue
+															placeholder={t("Select an endpoint")}
+														/>
 													</SelectTrigger>
 												</FormControl>
 												<SelectContent>
@@ -497,7 +502,7 @@ export const HandleDnsProvider = ({ dnsProviderId }: Props) => {
 									name="applicationKey"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Application Key</FormLabel>
+											<FormLabel>{t("Application Key")}</FormLabel>
 											<FormControl>
 												<Input {...field} />
 											</FormControl>
@@ -510,7 +515,7 @@ export const HandleDnsProvider = ({ dnsProviderId }: Props) => {
 									name="applicationSecret"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Application Secret</FormLabel>
+											<FormLabel>{t("Application Secret")}</FormLabel>
 											<FormControl>
 												<Input type="password" {...field} />
 											</FormControl>
@@ -523,13 +528,14 @@ export const HandleDnsProvider = ({ dnsProviderId }: Props) => {
 									name="consumerKey"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Consumer Key</FormLabel>
+											<FormLabel>{t("Consumer Key")}</FormLabel>
 											<FormControl>
 												<Input type="password" {...field} />
 											</FormControl>
 											<FormDescription>
-												Create the three keys at once on
-												api.ovh.com/createToken, with exactly these five rights:
+												{t(
+													"Create the three keys at once on api.ovh.com/createToken, with exactly these five rights:",
+												)}
 												<br />
 												<code>GET /domain/zone</code>
 												<br />
@@ -541,9 +547,10 @@ export const HandleDnsProvider = ({ dnsProviderId }: Props) => {
 												<br />
 												<code>DELETE /domain/zone/*</code>
 												<br />
-												The first one lists your zones and has to be granted on
-												its own: OVH matches rights per exact path, so{" "}
-												<code>/domain/zone/*</code> does not cover it.
+												{t(
+													"The first one lists your zones and has to be granted on its own: OVH matches rights per exact path, so",
+												)}{" "}
+												<code>/domain/zone/*</code> {t("does not cover it.")}
 											</FormDescription>
 											<FormMessage />
 										</FormItem>
@@ -554,17 +561,18 @@ export const HandleDnsProvider = ({ dnsProviderId }: Props) => {
 									name="zone"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Zone (optional)</FormLabel>
+											<FormLabel>{t("Zone (optional)")}</FormLabel>
 											<FormControl>
 												<Input placeholder="example.com" {...field} />
 											</FormControl>
 											<FormDescription>
-												Restrict this provider to a single DNS zone: QeterPanel
-												will only list and change records in it. Leave empty to
-												use every zone the credentials can access. When set, the{" "}
-												<code>GET /domain/zone</code> right is not needed. This
-												is enforced by QeterPanel only, so also limit the OVH
-												token to that zone if you need a hard guarantee.
+												{t(
+													"Restrict this provider to a single DNS zone: QeterPanel will only list and change records in it. Leave empty to use every zone the credentials can access. When set, the",
+												)}{" "}
+												<code>GET /domain/zone</code>{" "}
+												{t(
+													"right is not needed. This is enforced by QeterPanel only, so also limit the OVH token to that zone if you need a hard guarantee.",
+												)}
 											</FormDescription>
 											<FormMessage />
 										</FormItem>
@@ -580,10 +588,10 @@ export const HandleDnsProvider = ({ dnsProviderId }: Props) => {
 								isLoading={isTesting}
 								onClick={onTestConnection}
 							>
-								Test Connection
+								{t("Test Connection")}
 							</Button>
 							<Button type="submit" isLoading={isPending}>
-								{dnsProviderId ? "Update" : "Create"}
+								{dnsProviderId ? t("Update") : t("Create")}
 							</Button>
 						</DialogFooter>
 					</form>

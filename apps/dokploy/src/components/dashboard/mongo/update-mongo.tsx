@@ -25,6 +25,7 @@ import {
 } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
 import { Textarea } from "~/components/ui/textarea";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const updateMongoSchema = z.object({
@@ -76,14 +77,14 @@ export const UpdateMongo = ({ mongoId }: Props) => {
 			description: formData.description || "",
 		})
 			.then(() => {
-				toast.success("Mongo updated successfully");
+				toast.success(t("Mongo updated successfully"));
 				utils.mongo.one.invalidate({
 					mongoId: mongoId,
 				});
 				setIsOpen(false);
 			})
 			.catch(() => {
-				toast.error("Error updating mongo database");
+				toast.error(t("Error updating mongo database"));
 			})
 			.finally(() => {});
 	};
@@ -97,10 +98,10 @@ export const UpdateMongo = ({ mongoId }: Props) => {
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-lg">
 				<DialogHeader>
-					<DialogTitle>Modify MongoDB</DialogTitle>
-					<DialogDescription>Update the MongoDB data</DialogDescription>
+					<DialogTitle>{t("Modify MongoDB")}</DialogTitle>
+					<DialogDescription>{t("Update the MongoDB data")}</DialogDescription>
 				</DialogHeader>
-				{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
+				{isError && <AlertBlock type="error">{t(error?.message)}</AlertBlock>}
 
 				<div className="grid gap-4">
 					<div className="grid items-center gap-4">
@@ -115,9 +116,12 @@ export const UpdateMongo = ({ mongoId }: Props) => {
 									name="name"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Name</FormLabel>
+											<FormLabel>{t("Name")}</FormLabel>
 											<FormControl>
-												<Input placeholder="Vandelay Industries" {...field} />
+												<Input
+													placeholder={t("Vandelay Industries")}
+													{...field}
+												/>
 											</FormControl>
 
 											<FormMessage />
@@ -129,10 +133,10 @@ export const UpdateMongo = ({ mongoId }: Props) => {
 									name="description"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Description</FormLabel>
+											<FormLabel>{t("Description")}</FormLabel>
 											<FormControl>
 												<Textarea
-													placeholder="Description about your project..."
+													placeholder={t("Description about your project...")}
 													className="resize-none"
 													{...field}
 												/>
@@ -148,7 +152,7 @@ export const UpdateMongo = ({ mongoId }: Props) => {
 										form="hook-form-update-mongo"
 										type="submit"
 									>
-										Update
+										{t("Update")}
 									</Button>
 								</DialogFooter>
 							</form>

@@ -4,13 +4,18 @@ import { toast } from "sonner";
 import { DialogAction } from "~/components/shared/dialog-action";
 import { Badge } from "~/components/ui/badge";
 import { Button } from "~/components/ui/button";
+import { t } from "~/lib/i18n";
 import { api, type RouterOutputs } from "~/utils/api";
 
 type ServerService = RouterOutputs["server"]["getServices"][number];
 
 const serviceTypeLabel: Record<string, string> = {
-	application: "Application",
-	compose: "Compose",
+	get application() {
+		return t("Application");
+	},
+	get compose() {
+		return t("Compose");
+	},
 	postgres: "Postgres",
 	mysql: "MySQL",
 	mariadb: "MariaDB",
@@ -71,11 +76,11 @@ export const useServerServices = (serverId: string, enabled: boolean) => {
 					await deleteLibsql({ libsqlId: service.id });
 					break;
 			}
-			toast.success(`${service.name} deleted successfully`);
+			toast.success(t("{name} deleted successfully", { name: service.name }));
 			await refetch();
 			utils.server.all.invalidate();
 		} catch (error: any) {
-			toast.error(error.message);
+			toast.error(t(error.message));
 		} finally {
 			setDeletingId(null);
 		}
@@ -112,8 +117,11 @@ export const ServerServicesList = ({
 						</Button>
 					</a>
 					<DialogAction
-						title="Delete Service"
-						description={`This will permanently delete "${service.name}" and all its associated data.`}
+						title={t("Delete Service")}
+						description={t(
+							'This will permanently delete "{name}" and all its associated data.',
+							{ name: service.name },
+						)}
 						onClick={() => onDelete(service)}
 					>
 						<Button

@@ -28,6 +28,7 @@ import {
 } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
 import { authClient } from "~/lib/auth-client";
+import { t } from "~/lib/i18n";
 import { useWhitelabelingPublic } from "~/utils/hooks/use-whitelabeling";
 
 const loginSchema = z
@@ -112,9 +113,9 @@ function ResetPassword() {
 		});
 
 		if (error) {
-			setError(error.message || "An error occurred");
+			setError(error.message || t("An error occurred"));
 		} else {
-			toast.success("Password reset successfully");
+			toast.success(t("Password reset successfully"));
 			navigate({ to: "/" });
 		}
 		setIsLoading(false);
@@ -138,10 +139,10 @@ function ResetPassword() {
 							}
 						/>
 					</Link>
-					Reset Password
+					{t("Reset Password")}
 				</CardTitle>
 				<CardDescription>
-					Enter your email to reset your password
+					{t("Enter your email to reset your password")}
 				</CardDescription>
 
 				<div className="w-full">
@@ -163,11 +164,11 @@ function ResetPassword() {
 										name="password"
 										render={({ field }) => (
 											<FormItem>
-												<FormLabel>Password</FormLabel>
+												<FormLabel>{t("Password")}</FormLabel>
 												<FormControl>
 													<Input
 														type="password"
-														placeholder="Password"
+														placeholder={t("Password")}
 														{...field}
 													/>
 												</FormControl>
@@ -180,11 +181,11 @@ function ResetPassword() {
 										name="confirmPassword"
 										render={({ field }) => (
 											<FormItem>
-												<FormLabel>Confirm Password</FormLabel>
+												<FormLabel>{t("Confirm Password")}</FormLabel>
 												<FormControl>
 													<Input
 														type="password"
-														placeholder="Password"
+														placeholder={t("Password")}
 														{...field}
 													/>
 												</FormControl>
@@ -198,12 +199,12 @@ function ResetPassword() {
 										isLoading={isLoading}
 										className="w-full"
 									>
-										Confirm
+										{t("Confirm")}
 									</Button>
 								</div>
 
 								<div className="text-center text-sm flex gap-2 text-muted-foreground">
-									<Link to="/">Sign in</Link>
+									<Link to="/">{t("Sign in")}</Link>
 								</div>
 							</form>
 						</Form>

@@ -72,7 +72,9 @@ export const ImportProject = () => {
 			const result = await previewMutation.mutateAsync({ bundle, passphrase });
 			setPreview(result);
 		} catch (error) {
-			toast.error(error instanceof Error ? error.message : "Invalid bundle");
+			toast.error(
+				error instanceof Error ? t(error.message) : t("Invalid bundle"),
+			);
 		}
 	};
 
@@ -85,11 +87,15 @@ export const ImportProject = () => {
 				serverId: serverId === LOCAL_SERVER ? undefined : serverId,
 			});
 			await utils.project.all.invalidate();
-			toast.success(`Imported as "${result.projectName}"`);
+			toast.success(
+				t('Imported as "{projectName}"', { projectName: result.projectName }),
+			);
 			setOpen(false);
 			for (const warning of result.warnings) toast.warning(warning);
 		} catch (error) {
-			toast.error(error instanceof Error ? error.message : "Import failed");
+			toast.error(
+				error instanceof Error ? t(error.message) : t("Import failed"),
+			);
 		}
 	};
 
@@ -125,7 +131,7 @@ export const ImportProject = () => {
 						<AutofillDecoy />
 						<PassphraseField
 							id="import-passphrase"
-							label="Passphrase"
+							label={t("Passphrase")}
 							value={passphrase}
 							onChange={setPassphrase}
 						/>

@@ -17,6 +17,7 @@ import {
 	PopoverContent,
 	PopoverTrigger,
 } from "~/components/ui/popover";
+import { t } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
 
 export interface Tag {
@@ -38,7 +39,7 @@ export function TagSelector({
 	tags,
 	selectedTags,
 	onTagsChange,
-	placeholder = "Select tags...",
+	placeholder = t("Select tags..."),
 	className,
 	disabled = false,
 }: TagSelectorProps) {
@@ -90,7 +91,9 @@ export function TagSelector({
 											disabled={disabled}
 										>
 											<X className="h-3 w-3 hover:opacity-70" />
-											<span className="sr-only">Remove {tag.name}</span>
+											<span className="sr-only">
+												{t("Remove")} {tag.name}
+											</span>
 										</button>
 									</TagBadge>
 								))
@@ -104,7 +107,7 @@ export function TagSelector({
 				<PopoverContent className="w-full p-0" align="start">
 					<Command>
 						<CommandInput
-							placeholder="Search tags..."
+							placeholder={t("Search tags...")}
 							className="focus-visible:ring-0"
 						/>
 						<CommandList>
@@ -112,8 +115,8 @@ export function TagSelector({
 								<div className="flex flex-col items-center gap-2 py-1">
 									<span className="text-sm text-muted-foreground">
 										{tags.length === 0
-											? "No tags created yet."
-											: "No tags found."}
+											? t("No tags created yet.")
+											: t("No tags found.")}
 									</span>
 								</div>
 							</CommandEmpty>

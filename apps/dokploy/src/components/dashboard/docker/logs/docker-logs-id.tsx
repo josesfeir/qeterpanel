@@ -11,6 +11,7 @@ import React, { useEffect, useRef } from "react";
 import { AlertBlock } from "~/components/shared/alert-block";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { AnalyzeLogs } from "./analyze-logs";
 import { LineCountFilter } from "./line-count-filter";
@@ -33,23 +34,33 @@ const PLACEHOLDER_CONTAINER_ID = "select-a-container";
 
 export const priorities = [
 	{
-		label: "Info",
+		get label() {
+			return t("Info");
+		},
 		value: "info",
 	},
 	{
-		label: "Success",
+		get label() {
+			return t("Success");
+		},
 		value: "success",
 	},
 	{
-		label: "Warning",
+		get label() {
+			return t("Warning");
+		},
 		value: "warning",
 	},
 	{
-		label: "Debug",
+		get label() {
+			return t("Debug");
+		},
 		value: "debug",
 	},
 	{
-		label: "Error",
+		get label() {
+			return t("Error");
+		},
 		value: "error",
 	},
 ];
@@ -315,13 +326,13 @@ export const DockerLogsId: React.FC<Props> = ({
 							<StatusLogsFilter
 								value={typeFilter}
 								setValue={setTypeFilter}
-								title="Log type"
+								title={t("Log type")}
 								options={priorities}
 							/>
 
 							<Input
 								type="search"
-								placeholder="Search logs..."
+								placeholder={t("Search logs...")}
 								value={search}
 								onChange={handleSearch}
 								className="inline-flex h-9 text-sm placeholder-gray-400 w-full sm:w-auto"
@@ -334,7 +345,7 @@ export const DockerLogsId: React.FC<Props> = ({
 								size="sm"
 								className="h-9 flex-1 sm:flex-initial sm:w-auto"
 								onClick={handlePauseResume}
-								title={isPaused ? "Resume logs" : "Pause logs"}
+								title={isPaused ? t("Resume logs") : t("Pause logs")}
 							>
 								{isPaused ? (
 									<Play className="size-4" />
@@ -342,7 +353,7 @@ export const DockerLogsId: React.FC<Props> = ({
 									<Pause className="size-4" />
 								)}
 								<span className="hidden lg:ml-2 lg:inline">
-									{isPaused ? "Resume" : "Pause"}
+									{isPaused ? t("Resume") : t("Pause")}
 								</span>
 							</Button>
 							<Button
@@ -351,7 +362,7 @@ export const DockerLogsId: React.FC<Props> = ({
 								className="h-9 flex-1 sm:flex-initial sm:w-auto"
 								onClick={handleCopy}
 								disabled={filteredLogs.length === 0}
-								title="Copy logs to clipboard"
+								title={t("Copy logs to clipboard")}
 							>
 								{copied ? (
 									<Check className="size-4" />
@@ -359,7 +370,7 @@ export const DockerLogsId: React.FC<Props> = ({
 									<Copy className="size-4" />
 								)}
 								<span className="hidden lg:ml-2 lg:inline">
-									{copied ? "Copied" : "Copy"}
+									{copied ? t("Copied") : t("Copy")}
 								</span>
 							</Button>
 							<Button
@@ -368,10 +379,12 @@ export const DockerLogsId: React.FC<Props> = ({
 								className="h-9 flex-1 sm:flex-initial sm:w-auto"
 								onClick={handleDownload}
 								disabled={filteredLogs.length === 0 || !data?.Name}
-								title="Download logs as text file"
+								title={t("Download logs as text file")}
 							>
 								<DownloadIcon className="size-4" />
-								<span className="hidden lg:ml-2 lg:inline">Download logs</span>
+								<span className="hidden lg:ml-2 lg:inline">
+									{t("Download logs")}
+								</span>
 							</Button>
 							<AnalyzeLogs logs={filteredLogs} context="runtime" />
 						</div>
@@ -381,10 +394,10 @@ export const DockerLogsId: React.FC<Props> = ({
 							<div className="flex items-center gap-2">
 								<Pause className="size-4" />
 								<span>
-									Logs paused
+									{t("Logs paused")}
 									{messageBuffer.length > 0 && (
 										<span className="ml-1 font-medium">
-											({messageBuffer.length} messages buffered)
+											({messageBuffer.length} {t("messages buffered)")}
 										</span>
 									)}
 								</span>
@@ -403,12 +416,13 @@ export const DockerLogsId: React.FC<Props> = ({
 							</div>
 						) : hasContainer ? (
 							<div className="flex justify-center items-center h-full text-muted-foreground">
-								No logs found
+								{t("No logs found")}
 							</div>
 						) : (
 							<div className="flex justify-center items-center h-full text-center text-sm text-muted-foreground px-8">
-								Select a container above to view its logs. If none are listed,
-								make sure the service is deployed and running.
+								{t(
+									"Select a container above to view its logs. If none are listed, make sure the service is deployed and running.",
+								)}
 							</div>
 						)}
 					</VirtualLogList>

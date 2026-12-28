@@ -6,6 +6,7 @@ import {
 } from "@codemirror/autocomplete";
 import type { EditorView } from "@codemirror/view";
 import { useCallback } from "react";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 interface Options {
@@ -143,23 +144,23 @@ export const useEnvCompletionSource = ({
 				if (includeShared) {
 					options.push(
 						{
-							label: "project.",
+							label: t("project."),
 							type: "namespace",
-							info: "Shared project variables",
+							info: t("Shared project variables"),
 							apply: applyAndContinue,
 						},
 						{
-							label: "environment.",
+							label: t("environment."),
 							type: "namespace",
-							info: "Shared environment variables",
+							info: t("Shared environment variables"),
 							apply: applyAndContinue,
 						},
 					);
 				}
 				options.push({
-					label: "vault.",
+					label: t("vault."),
 					type: "namespace",
-					info: "Secrets from an external vault provider",
+					info: t("Secrets from an external vault provider"),
 					apply: applyAndContinue,
 				});
 				if (includeShared) {

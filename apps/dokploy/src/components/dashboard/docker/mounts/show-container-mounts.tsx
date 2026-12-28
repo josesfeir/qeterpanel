@@ -16,6 +16,7 @@ import {
 	TableHeader,
 	TableRow,
 } from "~/components/ui/table";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 interface Props {
@@ -54,29 +55,29 @@ export const ShowContainerMounts = ({ containerId, serverId }: Props) => {
 					className="w-full cursor-pointer"
 					onSelect={(e) => e.preventDefault()}
 				>
-					View Mounts
+					{t("View Mounts")}
 				</DropdownMenuItem>
 			</DialogTrigger>
 			<DialogContent className="w-full md:w-[70vw] min-w-[70vw]">
 				<DialogHeader>
-					<DialogTitle>Container Mounts</DialogTitle>
+					<DialogTitle>{t("Container Mounts")}</DialogTitle>
 					<DialogDescription>
-						Volume and bind mounts for this container
+						{t("Volume and bind mounts for this container")}
 					</DialogDescription>
 				</DialogHeader>
 				<div className="overflow-auto max-h-[70vh]">
 					{mounts.length === 0 ? (
 						<div className="text-center text-muted-foreground py-8">
-							No mounts found for this container.
+							{t("No mounts found for this container.")}
 						</div>
 					) : (
 						<Table>
 							<TableHeader>
 								<TableRow>
-									<TableHead>Type</TableHead>
-									<TableHead>Source</TableHead>
-									<TableHead>Destination</TableHead>
-									<TableHead>Mode</TableHead>
+									<TableHead>{t("Type")}</TableHead>
+									<TableHead>{t("Source")}</TableHead>
+									<TableHead>{t("Destination")}</TableHead>
+									<TableHead>{t("Mode")}</TableHead>
 									<TableHead>Read/Write</TableHead>
 								</TableRow>
 							</TableHeader>
@@ -97,7 +98,7 @@ export const ShowContainerMounts = ({ containerId, serverId }: Props) => {
 										</TableCell>
 										<TableCell>
 											<Badge variant={mount.RW ? "default" : "secondary"}>
-												{mount.RW ? "RW" : "RO"}
+												{mount.RW ? t("RW") : t("RO")}
 											</Badge>
 										</TableCell>
 									</TableRow>

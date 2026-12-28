@@ -77,7 +77,10 @@ export const TerminalModal = ({
 				onEscapeKeyDown={(event) => event.preventDefault()}
 			>
 				<DialogHeader className="flex flex-col gap-1">
-					<DialogTitle>Terminal ({data?.name ?? serverId})</DialogTitle>
+					<DialogTitle>
+						{t("Terminal (")}
+						{data?.name ?? serverId})
+					</DialogTitle>
 					<DialogDescription>
 						{t("Easy way to access the server")}
 					</DialogDescription>

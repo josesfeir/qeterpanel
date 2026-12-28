@@ -21,6 +21,7 @@ import {
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 } from "~/components/ui/dropdown-menu";
+import { getLanguage, t } from "~/lib/i18n";
 import { api, type RouterInputs } from "~/utils/api";
 
 export type AuditLogQueryFilters = RouterInputs["auditLog"]["export"];
@@ -97,16 +98,24 @@ const toJson = (logs: AuditLog[]) =>
 const EXPORT_FORMATS = [
 	{
 		extension: "csv",
-		label: "CSV",
-		description: "Excel, Google Sheets, Numbers",
+		get label() {
+			return t("CSV");
+		},
+		get description() {
+			return t("Excel, Google Sheets, Numbers");
+		},
 		icon: FileSpreadsheet,
 		mimeType: "text/csv;charset=utf-8",
 		build: (logs: AuditLog[]) => toDelimited(logs, ","),
 	},
 	{
 		extension: "tsv",
-		label: "TSV",
-		description: "Tab-separated values",
+		get label() {
+			return t("TSV");
+		},
+		get description() {
+			return t("Tab-separated values");
+		},
 		icon: FileText,
 		mimeType: "text/tab-separated-values;charset=utf-8",
 		build: (logs: AuditLog[]) => toDelimited(logs, "\t"),
@@ -114,7 +123,9 @@ const EXPORT_FORMATS = [
 	{
 		extension: "json",
 		label: "JSON",
-		description: "Full records with parsed metadata",
+		get description() {
+			return t("Full records with parsed metadata");
+		},
 		icon: FileJson,
 		mimeType: "application/json",
 		build: toJson,
@@ -154,10 +165,16 @@ export function ExportAuditLogs({
 	const isCapped = exportLimit !== undefined && total > exportLimit;
 	const exportCount = isCapped ? exportLimit : total;
 	const scopeNote = isCapped
-		? `Only the newest ${exportCount.toLocaleString()} of ${total.toLocaleString()} entries are included. Narrow the filters or date range to export older ones.`
+		? t(
+				"Only the newest {exportCount} of {total} entries are included. Narrow the filters or date range to export older ones.",
+				{
+					exportCount: exportCount.toLocaleString(getLanguage()),
+					total: total.toLocaleString(getLanguage()),
+				},
+			)
 		: hasFilters
-			? "Only entries matching your current filters are included."
-			: "No filters applied, so all entries are included.";
+			? t("Only entries matching your current filters are included.")
+			: t("No filters applied, so all entries are included.");
 
 	const handleExport = async (exportFormat: ExportFormat) => {
 		setIsExporting(true);
@@ -173,20 +190,29 @@ export function ExportAuditLogs({
 			);
 			if (logs.length < matching) {
 				toast.warning(
-					`Exported the newest ${logs.length.toLocaleString()} of ${matching.toLocaleString()} entries`,
+					t("Exported the newest {logs} of {matching} entries", {
+						logs: logs.length.toLocaleString(getLanguage()),
+						matching: matching.toLocaleString(getLanguage()),
+					}),
 					{
-						description:
+						description: t(
 							"Narrow the filters or date range to export older entries.",
+						),
 					},
 				);
 			} else {
 				toast.success(
-					`Exported ${logs.length.toLocaleString()} ${logs.length === 1 ? "entry" : "entries"}`,
+					t(
+						logs.length === 1
+							? "Exported {count} entry"
+							: "Exported {count} entries",
+						{ count: logs.length.toLocaleString(getLanguage()) },
+					),
 				);
 			}
 		} catch (error) {
-			toast.error("Failed to export audit logs", {
-				description: error instanceof Error ? error.message : undefined,
+			toast.error(t("Failed to export audit logs"), {
+				description: error instanceof Error ? t(error.message) : undefined,
 			});
 		} finally {
 			setIsExporting(false);
@@ -202,14 +228,18 @@ export function ExportAuditLogs({
 					) : (
 						<Download className="mr-2 h-4 w-4" />
 					)}
-					Export <ChevronDown className="ml-2 h-4 w-4" />
+					{t("Export")} <ChevronDown className="ml-2 h-4 w-4" />
 				</Button>
 			</DropdownMenuTrigger>
 			<DropdownMenuContent align="end" className="w-72">
 				<DropdownMenuLabel className="flex flex-col gap-0.5 py-1.5">
 					<span className="text-sm text-foreground">
-						Export {exportCount.toLocaleString()}{" "}
-						{exportCount === 1 ? "entry" : "entries"}
+						{t(
+							exportCount === 1
+								? "Export {count} entry"
+								: "Export {count} entries",
+							{ count: exportCount.toLocaleString(getLanguage()) },
+						)}
 					</span>
 					<span className="font-normal">{scopeNote}</span>
 				</DropdownMenuLabel>

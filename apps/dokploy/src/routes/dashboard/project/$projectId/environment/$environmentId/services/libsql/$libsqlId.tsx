@@ -40,6 +40,7 @@ import {
 } from "~/components/ui/tooltip";
 import { UseKeyboardNav } from "~/hooks/use-keyboard-nav";
 import { pageTitle } from "~/lib/head";
+import { t } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
 import { api } from "~/utils/api";
 
@@ -65,7 +66,10 @@ export const Route = createFileRoute(
 	head: ({ matches, loaderData }) =>
 		pageTitle(
 			matches,
-			`Database: ${loaderData?.name} - ${loaderData?.projectName}`,
+			t("Database: {name} - {projectName}", {
+				name: loaderData?.name,
+				projectName: loaderData?.projectName,
+			}),
 		),
 	component: Libsql,
 });
@@ -118,7 +122,7 @@ function Libsql() {
 											const ip = data?.server?.ipAddress || serverIp;
 											if (ip) {
 												copy(ip);
-												toast.success("IP Address Copied!");
+												toast.success(t("IP Address Copied!"));
 											}
 										}}
 										variant={
@@ -130,7 +134,7 @@ function Libsql() {
 										}
 									>
 										<span className="truncate">
-											{data?.server?.name || "QeterPanel Server"}
+											{data?.server?.name || t("QeterPanel Server")}
 										</span>
 									</Badge>
 									{data?.server?.serverStatus === "inactive" && (
@@ -147,9 +151,9 @@ function Libsql() {
 													side="top"
 												>
 													<span>
-														You cannot, deploy this application because the
-														server is inactive, please upgrade your plan to add
-														more servers.
+														{t(
+															"You cannot, deploy this application because the server is inactive, please upgrade your plan to add more servers.",
+														)}
 													</span>
 												</TooltipContent>
 											</Tooltip>
@@ -177,18 +181,19 @@ function Libsql() {
 									<div className="max-w-3xl mx-auto flex flex-col items-center justify-center self-center gap-3">
 										<ServerOff className="size-10 text-muted-foreground self-center" />
 										<span className="text-center text-base text-muted-foreground">
-											This service is hosted on the server {data.server.name},
-											but this server has been disabled because your current
-											plan doesn't include enough servers. Please purchase more
-											servers to regain access to this application.
+											{t("This service is hosted on the server")}{" "}
+											{data.server.name}
+											{t(
+												", but this server has been disabled because your current plan doesn't include enough servers. Please purchase more servers to regain access to this application.",
+											)}
 										</span>
 										<span className="text-center text-base text-muted-foreground">
-											Go to{" "}
+											{t("Go to")}{" "}
 											<Link
 												to="/dashboard/settings/billing"
 												className="text-primary"
 											>
-												Billing
+												{t("Billing")}
 											</Link>
 										</span>
 									</div>
@@ -213,14 +218,20 @@ function Libsql() {
 														: "md:grid-cols-6",
 											)}
 										>
-											<TabsTrigger value="general">General</TabsTrigger>
-											<TabsTrigger value="environment">Environment</TabsTrigger>
-											<TabsTrigger value="logs">Logs</TabsTrigger>
+											<TabsTrigger value="general">{t("General")}</TabsTrigger>
+											<TabsTrigger value="environment">
+												{t("Environment")}
+											</TabsTrigger>
+											<TabsTrigger value="logs">{t("Logs")}</TabsTrigger>
 											{((data?.serverId && isCloud) || !data?.server) && (
-												<TabsTrigger value="monitoring">Monitoring</TabsTrigger>
+												<TabsTrigger value="monitoring">
+													{t("Monitoring")}
+												</TabsTrigger>
 											)}
-											<TabsTrigger value="backups">Backups</TabsTrigger>
-											<TabsTrigger value="advanced">Advanced</TabsTrigger>
+											<TabsTrigger value="backups">{t("Backups")}</TabsTrigger>
+											<TabsTrigger value="advanced">
+												{t("Advanced")}
+											</TabsTrigger>
 										</TabsList>
 									</div>
 

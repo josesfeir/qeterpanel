@@ -99,8 +99,8 @@ import {
 	SelectValue,
 } from "~/components/ui/select";
 import { pageTitle } from "~/lib/head";
-import { useT } from "~/lib/i18n";
-import { cn } from "~/lib/utils";
+import { t, useT } from "~/lib/i18n";
+import { cn, pluralize } from "~/lib/utils";
 import { api, type RouterOutputs } from "~/utils/api";
 import { useServiceActions } from "~/utils/hooks/use-service-actions";
 
@@ -331,7 +331,10 @@ export const Route = createFileRoute(
 	head: ({ matches, loaderData }) =>
 		pageTitle(
 			matches,
-			`Environment: ${loaderData?.name} | ${loaderData?.projectName}`,
+			t("Environment: {name} | {projectName}", {
+				name: loaderData?.name,
+				projectName: loaderData?.projectName,
+			}),
 		),
 	component: EnvironmentPage,
 });
@@ -497,11 +500,11 @@ function EnvironmentPage() {
 				await runServiceAction("start", service);
 				success++;
 			} catch {
-				toast.error(`Error starting service ${serviceId}`);
+				toast.error(t("Error starting service {serviceId}", { serviceId }));
 			}
 		}
 		if (success > 0) {
-			toast.success(`${success} services started successfully`);
+			toast.success(t("{success} services started successfully", { success }));
 			refetch();
 		}
 		setIsBulkActionLoading(false);
@@ -520,11 +523,11 @@ function EnvironmentPage() {
 				await runServiceAction("stop", service);
 				success++;
 			} catch {
-				toast.error(`Error stopping service ${serviceId}`);
+				toast.error(t("Error stopping service {serviceId}", { serviceId }));
 			}
 		}
 		if (success > 0) {
-			toast.success(`${success} services stopped successfully`);
+			toast.success(t("{success} services stopped successfully", { success }));
 			refetch();
 		}
 		setSelectedServices([]);
@@ -534,11 +537,11 @@ function EnvironmentPage() {
 
 	const handleBulkMove = async () => {
 		if (!selectedTargetProject) {
-			toast.error("Please select a target project");
+			toast.error(t("Please select a target project"));
 			return;
 		}
 		if (!selectedTargetEnvironment) {
-			toast.error("Please select a target environment");
+			toast.error(t("Please select a target environment"));
 			return;
 		}
 
@@ -559,12 +562,15 @@ function EnvironmentPage() {
 				success++;
 			} catch (error) {
 				toast.error(
-					`Error moving service ${serviceId}: ${error instanceof Error ? error.message : "Unknown error"}`,
+					t("Error moving service {serviceId}: {error}", {
+						serviceId,
+						error: error instanceof Error ? error.message : t("Unknown error"),
+					}),
 				);
 			}
 		}
 		if (success > 0) {
-			toast.success(`${success} services moved successfully`);
+			toast.success(t("{success} services moved successfully", { success }));
 			refetch();
 		}
 		setSelectedServices([]);
@@ -591,12 +597,15 @@ function EnvironmentPage() {
 				success++;
 			} catch (error) {
 				toast.error(
-					`Error deleting service ${serviceId}: ${error instanceof Error ? error.message : "Unknown error"}`,
+					t("Error deleting service {serviceId}: {error}", {
+						serviceId,
+						error: error instanceof Error ? error.message : t("Unknown error"),
+					}),
 				);
 			}
 		}
 		if (success > 0) {
-			toast.success(`${success} services deleted successfully`);
+			toast.success(t("{success} services deleted successfully", { success }));
 			refetch();
 		}
 		setSelectedServices([]);
@@ -619,18 +628,25 @@ function EnvironmentPage() {
 			} catch (error) {
 				failed++;
 				toast.error(
-					`Error deploying service ${serviceId}: ${error instanceof Error ? error.message : "Unknown error"}`,
+					t("Error deploying service {serviceId}: {error}", {
+						serviceId,
+						error: error instanceof Error ? error.message : t("Unknown error"),
+					}),
 				);
 			}
 		}
 		if (success > 0) {
 			toast.success(
-				`${success} service${success !== 1 ? "s" : ""} queued for deployment`,
+				t("{services} queued for deployment", {
+					services: pluralize(success, "service"),
+				}),
 			);
 		}
 		if (failed > 0) {
 			toast.error(
-				`${failed} service${failed !== 1 ? "s" : ""} failed to deploy`,
+				t("Failed to deploy {services}", {
+					services: pluralize(failed, "service"),
+				}),
 			);
 		}
 
@@ -643,13 +659,22 @@ function EnvironmentPage() {
 		service: Services,
 		action: "start" | "stop" | "deploy",
 	) => {
+		const { name } = service;
 		const actionLabels = {
-			start: { loading: "Starting", success: "started", error: "starting" },
-			stop: { loading: "Stopping", success: "stopped", error: "stopping" },
+			start: {
+				loading: t("Starting {name}...", { name }),
+				success: t("{name} started successfully", { name }),
+				error: t("Error starting {name}", { name }),
+			},
+			stop: {
+				loading: t("Stopping {name}...", { name }),
+				success: t("{name} stopped successfully", { name }),
+				error: t("Error stopping {name}", { name }),
+			},
 			deploy: {
-				loading: "Deploying",
-				success: "queued for deployment",
-				error: "deploying",
+				loading: t("Deploying {name}...", { name }),
+				success: t("{name} queued for deployment successfully", { name }),
+				error: t("Error deploying {name}", { name }),
 			},
 		};
 
@@ -660,13 +685,13 @@ function EnvironmentPage() {
 				await runServiceAction(action, service);
 			})(),
 			{
-				loading: `${labels.loading} ${service.name}...`,
+				loading: labels.loading,
 				success: () => {
 					utils.environment.one.invalidate({ environmentId });
-					return `${service.name} ${labels.success} successfully`;
+					return labels.success;
 				},
 				error: (error) =>
-					`Error ${labels.error} ${service.name}: ${error instanceof Error ? error.message : "Unknown error"}`,
+					`${labels.error}: ${error instanceof Error ? t(error.message) : t("Unknown error")}`,
 			},
 		);
 	};
@@ -685,13 +710,16 @@ function EnvironmentPage() {
 				await runServiceAction("delete", service, { deleteVolumes });
 			})(),
 			{
-				loading: `Deleting ${service.name}...`,
+				loading: t("Deleting {name}...", { name: service.name }),
 				success: () => {
 					utils.environment.one.invalidate({ environmentId });
-					return `${service.name} deleted successfully`;
+					return t("{name} deleted successfully", { name: service.name });
 				},
 				error: (error) =>
-					`Error deleting ${service.name}: ${error instanceof Error ? error.message : "Unknown error"}`,
+					t("Error deleting {name}: {error}", {
+						name: service.name,
+						error: error instanceof Error ? error.message : t("Unknown error"),
+					}),
 			},
 		);
 		closeServiceDeleteDialog();
@@ -787,7 +815,8 @@ function EnvironmentPage() {
 									</EnvironmentVariables>
 								</CardTitle>
 								<CardDescription>
-									{currentEnvironment.description || "No description provided"}
+									{t(currentEnvironment.description ?? undefined) ||
+										t("No description provided")}
 								</CardDescription>
 							</CardHeader>
 							<div className="flex flex-row gap-4 flex-wrap justify-between items-center">
@@ -856,7 +885,7 @@ function EnvironmentPage() {
 												onCheckedChange={handleSelectAll}
 											/>
 											<span className="text-sm">
-												Select All{" "}
+												{t("Select All")}{" "}
 												{selectedServices.length > 0 &&
 													`(${selectedServices.length}/${filteredServices.length})`}
 											</span>
@@ -880,7 +909,10 @@ function EnvironmentPage() {
 												<DropdownMenuSeparator />
 												<DialogAction
 													title={t("Start Services")}
-													description={`Are you sure you want to start ${selectedServices.length} services?`}
+													description={t(
+														"Are you sure you want to start {selectedServices} services?",
+														{ selectedServices: selectedServices.length },
+													)}
 													type="default"
 													onClick={handleBulkStart}
 												>
@@ -894,7 +926,15 @@ function EnvironmentPage() {
 												</DialogAction>
 												<DialogAction
 													title={t("Deploy Services")}
-													description={`Are you sure you want to deploy ${selectedServices.length} service${selectedServices.length !== 1 ? "s" : ""}? This will redeploy/restart the selected services.`}
+													description={t(
+														"Are you sure you want to deploy {services}? This will redeploy/restart the selected services.",
+														{
+															services: pluralize(
+																selectedServices.length,
+																"service",
+															),
+														},
+													)}
 													onClick={handleBulkDeploy}
 													type="default"
 													disabled={
@@ -911,7 +951,10 @@ function EnvironmentPage() {
 												</DialogAction>
 												<DialogAction
 													title={t("Stop Services")}
-													description={`Are you sure you want to stop ${selectedServices.length} services?`}
+													description={t(
+														"Are you sure you want to stop {selectedServices} services?",
+														{ selectedServices: selectedServices.length },
+													)}
 													type="destructive"
 													onClick={handleBulkStop}
 												>
@@ -930,18 +973,20 @@ function EnvironmentPage() {
 															description={
 																<div className="space-y-3">
 																	<p>
-																		Are you sure you want to delete{" "}
-																		{selectedServices.length} services? This
-																		action cannot be undone.
+																		{t("Are you sure you want to delete")}{" "}
+																		{selectedServices.length}{" "}
+																		{t(
+																			"services? This action cannot be undone.",
+																		)}
 																	</p>
 																	{selectedServicesWithRunningStatus.length >
 																		0 && (
 																		<AlertBlock type="warning">
-																			Warning:{" "}
+																			{t("Warning:")}{" "}
 																			{selectedServicesWithRunningStatus.length}{" "}
-																			of the selected services are currently
-																			running. Please stop these services first
-																			before deleting:{" "}
+																			{t(
+																				"of the selected services are currently running. Please stop these services first before deleting:",
+																			)}{" "}
 																			{selectedServicesWithRunningStatus
 																				.map((s) => s.name)
 																				.join(", ")}
@@ -988,8 +1033,10 @@ function EnvironmentPage() {
 														<DialogHeader>
 															<DialogTitle>{t("Move Services")}</DialogTitle>
 															<DialogDescription>
-																Select the target project and environment to
-																move {selectedServices.length} services
+																{t(
+																	"Select the target project and environment to move",
+																)}{" "}
+																{selectedServices.length} {t("services")}
 															</DialogDescription>
 														</DialogHeader>
 														<div className="flex flex-col gap-4">
@@ -1121,10 +1168,15 @@ function EnvironmentPage() {
 														<DialogHeader>
 															<DialogTitle>{t("Delete Services")}</DialogTitle>
 															<DialogDescription>
-																Are you sure you want to delete{" "}
-																{selectedServices.length} service
-																{selectedServices.length !== 1 ? "s" : ""}? This
-																action cannot be undone.
+																{t(
+																	"Are you sure you want to delete {services}? This action cannot be undone.",
+																	{
+																		services: pluralize(
+																			selectedServices.length,
+																			"service",
+																		),
+																	},
+																)}
 															</DialogDescription>
 														</DialogHeader>
 
@@ -1183,12 +1235,11 @@ function EnvironmentPage() {
 																			</label>
 																		</div>
 																		<p className="text-xs text-muted-foreground">
-																			Volume deletion is available for:{" "}
-																			{servicesWithVolumeSupport.length} compose
-																			service
-																			{servicesWithVolumeSupport.length !== 1
-																				? "s"
-																				: ""}
+																			{t("Volume deletion is available for:")}{" "}
+																			{pluralize(
+																				servicesWithVolumeSupport.length,
+																				"compose service",
+																			)}
 																		</p>
 																	</div>
 																);
@@ -1269,8 +1320,10 @@ function EnvironmentPage() {
 													className="min-w-[200px] justify-between"
 												>
 													{selectedTypes.length === 0
-														? "Select types..."
-														: `${selectedTypes.length} selected`}
+														? t("Select types...")
+														: t("{selectedTypes} selected", {
+																selectedTypes: selectedTypes.length,
+															})}
 													<ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
 												</Button>
 											</PopoverTrigger>
@@ -1565,7 +1618,7 @@ function EnvironmentPage() {
 					<DialogHeader>
 						<DialogTitle>{t("Delete Service")}</DialogTitle>
 						<DialogDescription>
-							Are you sure you want to delete{" "}
+							{t("Are you sure you want to delete")}{" "}
 							<span className="font-semibold">{serviceToDelete?.name}</span>
 							{t("? This action cannot be undone.")}
 						</DialogDescription>

@@ -13,6 +13,8 @@ import {
 	TableHeader,
 	TableRow,
 } from "~/components/ui/table";
+import { t } from "~/lib/i18n";
+import { pluralize } from "~/lib/utils";
 import { ContainerRow } from "./container-row";
 import type { ContainerStat, NodeGroup } from "./types";
 
@@ -71,12 +73,11 @@ export const NodeSection = ({
 										}
 										className="text-[10px]"
 									>
-										{group.nodeStatus.ManagerStatus || "Worker"}
+										{group.nodeStatus.ManagerStatus || t("Worker")}
 									</Badge>
 								)}
 								<Badge variant="secondary">
-									{group.containers.length} container
-									{group.containers.length !== 1 ? "s" : ""}
+									{pluralize(group.containers.length, "container")}
 								</Badge>
 								{nodeDown ? (
 									<Badge variant="destructive">
@@ -84,10 +85,10 @@ export const NodeSection = ({
 										{group.nodeStatus?.Availability}
 									</Badge>
 								) : runningCount === group.containers.length ? (
-									<Badge variant="default">All Running</Badge>
+									<Badge variant="default">{t("All Running")}</Badge>
 								) : (
 									<Badge variant="orange">
-										{runningCount}/{group.containers.length} Running
+										{runningCount}/{group.containers.length} {t("Running")}
 									</Badge>
 								)}
 							</div>
@@ -99,12 +100,14 @@ export const NodeSection = ({
 						<Table>
 							<TableHeader>
 								<TableRow>
-									<TableHead className="w-[250px]">Container</TableHead>
-									<TableHead>State</TableHead>
+									<TableHead className="w-[250px]">{t("Container")}</TableHead>
+									<TableHead>{t("State")}</TableHead>
 									<TableHead className="text-right">CPU</TableHead>
-									<TableHead className="text-right">Memory</TableHead>
-									<TableHead className="text-right">Block I/O</TableHead>
-									<TableHead className="text-right">Network I/O</TableHead>
+									<TableHead className="text-right">{t("Memory")}</TableHead>
+									<TableHead className="text-right">{t("Block I/O")}</TableHead>
+									<TableHead className="text-right">
+										{t("Network I/O")}
+									</TableHead>
 								</TableRow>
 							</TableHeader>
 							<TableBody>

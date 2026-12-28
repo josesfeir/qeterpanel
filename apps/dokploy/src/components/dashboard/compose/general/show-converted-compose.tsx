@@ -12,6 +12,7 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from "~/components/ui/dialog";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 interface Props {
@@ -49,18 +50,19 @@ export const ShowConvertedCompose = ({ composeId }: Props) => {
 			<DialogTrigger asChild>
 				<Button className="max-lg:w-full" variant="outline">
 					<Puzzle className="h-4 w-4" />
-					Preview Compose
+					{t("Preview Compose")}
 				</Button>
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-6xl max-h-[85vh] flex flex-col">
 				<DialogHeader>
-					<DialogTitle>Converted Compose</DialogTitle>
+					<DialogTitle>{t("Converted Compose")}</DialogTitle>
 					<DialogDescription>
-						Preview your docker-compose file with added domains. Note: At least
-						one domain must be specified for this conversion to take effect.
+						{t(
+							"Preview your docker-compose file with added domains. Note: At least one domain must be specified for this conversion to take effect.",
+						)}
 					</DialogDescription>
 				</DialogHeader>
-				{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
+				{isError && <AlertBlock type="error">{t(error?.message)}</AlertBlock>}
 
 				{isPending ? (
 					<div className="flex flex-row items-center justify-center min-h-100 border p-4 rounded-md">
@@ -70,7 +72,7 @@ export const ShowConvertedCompose = ({ composeId }: Props) => {
 					<div className="border p-4 rounded-md flex flex-col items-center justify-center min-h-100">
 						<Puzzle className="h-8 w-8 text-muted-foreground mb-2" />
 						<span className="text-muted-foreground">
-							No converted compose data available.
+							{t("No converted compose data available.")}
 						</span>
 					</div>
 				) : (
@@ -83,16 +85,16 @@ export const ShowConvertedCompose = ({ composeId }: Props) => {
 									mutateAsync({ composeId })
 										.then(() => {
 											refetch();
-											toast.success("Fetched source type");
+											toast.success(t("Fetched source type"));
 										})
 										.catch((err) => {
-											toast.error("Error fetching source type", {
-												description: err.message,
+											toast.error(t("Error fetching source type"), {
+												description: t(err.message),
 											});
 										});
 								}}
 							>
-								Refresh <RefreshCw className="ml-2 h-4 w-4" />
+								{t("Refresh")} <RefreshCw className="ml-2 h-4 w-4" />
 							</Button>
 						</div>
 

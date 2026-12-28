@@ -30,8 +30,8 @@ import {
 	FormItem,
 	FormLabel,
 } from "~/components/ui/form";
-
 import { Switch } from "~/components/ui/switch";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 interface Props {
@@ -83,10 +83,10 @@ export const IsolatedDeploymentTab = ({ composeId }: Props) => {
 		})
 			.then(async (_data) => {
 				await refetch();
-				toast.success("Compose updated");
+				toast.success(t("Compose updated"));
 			})
 			.catch(() => {
-				toast.error("Error updating the compose");
+				toast.error(t("Error updating the compose"));
 			});
 	};
 
@@ -102,7 +102,7 @@ export const IsolatedDeploymentTab = ({ composeId }: Props) => {
 				setCompose(data);
 			});
 		} catch {
-			toast.error("Error generating preview");
+			toast.error(t("Error generating preview"));
 			setIsOpenPreview(false);
 		} finally {
 			setIsPreviewLoading(false);
@@ -113,27 +113,24 @@ export const IsolatedDeploymentTab = ({ composeId }: Props) => {
 		<Card className="bg-background">
 			<CardHeader>
 				<CardTitle className="text-xl flex items-center gap-2">
-					Enable Isolated Deployment
-					<Badge variant="yellow">Deprecated</Badge>
+					{t("Enable Isolated Deployment")}
+					<Badge variant="yellow">{t("Deprecated")}</Badge>
 				</CardTitle>
 				<CardDescription>
-					Configure isolated deployment to the compose file.
+					{t("Configure isolated deployment to the compose file.")}
 					<div className="text-sm text-muted-foreground flex flex-col gap-2">
 						<span>
-							This feature creates an isolated environment for your deployment
-							by adding unique prefixes to all resources. It establishes a
-							dedicated network based on your compose file's name, ensuring your
-							services run in isolation. This prevents conflicts when running
-							multiple instances of the same template or services with identical
-							names.
+							{t(
+								"This feature creates an isolated environment for your deployment by adding unique prefixes to all resources. It establishes a dedicated network based on your compose file's name, ensuring your services run in isolation. This prevents conflicts when running multiple instances of the same template or services with identical names.",
+							)}
 						</span>
 						<div className="space-y-4">
 							<div>
 								<h4 className="font-medium mb-2">
-									Resources that will be isolated:
+									{t("Resources that will be isolated:")}
 								</h4>
 								<ul className="list-disc list-inside">
-									<li>Docker networks</li>
+									<li>{t("Docker networks")}</li>
 								</ul>
 							</div>
 						</div>
@@ -143,11 +140,11 @@ export const IsolatedDeploymentTab = ({ composeId }: Props) => {
 			<CardContent>
 				<div className="space-y-4">
 					<AlertBlock type="warning">
-						Isolated deployment is deprecated. Use the Networks section above to
-						attach networks per service and detach them from dokploy-network —
-						it is declarative and does not break on restarts.
+						{t(
+							"Isolated deployment is deprecated. Use the Networks section above to attach networks per service and detach them from dokploy-network — it is declarative and does not break on restarts.",
+						)}
 					</AlertBlock>
-					{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
+					{isError && <AlertBlock type="error">{t(error?.message)}</AlertBlock>}
 					<Form {...form}>
 						<form
 							onSubmit={form.handleSubmit(onSubmit)}
@@ -158,7 +155,7 @@ export const IsolatedDeploymentTab = ({ composeId }: Props) => {
 								<div className="flex flex-row gap-4 rounded-lg items-center bg-destructive/15 p-2 dark:bg-destructive/15">
 									<AlertTriangle className="text-destructive dark:text-destructive" />
 									<span className="text-sm text-destructive dark:text-destructive">
-										{error?.message}
+										{t(error?.message)}
 									</span>
 								</div>
 							)}
@@ -172,10 +169,13 @@ export const IsolatedDeploymentTab = ({ composeId }: Props) => {
 											<FormItem className="mt-4 flex flex-row items-center justify-between rounded-lg border p-3 shadow-xs">
 												<div className="space-y-0.5">
 													<FormLabel>
-														Enable Isolated Deployment ({data?.appName})
+														{t("Enable Isolated Deployment (")}
+														{data?.appName})
 													</FormLabel>
 													<FormDescription>
-														Enable isolated deployment to the compose file.
+														{t(
+															"Enable isolated deployment to the compose file.",
+														)}
 													</FormDescription>
 												</div>
 												<FormControl>
@@ -196,7 +196,7 @@ export const IsolatedDeploymentTab = ({ composeId }: Props) => {
 										className="lg:w-fit"
 										isLoading={form.formState.isSubmitting}
 									>
-										Save
+										{t("Save")}
 									</Button>
 								</div>
 							</div>
@@ -208,15 +208,18 @@ export const IsolatedDeploymentTab = ({ composeId }: Props) => {
 									variant="secondary"
 									className="lg:w-fit"
 								>
-									Preview Compose
+									{t("Preview Compose")}
 								</Button>
 								<Dialog open={isOpenPreview} onOpenChange={setIsOpenPreview}>
 									<DialogContent className="sm:max-w-6xl max-h-[80vh]">
 										<DialogHeader>
-											<DialogTitle>Isolated Deployment Preview</DialogTitle>
+											<DialogTitle>
+												{t("Isolated Deployment Preview")}
+											</DialogTitle>
 											<DialogDescription>
-												Preview of the compose file with isolated deployment
-												configuration
+												{t(
+													"Preview of the compose file with isolated deployment configuration",
+												)}
 											</DialogDescription>
 										</DialogHeader>
 										<div className="flex flex-col gap-4 overflow-auto">
@@ -224,7 +227,7 @@ export const IsolatedDeploymentTab = ({ composeId }: Props) => {
 												<div className="flex flex-col items-center justify-center py-12 gap-4">
 													<Loader2 className="w-8 h-8 animate-spin text-muted-foreground" />
 													<p className="text-muted-foreground">
-														Generating compose preview...
+														{t("Generating compose preview...")}
 													</p>
 												</div>
 											) : (

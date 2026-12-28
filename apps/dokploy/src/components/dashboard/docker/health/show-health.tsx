@@ -29,6 +29,7 @@ import {
 	TableHeader,
 	TableRow,
 } from "~/components/ui/table";
+import { getLanguage, t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 interface Props {
@@ -41,10 +42,30 @@ const pct = (used: number, total: number) =>
 	Math.min(100, Math.round((used / (total || 1)) * 100));
 
 const SINCE_HOURS_OPTIONS = [
-	{ label: "Last hour", value: 1 },
-	{ label: "Last 6 hours", value: 6 },
-	{ label: "Last 24 hours", value: 24 },
-	{ label: "Last 7 days", value: 168 },
+	{
+		get label() {
+			return t("Last hour");
+		},
+		value: 1,
+	},
+	{
+		get label() {
+			return t("Last 6 hours");
+		},
+		value: 6,
+	},
+	{
+		get label() {
+			return t("Last 24 hours");
+		},
+		value: 24,
+	},
+	{
+		get label() {
+			return t("Last 7 days");
+		},
+		value: 168,
+	},
 ];
 
 export const ShowHealth = ({ serverId }: Props) => {
@@ -70,7 +91,7 @@ export const ShowHealth = ({ serverId }: Props) => {
 		: 0;
 
 	const daemonLogsWindowText = health?.daemonLogsWindow
-		? `Logs from ${new Date(health.daemonLogsWindow.fromEpoch * 1000).toLocaleString()} to ${new Date(health.daemonLogsWindow.toEpoch * 1000).toLocaleString()}`
+		? `Logs from ${new Date(health.daemonLogsWindow.fromEpoch * 1000).toLocaleString(getLanguage())} to ${new Date(health.daemonLogsWindow.toEpoch * 1000).toLocaleString(getLanguage())}`
 		: null;
 	const daemonErrorsText = [
 		daemonLogsWindowText,
@@ -85,7 +106,9 @@ export const ShowHealth = ({ serverId }: Props) => {
 		if (!health) return "";
 		const lines: string[] = [];
 		lines.push("# QeterPanel server health report");
-		lines.push(`Generated: ${new Date(health.checkedAt).toLocaleString()}`);
+		lines.push(
+			`Generated: ${new Date(health.checkedAt).toLocaleString(getLanguage())}`,
+		);
 		lines.push(
 			`Window: ${SINCE_HOURS_OPTIONS.find((o) => o.value === sinceHours)?.label ?? `${sinceHours}h`}`,
 		);
@@ -188,11 +211,11 @@ export const ShowHealth = ({ serverId }: Props) => {
 				<div className="rounded-md bg-card  p-6 flex flex-col gap-4">
 					<div className="flex items-center justify-between gap-4 flex-wrap">
 						<div>
-							<h3 className="text-lg font-medium">Server diagnostics</h3>
+							<h3 className="text-lg font-medium">{t("Server diagnostics")}</h3>
 							<p className="text-sm text-muted-foreground max-w-xl">
-								Runs a read-only check over SSH (inotify limits, disk, Docker
-								network pool, daemon errors). Runs automatically when you open
-								this tab — click Re-check to refresh.
+								{t(
+									"Runs a read-only check over SSH (inotify limits, disk, Docker network pool, daemon errors). Runs automatically when you open this tab — click Re-check to refresh.",
+								)}
 							</p>
 						</div>
 						<div className="flex items-center gap-2">
@@ -217,12 +240,12 @@ export const ShowHealth = ({ serverId }: Props) => {
 								) : (
 									<RefreshCw className="size-4 mr-2" />
 								)}
-								{isFetched ? "Re-check" : "Check server health"}
+								{isFetched ? t("Re-check") : t("Check server health")}
 							</Button>
 							{health && !health.error && (
 								<Button variant="outline" onClick={handleDownload}>
 									<Download className="size-4 mr-2" />
-									Download report
+									{t("Download report")}
 								</Button>
 							)}
 						</div>
@@ -231,13 +254,13 @@ export const ShowHealth = ({ serverId }: Props) => {
 					{isFetching && !health && (
 						<div className="flex flex-col items-center justify-center gap-2 py-12 text-muted-foreground border border-dashed rounded-xl">
 							<Loader2 className="size-8 animate-spin" />
-							<span>Checking server health…</span>
+							<span>{t("Checking server health…")}</span>
 						</div>
 					)}
 
 					{health?.error && (
 						<div className="text-sm text-destructive border border-destructive/30 bg-destructive/10 rounded-lg p-3">
-							Couldn't read server health: {health.error}
+							{t("Couldn't read server health:")} {health.error}
 						</div>
 					)}
 
@@ -248,39 +271,40 @@ export const ShowHealth = ({ serverId }: Props) => {
 							<Card className="p-4">
 								<div className="flex items-center gap-2 text-sm font-medium mb-2">
 									<ServerIcon className="size-4 text-muted-foreground" />
-									Containers &amp; services
+									{t("Containers & services")}
 								</div>
 								<div className="text-2xl font-semibold">
 									{health.containers.containerCount}
 								</div>
 								<div className="text-xs text-muted-foreground">
-									containers · {health.containers.serviceCount} swarm services
+									{t("containers ·")} {health.containers.serviceCount}{" "}
+									{t("swarm services")}
 								</div>
 							</Card>
 
 							<Card className="p-4">
 								<div className="flex items-center gap-2 text-sm font-medium mb-2">
 									<Cpu className="size-4 text-muted-foreground" />
-									Host resources
+									{t("Host resources")}
 								</div>
 								<div className="text-sm">
-									Memory: {bytesToGb(health.resources.memUsedBytes)} /{" "}
-									{bytesToGb(health.resources.memTotalBytes)} GB
+									{t("Memory:")} {bytesToGb(health.resources.memUsedBytes)} /{" "}
+									{bytesToGb(health.resources.memTotalBytes)} {t("GB")}
 								</div>
 								<Progress value={memUsedPct} className="h-2 mt-1" />
 								<div className="text-xs text-muted-foreground mt-2">
-									{health.resources.cpuCount} CPU cores
+									{health.resources.cpuCount} {t("CPU cores")}
 								</div>
 							</Card>
 
 							<Card className="p-4">
 								<div className="flex items-center gap-2 text-sm font-medium mb-2">
 									<HardDrive className="size-4 text-muted-foreground" />
-									Disk (/)
+									{t("Disk (/)")}
 								</div>
 								<div className="text-sm">
 									{bytesToGb(health.disk.usedBytes)} /{" "}
-									{bytesToGb(health.disk.totalBytes)} GB
+									{bytesToGb(health.disk.totalBytes)} {t("GB")}
 								</div>
 								<Progress value={diskUsedPct} className="h-2 mt-1" />
 							</Card>
@@ -289,41 +313,46 @@ export const ShowHealth = ({ serverId }: Props) => {
 								<div className="flex items-center justify-between gap-2 text-sm font-medium mb-2">
 									<span className="flex items-center gap-2">
 										<AlertTriangle className="size-4 text-muted-foreground" />
-										Inotify
+										{t("Inotify")}
 									</span>
 									<Badge
 										variant={health.inotify.persisted ? "default" : "secondary"}
 									>
-										{health.inotify.persisted ? "persisted" : "runtime only"}
+										{health.inotify.persisted
+											? t("persisted")
+											: t("runtime only")}
 									</Badge>
 								</div>
 								<div className="text-sm">
 									max_user_instances: {health.inotify.currentInstances} /{" "}
-									{health.inotify.maxInstances.toLocaleString()} (
+									{health.inotify.maxInstances.toLocaleString(getLanguage())} (
 									{inotifyUsedPct}%)
 								</div>
 								<Progress value={inotifyUsedPct} className="h-2 mt-1" />
 								<div className="text-xs text-muted-foreground mt-2">
-									max_user_watches: {health.inotify.maxWatches.toLocaleString()}{" "}
-									· max_queued_events:{" "}
-									{health.inotify.maxQueuedEvents.toLocaleString()}
+									max_user_watches:{" "}
+									{health.inotify.maxWatches.toLocaleString(getLanguage())}{" "}
+									{t("· max_queued_events:")}{" "}
+									{health.inotify.maxQueuedEvents.toLocaleString(getLanguage())}
 								</div>
 							</Card>
 
 							<Card className="p-4">
 								<div className="flex items-center gap-2 text-sm font-medium mb-2">
 									<Network className="size-4 text-muted-foreground" />
-									Docker networks
+									{t("Docker networks")}
 								</div>
 								<div className="text-2xl font-semibold">
 									{health.dockerNetworks.count}
 								</div>
 								<div className="text-xs text-muted-foreground">
-									The default Docker address pool is exhausted around ~30
-									networks unless <code>default-address-pools</code> is
-									configured in <code>/etc/docker/daemon.json</code>.
+									{t(
+										"The default Docker address pool is exhausted around ~30 networks unless",
+									)}{" "}
+									<code>default-address-pools</code> {t("is configured in")}{" "}
+									<code>/etc/docker/daemon.json</code>.
 									{health.dockerNetworks.addressPools
-										? " Custom pool detected on this server."
+										? t(" Custom pool detected on this server.")
 										: ""}
 								</div>
 							</Card>
@@ -332,18 +361,25 @@ export const ShowHealth = ({ serverId }: Props) => {
 								<Card className="p-4">
 									<div className="flex items-center gap-2 text-sm font-medium mb-2">
 										<Cpu className="size-4 text-muted-foreground" />
-										Memory/CPU reservation
+										{t("Memory/CPU reservation")}
 									</div>
 									<div className="text-sm">
-										{bytesToGb(health.reservation.memoryReservedBytes)} GB
-										reserved ·{" "}
+										{bytesToGb(health.reservation.memoryReservedBytes)}{" "}
+										{t("GB reserved ·")}{" "}
 										{nanoCpusToCores(health.reservation.cpuReservedNanoCpus)}{" "}
-										CPUs reserved
+										{t("CPUs reserved")}
 									</div>
 									<div className="text-xs text-muted-foreground mt-2">
-										Across {health.reservation.appCount} Application services.
+										{t("Across")} {health.reservation.appCount}{" "}
+										{t("Application services.")}
 										{health.reservation.unsupportedComposeCount > 0
-											? ` ${health.reservation.unsupportedComposeCount} Compose service(s) on this server aren't included — reservations aren't tracked per-service for Compose.`
+											? t(
+													" {unsupportedComposeCount} Compose service(s) on this server aren't included — reservations aren't tracked per-service for Compose.",
+													{
+														unsupportedComposeCount:
+															health.reservation.unsupportedComposeCount,
+													},
+												)
 											: ""}
 									</div>
 								</Card>
@@ -358,18 +394,20 @@ export const ShowHealth = ({ serverId }: Props) => {
 							<div className="flex flex-col gap-2">
 								<h4 className="text-sm font-medium flex items-center gap-2">
 									<Network className="size-4 text-muted-foreground" />
-									Network IP usage
+									{t("Network IP usage")}
 								</h4>
 								<p className="text-xs text-muted-foreground">
-									IPs assigned to containers vs. the subnet's usable capacity,
-									per network — including reserved networks like{" "}
-									<code>dokploy-network</code>. A network stuck near 100% blocks
-									new containers from starting even when the host has plenty of
-									other resources free.
+									{t(
+										"IPs assigned to containers vs. the subnet's usable capacity, per network — including reserved networks like",
+									)}{" "}
+									<code>dokploy-network</code>
+									{t(
+										". A network stuck near 100% blocks new containers from starting even when the host has plenty of other resources free.",
+									)}
 								</p>
 								{health.dockerNetworks.usageError ? (
 									<div className="text-sm text-destructive border border-destructive/30 bg-destructive/10 rounded-lg p-3">
-										Couldn't read network IP usage:{" "}
+										{t("Couldn't read network IP usage:")}{" "}
 										{health.dockerNetworks.usageError}
 									</div>
 								) : (
@@ -377,11 +415,11 @@ export const ShowHealth = ({ serverId }: Props) => {
 										<Table>
 											<TableHeader>
 												<TableRow>
-													<TableHead>Network</TableHead>
-													<TableHead>Driver</TableHead>
-													<TableHead>Subnet</TableHead>
-													<TableHead>IPs in use</TableHead>
-													<TableHead>Usage</TableHead>
+													<TableHead>{t("Network")}</TableHead>
+													<TableHead>{t("Driver")}</TableHead>
+													<TableHead>{t("Subnet")}</TableHead>
+													<TableHead>{t("IPs in use")}</TableHead>
+													<TableHead>{t("Usage")}</TableHead>
 												</TableRow>
 											</TableHeader>
 											<TableBody>
@@ -394,7 +432,7 @@ export const ShowHealth = ({ serverId }: Props) => {
 															{n.driver}
 														</TableCell>
 														<TableCell className="text-muted-foreground">
-															{n.subnet ?? "Auto"}
+															{n.subnet ?? t("Auto")}
 														</TableCell>
 														<TableCell className="text-muted-foreground">
 															{n.capacity !== null
@@ -432,7 +470,7 @@ export const ShowHealth = ({ serverId }: Props) => {
 					{health && !health.error && (
 						<div className="flex flex-col gap-2">
 							<h4 className="text-sm font-medium">
-								Docker daemon errors (
+								{t("Docker daemon errors (")}
 								{SINCE_HOURS_OPTIONS.find(
 									(o) => o.value === sinceHours,
 								)?.label.toLowerCase()}

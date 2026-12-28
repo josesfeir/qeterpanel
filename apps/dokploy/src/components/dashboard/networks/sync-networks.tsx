@@ -17,6 +17,7 @@ import {
 	DialogTrigger,
 } from "~/components/ui/dialog";
 import { Separator } from "~/components/ui/separator";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 interface Props {
@@ -56,10 +57,14 @@ export const SyncNetworks = ({ serverId }: Props) => {
 			});
 
 			if (result.imported.length > 0) {
-				toast.success(`Imported ${result.imported.length} network(s)`);
+				toast.success(
+					t("Imported {imported} network(s)", {
+						imported: result.imported.length,
+					}),
+				);
 			}
 			for (const failure of result.errors) {
-				toast.error(`Could not import "${failure.name}"`, {
+				toast.error(t('Could not import "{name}"', { name: failure.name }), {
 					description: failure.error,
 				});
 			}
@@ -70,8 +75,9 @@ export const SyncNetworks = ({ serverId }: Props) => {
 			setOpen(false);
 			await refetch();
 		} catch (error) {
-			toast.error("Error importing networks", {
-				description: error instanceof Error ? error.message : "Unknown error",
+			toast.error(t("Error importing networks"), {
+				description:
+					error instanceof Error ? t(error.message) : t("Unknown error"),
 			});
 		}
 	};
@@ -79,12 +85,13 @@ export const SyncNetworks = ({ serverId }: Props) => {
 	const onRemoveStale = async (networkId: string, name: string) => {
 		try {
 			await removeMutation.mutateAsync({ networkId });
-			toast.success(`Removed stale record "${name}"`);
+			toast.success(t('Removed stale record "{name}"', { name }));
 			await utils.network.all.invalidate();
 			await refetch();
 		} catch (error) {
-			toast.error("Error removing record", {
-				description: error instanceof Error ? error.message : "Unknown error",
+			toast.error(t("Error removing record"), {
+				description:
+					error instanceof Error ? t(error.message) : t("Unknown error"),
 			});
 		}
 	};
@@ -92,13 +99,14 @@ export const SyncNetworks = ({ serverId }: Props) => {
 	const onRecreate = async (networkId: string, name: string) => {
 		try {
 			await recreateMutation.mutateAsync({ networkId });
-			toast.success(`Network "${name}" recreated in Docker`);
+			toast.success(t('Network "{name}" recreated in Docker', { name }));
 			await utils.network.all.invalidate();
 			await utils.network.networksToSync.invalidate();
 			await refetch();
 		} catch (error) {
-			toast.error("Error recreating network", {
-				description: error instanceof Error ? error.message : "Unknown error",
+			toast.error(t("Error recreating network"), {
+				description:
+					error instanceof Error ? t(error.message) : t("Unknown error"),
 			});
 		}
 	};
@@ -106,13 +114,14 @@ export const SyncNetworks = ({ serverId }: Props) => {
 	const onResync = async (networkId: string, name: string) => {
 		try {
 			await resyncMutation.mutateAsync({ networkId });
-			toast.success(`Network "${name}" updated from Docker`);
+			toast.success(t('Network "{name}" updated from Docker', { name }));
 			await utils.network.all.invalidate();
 			await utils.network.networksToSync.invalidate();
 			await refetch();
 		} catch (error) {
-			toast.error("Error updating network", {
-				description: error instanceof Error ? error.message : "Unknown error",
+			toast.error(t("Error updating network"), {
+				description:
+					error instanceof Error ? t(error.message) : t("Unknown error"),
 			});
 		}
 	};
@@ -128,33 +137,35 @@ export const SyncNetworks = ({ serverId }: Props) => {
 			<DialogTrigger asChild>
 				<Button variant="outline">
 					<RefreshCw className="size-4" />
-					Sync
+					{t("Sync")}
 				</Button>
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-xl max-h-[90vh] overflow-y-auto">
 				<DialogHeader>
 					<DialogTitle className="flex items-center gap-2">
 						<RefreshCw className="size-5 text-muted-foreground" />
-						Sync networks
+						{t("Sync networks")}
 					</DialogTitle>
 					<DialogDescription>
-						Import networks that exist in Docker but not in QeterPanel, and
-						clean up records whose network no longer exists.
+						{t(
+							"Import networks that exist in Docker but not in QeterPanel, and clean up records whose network no longer exists.",
+						)}
 					</DialogDescription>
 				</DialogHeader>
 
 				{error ? (
-					<AlertBlock type="error">{error.message}</AlertBlock>
+					<AlertBlock type="error">{t(error.message)}</AlertBlock>
 				) : isLoading ? (
 					<div className="flex flex-row gap-2 items-center justify-center py-10 text-sm text-muted-foreground">
-						<span>Scanning Docker networks...</span>
+						<span>{t("Scanning Docker networks...")}</span>
 						<Loader2 className="animate-spin size-4" />
 					</div>
 				) : (
 					<div className="flex flex-col gap-4">
 						<div className="flex flex-col gap-2">
 							<span className="text-sm font-medium">
-								Found in Docker ({data?.importable.length ?? 0})
+								{t("Found in Docker (")}
+								{data?.importable.length ?? 0})
 							</span>
 							{data?.importable.length ? (
 								data.importable.map((dockerNetwork) => (
@@ -187,7 +198,7 @@ export const SyncNetworks = ({ serverId }: Props) => {
 								))
 							) : (
 								<span className="text-sm text-muted-foreground">
-									Nothing to import — everything is in sync.
+									{t("Nothing to import — everything is in sync.")}
 								</span>
 							)}
 						</div>
@@ -197,11 +208,13 @@ export const SyncNetworks = ({ serverId }: Props) => {
 								<Separator />
 								<div className="flex flex-col gap-2">
 									<span className="text-sm font-medium">
-										Changed ({data.changed.length})
+										{t("Changed (")}
+										{data.changed.length})
 									</span>
 									<span className="text-xs text-muted-foreground">
-										These networks were deleted and recreated in Docker under
-										the same name — attributes in QeterPanel are outdated.
+										{t(
+											"These networks were deleted and recreated in Docker under the same name — attributes in QeterPanel are outdated.",
+										)}
 									</span>
 									{data.changed.map((changed) => (
 										<div
@@ -223,7 +236,7 @@ export const SyncNetworks = ({ serverId }: Props) => {
 												}
 											>
 												<RotateCcw className="size-3.5" />
-												Update
+												{t("Update")}
 											</Button>
 										</div>
 									))}
@@ -236,11 +249,13 @@ export const SyncNetworks = ({ serverId }: Props) => {
 								<Separator />
 								<div className="flex flex-col gap-2">
 									<span className="text-sm font-medium">
-										Missing in Docker ({data.missing.length})
+										{t("Missing in Docker (")}
+										{data.missing.length})
 									</span>
 									<span className="text-xs text-muted-foreground">
-										These records exist in QeterPanel but their network is gone
-										from Docker.
+										{t(
+											"These records exist in QeterPanel but their network is gone from Docker.",
+										)}
 									</span>
 									{data.missing.map((stale) => (
 										<div
@@ -258,12 +273,14 @@ export const SyncNetworks = ({ serverId }: Props) => {
 													}
 												>
 													<RotateCcw className="size-3.5" />
-													Recreate
+													{t("Recreate")}
 												</Button>
 												<Button
 													variant="ghost"
 													size="icon-sm"
-													aria-label={`Remove stale record ${stale.name}`}
+													aria-label={t("Remove stale record {name}", {
+														name: stale.name,
+													})}
 													isLoading={removeMutation.isPending}
 													onClick={() =>
 														onRemoveStale(stale.networkId, stale.name)
@@ -286,7 +303,7 @@ export const SyncNetworks = ({ serverId }: Props) => {
 						variant="outline"
 						onClick={() => setOpen(false)}
 					>
-						Close
+						{t("Close")}
 					</Button>
 					<Button
 						type="button"
@@ -294,7 +311,8 @@ export const SyncNetworks = ({ serverId }: Props) => {
 						isLoading={importMutation.isPending}
 						onClick={onImport}
 					>
-						Import selected ({selected.size})
+						{t("Import selected (")}
+						{selected.size})
 					</Button>
 				</DialogFooter>
 			</DialogContent>

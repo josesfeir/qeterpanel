@@ -8,6 +8,7 @@ import {
 	CardHeader,
 	CardTitle,
 } from "~/components/ui/card";
+import { t } from "~/lib/i18n";
 
 interface WhitelabelingPreviewProps {
 	config: {
@@ -30,9 +31,9 @@ export function WhitelabelingPreview({ config }: WhitelabelingPreviewProps) {
 	return (
 		<Card className="bg-transparent">
 			<CardHeader>
-				<CardTitle>Live Preview</CardTitle>
+				<CardTitle>{t("Live Preview")}</CardTitle>
 				<CardDescription>
-					A quick preview of how your branding changes will look.
+					{t("A quick preview of how your branding changes will look.")}
 				</CardDescription>
 			</CardHeader>
 			<CardContent>
@@ -42,7 +43,7 @@ export function WhitelabelingPreview({ config }: WhitelabelingPreviewProps) {
 						{effectiveLogoUrl ? (
 							<img
 								src={effectiveLogoUrl}
-								alt="Preview Logo"
+								alt={t("Preview Logo")}
 								className="size-8 rounded-sm object-contain"
 							/>
 						) : (
@@ -61,10 +62,10 @@ export function WhitelabelingPreview({ config }: WhitelabelingPreviewProps) {
 						</div>
 						<div className="flex gap-2">
 							<div className="px-3 py-1.5 rounded-md text-xs bg-primary text-primary-foreground font-medium">
-								Button
+								{t("Button")}
 							</div>
 							<div className="px-3 py-1.5 rounded-md text-xs border font-medium">
-								Secondary
+								{t("Secondary")}
 							</div>
 						</div>
 					</div>

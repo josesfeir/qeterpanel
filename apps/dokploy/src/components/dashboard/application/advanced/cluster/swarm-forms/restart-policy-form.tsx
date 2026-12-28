@@ -21,6 +21,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "~/components/ui/select";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 export const restartPolicyFormSchema = z.object({
@@ -117,10 +118,10 @@ export const RestartPolicyForm = ({ id, type }: RestartPolicyFormProps) => {
 				restartPolicySwarm: hasAnyValue ? formData : null,
 			});
 
-			toast.success("Restart policy updated successfully");
+			toast.success(t("Restart policy updated successfully"));
 			refetch();
 		} catch {
-			toast.error("Error updating restart policy");
+			toast.error(t("Error updating restart policy"));
 		} finally {
 			setIsLoading(false);
 		}
@@ -134,18 +135,20 @@ export const RestartPolicyForm = ({ id, type }: RestartPolicyFormProps) => {
 					name="Condition"
 					render={({ field }) => (
 						<FormItem>
-							<FormLabel>Condition</FormLabel>
-							<FormDescription>When to restart the container</FormDescription>
+							<FormLabel>{t("Condition")}</FormLabel>
+							<FormDescription>
+								{t("When to restart the container")}
+							</FormDescription>
 							<Select onValueChange={field.onChange} value={field.value}>
 								<FormControl>
 									<SelectTrigger>
-										<SelectValue placeholder="Select restart condition" />
+										<SelectValue placeholder={t("Select restart condition")} />
 									</SelectTrigger>
 								</FormControl>
 								<SelectContent>
-									<SelectItem value="none">None</SelectItem>
-									<SelectItem value="on-failure">On Failure</SelectItem>
-									<SelectItem value="any">Any</SelectItem>
+									<SelectItem value="none">{t("None")}</SelectItem>
+									<SelectItem value="on-failure">{t("On Failure")}</SelectItem>
+									<SelectItem value="any">{t("Any")}</SelectItem>
 								</SelectContent>
 							</Select>
 							<FormMessage />
@@ -158,9 +161,9 @@ export const RestartPolicyForm = ({ id, type }: RestartPolicyFormProps) => {
 					name="Delay"
 					render={({ field }) => (
 						<FormItem>
-							<FormLabel>Delay (nanoseconds)</FormLabel>
+							<FormLabel>{t("Delay (nanoseconds)")}</FormLabel>
 							<FormDescription>
-								Wait time between restart attempts
+								{t("Wait time between restart attempts")}
 							</FormDescription>
 							<FormControl>
 								<Input type="number" placeholder="10000000000" {...field} />
@@ -175,9 +178,9 @@ export const RestartPolicyForm = ({ id, type }: RestartPolicyFormProps) => {
 					name="MaxAttempts"
 					render={({ field }) => (
 						<FormItem>
-							<FormLabel>Max Attempts</FormLabel>
+							<FormLabel>{t("Max Attempts")}</FormLabel>
 							<FormDescription>
-								Maximum number of restart attempts
+								{t("Maximum number of restart attempts")}
 							</FormDescription>
 							<FormControl>
 								<Input type="number" placeholder="3" {...field} />
@@ -192,9 +195,9 @@ export const RestartPolicyForm = ({ id, type }: RestartPolicyFormProps) => {
 					name="Window"
 					render={({ field }) => (
 						<FormItem>
-							<FormLabel>Window (nanoseconds)</FormLabel>
+							<FormLabel>{t("Window (nanoseconds)")}</FormLabel>
 							<FormDescription>
-								Time window to evaluate restart policy
+								{t("Time window to evaluate restart policy")}
 							</FormDescription>
 							<FormControl>
 								<Input type="number" placeholder="10000000000" {...field} />
@@ -217,10 +220,10 @@ export const RestartPolicyForm = ({ id, type }: RestartPolicyFormProps) => {
 							});
 						}}
 					>
-						Clear
+						{t("Clear")}
 					</Button>
 					<Button type="submit" isLoading={isLoading}>
-						Save Restart Policy
+						{t("Save Restart Policy")}
 					</Button>
 				</div>
 			</form>

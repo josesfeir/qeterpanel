@@ -22,6 +22,8 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "~/components/ui/select";
+import { t } from "~/lib/i18n";
+import { pluralize } from "~/lib/utils";
 import { api } from "~/utils/api";
 
 interface Props {
@@ -183,22 +185,24 @@ export const VaultImportDialog = ({
 			<DialogTrigger asChild>
 				<Button type="button" variant="outline" size="sm">
 					<DownloadIcon className="mr-2 size-4" />
-					Import from Vault
+					{t("Import from Vault")}
 				</Button>
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-2xl">
 				<DialogHeader>
-					<DialogTitle>Import secrets from vault</DialogTitle>
+					<DialogTitle>{t("Import secrets from vault")}</DialogTitle>
 					<DialogDescription>
-						Select the secrets to import as{" "}
-						<code>{"${{vault.<provider>.<secret>}}"}</code> references. Secrets
-						already defined below are skipped unless you check them explicitly.
+						{t("Select the secrets to import as")}{" "}
+						<code>{"${{vault.<provider>.<secret>}}"}</code>{" "}
+						{t(
+							"references. Secrets already defined below are skipped unless you check them explicitly.",
+						)}
 					</DialogDescription>
 				</DialogHeader>
 
 				<div className="flex flex-col gap-4">
 					<div className="flex flex-col gap-2">
-						<Label>Vault provider</Label>
+						<Label>{t("Vault provider")}</Label>
 						<Select
 							value={activeProviderId}
 							onValueChange={(value) => {
@@ -207,7 +211,7 @@ export const VaultImportDialog = ({
 							}}
 						>
 							<SelectTrigger>
-								<SelectValue placeholder="Select a provider" />
+								<SelectValue placeholder={t("Select a provider")} />
 							</SelectTrigger>
 							<SelectContent>
 								{providers.map((provider) => (
@@ -225,11 +229,11 @@ export const VaultImportDialog = ({
 					{isLoading ? (
 						<div className="flex items-center justify-center gap-2 py-8 text-muted-foreground text-sm">
 							<Loader2 className="size-4 animate-spin" />
-							Loading secrets...
+							{t("Loading secrets...")}
 						</div>
 					) : rows.length === 0 ? (
 						<div className="py-8 text-center text-muted-foreground text-sm">
-							No secrets found for this provider.
+							{t("No secrets found for this provider.")}
 						</div>
 					) : (
 						<>
@@ -244,10 +248,10 @@ export const VaultImportDialog = ({
 										}
 										onCheckedChange={toggleAll}
 									/>
-									Select all
+									{t("Select all")}
 								</Label>
 								<span className="text-muted-foreground text-sm">
-									{selected.size} selected
+									{selected.size} {t("selected")}
 								</span>
 							</div>
 							<ScrollArea className="h-80 rounded-md border">
@@ -281,7 +285,7 @@ export const VaultImportDialog = ({
 												/>
 											</div>
 											{row.conflict && (
-												<Badge variant="secondary">already exists</Badge>
+												<Badge variant="secondary">{t("already exists")}</Badge>
 											)}
 										</div>
 									))}
@@ -297,8 +301,11 @@ export const VaultImportDialog = ({
 						onClick={handleImport}
 						disabled={selected.size === 0}
 					>
-						Import {selected.size > 0 ? selected.size : ""} secret
-						{selected.size === 1 ? "" : "s"}
+						{selected.size > 0
+							? t("Import {secrets}", {
+									secrets: pluralize(selected.size, "secret"),
+								})
+							: t("Import secrets")}
 					</Button>
 				</DialogFooter>
 			</DialogContent>

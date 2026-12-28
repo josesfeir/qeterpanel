@@ -26,6 +26,7 @@ import {
 } from "~/components/ui/form";
 import { Switch } from "~/components/ui/switch";
 import { Toggle } from "~/components/ui/toggle";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import type { ServiceType } from "../advanced/show-resources";
 
@@ -128,11 +129,11 @@ export const ShowEnvironment = ({ id, type }: Props) => {
 			}),
 		})
 			.then(async () => {
-				toast.success("Environments Added");
+				toast.success(t("Environments Added"));
 				await refetch();
 			})
 			.catch(() => {
-				toast.error("Error adding environment");
+				toast.error(t("Error adding environment"));
 			});
 	};
 
@@ -163,19 +164,21 @@ export const ShowEnvironment = ({ id, type }: Props) => {
 			<Card className="bg-background">
 				<CardHeader className="flex flex-row w-full items-center justify-between">
 					<div>
-						<CardTitle className="text-xl">Environment Settings</CardTitle>
+						<CardTitle className="text-xl">
+							{t("Environment Settings")}
+						</CardTitle>
 						<CardDescription>
-							You can add environment variables to your resource.
+							{t("You can add environment variables to your resource.")}
 							{hasChanges && (
 								<span className="text-notice-text ml-2">
-									(You have unsaved changes)
+									{t("(You have unsaved changes)")}
 								</span>
 							)}
 						</CardDescription>
 					</div>
 
 					<Toggle
-						aria-label="Toggle bold"
+						aria-label={t("Toggle bold")}
 						pressed={isEnvVisible}
 						onPressedChange={setIsEnvVisible}
 					>
@@ -222,9 +225,9 @@ export const ShowEnvironment = ({ id, type }: Props) => {
 												disabled={isEnvVisible}
 												className="font-mono"
 												wrapperClassName="compose-file-editor"
-												placeholder={`NODE_ENV=production
-PORT=3000
-														`}
+												placeholder={t(
+													"NODE_ENV=production\nPORT=3000\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t",
+												)}
 												{...field}
 											/>
 										</FormControl>
@@ -240,13 +243,11 @@ PORT=3000
 									render={({ field }) => (
 										<FormItem className="flex flex-row items-center justify-between p-3 border rounded-lg shadow-xs">
 											<div className="space-y-0.5">
-												<FormLabel>Create Environment File</FormLabel>
+												<FormLabel>{t("Create Environment File")}</FormLabel>
 												<FormDescription>
-													When enabled, an .env file will be created in the same
-													directory as your compose file on every deploy.
-													Disable this to keep a repository-provided .env; the
-													variables above will then be ignored. Takes effect on
-													the next deploy.
+													{t(
+														"When enabled, an .env file will be created in the same directory as your compose file on every deploy. Disable this to keep a repository-provided .env; the variables above will then be ignored. Takes effect on the next deploy.",
+													)}
 												</FormDescription>
 											</div>
 											<FormControl>
@@ -269,7 +270,7 @@ PORT=3000
 											variant="outline"
 											onClick={handleCancel}
 										>
-											Cancel
+											{t("Cancel")}
 										</Button>
 									)}
 									<Button
@@ -278,7 +279,7 @@ PORT=3000
 										type="submit"
 										disabled={!hasChanges}
 									>
-										Save
+										{t("Save")}
 									</Button>
 								</div>
 							)}

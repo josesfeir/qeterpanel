@@ -1,6 +1,7 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { ShowDestinations } from "~/components/dashboard/settings/ssh-keys/show-ssh-keys";
 import { pageTitle } from "~/lib/head";
+import { t } from "~/lib/i18n";
 
 export const Route = createFileRoute("/dashboard/settings/ssh-keys")({
 	beforeLoad: async ({ context }) => {
@@ -17,7 +18,7 @@ export const Route = createFileRoute("/dashboard/settings/ssh-keys")({
 			context.trpc.settings.isCloud.prefetch(),
 		]);
 	},
-	head: ({ matches }) => pageTitle(matches, "SSH Keys"),
+	head: ({ matches }) => pageTitle(matches, t("SSH Keys")),
 	component: Page,
 });
 

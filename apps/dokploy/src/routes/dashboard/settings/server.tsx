@@ -4,6 +4,7 @@ import { WebDomain } from "~/components/dashboard/settings/web-domain";
 import { WebServer } from "~/components/dashboard/settings/web-server";
 import { Card } from "~/components/ui/card";
 import { pageTitle } from "~/lib/head";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 export const Route = createFileRoute("/dashboard/settings/server")({
@@ -17,7 +18,7 @@ export const Route = createFileRoute("/dashboard/settings/server")({
 			throw redirect({ to: "/dashboard/settings/profile" });
 		}
 	},
-	head: ({ matches }) => pageTitle(matches, "Server"),
+	head: ({ matches }) => pageTitle(matches, t("Server")),
 	component: Page,
 });
 

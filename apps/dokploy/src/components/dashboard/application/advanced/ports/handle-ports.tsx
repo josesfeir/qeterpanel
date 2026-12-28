@@ -31,6 +31,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "~/components/ui/select";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const AddPortSchema = z.object({
@@ -97,7 +98,7 @@ export const HandlePorts = ({
 			portId: portId || "",
 		})
 			.then(async () => {
-				toast.success(portId ? "Port Updated" : "Port Created");
+				toast.success(portId ? t("Port Updated") : t("Port Created"));
 				await utils.application.one.invalidate({
 					applicationId,
 				});
@@ -105,7 +106,7 @@ export const HandlePorts = ({
 			})
 			.catch(() => {
 				toast.error(
-					portId ? "Error updating the port" : "Error creating the port",
+					portId ? t("Error updating the port") : t("Error creating the port"),
 				);
 			});
 	};
@@ -127,12 +128,12 @@ export const HandlePorts = ({
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-lg">
 				<DialogHeader>
-					<DialogTitle>Ports</DialogTitle>
+					<DialogTitle>{t("Ports")}</DialogTitle>
 					<DialogDescription>
-						Ports are used to expose your application to the internet.
+						{t("Ports are used to expose your application to the internet.")}
 					</DialogDescription>
 				</DialogHeader>
-				{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
+				{isError && <AlertBlock type="error">{t(error?.message)}</AlertBlock>}
 
 				<Form {...form}>
 					<form
@@ -146,7 +147,7 @@ export const HandlePorts = ({
 								name="publishedPort"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Published Port</FormLabel>
+										<FormLabel>{t("Published Port")}</FormLabel>
 										<FormControl>
 											<Input
 												placeholder="1-65535"
@@ -176,19 +177,25 @@ export const HandlePorts = ({
 								render={({ field }) => {
 									return (
 										<FormItem className="md:col-span-2">
-											<FormLabel>Published Port Mode</FormLabel>
+											<FormLabel>{t("Published Port Mode")}</FormLabel>
 											<Select
 												onValueChange={field.onChange}
 												value={field.value}
 											>
 												<FormControl>
 													<SelectTrigger>
-														<SelectValue placeholder="Select a publish mode for the port" />
+														<SelectValue
+															placeholder={t(
+																"Select a publish mode for the port",
+															)}
+														/>
 													</SelectTrigger>
 												</FormControl>
 												<SelectContent>
-													<SelectItem value={"ingress"}>Ingress</SelectItem>
-													<SelectItem value={"host"}>Host</SelectItem>
+													<SelectItem value={"ingress"}>
+														{t("Ingress")}
+													</SelectItem>
+													<SelectItem value={"host"}>{t("Host")}</SelectItem>
 												</SelectContent>
 											</Select>
 											<FormMessage />
@@ -201,7 +208,7 @@ export const HandlePorts = ({
 								name="targetPort"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Target Port</FormLabel>
+										<FormLabel>{t("Target Port")}</FormLabel>
 										<FormControl>
 											<Input
 												placeholder="1-65535"
@@ -231,14 +238,14 @@ export const HandlePorts = ({
 								render={({ field }) => {
 									return (
 										<FormItem className="md:col-span-2">
-											<FormLabel>Protocol</FormLabel>
+											<FormLabel>{t("Protocol")}</FormLabel>
 											<Select
 												onValueChange={field.onChange}
 												value={field.value}
 											>
 												<FormControl>
 													<SelectTrigger>
-														<SelectValue placeholder="Select a protocol" />
+														<SelectValue placeholder={t("Select a protocol")} />
 													</SelectTrigger>
 												</FormControl>
 												<SelectContent>
@@ -256,11 +263,10 @@ export const HandlePorts = ({
 
 					{publishMode === "host" && (
 						<AlertBlock type="warning" className="mt-4">
-							<strong>Host Mode Limitation:</strong> When using Host publish
-							mode, Docker Swarm has limitations that prevent proper container
-							updates during deployments. Old containers may not be replaced
-							automatically. Consider using Ingress mode instead, or be prepared
-							to manually stop/start the application after deployments.
+							<strong>{t("Host Mode Limitation:")}</strong>{" "}
+							{t(
+								"When using Host publish mode, Docker Swarm has limitations that prevent proper container updates during deployments. Old containers may not be replaced automatically. Consider using Ingress mode instead, or be prepared to manually stop/start the application after deployments.",
+							)}
 						</AlertBlock>
 					)}
 
@@ -270,7 +276,7 @@ export const HandlePorts = ({
 							form="hook-form-add-port"
 							type="submit"
 						>
-							{portId ? "Update" : "Create"}
+							{portId ? t("Update") : t("Create")}
 						</Button>
 					</DialogFooter>
 				</Form>

@@ -14,6 +14,7 @@ import {
 } from "~/components/ui/dialog";
 import { Input } from "~/components/ui/input";
 import { authClient } from "~/lib/auth-client";
+import { t } from "~/lib/i18n";
 import { withSensitiveVerification } from "~/lib/sensitive-action";
 import { matchesSearch, pluralize } from "~/lib/utils";
 import { api } from "~/utils/api";
@@ -59,7 +60,7 @@ export const RemoveUserDialog = ({
 	});
 	const removeUser = api.user.remove.useMutation();
 
-	const verb = isCloud ? "Unlink" : "Delete";
+	const verb = isCloud ? t("Unlink") : t("Delete");
 	// A project assigned to them is theirs as a whole, so it is listed with everything inside it.
 	const assignedProject = (project: TreeProject) =>
 		project.assignedTo === userId;
@@ -88,12 +89,14 @@ export const RemoveUserDialog = ({
 						memberIdOrEmail: memberId,
 					}),
 				);
-				if (error) throw new Error(error.message || "Error unlinking user");
+				if (error) throw new Error(error.message || t("Error unlinking user"));
 			} else {
 				await removeUser.mutateAsync({ userId });
 			}
 			toast.success(
-				isCloud ? "User unlinked successfully" : "User deleted successfully",
+				isCloud
+					? t("User unlinked successfully")
+					: t("User deleted successfully"),
 			);
 			await Promise.all([
 				utils.user.all.invalidate(),
@@ -103,10 +106,10 @@ export const RemoveUserDialog = ({
 		} catch (error) {
 			toast.error(
 				error instanceof Error
-					? error.message
+					? t(error.message)
 					: isCloud
-						? "Error unlinking user"
-						: "Error deleting user",
+						? t("Error unlinking user")
+						: t("Error deleting user"),
 			);
 		} finally {
 			setIsRemoving(false);
@@ -132,19 +135,23 @@ export const RemoveUserDialog = ({
 					</DialogTitle>
 					<DialogDescription>
 						{!canSeeAllProjects
-							? `Are you sure you want to ${verb.toLowerCase()} this user?`
+							? isCloud
+								? t("Are you sure you want to unlink this user?")
+								: t("Are you sure you want to delete this user?")
 							: isPending
-								? "Loading..."
+								? t("Loading...")
 								: hasAssignedItems
-									? "Everything assigned to this user is listed below. Reassign, stop, start or delete what you need first. Anything you leave stays as it is and keeps running."
-									: "Nothing is assigned to this user."}
+									? t(
+											"Everything assigned to this user is listed below. Reassign, stop, start or delete what you need first. Anything you leave stays as it is and keeps running.",
+										)
+									: t("Nothing is assigned to this user.")}
 					</DialogDescription>
 				</DialogHeader>
 
 				{!canSeeAllProjects ? null : isPending ? (
 					<div className="flex items-center justify-center gap-2 py-8 text-sm text-muted-foreground">
 						<Loader2 className="size-4 animate-spin" />
-						Loading...
+						{t("Loading...")}
 					</div>
 				) : (
 					hasAssignedItems && (
@@ -152,7 +159,7 @@ export const RemoveUserDialog = ({
 							<div className="relative">
 								<Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
 								<Input
-									placeholder="Search their projects and services..."
+									placeholder={t("Search their projects and services...")}
 									value={search}
 									onChange={(event) => setSearch(event.target.value)}
 									className="pl-9"
@@ -167,7 +174,8 @@ export const RemoveUserDialog = ({
 							/>
 							{visible.length === 0 ? (
 								<div className="py-6 text-center text-sm text-muted-foreground">
-									Nothing matches "{search.trim()}"
+									{t('Nothing matches "')}
+									{search.trim()}"
 								</div>
 							) : (
 								<ResourceTree
@@ -187,14 +195,16 @@ export const RemoveUserDialog = ({
 
 				{providerCount > 0 && (
 					<AlertBlock type="info">
-						Their {pluralize(providerCount, "git provider")} will move to the
-						organization owner, so services deploying from them keep working.
+						{t("Their")} {pluralize(providerCount, "git provider")}{" "}
+						{t(
+							"will move to the organization owner, so services deploying from them keep working.",
+						)}
 					</AlertBlock>
 				)}
 
 				<DialogFooter>
 					<Button variant="outline" onClick={() => setIsOpen(false)}>
-						Cancel
+						{t("Cancel")}
 					</Button>
 					<Button
 						variant="destructive"
@@ -202,7 +212,7 @@ export const RemoveUserDialog = ({
 						disabled={canSeeAllProjects && isPending}
 						onClick={onRemove}
 					>
-						{verb} user
+						{isCloud ? t("Unlink User") : t("Delete User")}
 					</Button>
 				</DialogFooter>
 			</DialogContent>

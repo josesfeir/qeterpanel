@@ -12,6 +12,7 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { type LogLine, parseLogs } from "../../docker/logs/utils";
 import { DockerTerminalModal } from "../../settings/web-server/docker-terminal-modal";
@@ -70,14 +71,14 @@ export const ShowGeneralRedis = ({ redisId }: Props) => {
 			<div className="flex w-full flex-col gap-5 ">
 				<Card className="bg-background">
 					<CardHeader>
-						<CardTitle className="text-xl">Deploy Settings</CardTitle>
+						<CardTitle className="text-xl">{t("Deploy Settings")}</CardTitle>
 					</CardHeader>
 					<CardContent className="flex flex-row gap-4 flex-wrap">
 						<TooltipProvider delayDuration={0}>
 							{canDeploy && (
 								<DialogAction
-									title="Deploy Redis"
-									description="Are you sure you want to deploy this redis?"
+									title={t("Deploy Redis")}
+									description={t("Are you sure you want to deploy this redis?")}
 									type="default"
 									onClick={async () => {
 										setIsDeploying(true);
@@ -94,12 +95,12 @@ export const ShowGeneralRedis = ({ redisId }: Props) => {
 											<TooltipTrigger asChild>
 												<div className="flex items-center">
 													<Rocket className="size-4 mr-1" />
-													Deploy
+													{t("Deploy")}
 												</div>
 											</TooltipTrigger>
 											<TooltipPrimitive.Portal>
 												<TooltipContent sideOffset={5} className="z-60">
-													<p>Downloads and sets up the Redis database</p>
+													<p>{t("Downloads and sets up the Redis database")}</p>
 												</TooltipContent>
 											</TooltipPrimitive.Portal>
 										</Tooltip>
@@ -108,8 +109,8 @@ export const ShowGeneralRedis = ({ redisId }: Props) => {
 							)}
 							{canDeploy && (
 								<DialogAction
-									title="Reload Redis"
-									description="Are you sure you want to reload this redis?"
+									title={t("Reload Redis")}
+									description={t("Are you sure you want to reload this redis?")}
 									type="default"
 									onClick={async () => {
 										await reload({
@@ -117,11 +118,11 @@ export const ShowGeneralRedis = ({ redisId }: Props) => {
 											appName: data?.appName || "",
 										})
 											.then(() => {
-												toast.success("Redis reloaded successfully");
+												toast.success(t("Redis reloaded successfully"));
 												refetch();
 											})
 											.catch(() => {
-												toast.error("Error reloading Redis");
+												toast.error(t("Error reloading Redis"));
 											});
 									}}
 								>
@@ -134,12 +135,14 @@ export const ShowGeneralRedis = ({ redisId }: Props) => {
 											<TooltipTrigger asChild>
 												<div className="flex items-center">
 													<RefreshCcw className="size-4 mr-1" />
-													Reload
+													{t("Reload")}
 												</div>
 											</TooltipTrigger>
 											<TooltipPrimitive.Portal>
 												<TooltipContent sideOffset={5} className="z-60">
-													<p>Restart the Redis service without rebuilding</p>
+													<p>
+														{t("Restart the Redis service without rebuilding")}
+													</p>
 												</TooltipContent>
 											</TooltipPrimitive.Portal>
 										</Tooltip>
@@ -149,19 +152,21 @@ export const ShowGeneralRedis = ({ redisId }: Props) => {
 							{canDeploy &&
 								(data?.applicationStatus === "idle" ? (
 									<DialogAction
-										title="Start Redis"
-										description="Are you sure you want to start this redis?"
+										title={t("Start Redis")}
+										description={t(
+											"Are you sure you want to start this redis?",
+										)}
 										type="default"
 										onClick={async () => {
 											await start({
 												redisId: redisId,
 											})
 												.then(() => {
-													toast.success("Redis started successfully");
+													toast.success(t("Redis started successfully"));
 													refetch();
 												})
 												.catch(() => {
-													toast.error("Error starting Redis");
+													toast.error(t("Error starting Redis"));
 												});
 										}}
 									>
@@ -174,14 +179,15 @@ export const ShowGeneralRedis = ({ redisId }: Props) => {
 												<TooltipTrigger asChild>
 													<div className="flex items-center">
 														<CheckCircle2 className="size-4 mr-1" />
-														Start
+														{t("Start")}
 													</div>
 												</TooltipTrigger>
 												<TooltipPrimitive.Portal>
 													<TooltipContent sideOffset={5} className="z-60">
 														<p>
-															Start the Redis database (requires a previous
-															successful setup)
+															{t(
+																"Start the Redis database (requires a previous successful setup)",
+															)}
 														</p>
 													</TooltipContent>
 												</TooltipPrimitive.Portal>
@@ -190,18 +196,18 @@ export const ShowGeneralRedis = ({ redisId }: Props) => {
 									</DialogAction>
 								) : (
 									<DialogAction
-										title="Stop Redis"
-										description="Are you sure you want to stop this redis?"
+										title={t("Stop Redis")}
+										description={t("Are you sure you want to stop this redis?")}
 										onClick={async () => {
 											await stop({
 												redisId: redisId,
 											})
 												.then(() => {
-													toast.success("Redis stopped successfully");
+													toast.success(t("Redis stopped successfully"));
 													refetch();
 												})
 												.catch(() => {
-													toast.error("Error stopping Redis");
+													toast.error(t("Error stopping Redis"));
 												});
 										}}
 									>
@@ -214,12 +220,14 @@ export const ShowGeneralRedis = ({ redisId }: Props) => {
 												<TooltipTrigger asChild>
 													<div className="flex items-center">
 														<Ban className="size-4 mr-1" />
-														Stop
+														{t("Stop")}
 													</div>
 												</TooltipTrigger>
 												<TooltipPrimitive.Portal>
 													<TooltipContent sideOffset={5} className="z-60">
-														<p>Stop the currently running Redis database</p>
+														<p>
+															{t("Stop the currently running Redis database")}
+														</p>
 													</TooltipContent>
 												</TooltipPrimitive.Portal>
 											</Tooltip>
@@ -240,12 +248,12 @@ export const ShowGeneralRedis = ({ redisId }: Props) => {
 									<TooltipTrigger asChild>
 										<div className="flex items-center">
 											<Terminal className="size-4 mr-1" />
-											Open Terminal
+											{t("Open Terminal")}
 										</div>
 									</TooltipTrigger>
 									<TooltipPrimitive.Portal>
 										<TooltipContent sideOffset={5} className="z-60">
-											<p>Open a terminal to the Redis container</p>
+											<p>{t("Open a terminal to the Redis container")}</p>
 										</TooltipContent>
 									</TooltipPrimitive.Portal>
 								</Tooltip>

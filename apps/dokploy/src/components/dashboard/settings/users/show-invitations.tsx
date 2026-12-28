@@ -28,6 +28,7 @@ import {
 	TableRow,
 } from "~/components/ui/table";
 import { authClient } from "~/lib/auth-client";
+import { t } from "~/lib/i18n";
 import { withSensitiveVerification } from "~/lib/sensitive-action";
 import { api } from "~/utils/api";
 import { AddInvitation } from "./add-invitation";
@@ -45,16 +46,16 @@ export const ShowInvitations = () => {
 				<div className="rounded-md bg-card  ">
 					<CardHeader className="">
 						<CardTitle className="text-xl flex flex-row gap-2">
-							Invitations
+							{t("Invitations")}
 						</CardTitle>
 						<CardDescription>
-							Create invitations to your organization.
+							{t("Create invitations to your organization.")}
 						</CardDescription>
 					</CardHeader>
 					<CardContent className="px-3 sm:px-6 space-y-2 py-8 border-t">
 						{isPending ? (
 							<div className="flex flex-row gap-2 items-center justify-center text-sm text-muted-foreground min-h-[25vh]">
-								<span>Loading...</span>
+								<span>{t("Loading...")}</span>
 								<Loader2 className="animate-spin size-4" />
 							</div>
 						) : (
@@ -63,23 +64,31 @@ export const ShowInvitations = () => {
 									<div className="flex flex-col items-center gap-3  min-h-[25vh] justify-center">
 										<Users className="size-8 self-center text-muted-foreground" />
 										<span className="text-base text-muted-foreground">
-											Invite users to your organization
+											{t("Invite users to your organization")}
 										</span>
 										<AddInvitation />
 									</div>
 								) : (
 									<div className="flex flex-col gap-4  min-h-[25vh]">
 										<Table>
-											<TableCaption>See all invitations</TableCaption>
+											<TableCaption>{t("See all invitations")}</TableCaption>
 											<TableHeader>
 												<TableRow>
-													<TableHead className="w-[100px]">Email</TableHead>
-													<TableHead className="text-center">Role</TableHead>
-													<TableHead className="text-center">Status</TableHead>
-													<TableHead className="text-center">
-														Expires At
+													<TableHead className="w-[100px]">
+														{t("Email")}
 													</TableHead>
-													<TableHead className="text-right">Actions</TableHead>
+													<TableHead className="text-center">
+														{t("Role")}
+													</TableHead>
+													<TableHead className="text-center">
+														{t("Status")}
+													</TableHead>
+													<TableHead className="text-center">
+														{t("Expires At")}
+													</TableHead>
+													<TableHead className="text-right">
+														{t("Actions")}
+													</TableHead>
 												</TableRow>
 											</TableHeader>
 											<TableBody>
@@ -100,7 +109,7 @@ export const ShowInvitations = () => {
 																			: "secondary"
 																	}
 																>
-																	{invitation.role}
+																	{t(invitation.role ?? undefined)}
 																</Badge>
 															</TableCell>
 															<TableCell className="text-center">
@@ -120,7 +129,7 @@ export const ShowInvitations = () => {
 																{format(new Date(invitation.expiresAt), "PPpp")}{" "}
 																{isExpired ? (
 																	<span className="text-muted-foreground">
-																		(Expired)
+																		{t("(Expired)")}
 																	</span>
 																) : null}
 															</TableCell>
@@ -132,13 +141,15 @@ export const ShowInvitations = () => {
 																			variant="ghost"
 																			className="h-8 w-8 p-0"
 																		>
-																			<span className="sr-only">Open menu</span>
+																			<span className="sr-only">
+																				{t("Open menu")}
+																			</span>
 																			<MoreHorizontal className="h-4 w-4" />
 																		</Button>
 																	</DropdownMenuTrigger>
 																	<DropdownMenuContent align="end">
 																		<DropdownMenuLabel>
-																			Actions
+																			{t("Actions")}
 																		</DropdownMenuLabel>
 																		{!isExpired && (
 																			<>
@@ -150,11 +161,13 @@ export const ShowInvitations = () => {
 																								`${origin}/invitation?token=${invitation.id}`,
 																							);
 																							toast.success(
-																								"Invitation Copied to clipboard",
+																								t(
+																									"Invitation Copied to clipboard",
+																								),
 																							);
 																						}}
 																					>
-																						Copy Invitation
+																						{t("Copy Invitation")}
 																					</DropdownMenuItem>
 																				)}
 
@@ -175,17 +188,17 @@ export const ShowInvitations = () => {
 
 																							if (result.error) {
 																								toast.error(
-																									result.error.message,
+																									t(result.error.message),
 																								);
 																							} else {
 																								toast.success(
-																									"Invitation deleted",
+																									t("Invitation deleted"),
 																								);
 																								refetch();
 																							}
 																						}}
 																					>
-																						Cancel Invitation
+																						{t("Cancel Invitation")}
 																					</DropdownMenuItem>
 																				)}
 																			</>
@@ -197,11 +210,13 @@ export const ShowInvitations = () => {
 																					invitationId: invitation.id,
 																				}).then(() => {
 																					refetch();
-																					toast.success("Invitation removed");
+																					toast.success(
+																						t("Invitation removed"),
+																					);
 																				});
 																			}}
 																		>
-																			Remove Invitation
+																			{t("Remove Invitation")}
 																		</DropdownMenuItem>
 																	</DropdownMenuContent>
 																</DropdownMenu>

@@ -98,7 +98,7 @@ export const UpdateServerIp = ({ children }: Props) => {
 						{t("Update the IP of the server")}
 					</DialogDescription>
 				</DialogHeader>
-				{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
+				{isError && <AlertBlock type="error">{t(error?.message)}</AlertBlock>}
 
 				<Form {...form}>
 					<form

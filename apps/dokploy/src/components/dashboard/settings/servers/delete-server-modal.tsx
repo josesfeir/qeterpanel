@@ -12,6 +12,8 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from "~/components/ui/dialog";
+import { t } from "~/lib/i18n";
+import { pluralize } from "~/lib/utils";
 import { api } from "~/utils/api";
 import { ServerServicesList, useServerServices } from "./server-services-list";
 
@@ -41,16 +43,21 @@ export const DeleteServerModal = ({
 	const handleDeleteServer = async () => {
 		try {
 			const result = await deleteServer({ serverId });
-			toast.success(`Server ${serverName} deleted successfully`);
+			toast.success(
+				t("Server {serverName} deleted successfully", { serverName }),
+			);
 			if (result?.vectorAgentRemovalWarning) {
 				toast.error(
-					`Couldn't reach this host to remove the Vector logs and metrics agent; if it was deployed it may still be running: ${result.vectorAgentRemovalWarning}`,
+					t(
+						"Couldn't reach this host to remove the Vector logs and metrics agent; if it was deployed it may still be running: {vectorAgentRemovalWarning}",
+						{ vectorAgentRemovalWarning: result.vectorAgentRemovalWarning },
+					),
 				);
 			}
 			setOpen(false);
 			utils.server.all.invalidate();
 		} catch (error: any) {
-			toast.error(error.message);
+			toast.error(t(error.message));
 		}
 	};
 
@@ -62,9 +69,11 @@ export const DeleteServerModal = ({
 				onCloseAutoFocus={(e) => e.preventDefault()}
 			>
 				<DialogHeader>
-					<DialogTitle>Delete Server</DialogTitle>
+					<DialogTitle>{t("Delete Server")}</DialogTitle>
 					<DialogDescription>
-						This will permanently delete "{serverName}" and all associated data.
+						{t('This will permanently delete "')}
+						{serverName}
+						{t('" and all associated data.')}
 					</DialogDescription>
 				</DialogHeader>
 
@@ -74,15 +83,17 @@ export const DeleteServerModal = ({
 					</div>
 				) : canDelete ? (
 					<AlertBlock type="info">
-						No services are associated with this server. You can delete it
-						safely.
+						{t(
+							"No services are associated with this server. You can delete it safely.",
+						)}
 					</AlertBlock>
 				) : (
 					<div className="flex flex-col gap-3">
 						<AlertBlock type="warning">
-							This server has {services?.length} service
-							{services?.length === 1 ? "" : "s"} associated. Delete them before
-							removing the server.
+							{t(
+								"This server has {services} associated. Delete them before removing the server.",
+								{ services: pluralize(services?.length ?? 0, "service") },
+							)}
 						</AlertBlock>
 						<ServerServicesList
 							services={services ?? []}
@@ -94,14 +105,14 @@ export const DeleteServerModal = ({
 
 				<DialogFooter>
 					<Button variant="outline" onClick={() => setOpen(false)}>
-						Cancel
+						{t("Cancel")}
 					</Button>
 					<Button
 						variant="destructive"
 						disabled={!canDelete || isDeletingServer}
 						onClick={handleDeleteServer}
 					>
-						Delete Server
+						{t("Delete Server")}
 					</Button>
 				</DialogFooter>
 			</DialogContent>

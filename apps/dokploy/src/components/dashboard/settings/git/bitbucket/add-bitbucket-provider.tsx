@@ -24,6 +24,7 @@ import {
 	FormMessage,
 } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const Schema = z.object({
@@ -70,11 +71,11 @@ export const AddBitbucketProvider = () => {
 		})
 			.then(async () => {
 				await utils.gitProvider.getAll.invalidate();
-				toast.success("Bitbucket configured successfully");
+				toast.success(t("Bitbucket configured successfully"));
 				setIsOpen(false);
 			})
 			.catch(() => {
-				toast.error("Error configuring Bitbucket");
+				toast.error(t("Error configuring Bitbucket"));
 			});
 	};
 
@@ -92,11 +93,11 @@ export const AddBitbucketProvider = () => {
 			<DialogContent className="sm:max-w-2xl ">
 				<DialogHeader>
 					<DialogTitle className="flex items-center gap-2">
-						Bitbucket Provider <BitbucketIcon className="size-5" />
+						{t("Bitbucket Provider")} <BitbucketIcon className="size-5" />
 					</DialogTitle>
 				</DialogHeader>
 
-				{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
+				{isError && <AlertBlock type="error">{t(error?.message)}</AlertBlock>}
 				<Form {...form}>
 					<form
 						id="hook-form-add-bitbucket"
@@ -106,36 +107,36 @@ export const AddBitbucketProvider = () => {
 						<CardContent className="p-0">
 							<div className="flex flex-col gap-4">
 								<AlertBlock type="warning">
-									Bitbucket App Passwords are deprecated for new providers. Use
-									an API Token instead. Existing providers with App Passwords
-									will continue to work until 9th June 2026.
+									{t(
+										"Bitbucket App Passwords are deprecated for new providers. Use an API Token instead. Existing providers with App Passwords will continue to work until 9th June 2026.",
+									)}
 								</AlertBlock>
 
 								<div className="mt-1 text-sm">
-									Manage tokens in
+									{t("Manage tokens in")}
 									<a
 										href="https://id.atlassian.com/manage-profile/security/api-tokens"
 										target="_blank"
 										className="inline-flex items-center gap-1 ml-1"
 										rel="noopener"
 									>
-										<span>Bitbucket settings</span>
+										<span>{t("Bitbucket settings")}</span>
 										<ExternalLink className="w-fit text-primary size-4" />
 									</a>
 								</div>
 								<ul className="list-disc list-inside ml-4 text-sm text-muted-foreground">
 									<li className="text-muted-foreground text-sm">
-										Click on Create API token with scopes
+										{t("Click on Create API token with scopes")}
 									</li>
 									<li className="text-muted-foreground text-sm">
-										Select the expiration date (Max 1 year)
+										{t("Select the expiration date (Max 1 year)")}
 									</li>
 									<li className="text-muted-foreground text-sm">
-										Select Bitbucket product.
+										{t("Select Bitbucket product.")}
 									</li>
 								</ul>
 								<p className="text-muted-foreground text-sm">
-									Select the following scopes:
+									{t("Select the following scopes:")}
 								</p>
 
 								<ul className="list-disc list-inside ml-4 text-sm text-muted-foreground">
@@ -151,10 +152,12 @@ export const AddBitbucketProvider = () => {
 									name="name"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Name</FormLabel>
+											<FormLabel>{t("Name")}</FormLabel>
 											<FormControl>
 												<Input
-													placeholder="Your Bitbucket Provider, eg: my-personal-account"
+													placeholder={t(
+														"Your Bitbucket Provider, eg: my-personal-account",
+													)}
 													{...field}
 												/>
 											</FormControl>
@@ -167,10 +170,10 @@ export const AddBitbucketProvider = () => {
 									name="username"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Bitbucket Username</FormLabel>
+											<FormLabel>{t("Bitbucket Username")}</FormLabel>
 											<FormControl>
 												<Input
-													placeholder="Your Bitbucket username"
+													placeholder={t("Your Bitbucket username")}
 													{...field}
 												/>
 											</FormControl>
@@ -184,9 +187,12 @@ export const AddBitbucketProvider = () => {
 									name="email"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Bitbucket Email</FormLabel>
+											<FormLabel>{t("Bitbucket Email")}</FormLabel>
 											<FormControl>
-												<Input placeholder="Your Bitbucket email" {...field} />
+												<Input
+													placeholder={t("Your Bitbucket email")}
+													{...field}
+												/>
 											</FormControl>
 											<FormMessage />
 										</FormItem>
@@ -198,10 +204,10 @@ export const AddBitbucketProvider = () => {
 									name="apiToken"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>API Token</FormLabel>
+											<FormLabel>{t("API Token")}</FormLabel>
 											<FormControl>
 												<Input
-													placeholder="Paste your Bitbucket API token"
+													placeholder={t("Paste your Bitbucket API token")}
 													{...field}
 												/>
 											</FormControl>
@@ -215,10 +221,10 @@ export const AddBitbucketProvider = () => {
 									name="workspaceName"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Workspace Name (optional)</FormLabel>
+											<FormLabel>{t("Workspace Name (optional)")}</FormLabel>
 											<FormControl>
 												<Input
-													placeholder="For organization accounts"
+													placeholder={t("For organization accounts")}
 													{...field}
 												/>
 											</FormControl>
@@ -228,7 +234,7 @@ export const AddBitbucketProvider = () => {
 								/>
 
 								<Button isLoading={form.formState.isSubmitting}>
-									Configure Bitbucket
+									{t("Configure Bitbucket")}
 								</Button>
 							</div>
 						</CardContent>

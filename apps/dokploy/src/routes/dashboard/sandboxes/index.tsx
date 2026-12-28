@@ -10,6 +10,7 @@ import {
 	CardTitle,
 } from "~/components/ui/card";
 import { pageTitle } from "~/lib/head";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 export const Route = createFileRoute("/dashboard/sandboxes/")({
@@ -22,7 +23,7 @@ export const Route = createFileRoute("/dashboard/sandboxes/")({
 			throw redirect({ to: "/" });
 		}
 	},
-	head: ({ matches }) => pageTitle(matches, "Sandboxes"),
+	head: ({ matches }) => pageTitle(matches, t("Sandboxes")),
 	component: SandboxesPage,
 });
 
@@ -38,10 +39,10 @@ function SandboxesPage() {
 							<CardHeader className="flex flex-row flex-wrap justify-between items-center gap-4">
 								<div className="flex flex-col gap-1">
 									<CardTitle className="text-xl flex items-center gap-2">
-										Sandboxes
+										{t("Sandboxes")}
 									</CardTitle>
 									<CardDescription>
-										Ephemeral containers for agents and automations.
+										{t("Ephemeral containers for agents and automations.")}
 									</CardDescription>
 								</div>
 								{permissions?.sandbox.create && (

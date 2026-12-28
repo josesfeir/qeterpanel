@@ -10,6 +10,7 @@ import {
 	DialogTrigger,
 } from "~/components/ui/dialog";
 import { DropdownMenuItem } from "~/components/ui/dropdown-menu";
+import { t } from "~/lib/i18n";
 
 const Terminal = lazy(() =>
 	import("./docker-terminal").then((e) => ({ default: e.DockerTerminal })),
@@ -62,9 +63,9 @@ export const DockerTerminalModal = ({
 				onEscapeKeyDown={(event) => event.preventDefault()}
 			>
 				<DialogHeader>
-					<DialogTitle>Docker Terminal</DialogTitle>
+					<DialogTitle>{t("Docker Terminal")}</DialogTitle>
 					<DialogDescription>
-						Easy way to access to docker container
+						{t("Easy way to access to docker container")}
 					</DialogDescription>
 				</DialogHeader>
 
@@ -80,17 +81,19 @@ export const DockerTerminalModal = ({
 					<DialogContent onEscapeKeyDown={(event) => event.preventDefault()}>
 						<DialogHeader>
 							<DialogTitle>
-								Are you sure you want to close the terminal?
+								{t("Are you sure you want to close the terminal?")}
 							</DialogTitle>
 							<DialogDescription>
-								By clicking the confirm button, the terminal will be closed.
+								{t(
+									"By clicking the confirm button, the terminal will be closed.",
+								)}
 							</DialogDescription>
 						</DialogHeader>
 						<DialogFooter>
 							<Button variant="outline" onClick={handleCancel}>
-								Cancel
+								{t("Cancel")}
 							</Button>
-							<Button onClick={handleConfirm}>Confirm</Button>
+							<Button onClick={handleConfirm}>{t("Confirm")}</Button>
 						</DialogFooter>
 					</DialogContent>
 				</Dialog>

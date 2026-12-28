@@ -1,4 +1,5 @@
 import { AlertBlock } from "~/components/shared/alert-block";
+import { t } from "~/lib/i18n";
 
 /**
  * Domains attached to a compose service are rendered as docker labels and only
@@ -14,6 +15,6 @@ export const COMPOSE_REDEPLOY_TOAST =
 
 export const ComposeRedeployAlert = ({ className }: { className?: string }) => (
 	<AlertBlock type="info" className={className}>
-		{COMPOSE_REDEPLOY_HINT}
+		{t(COMPOSE_REDEPLOY_HINT)}
 	</AlertBlock>
 );

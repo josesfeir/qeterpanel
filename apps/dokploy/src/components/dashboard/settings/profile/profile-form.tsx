@@ -31,6 +31,7 @@ import { Input } from "~/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "~/components/ui/radio-group";
 import { Switch } from "~/components/ui/switch";
 import { getAvatarType, isSolidColorAvatar } from "~/lib/avatar-utils";
+import { t } from "~/lib/i18n";
 import { generateSHA256Hash, getFallbackAvatarInitials } from "~/lib/utils";
 import { api } from "~/utils/api";
 import { Configure2FA } from "./configure-2fa";
@@ -144,7 +145,7 @@ export const ProfileForm = () => {
 				lastName: values.lastName || undefined,
 			});
 			await refetch();
-			toast.success("Profile Updated");
+			toast.success(t("Profile Updated"));
 			form.reset({
 				email: values.email,
 				password: "",
@@ -154,8 +155,8 @@ export const ProfileForm = () => {
 				lastName: values.lastName || "",
 			});
 		} catch (error) {
-			toast.error("Error updating the profile", {
-				description: error instanceof Error ? error.message : undefined,
+			toast.error(t("Error updating the profile"), {
+				description: error instanceof Error ? t(error.message) : undefined,
 			});
 		}
 	};
@@ -167,10 +168,10 @@ export const ProfileForm = () => {
 					<CardHeader className="flex flex-row gap-2 flex-wrap justify-between items-center">
 						<div>
 							<CardTitle className="text-xl flex flex-row gap-2">
-								Account
+								{t("Account")}
 							</CardTitle>
 							<CardDescription>
-								Change the details of your profile here.
+								{t("Change the details of your profile here.")}
 							</CardDescription>
 						</div>
 
@@ -181,10 +182,12 @@ export const ProfileForm = () => {
 					</CardHeader>
 
 					<CardContent className="px-3 sm:px-6 space-y-2 py-8 border-t">
-						{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
+						{isError && (
+							<AlertBlock type="error">{t(error?.message)}</AlertBlock>
+						)}
 						{isPending ? (
 							<div className="flex flex-row gap-2 items-center justify-center text-sm text-muted-foreground min-h-[35vh]">
-								<span>Loading...</span>
+								<span>{t("Loading...")}</span>
 								<Loader2 className="animate-spin size-4" />
 							</div>
 						) : (
@@ -200,9 +203,9 @@ export const ProfileForm = () => {
 												name="firstName"
 												render={({ field }) => (
 													<FormItem>
-														<FormLabel>First Name</FormLabel>
+														<FormLabel>{t("First Name")}</FormLabel>
 														<FormControl>
-															<Input placeholder="John" {...field} />
+															<Input placeholder={t("John")} {...field} />
 														</FormControl>
 														<FormMessage />
 													</FormItem>
@@ -213,9 +216,9 @@ export const ProfileForm = () => {
 												name="lastName"
 												render={({ field }) => (
 													<FormItem>
-														<FormLabel>Last Name</FormLabel>
+														<FormLabel>{t("Last Name")}</FormLabel>
 														<FormControl>
-															<Input placeholder="Doe" {...field} />
+															<Input placeholder={t("Doe")} {...field} />
 														</FormControl>
 														<FormMessage />
 													</FormItem>
@@ -226,9 +229,9 @@ export const ProfileForm = () => {
 												name="email"
 												render={({ field }) => (
 													<FormItem>
-														<FormLabel>Email</FormLabel>
+														<FormLabel>{t("Email")}</FormLabel>
 														<FormControl>
-															<Input placeholder="Email" {...field} />
+															<Input placeholder={t("Email")} {...field} />
 														</FormControl>
 														<FormMessage />
 													</FormItem>
@@ -239,11 +242,11 @@ export const ProfileForm = () => {
 												name="currentPassword"
 												render={({ field }) => (
 													<FormItem>
-														<FormLabel>Current Password</FormLabel>
+														<FormLabel>{t("Current Password")}</FormLabel>
 														<FormControl>
 															<Input
 																type="password"
-																placeholder="Current Password"
+																placeholder={t("Current Password")}
 																{...field}
 																value={field.value || ""}
 															/>
@@ -257,11 +260,11 @@ export const ProfileForm = () => {
 												name="password"
 												render={({ field }) => (
 													<FormItem>
-														<FormLabel>Password</FormLabel>
+														<FormLabel>{t("Password")}</FormLabel>
 														<FormControl>
 															<Input
 																type="password"
-																placeholder="Password"
+																placeholder={t("Password")}
 																{...field}
 																value={field.value || ""}
 															/>
@@ -276,7 +279,7 @@ export const ProfileForm = () => {
 												name="image"
 												render={({ field }) => (
 													<FormItem>
-														<FormLabel>Avatar</FormLabel>
+														<FormLabel>{t("Avatar")}</FormLabel>
 														<FormControl>
 															<RadioGroup
 																onValueChange={(e) => {
@@ -324,7 +327,7 @@ export const ProfileForm = () => {
 																				// biome-ignore lint/performance/noImgElement: this is an justified use of img element
 																				<img
 																					src={field.value}
-																					alt="Custom avatar"
+																					alt={t("Custom avatar")}
 																					className="h-full w-full object-cover rounded-full"
 																				/>
 																			) : (
@@ -354,7 +357,9 @@ export const ProfileForm = () => {
 																					// max file size 2mb
 																					if (file.size > 2 * 1024 * 1024) {
 																						toast.error(
-																							"Image size must be less than 2MB",
+																							t(
+																								"Image size must be less than 2MB",
+																							),
 																						);
 																						return;
 																					}
@@ -418,7 +423,7 @@ export const ProfileForm = () => {
 																			<img
 																				key={image}
 																				src={image}
-																				alt="avatar"
+																				alt={t("avatar")}
 																				className="h-12 w-12 rounded-full border hover:p-px hover:border-primary transition-transform"
 																			/>
 																		</FormLabel>
@@ -437,13 +442,13 @@ export const ProfileForm = () => {
 													render={({ field }) => (
 														<FormItem className="flex flex-row items-center justify-between p-3 mt-4 border rounded-lg shadow-xs">
 															<div className="space-y-0.5">
-																<FormLabel>Allow Impersonation</FormLabel>
+																<FormLabel>
+																	{t("Allow Impersonation")}
+																</FormLabel>
 																<FormDescription>
-																	Enable this option to allow QeterPanel Cloud
-																	administrators to temporarily access your
-																	account for troubleshooting and support
-																	purposes. This helps them quickly identify and
-																	resolve any issues you may encounter.
+																	{t(
+																		"Enable this option to allow QeterPanel Cloud administrators to temporarily access your account for troubleshooting and support purposes. This helps them quickly identify and resolve any issues you may encounter.",
+																	)}
 																</FormDescription>
 															</div>
 															<FormControl>
@@ -460,7 +465,7 @@ export const ProfileForm = () => {
 
 										<div className="flex items-center justify-end gap-2">
 											<Button type="submit" isLoading={isUpdating}>
-												Save
+												{t("Save")}
 											</Button>
 										</div>
 									</form>

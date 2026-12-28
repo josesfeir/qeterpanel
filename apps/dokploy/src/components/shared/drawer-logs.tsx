@@ -6,6 +6,7 @@ import {
 	SheetHeader,
 	SheetTitle,
 } from "~/components/ui/sheet";
+import { t } from "~/lib/i18n";
 import type { LogLine } from "../dashboard/docker/logs/utils";
 import { VirtualLogList } from "../dashboard/docker/logs/virtual-log-list";
 
@@ -25,8 +26,10 @@ export const DrawerLogs = ({ isOpen, onClose, filteredLogs }: Props) => {
 		>
 			<SheetContent className="w-full sm:max-w-[740px]! flex flex-col">
 				<SheetHeader>
-					<SheetTitle>Deployment Logs</SheetTitle>
-					<SheetDescription>Details of the request log entry.</SheetDescription>
+					<SheetTitle>{t("Deployment Logs")}</SheetTitle>
+					<SheetDescription>
+						{t("Details of the request log entry.")}
+					</SheetDescription>
 				</SheetHeader>
 				<VirtualLogList
 					logs={filteredLogs}

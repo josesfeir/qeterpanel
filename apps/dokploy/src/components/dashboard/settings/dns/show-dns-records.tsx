@@ -54,6 +54,7 @@ import {
 	TooltipContent,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { t } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
 import { api } from "~/utils/api";
 import {
@@ -149,12 +150,12 @@ export const ShowDnsRecords = ({ dnsProviderId, zoneId }: Props) => {
 		setDeletingId(record.id);
 		await deleteRecord({ dnsProviderId, zoneId, recordId: record.id })
 			.then(() => {
-				toast.success("Record deleted");
+				toast.success(t("Record deleted"));
 				utils.dnsProvider.listRecords.invalidate({ dnsProviderId, zoneId });
 				if (editing?.id === record.id) setIsPanelOpen(false);
 			})
 			.catch(() => {
-				toast.error("Error deleting the record");
+				toast.error(t("Error deleting the record"));
 			})
 			.finally(() => setDeletingId(null));
 	};
@@ -163,12 +164,16 @@ export const ShowDnsRecords = ({ dnsProviderId, zoneId }: Props) => {
 		() => [
 			{
 				accessorKey: "type",
-				header: ({ column }) => <SortableHeader column={column} title="Type" />,
+				header: ({ column }) => (
+					<SortableHeader column={column} title={t("Type")} />
+				),
 				cell: ({ row }) => <DnsRecordTypeBadge type={row.original.type} />,
 			},
 			{
 				accessorKey: "name",
-				header: ({ column }) => <SortableHeader column={column} title="Name" />,
+				header: ({ column }) => (
+					<SortableHeader column={column} title={t("Name")} />
+				),
 				cell: ({ row }) => (
 					<span
 						className="block max-w-[22ch] truncate font-medium"
@@ -181,7 +186,7 @@ export const ShowDnsRecords = ({ dnsProviderId, zoneId }: Props) => {
 			{
 				accessorKey: "content",
 				header: ({ column }) => (
-					<SortableHeader column={column} title="Value" />
+					<SortableHeader column={column} title={t("Value")} />
 				),
 				cell: ({ row }) => (
 					<span
@@ -194,10 +199,12 @@ export const ShowDnsRecords = ({ dnsProviderId, zoneId }: Props) => {
 			},
 			{
 				accessorKey: "ttl",
-				header: ({ column }) => <SortableHeader column={column} title="TTL" />,
+				header: ({ column }) => (
+					<SortableHeader column={column} title={t("TTL")} />
+				),
 				cell: ({ row }) => (
 					<span className="text-xs text-muted-foreground tabular-nums">
-						{row.original.ttl === 1 ? "Auto" : row.original.ttl}
+						{row.original.ttl === 1 ? t("Auto") : row.original.ttl}
 					</span>
 				),
 			},
@@ -206,7 +213,7 @@ export const ShowDnsRecords = ({ dnsProviderId, zoneId }: Props) => {
 						{
 							accessorKey: "proxied",
 							header: ({ column }) => (
-								<SortableHeader column={column} title="Proxy" />
+								<SortableHeader column={column} title={t("Proxy")} />
 							),
 							cell: ({ row }) => {
 								if (!PROXIABLE_TYPES.includes(row.original.type)) {
@@ -223,12 +230,12 @@ export const ShowDnsRecords = ({ dnsProviderId, zoneId }: Props) => {
 													<CloudOff className="size-4 text-muted-foreground" />
 												)}
 												<span className="sr-only">
-													{proxied ? "Proxied" : "DNS only"}
+													{proxied ? t("Proxied") : t("DNS only")}
 												</span>
 											</span>
 										</TooltipTrigger>
 										<TooltipContent>
-											{proxied ? "Proxied" : "DNS only"}
+											{proxied ? t("Proxied") : t("DNS only")}
 										</TooltipContent>
 									</Tooltip>
 								);
@@ -239,7 +246,7 @@ export const ShowDnsRecords = ({ dnsProviderId, zoneId }: Props) => {
 			{
 				id: "actions",
 				enableSorting: false,
-				header: () => <span className="sr-only">Actions</span>,
+				header: () => <span className="sr-only">{t("Actions")}</span>,
 				cell: ({ row }) => {
 					const record = row.original;
 					const isEditable = (DNS_RECORD_TYPES as readonly string[]).includes(
@@ -257,17 +264,20 @@ export const ShowDnsRecords = ({ dnsProviderId, zoneId }: Props) => {
 											onClick={() => openEdit(record)}
 										>
 											<PenBoxIcon className="size-4" />
-											<span className="sr-only">Edit record</span>
+											<span className="sr-only">{t("Edit record")}</span>
 										</Button>
 									</TooltipTrigger>
-									<TooltipContent>Edit record</TooltipContent>
+									<TooltipContent>{t("Edit record")}</TooltipContent>
 								</Tooltip>
 							)}
 							{canDelete && (
 								<Tooltip>
 									<DialogAction
-										title="Delete Record"
-										description={`Delete the ${record.type} record "${record.name}"? This removes it from the DNS provider, not just from QeterPanel.`}
+										title={t("Delete Record")}
+										description={t(
+											'Delete the {type} record "{name}"? This removes it from the DNS provider, not just from QeterPanel.',
+											{ type: record.type, name: record.name },
+										)}
 										type="destructive"
 										onClick={() => handleDelete(record)}
 									>
@@ -279,11 +289,11 @@ export const ShowDnsRecords = ({ dnsProviderId, zoneId }: Props) => {
 												isLoading={deletingId === record.id}
 											>
 												<Trash2 className="size-4" />
-												<span className="sr-only">Delete record</span>
+												<span className="sr-only">{t("Delete record")}</span>
 											</Button>
 										</TooltipTrigger>
 									</DialogAction>
-									<TooltipContent>Delete record</TooltipContent>
+									<TooltipContent>{t("Delete record")}</TooltipContent>
 								</Tooltip>
 							)}
 						</div>
@@ -333,16 +343,17 @@ export const ShowDnsRecords = ({ dnsProviderId, zoneId }: Props) => {
 									params={{ dnsProviderId }}
 								>
 									<ArrowLeft className="size-4" />
-									<span className="sr-only">Back to domains</span>
+									<span className="sr-only">{t("Back to domains")}</span>
 								</Link>
 							</Button>
 							<CardHeader className="flex-1 p-0">
 								<CardTitle className="text-xl">
-									{zoneName || "DNS records"}
+									{zoneName || t("DNS records")}
 								</CardTitle>
 								<CardDescription>
-									Records managed through {provider?.name ?? "this provider"}.
-									Changes are written straight to the provider.
+									{t("Records managed through")}{" "}
+									{provider?.name ?? t("this provider")}
+									{t(". Changes are written straight to the provider.")}
 								</CardDescription>
 							</CardHeader>
 						</div>
@@ -354,18 +365,20 @@ export const ShowDnsRecords = ({ dnsProviderId, zoneId }: Props) => {
 								}}
 							>
 								<PlusIcon className="size-4" />
-								Add Record
+								{t("Add Record")}
 							</Button>
 						)}
 					</div>
 
 					<CardContent className="px-3 sm:px-6 min-h-[60vh] border-t py-8">
-						{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
+						{isError && (
+							<AlertBlock type="error">{t(error?.message)}</AlertBlock>
+						)}
 						<div className="flex flex-col-reverse gap-4 lg:flex-row lg:items-start">
 							<div className="flex min-w-0 flex-1 flex-col gap-4">
 								{isPending ? (
 									<div className="flex min-h-[45vh] flex-row items-center justify-center gap-2 text-sm text-muted-foreground">
-										<span>Loading...</span>
+										<span>{t("Loading...")}</span>
 										<Loader2 className="animate-spin size-4" />
 									</div>
 								) : data?.length === 0 ? (
@@ -375,11 +388,12 @@ export const ShowDnsRecords = ({ dnsProviderId, zoneId }: Props) => {
 										</div>
 										<div className="space-y-1 text-center">
 											<p className="text-sm font-medium">
-												No records in this zone
+												{t("No records in this zone")}
 											</p>
 											<p className="max-w-sm text-sm text-muted-foreground">
-												Add an A or CNAME record to point this domain at one of
-												your servers.
+												{t(
+													"Add an A or CNAME record to point this domain at one of your servers.",
+												)}
 											</p>
 										</div>
 									</div>
@@ -388,7 +402,7 @@ export const ShowDnsRecords = ({ dnsProviderId, zoneId }: Props) => {
 										<div className="flex flex-wrap items-center gap-2">
 											<div className="relative min-w-52 flex-1">
 												<FocusShortcutInput
-													placeholder="Filter records..."
+													placeholder={t("Filter records...")}
 													value={search}
 													onChange={(e) => {
 														setSearch(e.target.value);
@@ -409,7 +423,7 @@ export const ShowDnsRecords = ({ dnsProviderId, zoneId }: Props) => {
 													<SelectValue />
 												</SelectTrigger>
 												<SelectContent>
-													<SelectItem value="all">All types</SelectItem>
+													<SelectItem value="all">{t("All types")}</SelectItem>
 													{availableTypes.map((type) => (
 														<SelectItem key={type} value={type}>
 															{type}
@@ -418,7 +432,7 @@ export const ShowDnsRecords = ({ dnsProviderId, zoneId }: Props) => {
 												</SelectContent>
 											</Select>
 											<span className="ml-auto text-xs text-muted-foreground tabular-nums">
-												{filteredRecords.length} of {data?.length ?? 0}
+												{filteredRecords.length} {t("of")} {data?.length ?? 0}
 											</span>
 										</div>
 
@@ -498,7 +512,7 @@ export const ShowDnsRecords = ({ dnsProviderId, zoneId }: Props) => {
 																colSpan={columns.length}
 																className="h-24 text-center text-muted-foreground"
 															>
-																No records match your filters.
+																{t("No records match your filters.")}
 															</TableCell>
 														</TableRow>
 													)}
@@ -509,7 +523,7 @@ export const ShowDnsRecords = ({ dnsProviderId, zoneId }: Props) => {
 										<div className="flex flex-wrap items-center justify-between gap-4">
 											<div className="flex items-center gap-2">
 												<span className="text-sm text-muted-foreground">
-													Rows per page
+													{t("Rows per page")}
 												</span>
 												<Select
 													value={String(pagination.pageSize)}
@@ -534,7 +548,7 @@ export const ShowDnsRecords = ({ dnsProviderId, zoneId }: Props) => {
 											</div>
 											<div className="flex items-center gap-4">
 												<span className="text-sm text-muted-foreground tabular-nums">
-													Page {pageIndex + 1} of {pageCount}
+													{t("Page")} {pageIndex + 1} {t("of")} {pageCount}
 												</span>
 												<div className="flex gap-2">
 													<Button
@@ -543,7 +557,7 @@ export const ShowDnsRecords = ({ dnsProviderId, zoneId }: Props) => {
 														onClick={() => table.previousPage()}
 														disabled={!table.getCanPreviousPage()}
 													>
-														Previous
+														{t("Previous")}
 													</Button>
 													<Button
 														variant="outline"
@@ -551,7 +565,7 @@ export const ShowDnsRecords = ({ dnsProviderId, zoneId }: Props) => {
 														onClick={() => table.nextPage()}
 														disabled={!table.getCanNextPage()}
 													>
-														Next
+														{t("Next")}
 													</Button>
 												</div>
 											</div>

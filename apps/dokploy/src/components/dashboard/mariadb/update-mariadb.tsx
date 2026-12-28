@@ -25,6 +25,7 @@ import {
 } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
 import { Textarea } from "~/components/ui/textarea";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const updateMariadbSchema = z.object({
@@ -76,14 +77,14 @@ export const UpdateMariadb = ({ mariadbId }: Props) => {
 			description: formData.description || "",
 		})
 			.then(() => {
-				toast.success("MariaDB updated successfully");
+				toast.success(t("MariaDB updated successfully"));
 				utils.mariadb.one.invalidate({
 					mariadbId: mariadbId,
 				});
 				setIsOpen(false);
 			})
 			.catch(() => {
-				toast.error("Error updating the Mariadb");
+				toast.error(t("Error updating the Mariadb"));
 			})
 			.finally(() => {});
 	};
@@ -97,10 +98,10 @@ export const UpdateMariadb = ({ mariadbId }: Props) => {
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-lg">
 				<DialogHeader>
-					<DialogTitle>Modify MariaDB</DialogTitle>
-					<DialogDescription>Update the MariaDB data</DialogDescription>
+					<DialogTitle>{t("Modify MariaDB")}</DialogTitle>
+					<DialogDescription>{t("Update the MariaDB data")}</DialogDescription>
 				</DialogHeader>
-				{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
+				{isError && <AlertBlock type="error">{t(error?.message)}</AlertBlock>}
 
 				<div className="grid gap-4">
 					<div className="grid items-center gap-4">
@@ -115,9 +116,12 @@ export const UpdateMariadb = ({ mariadbId }: Props) => {
 									name="name"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Name</FormLabel>
+											<FormLabel>{t("Name")}</FormLabel>
 											<FormControl>
-												<Input placeholder="Vandelay Industries" {...field} />
+												<Input
+													placeholder={t("Vandelay Industries")}
+													{...field}
+												/>
 											</FormControl>
 
 											<FormMessage />
@@ -129,10 +133,10 @@ export const UpdateMariadb = ({ mariadbId }: Props) => {
 									name="description"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Description</FormLabel>
+											<FormLabel>{t("Description")}</FormLabel>
 											<FormControl>
 												<Textarea
-													placeholder="Description about your project..."
+													placeholder={t("Description about your project...")}
 													className="resize-none"
 													{...field}
 												/>
@@ -148,7 +152,7 @@ export const UpdateMariadb = ({ mariadbId }: Props) => {
 										form="hook-form-update-mariadb"
 										type="submit"
 									>
-										Update
+										{t("Update")}
 									</Button>
 								</DialogFooter>
 							</form>

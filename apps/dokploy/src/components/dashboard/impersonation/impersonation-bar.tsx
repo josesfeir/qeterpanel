@@ -43,6 +43,7 @@ import {
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
 import { authClient } from "~/lib/auth-client";
+import { t } from "~/lib/i18n";
 import { withSensitiveVerification } from "~/lib/sensitive-action";
 import { cn } from "~/lib/utils";
 import { api } from "~/utils/api";
@@ -90,7 +91,7 @@ export const ImpersonationBar = () => {
 			}
 		} catch (error) {
 			console.error("Error fetching users:", error);
-			toast.error("Error loading users");
+			toast.error(t("Error loading users"));
 		} finally {
 			setIsLoading(false);
 		}
@@ -104,19 +105,23 @@ export const ImpersonationBar = () => {
 				authClient.admin.impersonateUser({ userId: selectedUser.id }),
 			);
 			if (error) {
-				toast.error(error.message || "Failed to impersonate user");
+				toast.error(t(error.message) || t("Failed to impersonate user"));
 				return;
 			}
 			setIsImpersonating(true);
 			setOpen(false);
 
-			toast.success("Successfully impersonating user", {
-				description: `You are now viewing as ${`${selectedUser.name} ${selectedUser.lastName}`.trim() || selectedUser.email}`,
+			toast.success(t("Successfully impersonating user"), {
+				description: t("You are now viewing as {value}", {
+					value:
+						`${selectedUser.name} ${selectedUser.lastName}`.trim() ||
+						selectedUser.email,
+				}),
 			});
 			window.location.reload();
 		} catch (error) {
 			console.error("Error impersonating user:", error);
-			toast.error("Error impersonating user");
+			toast.error(t("Error impersonating user"));
 		}
 	};
 
@@ -126,11 +131,11 @@ export const ImpersonationBar = () => {
 			setIsImpersonating(false);
 			setSelectedUser(null);
 			setShowBar(false);
-			toast.success("Stopped impersonating user");
+			toast.success(t("Stopped impersonating user"));
 			window.location.reload();
 		} catch (error) {
 			console.error("Error stopping impersonation:", error);
-			toast.error("Error stopping impersonation");
+			toast.error(t("Error stopping impersonation"));
 		}
 	};
 
@@ -177,7 +182,9 @@ export const ImpersonationBar = () => {
 						</Button>
 					</TooltipTrigger>
 					<TooltipContent>
-						{isImpersonating ? "Impersonation Controls" : "User Impersonation"}
+						{isImpersonating
+							? t("Impersonation Controls")
+							: t("User Impersonation")}
 					</TooltipContent>
 				</Tooltip>
 
@@ -218,7 +225,7 @@ export const ImpersonationBar = () => {
 											) : (
 												<>
 													<UserIcon className="mr-2 h-4 w-4" />
-													<span>Select user to impersonate</span>
+													<span>{t("Select user to impersonate")}</span>
 												</>
 											)}
 											<ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
@@ -227,7 +234,7 @@ export const ImpersonationBar = () => {
 									<PopoverContent className="w-[300px] p-0" align="start">
 										<Command>
 											<CommandInput
-												placeholder="Search users by email or name..."
+												placeholder={t("Search users by email or name...")}
 												onValueChange={(search) => {
 													fetchUsers(search);
 												}}
@@ -235,13 +242,13 @@ export const ImpersonationBar = () => {
 											/>
 											{isLoading ? (
 												<div className="py-6 text-center text-sm">
-													Loading users...
+													{t("Loading users...")}
 												</div>
 											) : (
 												<>
-													<CommandEmpty>No users found.</CommandEmpty>
+													<CommandEmpty>{t("No users found.")}</CommandEmpty>
 													<CommandList>
-														<CommandGroup heading="All Users">
+														<CommandGroup heading={t("All Users")}>
 															{users.map((user) => (
 																<CommandItem
 																	key={user.id}
@@ -259,7 +266,8 @@ export const ImpersonationBar = () => {
 																					""}
 																			</span>
 																			<span className="text-xs text-muted-foreground">
-																				{user.email} • {user.role}
+																				{user.email} •{" "}
+																				{t(user.role ?? undefined)}
 																			</span>
 																		</span>
 																	</span>
@@ -287,7 +295,7 @@ export const ImpersonationBar = () => {
 									className="gap-2"
 								>
 									<Shield className="h-4 w-4" />
-									Impersonate
+									{t("Impersonate")}
 								</Button>
 								<DeleteAccountByEmail />
 							</div>
@@ -315,7 +323,7 @@ export const ImpersonationBar = () => {
 												className="gap-1 py-1 text-notice-text bg-notice/20"
 											>
 												<Shield className="h-3 w-3" />
-												Impersonating
+												{t("Impersonating")}
 											</Badge>
 											<span className="font-medium">
 												{`${data?.user?.firstName} ${data?.user?.lastName}`.trim() ||
@@ -325,12 +333,12 @@ export const ImpersonationBar = () => {
 										<div className="flex items-center gap-3 text-sm text-muted-foreground flex-wrap">
 											<span className="flex items-center gap-1">
 												<UserIcon className="h-3 w-3" />
-												{data?.user?.email} • {data?.role}
+												{data?.user?.email} • {t(data?.role ?? undefined)}
 											</span>
 											<span className="flex items-center gap-1">
 												<Key className="h-3 w-3" />
 												<span className="flex items-center gap-1">
-													ID: {data?.user?.id?.slice(0, 8)}
+													{t("ID:")} {data?.user?.id?.slice(0, 8)}
 													<Button
 														variant="ghost"
 														size="icon"
@@ -338,7 +346,7 @@ export const ImpersonationBar = () => {
 														onClick={() => {
 															if (data?.id) {
 																copy(data.id);
-																toast.success("ID copied to clipboard");
+																toast.success(t("ID copied to clipboard"));
 															}
 														}}
 													>
@@ -349,7 +357,7 @@ export const ImpersonationBar = () => {
 											<span className="flex items-center gap-1">
 												<Building2 className="h-3 w-3" />
 												<span className="flex items-center gap-1">
-													Org: {data?.organizationId?.slice(0, 8)}
+													{t("Org:")} {data?.organizationId?.slice(0, 8)}
 													<Button
 														variant="ghost"
 														size="icon"
@@ -358,7 +366,7 @@ export const ImpersonationBar = () => {
 															if (data?.organizationId) {
 																copy(data.organizationId);
 																toast.success(
-																	"Organization ID copied to clipboard",
+																	t("Organization ID copied to clipboard"),
 																);
 															}
 														}}
@@ -371,7 +379,7 @@ export const ImpersonationBar = () => {
 												<span className="flex items-center gap-1">
 													<CreditCard className="h-3 w-3" />
 													<span className="flex items-center gap-1">
-														Customer:
+														{t("Customer:")}
 														{data?.user?.stripeCustomerId?.slice(0, 8)}
 														<Button
 															variant="ghost"
@@ -380,7 +388,7 @@ export const ImpersonationBar = () => {
 															onClick={() => {
 																copy(data?.user?.stripeCustomerId || "");
 																toast.success(
-																	"Stripe Customer ID copied to clipboard",
+																	t("Stripe Customer ID copied to clipboard"),
 																);
 															}}
 														>
@@ -393,7 +401,8 @@ export const ImpersonationBar = () => {
 												<span className="flex items-center gap-1">
 													<CreditCard className="h-3 w-3" />
 													<span className="flex items-center gap-1">
-														Sub: {data?.user?.stripeSubscriptionId?.slice(0, 8)}
+														{t("Sub:")}{" "}
+														{data?.user?.stripeSubscriptionId?.slice(0, 8)}
 														<Button
 															variant="ghost"
 															size="icon"
@@ -401,7 +410,9 @@ export const ImpersonationBar = () => {
 															onClick={() => {
 																copy(data.user.stripeSubscriptionId || "");
 																toast.success(
-																	"Stripe Subscription ID copied to clipboard",
+																	t(
+																		"Stripe Subscription ID copied to clipboard",
+																	),
 																);
 															}}
 														>
@@ -413,13 +424,15 @@ export const ImpersonationBar = () => {
 											{data?.user?.serversQuantity !== undefined && (
 												<span className="flex items-center gap-1">
 													<Server className="h-3 w-3" />
-													<span>Servers: {data.user.serversQuantity}</span>
+													<span>
+														{t("Servers:")} {data.user.serversQuantity}
+													</span>
 												</span>
 											)}
 											{data?.createdAt && (
 												<span className="flex items-center gap-1">
 													<Calendar className="h-3 w-3" />
-													Created:{" "}
+													{t("Created:")}{" "}
 													{format(new Date(data.createdAt), "MMM d, yyyy")}
 												</span>
 											)}
@@ -444,13 +457,13 @@ export const ImpersonationBar = () => {
 														>
 															2FA{" "}
 															{data?.user?.twoFactorEnabled
-																? "Enabled"
-																: "Disabled"}
+																? t("Enabled")
+																: t("Disabled")}
 														</Badge>
 													</span>
 												</TooltipTrigger>
 												<TooltipContent>
-													Two-Factor Authentication Status
+													{t("Two-Factor Authentication Status")}
 												</TooltipContent>
 											</Tooltip>
 										</div>
@@ -463,7 +476,7 @@ export const ImpersonationBar = () => {
 									size="sm"
 								>
 									<XIcon className="w-4 h-4" />
-									Stop Impersonating
+									{t("Stop Impersonating")}
 								</Button>
 							</div>
 						)}

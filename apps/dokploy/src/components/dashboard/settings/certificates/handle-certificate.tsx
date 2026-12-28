@@ -40,6 +40,7 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const certificateDataHolder =
@@ -126,7 +127,7 @@ export const HandleCertificate = ({ certificateId }: Props) => {
 		await promise
 			.then(async (result) => {
 				toast.success(
-					certificateId ? "Certificate Updated" : "Certificate Created",
+					certificateId ? t("Certificate Updated") : t("Certificate Created"),
 				);
 				showCertificateConflictsHint(result.certificateConflicts);
 				await utils.certificates.all.invalidate();
@@ -138,8 +139,8 @@ export const HandleCertificate = ({ certificateId }: Props) => {
 			.catch(() => {
 				toast.error(
 					certificateId
-						? "Error updating the Certificate"
-						: "Error creating the Certificate",
+						? t("Error updating the Certificate")
+						: t("Error creating the Certificate"),
 				);
 			});
 	};
@@ -158,22 +159,24 @@ export const HandleCertificate = ({ certificateId }: Props) => {
 				) : (
 					<Button>
 						<PlusIcon className="h-4 w-4" />
-						Add Certificate
+						{t("Add Certificate")}
 					</Button>
 				)}
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-2xl max-h-[90vh] overflow-y-auto">
 				<DialogHeader>
 					<DialogTitle>
-						{certificateId ? "Update" : "Add New"} Certificate
+						{certificateId ? t("Update") : t("Add New")} {t("Certificate")}
 					</DialogTitle>
 					<DialogDescription>
 						{certificateId
-							? "Modify the certificate details"
-							: "Upload or generate a certificate to secure your application"}
+							? t("Modify the certificate details")
+							: t(
+									"Upload or generate a certificate to secure your application",
+								)}
 					</DialogDescription>
 				</DialogHeader>
-				{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
+				{isError && <AlertBlock type="error">{t(error?.message)}</AlertBlock>}
 
 				<Form {...form}>
 					<form
@@ -186,9 +189,9 @@ export const HandleCertificate = ({ certificateId }: Props) => {
 							name="name"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Certificate Name</FormLabel>
+									<FormLabel>{t("Certificate Name")}</FormLabel>
 									<FormControl>
-										<Input placeholder="My Certificate" {...field} />
+										<Input placeholder={t("My Certificate")} {...field} />
 									</FormControl>
 									<FormMessage />
 								</FormItem>
@@ -199,7 +202,7 @@ export const HandleCertificate = ({ certificateId }: Props) => {
 							name="certificateData"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Certificate Data</FormLabel>
+									<FormLabel>{t("Certificate Data")}</FormLabel>
 									<FormControl>
 										<Textarea
 											className="h-32 max-h-32 resize-none overflow-y-auto field-sizing-fixed"
@@ -216,7 +219,7 @@ export const HandleCertificate = ({ certificateId }: Props) => {
 							name="privateKey"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Private Key</FormLabel>
+									<FormLabel>{t("Private Key")}</FormLabel>
 									<FormControl>
 										<Textarea
 											className="h-32 max-h-32 resize-none overflow-y-auto field-sizing-fixed"
@@ -238,7 +241,7 @@ export const HandleCertificate = ({ certificateId }: Props) => {
 											<Tooltip>
 												<TooltipTrigger asChild>
 													<FormLabel className="break-all w-fit flex flex-row gap-1 items-center">
-														Select a Server {!isCloud && "(Optional)"}
+														{t("Select a Server")} {!isCloud && t("(Optional)")}
 														<HelpCircle className="size-4 text-muted-foreground" />
 													</FormLabel>
 												</TooltipTrigger>
@@ -254,7 +257,7 @@ export const HandleCertificate = ({ certificateId }: Props) => {
 											<SelectTrigger>
 												<SelectValue
 													placeholder={
-														!isCloud ? "QeterPanel" : "Select a Server"
+														!isCloud ? "QeterPanel" : t("Select a Server")
 													}
 												/>
 											</SelectTrigger>
@@ -265,7 +268,7 @@ export const HandleCertificate = ({ certificateId }: Props) => {
 															<span className="flex items-center gap-2 justify-between w-full">
 																<span>QeterPanel</span>
 																<span className="text-muted-foreground text-xs self-center">
-																	Default
+																	{t("Default")}
 																</span>
 															</span>
 														</SelectItem>
@@ -284,7 +287,8 @@ export const HandleCertificate = ({ certificateId }: Props) => {
 														</SelectItem>
 													))}
 													<SelectLabel>
-														Servers ({servers?.length + (!isCloud ? 1 : 0)})
+														{t("Servers (")}
+														{servers?.length + (!isCloud ? 1 : 0)})
 													</SelectLabel>
 												</SelectGroup>
 											</SelectContent>
@@ -302,7 +306,7 @@ export const HandleCertificate = ({ certificateId }: Props) => {
 							form="hook-form-handle-certificate"
 							type="submit"
 						>
-							{certificateId ? "Update" : "Create"}
+							{certificateId ? t("Update") : t("Create")}
 						</Button>
 					</DialogFooter>
 				</Form>

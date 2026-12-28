@@ -33,6 +33,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "~/components/ui/select";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const AddRegistrySchema = z.object({
@@ -197,12 +198,14 @@ export const HandleRegistry = ({ registryId }: Props) => {
 		await mutateAsync(payload)
 			.then(async (_data) => {
 				await utils.registry.all.invalidate();
-				toast.success(registryId ? "Registry updated" : "Registry added");
+				toast.success(registryId ? t("Registry updated") : t("Registry added"));
 				setIsOpen(false);
 			})
 			.catch(() => {
 				toast.error(
-					registryId ? "Error updating a registry" : "Error adding a registry",
+					registryId
+						? t("Error updating a registry")
+						: t("Error adding a registry"),
 				);
 			});
 	};
@@ -221,24 +224,24 @@ export const HandleRegistry = ({ registryId }: Props) => {
 				) : (
 					<Button className="cursor-pointer space-x-3">
 						<PlusIcon className="h-4 w-4" />
-						Add Registry
+						{t("Add Registry")}
 					</Button>
 				)}
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-2xl">
 				<DialogHeader>
-					<DialogTitle>Add an external registry</DialogTitle>
+					<DialogTitle>{t("Add an external registry")}</DialogTitle>
 					<DialogDescription>
-						Fill in the following fields to add an external registry.
+						{t("Fill in the following fields to add an external registry.")}
 					</DialogDescription>
 				</DialogHeader>
 				{(isError || testRegistryIsError || testRegistryByIdIsError) && (
 					<div className="flex flex-row gap-4 rounded-lg bg-destructive/15 p-2 dark:bg-destructive/15">
 						<AlertTriangle className="text-destructive dark:text-destructive" />
 						<span className="text-sm text-destructive dark:text-destructive">
-							{testRegistryError?.message ||
-								testRegistryByIdError?.message ||
-								error?.message ||
+							{t(testRegistryError?.message) ||
+								t(testRegistryByIdError?.message) ||
+								t(error?.message) ||
 								""}
 						</span>
 					</div>
@@ -254,9 +257,9 @@ export const HandleRegistry = ({ registryId }: Props) => {
 								name="registryName"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Registry Name</FormLabel>
+										<FormLabel>{t("Registry Name")}</FormLabel>
 										<FormControl>
-											<Input placeholder="Registry Name" {...field} />
+											<Input placeholder={t("Registry Name")} {...field} />
 										</FormControl>
 
 										<FormMessage />
@@ -270,10 +273,10 @@ export const HandleRegistry = ({ registryId }: Props) => {
 								name="username"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Username</FormLabel>
+										<FormLabel>{t("Username")}</FormLabel>
 										<FormControl>
 											<Input
-												placeholder="Username"
+												placeholder={t("Username")}
 												autoComplete="username"
 												{...field}
 											/>
@@ -290,19 +293,23 @@ export const HandleRegistry = ({ registryId }: Props) => {
 								name="password"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Password{registryId && " (Optional)"}</FormLabel>
+										<FormLabel>
+											{t("Password")}
+											{registryId && t(" (Optional)")}
+										</FormLabel>
 										{registryId && (
 											<FormDescription>
-												Leave blank to keep existing password. Enter new
-												password to test or update it.
+												{t(
+													"Leave blank to keep existing password. Enter new password to test or update it.",
+												)}
 											</FormDescription>
 										)}
 										<FormControl>
 											<Input
 												placeholder={
 													registryId
-														? "Leave blank to keep existing"
-														: "Password"
+														? t("Leave blank to keep existing")
+														: t("Password")
 												}
 												autoComplete="one-time-code"
 												{...field}
@@ -321,9 +328,9 @@ export const HandleRegistry = ({ registryId }: Props) => {
 								name="imagePrefix"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Image Prefix</FormLabel>
+										<FormLabel>{t("Image Prefix")}</FormLabel>
 										<FormControl>
-											<Input {...field} placeholder="Image Prefix" />
+											<Input {...field} placeholder={t("Image Prefix")} />
 										</FormControl>
 
 										<FormMessage />
@@ -337,10 +344,11 @@ export const HandleRegistry = ({ registryId }: Props) => {
 								name="registryUrl"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Registry URL</FormLabel>
+										<FormLabel>{t("Registry URL")}</FormLabel>
 										<FormDescription>
-											Enter only the hostname (e.g.,
-											aws_account_id.dkr.ecr.us-west-2.amazonaws.com).
+											{t(
+												"Enter only the hostname (e.g., aws_account_id.dkr.ecr.us-west-2.amazonaws.com).",
+											)}
 										</FormDescription>
 										<FormControl>
 											<Input
@@ -361,22 +369,25 @@ export const HandleRegistry = ({ registryId }: Props) => {
 								name="serverId"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Server {!isCloud && "(Optional)"}</FormLabel>
+										<FormLabel>
+											{t("Server")} {!isCloud && t("(Optional)")}
+										</FormLabel>
 										<FormDescription>
 											{!isCloud ? (
 												<>
 													{serverId && serverId !== "none" && selectedServer ? (
 														<>
-															Authentication will be performed on{" "}
-															<strong>{selectedServer.name}</strong>. This
-															registry will be available on this server.
+															{t("Authentication will be performed on")}{" "}
+															<strong>{selectedServer.name}</strong>
+															{t(
+																". This registry will be available on this server.",
+															)}
 														</>
 													) : (
 														<>
-															Choose where to authenticate with the registry. By
-															default, authentication occurs on the QeterPanel
-															server. Select a specific server to authenticate
-															from that server instead.
+															{t(
+																"Choose where to authenticate with the registry. By default, authentication occurs on the QeterPanel server. Select a specific server to authenticate from that server instead.",
+															)}
 														</>
 													)}
 												</>
@@ -384,15 +395,17 @@ export const HandleRegistry = ({ registryId }: Props) => {
 												<>
 													{serverId && serverId !== "none" && selectedServer ? (
 														<>
-															Authentication will be performed on{" "}
-															<strong>{selectedServer.name}</strong>. This
-															registry will be available on this server.
+															{t("Authentication will be performed on")}{" "}
+															<strong>{selectedServer.name}</strong>
+															{t(
+																". This registry will be available on this server.",
+															)}
 														</>
 													) : (
 														<>
-															Select a server to authenticate with the registry.
-															The authentication will be performed from the
-															selected server.
+															{t(
+																"Select a server to authenticate with the registry. The authentication will be performed from the selected server.",
+															)}
 														</>
 													)}
 												</>
@@ -404,12 +417,12 @@ export const HandleRegistry = ({ registryId }: Props) => {
 												defaultValue={field.value}
 											>
 												<SelectTrigger className="w-full">
-													<SelectValue placeholder="Select a server" />
+													<SelectValue placeholder={t("Select a server")} />
 												</SelectTrigger>
 												<SelectContent>
 													{deployServers && deployServers.length > 0 && (
 														<SelectGroup>
-															<SelectLabel>Deploy Servers</SelectLabel>
+															<SelectLabel>{t("Deploy Servers")}</SelectLabel>
 															{deployServers.map((server) => (
 																<SelectItem
 																	key={server.serverId}
@@ -422,7 +435,7 @@ export const HandleRegistry = ({ registryId }: Props) => {
 													)}
 													{buildServers && buildServers.length > 0 && (
 														<SelectGroup>
-															<SelectLabel>Build Servers</SelectLabel>
+															<SelectLabel>{t("Build Servers")}</SelectLabel>
 															{buildServers.map((server) => (
 																<SelectItem
 																	key={server.serverId}
@@ -434,7 +447,7 @@ export const HandleRegistry = ({ registryId }: Props) => {
 														</SelectGroup>
 													)}
 													<SelectGroup>
-														<SelectItem value={"none"}>None</SelectItem>
+														<SelectItem value={"none"}>{t("None")}</SelectItem>
 													</SelectGroup>
 												</SelectContent>
 											</Select>
@@ -461,13 +474,13 @@ export const HandleRegistry = ({ registryId }: Props) => {
 											})
 												.then((data) => {
 													if (data) {
-														toast.success("Registry Tested Successfully");
+														toast.success(t("Registry Tested Successfully"));
 													} else {
-														toast.error("Registry Test Failed");
+														toast.error(t("Registry Test Failed"));
 													}
 												})
 												.catch(() => {
-													toast.error("Error testing the registry");
+													toast.error(t("Error testing the registry"));
 												});
 											return;
 										}
@@ -476,7 +489,7 @@ export const HandleRegistry = ({ registryId }: Props) => {
 										if (!registryId && (!password || password.length === 0)) {
 											form.setError("password", {
 												type: "manual",
-												message: "Password is required",
+												message: t("Password is required"),
 											});
 											return;
 										}
@@ -513,20 +526,20 @@ export const HandleRegistry = ({ registryId }: Props) => {
 										})
 											.then((data) => {
 												if (data) {
-													toast.success("Registry Tested Successfully");
+													toast.success(t("Registry Tested Successfully"));
 												} else {
-													toast.error("Registry Test Failed");
+													toast.error(t("Registry Test Failed"));
 												}
 											})
 											.catch(() => {
-												toast.error("Error testing the registry");
+												toast.error(t("Error testing the registry"));
 											});
 									}}
 								>
-									Test Registry
+									{t("Test Registry")}
 								</Button>
 								<Button isLoading={form.formState.isSubmitting} type="submit">
-									{registryId ? "Update" : "Create"}
+									{registryId ? t("Update") : t("Create")}
 								</Button>
 							</div>
 						</DialogFooter>

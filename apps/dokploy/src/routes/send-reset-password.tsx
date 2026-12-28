@@ -19,6 +19,7 @@ import {
 } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
 import { authClient } from "~/lib/auth-client";
+import { t } from "~/lib/i18n";
 import { useWhitelabelingPublic } from "~/utils/hooks/use-whitelabeling";
 
 const loginSchema = z.object({
@@ -90,10 +91,10 @@ function SendResetPassword() {
 			redirectTo: "/reset-password",
 		});
 		if (error) {
-			setError(error.message || "An error occurred");
+			setError(error.message || t("An error occurred"));
 			setIsLoading(false);
 		} else {
-			toast.success("Email sent", {
+			toast.success(t("Email sent"), {
 				duration: 2000,
 			});
 		}
@@ -117,9 +118,11 @@ function SendResetPassword() {
 						{whitelabeling?.appName || "QeterPanel"}
 					</span>
 				</Link>
-				<CardTitle className="text-2xl font-bold">Reset Password</CardTitle>
+				<CardTitle className="text-2xl font-bold">
+					{t("Reset Password")}
+				</CardTitle>
 				<CardDescription>
-					Enter your email to reset your password
+					{t("Enter your email to reset your password")}
 				</CardDescription>
 
 				<div className="mx-auto w-full max-w-lg bg-transparent ">
@@ -142,10 +145,10 @@ function SendResetPassword() {
 											name="email"
 											render={({ field }) => (
 												<FormItem>
-													<FormLabel>Email</FormLabel>
+													<FormLabel>{t("Email")}</FormLabel>
 													<FormControl>
 														<Input
-															placeholder="Email"
+															placeholder={t("Email")}
 															maxLength={255}
 															{...field}
 														/>
@@ -160,7 +163,7 @@ function SendResetPassword() {
 											isLoading={isLoading}
 											className="w-full"
 										>
-											Send Reset Link
+											{t("Send Reset Link")}
 										</Button>
 									</div>
 								</form>
@@ -170,7 +173,7 @@ function SendResetPassword() {
 						<div className="flex flex-row justify-between flex-wrap">
 							<div className="mt-4 text-center text-sm flex flex-row justify-center gap-2">
 								<Link className="hover:underline text-muted-foreground" to="/">
-									Login
+									{t("Login")}
 								</Link>
 							</div>
 						</div>

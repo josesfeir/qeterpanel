@@ -17,6 +17,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "~/components/ui/select";
+import { t } from "~/lib/i18n";
 import { matchesSearch } from "~/lib/utils";
 import { ResourceActions } from "./resource-actions";
 import {
@@ -28,9 +29,24 @@ import {
 } from "./resource-tree";
 
 const ASSIGNEE_FILTERS = [
-	{ value: "all", label: "All users" },
-	{ value: "removed", label: "Removed users" },
-	{ value: "unassigned", label: "Unassigned" },
+	{
+		value: "all",
+		get label() {
+			return t("All users");
+		},
+	},
+	{
+		value: "removed",
+		get label() {
+			return t("Removed users");
+		},
+	},
+	{
+		value: "unassigned",
+		get label() {
+			return t("Unassigned");
+		},
+	},
 ];
 
 const STATUS_FILTERS: Record<string, string[]> = {
@@ -88,19 +104,18 @@ export const ShowProjectAssignments = () => {
 				<div className="rounded-md bg-card ">
 					<CardHeader>
 						<CardTitle className="text-xl flex flex-row gap-2">
-							Project Assignments
+							{t("Project Assignments")}
 						</CardTitle>
 						<CardDescription>
-							Every project, environment and service in this organization, and
-							the user it is assigned to. New items are assigned to whoever
-							creates them. Select items to reassign them, or start, stop or
-							delete them.
+							{t(
+								"Every project, environment and service in this organization, and the user it is assigned to. New items are assigned to whoever creates them. Select items to reassign them, or start, stop or delete them.",
+							)}
 						</CardDescription>
 					</CardHeader>
 					<CardContent className="space-y-4 py-8 border-t">
 						{isPending ? (
 							<div className="flex flex-row gap-2 items-center justify-center text-sm text-muted-foreground min-h-[25vh]">
-								<span>Loading...</span>
+								<span>{t("Loading...")}</span>
 								<Loader2 className="animate-spin size-4" />
 							</div>
 						) : (
@@ -109,7 +124,9 @@ export const ShowProjectAssignments = () => {
 									<div className="relative flex-1">
 										<Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
 										<Input
-											placeholder="Search projects, environments and services..."
+											placeholder={t(
+												"Search projects, environments and services...",
+											)}
 											value={search}
 											onChange={(event) => setSearch(event.target.value)}
 											className="pl-9"
@@ -119,7 +136,7 @@ export const ShowProjectAssignments = () => {
 										users={members.map(toPickerUser)}
 										value={assignee}
 										onChange={setAssignee}
-										placeholder="All users"
+										placeholder={t("All users")}
 										options={ASSIGNEE_FILTERS}
 										className="lg:w-56"
 									/>
@@ -128,10 +145,10 @@ export const ShowProjectAssignments = () => {
 											<SelectValue />
 										</SelectTrigger>
 										<SelectContent>
-											<SelectItem value="all">Any status</SelectItem>
-											<SelectItem value="running">Running</SelectItem>
-											<SelectItem value="stopped">Stopped</SelectItem>
-											<SelectItem value="error">Error</SelectItem>
+											<SelectItem value="all">{t("Any status")}</SelectItem>
+											<SelectItem value="running">{t("Running")}</SelectItem>
+											<SelectItem value="stopped">{t("Stopped")}</SelectItem>
+											<SelectItem value="error">{t("Error")}</SelectItem>
 										</SelectContent>
 									</Select>
 									<Select value={type} onValueChange={setType}>
@@ -139,7 +156,7 @@ export const ShowProjectAssignments = () => {
 											<SelectValue />
 										</SelectTrigger>
 										<SelectContent>
-											<SelectItem value="all">Any type</SelectItem>
+											<SelectItem value="all">{t("Any type")}</SelectItem>
 											{SERVICE_TYPE_OPTIONS.map((option) => (
 												<SelectItem key={option.value} value={option.value}>
 													{option.label}
@@ -156,7 +173,7 @@ export const ShowProjectAssignments = () => {
 								/>
 								{visible.length === 0 ? (
 									<div className="flex items-center justify-center py-10 text-sm text-muted-foreground">
-										Nothing matches the current filters
+										{t("Nothing matches the current filters")}
 									</div>
 								) : (
 									<ResourceTree

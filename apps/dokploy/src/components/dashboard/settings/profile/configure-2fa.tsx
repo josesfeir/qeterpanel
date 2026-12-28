@@ -41,6 +41,7 @@ import {
 } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
 import { authClient } from "~/lib/auth-client";
+import { getLanguage, t } from "~/lib/i18n";
 import { withSensitiveVerification } from "~/lib/sensitive-action";
 import { api } from "~/utils/api";
 import {
@@ -104,7 +105,7 @@ export const Configure2FA = () => {
 
 			if (result.error) {
 				form.setError("password", { message: result.error.message });
-				toast.error(result.error.message);
+				toast.error(t(result.error.message));
 				return;
 			}
 
@@ -113,9 +114,10 @@ export const Configure2FA = () => {
 			setStep("actions");
 		} catch (error) {
 			form.setError("password", {
-				message: error instanceof Error ? error.message : "Incorrect password",
+				message:
+					error instanceof Error ? error.message : t("Incorrect password"),
 			});
-			toast.error("Incorrect password");
+			toast.error(t("Incorrect password"));
 		} finally {
 			setIsRegenerating(false);
 		}
@@ -129,20 +131,20 @@ export const Configure2FA = () => {
 			);
 
 			if (result.error) {
-				toast.error(result.error.message);
+				toast.error(t(result.error.message));
 				return;
 			}
 
 			if (result.data?.backupCodes) {
 				setBackupCodes(result.data.backupCodes);
 				setStep("backup-codes");
-				toast.success("Backup codes regenerated successfully");
+				toast.success(t("Backup codes regenerated successfully"));
 			}
 		} catch (error) {
 			toast.error(
 				error instanceof Error
-					? error.message
-					: "Failed to regenerate backup codes",
+					? t(error.message)
+					: t("Failed to regenerate backup codes"),
 			);
 		} finally {
 			setIsRegenerating(false);
@@ -157,16 +159,16 @@ export const Configure2FA = () => {
 			);
 
 			if (result.error) {
-				toast.error(result.error.message);
+				toast.error(t(result.error.message));
 				return;
 			}
 
-			toast.success("2FA disabled successfully");
+			toast.success(t("2FA disabled successfully"));
 			utils.user.get.invalidate();
 			setIsDialogOpen(false);
 			setShowDisableConfirm(false);
 		} catch (error) {
-			toast.error("Failed to disable 2FA. Please try again.");
+			toast.error(t("Failed to disable 2FA. Please try again."));
 		} finally {
 			setIsDisabling(false);
 		}
@@ -182,7 +184,7 @@ export const Configure2FA = () => {
 
 	const handleDownloadBackupCodes = () => {
 		if (!backupCodes || backupCodes.length === 0) {
-			toast.error("No backup codes to download.");
+			toast.error(t("No backup codes to download."));
 			return;
 		}
 
@@ -196,9 +198,9 @@ export const Configure2FA = () => {
 		const day = String(date.getDate()).padStart(2, "0");
 		const filename = `dokploy-2fa-backup-codes-${year}${month}${day}.txt`;
 
-		const backupCodesText = backupCodeTemplate
+		const backupCodesText = backupCodeTemplate()
 			.replace(USERNAME_PLACEHOLDER, currentUser?.user?.email || "unknown")
-			.replace(DATE_PLACEHOLDER, date.toLocaleString())
+			.replace(DATE_PLACEHOLDER, date.toLocaleString(getLanguage()))
 			.replace(BACKUP_CODES_PLACEHOLDER, backupCodesFormatted);
 
 		const blob = new Blob([backupCodesText], { type: "text/plain" });
@@ -219,13 +221,13 @@ export const Configure2FA = () => {
 			.map((code, index) => ` ${index + 1}. ${code}`)
 			.join("\n");
 
-		const backupCodesText = backupCodeTemplate
+		const backupCodesText = backupCodeTemplate()
 			.replace(USERNAME_PLACEHOLDER, currentUser?.user?.email || "unknown")
-			.replace(DATE_PLACEHOLDER, date.toLocaleString())
+			.replace(DATE_PLACEHOLDER, date.toLocaleString(getLanguage()))
 			.replace(BACKUP_CODES_PLACEHOLDER, backupCodesFormatted);
 
 		copy(backupCodesText);
-		toast.success("Backup codes copied to clipboard");
+		toast.success(t("Backup codes copied to clipboard"));
 	};
 
 	return (
@@ -234,23 +236,23 @@ export const Configure2FA = () => {
 				<DialogTrigger asChild>
 					<Button variant="secondary">
 						<KeyRound className="size-4 text-muted-foreground" />
-						Manage 2FA
+						{t("Manage 2FA")}
 					</Button>
 				</DialogTrigger>
 				<DialogContent className="sm:max-w-xl">
 					<DialogHeader>
 						<DialogTitle>
-							{step === "password" && "Verify Your Identity"}
-							{step === "actions" && "2FA Configuration"}
-							{step === "backup-codes" && "New Backup Codes"}
+							{step === "password" && t("Verify Your Identity")}
+							{step === "actions" && t("2FA Configuration")}
+							{step === "backup-codes" && t("New Backup Codes")}
 						</DialogTitle>
 						<DialogDescription>
 							{step === "password" &&
-								"Enter your password to manage your 2FA settings"}
+								t("Enter your password to manage your 2FA settings")}
 							{step === "actions" &&
-								"Choose an action to manage your two-factor authentication"}
+								t("Choose an action to manage your two-factor authentication")}
 							{step === "backup-codes" &&
-								"Save these backup codes in a secure place"}
+								t("Save these backup codes in a secure place")}
 						</DialogDescription>
 					</DialogHeader>
 
@@ -265,16 +267,16 @@ export const Configure2FA = () => {
 									name="password"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Password</FormLabel>
+											<FormLabel>{t("Password")}</FormLabel>
 											<FormControl>
 												<Input
 													type="password"
-													placeholder="Enter your password"
+													placeholder={t("Enter your password")}
 													{...field}
 												/>
 											</FormControl>
 											<FormDescription>
-												Enter your password to continue
+												{t("Enter your password to continue")}
 											</FormDescription>
 											<FormMessage />
 										</FormItem>
@@ -286,10 +288,10 @@ export const Configure2FA = () => {
 										variant="outline"
 										onClick={() => setIsDialogOpen(false)}
 									>
-										Cancel
+										{t("Cancel")}
 									</Button>
 									<Button type="submit" isLoading={isRegenerating}>
-										Continue
+										{t("Continue")}
 									</Button>
 								</div>
 							</form>
@@ -304,11 +306,12 @@ export const Configure2FA = () => {
 										<div className="flex-1">
 											<h4 className="font-medium flex items-center gap-2">
 												<RefreshCw className="size-4" />
-												Regenerate Backup Codes
+												{t("Regenerate Backup Codes")}
 											</h4>
 											<p className="text-sm text-muted-foreground mt-1">
-												Generate new backup codes to replace your existing ones.
-												This will invalidate all previous backup codes.
+												{t(
+													"Generate new backup codes to replace your existing ones. This will invalidate all previous backup codes.",
+												)}
 											</p>
 										</div>
 									</div>
@@ -319,7 +322,7 @@ export const Configure2FA = () => {
 										isLoading={isRegenerating}
 									>
 										<RefreshCw className="size-4 mr-2" />
-										Regenerate Backup Codes
+										{t("Regenerate Backup Codes")}
 									</Button>
 								</div>
 
@@ -328,11 +331,12 @@ export const Configure2FA = () => {
 										<div className="flex-1">
 											<h4 className="font-medium flex items-center gap-2 text-destructive">
 												<ShieldOff className="size-4" />
-												Disable 2FA
+												{t("Disable 2FA")}
 											</h4>
 											<p className="text-sm text-muted-foreground mt-1">
-												Completely disable two-factor authentication for your
-												account. This will make your account less secure.
+												{t(
+													"Completely disable two-factor authentication for your account. This will make your account less secure.",
+												)}
 											</p>
 										</div>
 									</div>
@@ -342,7 +346,7 @@ export const Configure2FA = () => {
 										className="w-full mt-2"
 									>
 										<ShieldOff className="size-4 mr-2" />
-										Disable 2FA
+										{t("Disable 2FA")}
 									</Button>
 								</div>
 							</div>
@@ -352,7 +356,7 @@ export const Configure2FA = () => {
 									variant="outline"
 									onClick={() => setIsDialogOpen(false)}
 								>
-									Close
+									{t("Close")}
 								</Button>
 							</div>
 						</div>
@@ -372,9 +376,9 @@ export const Configure2FA = () => {
 									))}
 								</div>
 								<p className="text-sm text-muted-foreground">
-									Save these backup codes in a secure place. You can use them to
-									access your account if you lose access to your authenticator
-									device. Each code can only be used once.
+									{t(
+										"Save these backup codes in a secure place. You can use them to access your account if you lose access to your authenticator device. Each code can only be used once.",
+									)}
 								</p>
 							</div>
 
@@ -385,7 +389,7 @@ export const Configure2FA = () => {
 									className="flex-1"
 								>
 									<DownloadIcon className="size-4 mr-2" />
-									Download
+									{t("Download")}
 								</Button>
 								<Button
 									variant="outline"
@@ -393,15 +397,17 @@ export const Configure2FA = () => {
 									className="flex-1"
 								>
 									<CopyIcon className="size-4 mr-2" />
-									Copy
+									{t("Copy")}
 								</Button>
 							</div>
 
 							<div className="flex justify-end gap-4">
 								<Button variant="outline" onClick={handleCloseDialog}>
-									Back to Actions
+									{t("Back to Actions")}
 								</Button>
-								<Button onClick={() => setIsDialogOpen(false)}>Done</Button>
+								<Button onClick={() => setIsDialogOpen(false)}>
+									{t("Done")}
+								</Button>
 							</div>
 						</div>
 					)}
@@ -414,22 +420,23 @@ export const Configure2FA = () => {
 			>
 				<AlertDialogContent>
 					<AlertDialogHeader>
-						<AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+						<AlertDialogTitle>{t("Are you absolutely sure?")}</AlertDialogTitle>
 						<AlertDialogDescription>
-							This will permanently disable Two-Factor Authentication for your
-							account. Your account will be less secure without 2FA enabled.
+							{t(
+								"This will permanently disable Two-Factor Authentication for your account. Your account will be less secure without 2FA enabled.",
+							)}
 							{twoFactorOrgNames.length > 0 &&
-								` ${twoFactorOrgNames.join(", ")} ${twoFactorOrgNames.length === 1 ? "requires" : "require"} two-factor authentication: you won't be able to use ${twoFactorOrgNames.length === 1 ? "it" : "them"} until you set it up again.`}
+								` ${t("Two-factor authentication is required by: {organizations}. You won't be able to use them until you set it up again.", { organizations: twoFactorOrgNames.join(", ") })}`}
 						</AlertDialogDescription>
 					</AlertDialogHeader>
 					<AlertDialogFooter>
-						<AlertDialogCancel>Cancel</AlertDialogCancel>
+						<AlertDialogCancel>{t("Cancel")}</AlertDialogCancel>
 						<AlertDialogAction
 							onClick={handleDisable2FA}
 							className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
 							disabled={isDisabling}
 						>
-							{isDisabling ? "Disabling..." : "Disable 2FA"}
+							{isDisabling ? t("Disabling...") : t("Disable 2FA")}
 						</AlertDialogAction>
 					</AlertDialogFooter>
 				</AlertDialogContent>

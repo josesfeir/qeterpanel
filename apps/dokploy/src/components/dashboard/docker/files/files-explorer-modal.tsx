@@ -23,6 +23,7 @@ import {
 	DialogTrigger,
 } from "~/components/ui/dialog";
 import { DropdownMenuItem } from "~/components/ui/dropdown-menu";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 type Props = {
@@ -134,11 +135,11 @@ export const FilesExplorerModal = ({
 					serverId,
 				});
 			}
-			toast.success("File saved");
+			toast.success(t("File saved"));
 			refetchFile();
 		} catch (error) {
 			toast.error(
-				error instanceof Error ? error.message : "Failed to save file",
+				error instanceof Error ? t(error.message) : t("Failed to save file"),
 			);
 		}
 	};
@@ -160,12 +161,14 @@ export const FilesExplorerModal = ({
 				});
 				await utils.docker.listContainerFiles.invalidate();
 			}
-			toast.success("Deleted");
+			toast.success(t("Deleted"));
 			if (selectedFile === entryPath) {
 				setSelectedFile(null);
 			}
 		} catch (error) {
-			toast.error(error instanceof Error ? error.message : "Failed to delete");
+			toast.error(
+				error instanceof Error ? t(error.message) : t("Failed to delete"),
+			);
 		}
 	};
 
@@ -214,12 +217,14 @@ export const FilesExplorerModal = ({
 				<DialogHeader>
 					<DialogTitle className="flex items-center gap-2">
 						<FolderOpen className="size-5" />
-						{isVolume ? "Volume Files" : "Container Files"}
+						{isVolume ? t("Volume Files") : t("Container Files")}
 					</DialogTitle>
 					<DialogDescription>
 						{isVolume
-							? `Browse and edit files inside the "${volumeName}" volume`
-							: "Browse and edit files inside the container's filesystem"}
+							? t('Browse and edit files inside the "{volumeName}" volume', {
+									volumeName,
+								})
+							: t("Browse and edit files inside the container's filesystem")}
 					</DialogDescription>
 				</DialogHeader>
 
@@ -266,12 +271,12 @@ export const FilesExplorerModal = ({
 					<div className="w-72 shrink-0 border rounded-lg overflow-y-auto">
 						{isLoadingEntries ? (
 							<div className="flex h-full items-center justify-center gap-2 text-sm text-muted-foreground p-4">
-								<span>Loading...</span>
+								<span>{t("Loading...")}</span>
 								<Loader2 className="animate-spin size-4" />
 							</div>
 						) : entriesError ? (
 							<div className="p-3">
-								<AlertBlock type="error">{entriesError.message}</AlertBlock>
+								<AlertBlock type="error">{t(entriesError.message)}</AlertBlock>
 							</div>
 						) : (
 							<div className="flex flex-col p-1">
@@ -289,7 +294,7 @@ export const FilesExplorerModal = ({
 								)}
 								{entries?.length === 0 && (
 									<span className="px-2 py-1.5 text-sm text-muted-foreground">
-										Empty directory
+										{t("Empty directory")}
 									</span>
 								)}
 								{entries?.map((entry) => {
@@ -318,8 +323,16 @@ export const FilesExplorerModal = ({
 												<span className="truncate">{entry.name}</span>
 											</button>
 											<DialogAction
-												title={`Delete ${entry.name}?`}
-												description={`This will permanently delete ${entryPath}${entry.isDirectory ? " and all its contents" : ""}.`}
+												title={t("Delete {name}?", { name: entry.name })}
+												description={t(
+													"This will permanently delete {entryPath}{contents}.",
+													{
+														entryPath,
+														contents: entry.isDirectory
+															? t(" and all its contents")
+															: "",
+													},
+												)}
 												onClick={() => deleteEntry(entryPath)}
 											>
 												<Button
@@ -341,15 +354,15 @@ export const FilesExplorerModal = ({
 					<div className="flex-1 min-w-0 flex flex-col gap-2">
 						{!selectedFile ? (
 							<div className="flex flex-1 items-center justify-center rounded-lg border border-dashed text-sm text-muted-foreground">
-								Select a file to view or edit it
+								{t("Select a file to view or edit it")}
 							</div>
 						) : isLoadingFile ? (
 							<div className="flex flex-1 items-center justify-center gap-2 text-sm text-muted-foreground rounded-lg border">
-								<span>Loading...</span>
+								<span>{t("Loading...")}</span>
 								<Loader2 className="animate-spin size-4" />
 							</div>
 						) : fileError ? (
-							<AlertBlock type="error">{fileError.message}</AlertBlock>
+							<AlertBlock type="error">{t(fileError.message)}</AlertBlock>
 						) : (
 							<>
 								<div className="flex items-center gap-2">
@@ -359,7 +372,7 @@ export const FilesExplorerModal = ({
 									<div className="ml-auto flex items-center gap-2">
 										<Button variant="outline" size="sm" onClick={downloadFile}>
 											<Download className="size-4" />
-											Download
+											{t("Download")}
 										</Button>
 										<Button
 											size="sm"
@@ -367,19 +380,19 @@ export const FilesExplorerModal = ({
 											disabled={isBinary || file?.truncated}
 											onClick={saveFile}
 										>
-											Save
+											{t("Save")}
 										</Button>
 									</div>
 								</div>
 								{file?.truncated ? (
 									<AlertBlock type="warning">
-										This file is larger than 512KB. Showing a truncated preview;
-										editing is disabled. Use Download to get the truncated
-										content or the terminal for full access.
+										{t(
+											"This file is larger than 512KB. Showing a truncated preview; editing is disabled. Use Download to get the truncated content or the terminal for full access.",
+										)}
 									</AlertBlock>
 								) : isBinary ? (
 									<div className="flex flex-1 items-center justify-center rounded-lg border border-dashed text-sm text-muted-foreground">
-										Binary file — use Download instead
+										{t("Binary file — use Download instead")}
 									</div>
 								) : (
 									<div className="flex-1 overflow-auto rounded-lg border">

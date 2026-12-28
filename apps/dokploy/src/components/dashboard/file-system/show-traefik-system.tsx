@@ -15,6 +15,7 @@ import {
 	CardTitle,
 } from "~/components/ui/card";
 import { Tree } from "~/components/ui/file-tree";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { ShowTraefikFile } from "./show-traefik-file";
 
@@ -44,16 +45,17 @@ export const ShowTraefikSystem = ({ serverId }: Props) => {
 				<div className="rounded-md bg-card  ">
 					<CardHeader className="">
 						<CardTitle className="text-xl flex flex-row gap-2">
-							Traefik File System
+							{t("Traefik File System")}
 						</CardTitle>
 						<CardDescription>
-							Manage all the files and directories in {"'/etc/dokploy/traefik'"}
-							.
+							{t("Manage all the files and directories in")}{" "}
+							{"'/etc/dokploy/traefik'"}.
 						</CardDescription>
 
 						<AlertBlock type="warning">
-							Adding invalid configuration to existing files, can break your
-							Traefik instance, preventing access to your applications.
+							{t(
+								"Adding invalid configuration to existing files, can break your Traefik instance, preventing access to your applications.",
+							)}
 						</AlertBlock>
 					</CardHeader>
 					<CardContent className="space-y-2 py-8 border-t px-3 sm:px-6">
@@ -61,13 +63,13 @@ export const ShowTraefikSystem = ({ serverId }: Props) => {
 							<div className="flex flex-col lg:flex-row gap-4 md:gap-10 w-full">
 								{isError && (
 									<AlertBlock type="error" className="w-full">
-										{error?.message}
+										{t(error?.message)}
 									</AlertBlock>
 								)}
 								{isLoading && (
 									<div className="w-full flex-col gap-2 flex items-center justify-center h-[55vh]">
 										<span className="text-muted-foreground text-lg font-medium">
-											Loading...
+											{t("Loading...")}
 										</span>
 										<Loader2 className="animate-spin size-8 text-muted-foreground" />
 									</div>
@@ -79,14 +81,14 @@ export const ShowTraefikSystem = ({ serverId }: Props) => {
 										</div>
 										<div className="flex flex-col items-center gap-1 text-center px-4">
 											<span className="text-base font-medium">
-												No configuration files found
+												{t("No configuration files found")}
 											</span>
 											<span className="text-sm text-muted-foreground">
-												There are no directories or files in{" "}
+												{t("There are no directories or files in")}{" "}
 												<code className="bg-muted px-1.5 py-0.5 rounded text-xs">
 													/etc/dokploy/traefik
 												</code>{" "}
-												on this server yet.
+												{t("on this server yet.")}
 											</span>
 										</div>
 									</div>
@@ -110,11 +112,12 @@ export const ShowTraefikSystem = ({ serverId }: Props) => {
 													</div>
 													<div className="flex flex-col items-center gap-1 text-center px-4">
 														<span className="text-base font-medium">
-															Select a file to edit
+															{t("Select a file to edit")}
 														</span>
 														<span className="text-sm text-muted-foreground">
-															Choose a file from the tree on the left to view
-															and edit its contents.
+															{t(
+																"Choose a file from the tree on the left to view and edit its contents.",
+															)}
 														</span>
 													</div>
 												</div>

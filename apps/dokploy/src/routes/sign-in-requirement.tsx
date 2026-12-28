@@ -8,6 +8,7 @@ import { AlertBlock } from "~/components/shared/alert-block";
 import { Button } from "~/components/ui/button";
 import { CardDescription, CardTitle } from "~/components/ui/card";
 import { authClient } from "~/lib/auth-client";
+import { t } from "~/lib/i18n";
 import {
 	saveReauthContext,
 	withSensitiveVerification,
@@ -53,13 +54,13 @@ function SignInRequirement() {
 	if (isError) {
 		return (
 			<AlertBlock type="error">
-				Could not load your sign-in status. Reload the page to try again.
+				{t("Could not load your sign-in status. Reload the page to try again.")}
 			</AlertBlock>
 		);
 	}
 
 	if (isLoading || !status?.block || !status.organization) {
-		return <CardDescription>Loading...</CardDescription>;
+		return <CardDescription>{t("Loading...")}</CardDescription>;
 	}
 
 	const blockedOrganization = status.organization;
@@ -75,7 +76,7 @@ function SignInRequirement() {
 			return;
 		}
 		if (data.user.id !== status.userId) {
-			toast.error("You signed in with a different account.");
+			toast.error(t("You signed in with a different account."));
 			window.location.assign(DASHBOARD_PATH);
 			return;
 		}
@@ -91,7 +92,7 @@ function SignInRequirement() {
 			organizationId,
 		});
 		if (error) {
-			toast.error(error.message || "Failed to switch organization");
+			toast.error(t(error.message) || t("Failed to switch organization"));
 			setIsBusy(false);
 			return;
 		}
@@ -101,10 +102,12 @@ function SignInRequirement() {
 	const makeDefault = async (organizationId: string) => {
 		try {
 			await setDefault({ organizationId });
-			toast.success("Default organization updated");
+			toast.success(t("Default organization updated"));
 		} catch (error) {
 			toast.error(
-				error instanceof Error ? error.message : "Failed to update default",
+				error instanceof Error
+					? t(error.message)
+					: t("Failed to update default"),
 			);
 		}
 	};
@@ -118,12 +121,12 @@ function SignInRequirement() {
 		if (result?.error) {
 			toast.error(
 				"code" in result.error && result.error.code === "SESSION_NOT_FRESH"
-					? "Sign in again to register a passkey."
-					: result.error.message || "Failed to register passkey",
+					? t("Sign in again to register a passkey.")
+					: t(result.error.message) || t("Failed to register passkey"),
 			);
 			return;
 		}
-		toast.success("Passkey registered. Now sign in with it.");
+		toast.success(t("Passkey registered. Now sign in with it."));
 		await signInWithPasskey();
 	};
 
@@ -131,7 +134,7 @@ function SignInRequirement() {
 		setIsBusy(true);
 		const result = await authClient.signIn.passkey();
 		if (result?.error) {
-			toast.error(result.error.message || "Passkey sign-in failed");
+			toast.error(t(result.error.message) || t("Passkey sign-in failed"));
 			setIsBusy(false);
 			return;
 		}
@@ -149,7 +152,7 @@ function SignInRequirement() {
 			callbackURL: DASHBOARD_PATH,
 		});
 		if (error || !data?.url) {
-			toast.error(error?.message || "Failed to start SSO sign-in");
+			toast.error(t(error?.message) || t("Failed to start SSO sign-in"));
 			setIsBusy(false);
 			return;
 		}
@@ -168,13 +171,21 @@ function SignInRequirement() {
 			<div className="flex flex-col gap-2">
 				<CardTitle className="text-2xl font-bold">
 					{isPasskey
-						? `${blockedOrganization.name} requires signing in with a passkey`
-						: `${blockedOrganization.name} requires two-factor authentication`}
+						? t("{name} requires signing in with a passkey", {
+								name: blockedOrganization.name,
+							})
+						: t("{name} requires two-factor authentication", {
+								name: blockedOrganization.name,
+							})}
 				</CardTitle>
 				<CardDescription>
 					{isPasskey
-						? "This organization only accepts sessions started with a passkey or with its SSO."
-						: "Set up two-factor authentication on your account to continue. It will be asked every time you sign in with your password."}
+						? t(
+								"This organization only accepts sessions started with a passkey or with its SSO.",
+							)
+						: t(
+								"Set up two-factor authentication on your account to continue. It will be asked every time you sign in with your password.",
+							)}
 				</CardDescription>
 			</div>
 
@@ -182,15 +193,16 @@ function SignInRequirement() {
 				<div className="flex flex-col gap-3">
 					{status.enforceSSO ? (
 						<AlertBlock type="info">
-							Password and passkey sign-in are disabled on this server. Sign in
-							with SSO to continue.
+							{t(
+								"Password and passkey sign-in are disabled on this server. Sign in with SSO to continue.",
+							)}
 						</AlertBlock>
 					) : (
 						<>
 							{status.hasPasskey && (
 								<Button onClick={signInWithPasskey} disabled={isBusy}>
 									<KeyRound className="size-4" />
-									Sign in with passkey
+									{t("Sign in with passkey")}
 								</Button>
 							)}
 							{status.canChangeSignInFactors ? (
@@ -201,14 +213,18 @@ function SignInRequirement() {
 								>
 									<Fingerprint className="size-4" />
 									{status.hasPasskey
-										? "Register a new passkey"
-										: "Register a passkey"}
+										? t("Register a new passkey")
+										: t("Register a passkey")}
 								</Button>
 							) : !status.hasPasskey || status.twoFactorEnabled ? (
 								<AlertBlock type="warning">
 									{status.hasPasskey
-										? "Lost your passkey? Sign in again with your password and authenticator code to register a new one."
-										: "Sign in again with your password and authenticator code to register a passkey."}
+										? t(
+												"Lost your passkey? Sign in again with your password and authenticator code to register a new one.",
+											)
+										: t(
+												"Sign in again with your password and authenticator code to register a passkey.",
+											)}
 								</AlertBlock>
 							) : null}
 						</>
@@ -219,7 +235,7 @@ function SignInRequirement() {
 							onClick={() => signInWithSSO(status.ssoProviderId as string)}
 							disabled={isBusy}
 						>
-							Continue with SSO
+							{t("Continue with SSO")}
 						</Button>
 					)}
 				</div>
@@ -230,12 +246,13 @@ function SignInRequirement() {
 			) : (
 				<div className="flex flex-col gap-3">
 					<AlertBlock type="warning">
-						Another organization you belong to requires passkey sign-in. Sign in
-						with your passkey to set up two-factor authentication.
+						{t(
+							"Another organization you belong to requires passkey sign-in. Sign in with your passkey to set up two-factor authentication.",
+						)}
 					</AlertBlock>
 					<Button onClick={signInWithPasskey} disabled={isBusy}>
 						<KeyRound className="size-4" />
-						Sign in with passkey
+						{t("Sign in with passkey")}
 					</Button>
 				</div>
 			)}
@@ -243,7 +260,7 @@ function SignInRequirement() {
 			{otherOrganizations.length > 0 && (
 				<div className="flex flex-col gap-2">
 					<span className="text-sm font-medium">
-						Or continue in another organization
+						{t("Or continue in another organization")}
 					</span>
 					{otherOrganizations.map((org) => (
 						<div
@@ -258,7 +275,7 @@ function SignInRequirement() {
 									onClick={() => makeDefault(org.id)}
 									disabled={isBusy}
 								>
-									Make default
+									{t("Make default")}
 								</Button>
 								<Button
 									variant="outline"
@@ -266,7 +283,7 @@ function SignInRequirement() {
 									onClick={() => switchOrganization(org.id)}
 									disabled={isBusy}
 								>
-									Switch
+									{t("Switch")}
 								</Button>
 							</div>
 						</div>
@@ -276,7 +293,7 @@ function SignInRequirement() {
 
 			<Button variant="ghost" onClick={signOut} disabled={isBusy}>
 				<LogOut className="size-4" />
-				Sign out
+				{t("Sign out")}
 			</Button>
 		</div>
 	);

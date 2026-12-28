@@ -18,9 +18,30 @@ import { shell } from "@codemirror/legacy-modes/mode/shell";
 import { search, searchKeymap } from "@codemirror/search";
 import { EditorView, keymap } from "@codemirror/view";
 import { githubDark, githubLight } from "@uiw/codemirror-theme-github";
-import CodeMirror, { type ReactCodeMirrorProps } from "@uiw/react-codemirror";
+import CodeMirror, {
+	EditorState,
+	type ReactCodeMirrorProps,
+} from "@uiw/react-codemirror";
 import { useTheme } from "next-themes";
+import { t } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
+
+// Texts of CodeMirror's own search panel and fold buttons.
+const EDITOR_PHRASES = [
+	"Find",
+	"Replace",
+	"next",
+	"previous",
+	"all",
+	"match case",
+	"regexp",
+	"by word",
+	"replace",
+	"replace all",
+	"close",
+	"Fold line",
+	"Unfold line",
+];
 
 // Docker Compose completion options
 const dockerComposeServices = [
@@ -33,6 +54,9 @@ const dockerComposeServices = [
 	{ label: "models", type: "keyword", info: "Define AI models" },
 ].map((opt) => ({
 	...opt,
+	get info() {
+		return t(opt.info);
+	},
 	apply: (
 		view: EditorView,
 		completion: Completion,
@@ -91,6 +115,9 @@ const dockerComposeServiceOptions = [
 	},
 ].map((opt) => ({
 	...opt,
+	get info() {
+		return t(opt.info);
+	},
 	apply: (
 		view: EditorView,
 		completion: Completion,
@@ -191,6 +218,9 @@ export const CodeEditor = ({
 				}}
 				theme={resolvedTheme === "dark" ? githubDark : githubLight}
 				extensions={[
+					EditorState.phrases.of(
+						Object.fromEntries(EDITOR_PHRASES.map((text) => [text, t(text)])),
+					),
 					search(),
 					keymap.of(searchKeymap),
 					language === "yaml"

@@ -1,4 +1,5 @@
 import { useTheme } from "next-themes";
+import { t } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
 
 interface Props {
@@ -20,7 +21,7 @@ export const Logo = ({
 		return (
 			<img
 				src={effectiveUrl}
-				alt="Organization Logo"
+				alt={t("Organization Logo")}
 				className={cn(className, "object-contain rounded-sm")}
 			/>
 		);

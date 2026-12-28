@@ -6,6 +6,7 @@ import {
 	CardHeader,
 	CardTitle,
 } from "~/components/ui/card";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { ComposeActions } from "./actions";
 import { ShowProviderFormCompose } from "./generic/show";
@@ -27,14 +28,16 @@ export const ShowGeneralCompose = ({ composeId }: Props) => {
 			<Card className="bg-background">
 				<CardHeader>
 					<div className="flex flex-row gap-2 justify-between flex-wrap">
-						<CardTitle className="text-xl">Deploy Settings</CardTitle>
+						<CardTitle className="text-xl">{t("Deploy Settings")}</CardTitle>
 						<Badge>
-							{data?.composeType === "docker-compose" ? "Compose" : "Stack"}
+							{data?.composeType === "docker-compose"
+								? t("Compose")
+								: t("Stack")}
 						</Badge>
 					</div>
 
 					<CardDescription>
-						Create a compose file to deploy your compose
+						{t("Create a compose file to deploy your compose")}
 					</CardDescription>
 				</CardHeader>
 				<CardContent className="flex flex-col gap-4 flex-wrap">

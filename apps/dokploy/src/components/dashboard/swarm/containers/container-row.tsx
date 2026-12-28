@@ -7,6 +7,7 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { t } from "~/lib/i18n";
 import type { ContainerInfo, ContainerStat } from "./types";
 import { formatCpu, formatIOValue, formatMemUsage } from "./utils";
 
@@ -48,7 +49,7 @@ export const ContainerRow = ({ container, stat }: ContainerRowProps) => {
 								</span>
 							</TooltipTrigger>
 							<TooltipContent side="top" className="max-w-xs">
-								<p className="text-xs font-medium">Error:</p>
+								<p className="text-xs font-medium">{t("Error:")}</p>
 								<p className="text-xs">{container.Error}</p>
 							</TooltipContent>
 						</Tooltip>

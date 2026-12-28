@@ -49,6 +49,7 @@ import {
 	PopoverContent,
 	PopoverTrigger,
 } from "~/components/ui/popover";
+import { getLanguage, t } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
 import { api, type RouterOutputs } from "~/utils/api";
 
@@ -104,7 +105,7 @@ export const TransferOwnership = () => {
 	const onSubmit = (values: TransferOwnership) => {
 		const selected = recipients?.find((user) => user.email === values.email);
 		if (!selected) {
-			form.setError("email", { message: "Select the new owner" });
+			form.setError("email", { message: t("Select the new owner") });
 			return;
 		}
 		setRecipient(selected);
@@ -118,14 +119,16 @@ export const TransferOwnership = () => {
 			.then(async () => {
 				closeConfirm();
 				form.reset();
-				toast.success("Ownership transfer invitation created");
+				toast.success(t("Ownership transfer invitation created"));
 				copy(transferLink);
-				toast.success("Invitation link copied to clipboard");
+				toast.success(t("Invitation link copied to clipboard"));
 				await utils.ownershipTransfer.status.invalidate();
 			})
 			.catch((error) => {
 				setPassword("");
-				setConfirmError(error?.message || "Error creating ownership transfer");
+				setConfirmError(
+					error?.message || t("Error creating ownership transfer"),
+				);
 			});
 	};
 
@@ -135,40 +138,45 @@ export const TransferOwnership = () => {
 				<div className="rounded-md bg-card ">
 					<CardHeader>
 						<CardTitle className="text-xl flex flex-row gap-2">
-							Instance Ownership
+							{t("Instance Ownership")}
 						</CardTitle>
 						<CardDescription>
-							Transfer ownership of this QeterPanel instance and every
-							organization you own to another user. You will stay in those
-							organizations as a member.
+							{t(
+								"Transfer ownership of this QeterPanel instance and every organization you own to another user. You will stay in those organizations as a member.",
+							)}
 						</CardDescription>
 					</CardHeader>
 					<CardContent className="space-y-6 py-6 border-t">
 						<p className="text-sm font-medium">
 							{organizationCount === 0
-								? "You don't own any organizations, so only instance ownership will be transferred."
+								? t(
+										"You don't own any organizations, so only instance ownership will be transferred.",
+									)
 								: organizationCount === 1
-									? "The organization you own will be transferred."
-									: `All ${organizationCount} organizations you own will be transferred.`}{" "}
+									? t("The organization you own will be transferred.")
+									: t(
+											"All {organizationCount} organizations you own will be transferred.",
+											{ organizationCount },
+										)}{" "}
 							<ViewAllDialog
 								items={status.ownedOrganizations.map((org) => ({
 									id: org.id,
 									label: org.name,
 								}))}
-								title="Organizations to transfer"
-								noun={{ one: "organization", other: "organizations" }}
+								title={t("Organizations to transfer")}
+								noun={{ one: t("organization"), other: t("organizations") }}
 							/>
 						</p>
 
 						{pending ? (
 							<div className="flex flex-col gap-4">
 								<AlertBlock type="info">
-									Waiting for{" "}
+									{t("Waiting for")}{" "}
 									<strong className="break-words">
 										{pending.toUser.email}
 									</strong>{" "}
-									to accept. The invitation expires on{" "}
-									{new Date(pending.expiresAt).toLocaleString()}.
+									{t("to accept. The invitation expires on")}{" "}
+									{new Date(pending.expiresAt).toLocaleString(getLanguage())}.
 								</AlertBlock>
 								<div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
 									<Button
@@ -176,25 +184,28 @@ export const TransferOwnership = () => {
 										variant="secondary"
 										onClick={() => {
 											copy(transferLink);
-											toast.success("Invitation link copied to clipboard");
+											toast.success(t("Invitation link copied to clipboard"));
 										}}
 									>
-										Copy Invitation Link
+										{t("Copy Invitation Link")}
 									</Button>
 									<DialogAction
-										title="Cancel Ownership Transfer"
-										description={`The invitation for ${pending.toUser.email} will stop working.`}
+										title={t("Cancel Ownership Transfer")}
+										description={t(
+											"The invitation for {email} will stop working.",
+											{ email: pending.toUser.email },
+										)}
 										type="destructive"
 										onClick={async () => {
 											await cancelTransfer()
 												.then(async () => {
-													toast.success("Ownership transfer canceled");
+													toast.success(t("Ownership transfer canceled"));
 													await utils.ownershipTransfer.status.invalidate();
 												})
 												.catch((error) => {
 													toast.error(
-														error?.message ||
-															"Error canceling ownership transfer",
+														t(error?.message) ||
+															t("Error canceling ownership transfer"),
 													);
 												});
 										}}
@@ -204,17 +215,18 @@ export const TransferOwnership = () => {
 											variant="destructive"
 											isLoading={isCanceling}
 										>
-											Cancel Transfer
+											{t("Cancel Transfer")}
 										</Button>
 									</DialogAction>
 								</div>
 							</div>
 						) : !hasPassword ? (
 							<AlertBlock type="warning">
-								Your account has no password, so ownership can't be transferred
-								from here. Someone with access to the server can run{" "}
-								<code>pnpm run transfer-ownership &lt;email&gt;</code> inside
-								the QeterPanel container instead.
+								{t(
+									"Your account has no password, so ownership can't be transferred from here. Someone with access to the server can run",
+								)}{" "}
+								<code>pnpm run transfer-ownership &lt;email&gt;</code>{" "}
+								{t("inside the QeterPanel container instead.")}
 							</AlertBlock>
 						) : (
 							<Form {...form}>
@@ -231,7 +243,7 @@ export const TransferOwnership = () => {
 											);
 											return (
 												<FormItem className="flex flex-col">
-													<FormLabel>New owner</FormLabel>
+													<FormLabel>{t("New owner")}</FormLabel>
 													<Popover
 														open={pickerOpen}
 														onOpenChange={setPickerOpen}
@@ -247,12 +259,12 @@ export const TransferOwnership = () => {
 																>
 																	<span className="truncate">
 																		{isLoadingRecipients
-																			? "Loading..."
+																			? t("Loading...")
 																			: selected
 																				? nameOf(selected)
 																					? `${nameOf(selected)} (${selected.email})`
 																					: selected.email
-																				: "Select a user"}
+																				: t("Select a user")}
 																	</span>
 																	<ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
 																</Button>
@@ -264,11 +276,13 @@ export const TransferOwnership = () => {
 														>
 															<Command>
 																<CommandInput
-																	placeholder="Search by name or email..."
+																	placeholder={t("Search by name or email...")}
 																	className="h-9"
 																/>
 																<CommandList className="max-h-42">
-																	<CommandEmpty>No users found.</CommandEmpty>
+																	<CommandEmpty>
+																		{t("No users found.")}
+																	</CommandEmpty>
 																	<CommandGroup>
 																		{recipients?.map((user) => (
 																			<CommandItem
@@ -305,8 +319,9 @@ export const TransferOwnership = () => {
 														</PopoverContent>
 													</Popover>
 													<FormDescription>
-														The user will get a pending invitation and you can
-														share the link with them.
+														{t(
+															"The user will get a pending invitation and you can share the link with them.",
+														)}
 													</FormDescription>
 													<FormMessage />
 												</FormItem>
@@ -319,7 +334,7 @@ export const TransferOwnership = () => {
 											className="w-full sm:w-auto"
 											disabled={!form.watch("email")}
 										>
-											Transfer Ownership
+											{t("Transfer Ownership")}
 										</Button>
 									</div>
 								</form>
@@ -344,25 +359,34 @@ export const TransferOwnership = () => {
 						className="grid gap-4"
 					>
 						<AlertDialogHeader>
-							<AlertDialogTitle>Confirm ownership transfer</AlertDialogTitle>
+							<AlertDialogTitle>
+								{t("Confirm ownership transfer")}
+							</AlertDialogTitle>
 							<AlertDialogDescription>
-								Enter your password to send the invitation to{" "}
+								{t("Enter your password to send the invitation to")}{" "}
 								<strong className="break-words text-foreground">
 									{recipientName
 										? `${recipientName} (${recipient?.email})`
 										: recipient?.email}
 								</strong>
-								. Once they accept, they become the instance owner
+								{t(". Once they accept, they become the instance owner")}
 								{organizationCount === 0
 									? ""
 									: organizationCount === 1
-										? " and own your organization, and you become a member there"
-										: ` and own all ${organizationCount} of your organizations, and you become a member in them`}
-								. You can't undo this yourself.
+										? t(
+												" and own your organization, and you become a member there",
+											)
+										: t(
+												" and own all {organizationCount} of your organizations, and you become a member in them",
+												{ organizationCount },
+											)}
+								{t(". You can't undo this yourself.")}
 							</AlertDialogDescription>
 						</AlertDialogHeader>
 						<div className="flex flex-col gap-2">
-							<Label htmlFor="transfer-ownership-password">Your password</Label>
+							<Label htmlFor="transfer-ownership-password">
+								{t("Your password")}
+							</Label>
 							<Input
 								id="transfer-ownership-password"
 								type="password"
@@ -387,7 +411,7 @@ export const TransferOwnership = () => {
 						</div>
 						<AlertDialogFooter>
 							<AlertDialogCancel type="button" disabled={isCreating}>
-								Cancel
+								{t("Cancel")}
 							</AlertDialogCancel>
 							<Button
 								type="submit"
@@ -395,7 +419,7 @@ export const TransferOwnership = () => {
 								isLoading={isCreating}
 								disabled={!password}
 							>
-								Transfer Ownership
+								{t("Transfer Ownership")}
 							</Button>
 						</AlertDialogFooter>
 					</form>

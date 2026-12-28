@@ -15,6 +15,7 @@ import {
 	PopoverContent,
 	PopoverTrigger,
 } from "~/components/ui/popover";
+import { t } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
 
 interface PickerUser {
@@ -50,7 +51,7 @@ export const RoleBadge = ({
 		variant={role === "owner" ? "default" : "secondary"}
 		className={cn("shrink-0", className)}
 	>
-		{role}
+		{t(role)}
 	</Badge>
 );
 
@@ -115,11 +116,11 @@ export const UserPicker = ({
 			>
 				<Command>
 					<CommandInput
-						placeholder="Search by name or email..."
+						placeholder={t("Search by name or email...")}
 						className="h-9"
 					/>
 					<CommandList className="max-h-42">
-						<CommandEmpty>No users found.</CommandEmpty>
+						<CommandEmpty>{t("No users found.")}</CommandEmpty>
 						{options.length > 0 && (
 							<CommandGroup>
 								{options.map((option) => (

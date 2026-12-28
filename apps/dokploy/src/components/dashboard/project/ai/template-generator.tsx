@@ -24,6 +24,7 @@ import {
 	SelectValue,
 } from "~/components/ui/select";
 import { Separator } from "~/components/ui/separator";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { StepOne } from "./step-one";
 import { StepThree } from "./step-three";
@@ -78,15 +79,21 @@ const defaultTemplateInfo: TemplateInfo = {
 export const { useStepper, steps, Scoped } = defineStepper(
 	{
 		id: "needs",
-		title: "Describe your needs",
+		get title() {
+			return t("Describe your needs");
+		},
 	},
 	{
 		id: "variant",
-		title: "Choose a Variant",
+		get title() {
+			return t("Choose a Variant");
+		},
 	},
 	{
 		id: "review",
-		title: "Review and Finalize",
+		get title() {
+			return t("Review and Finalize");
+		},
 	},
 );
 
@@ -137,7 +144,7 @@ export const TemplateGenerator = ({ environmentId }: Props) => {
 			configFiles: templateInfo?.details?.configFiles || [],
 		})
 			.then(async (result) => {
-				toast.success("Compose Created");
+				toast.success(t("Compose Created"));
 				warnSkippedDomains(result.skippedDomains);
 				setOpen(false);
 				// Invalidate the project query to refresh the environment data
@@ -146,7 +153,7 @@ export const TemplateGenerator = ({ environmentId }: Props) => {
 				});
 			})
 			.catch(() => {
-				toast.error("Error creating the compose");
+				toast.error(t("Error creating the compose"));
 			});
 	};
 
@@ -158,28 +165,28 @@ export const TemplateGenerator = ({ environmentId }: Props) => {
 					onSelect={(e) => e.preventDefault()}
 				>
 					<Bot className="size-4 text-muted-foreground" />
-					<span>AI Assistant</span>
+					<span>{t("AI Assistant")}</span>
 				</DropdownMenuItem>
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-4xl w-full  flex flex-col">
 				<DialogHeader>
-					<DialogTitle>AI Assistant</DialogTitle>
+					<DialogTitle>{t("AI Assistant")}</DialogTitle>
 					<DialogDescription>
-						Create a custom template based on your needs
+						{t("Create a custom template based on your needs")}
 					</DialogDescription>
 				</DialogHeader>
 				<div className="grid gap-4">
 					<div className="flex justify-between">
-						<h2 className="text-lg font-semibold">Steps</h2>
+						<h2 className="text-lg font-semibold">{t("Steps")}</h2>
 						<div className="flex items-center gap-2">
 							<span className="text-sm text-muted-foreground">
-								Step {stepper.current.index + 1} of {steps.length}
+								{t("Step")} {stepper.current.index + 1} {t("of")} {steps.length}
 							</span>
 							<div />
 						</div>
 					</div>
 					<Scoped>
-						<nav aria-label="Checkout Steps" className="group my-4">
+						<nav aria-label={t("Checkout Steps")} className="group my-4">
 							<ol
 								className="flex items-center justify-between gap-2"
 								aria-orientation="horizontal"
@@ -224,14 +231,14 @@ export const TemplateGenerator = ({ environmentId }: Props) => {
 									{!haveAtleasOneProviderEnabled && (
 										<AlertBlock type="warning">
 											<div className="flex flex-col w-full">
-												<span>AI features are not enabled</span>
+												<span>{t("AI features are not enabled")}</span>
 												<span>
-													To use AI-powered template generation, please{" "}
+													{t("To use AI-powered template generation, please")}{" "}
 													<Link
 														to="/dashboard/settings/ai"
 														className="font-medium underline underline-offset-4"
 													>
-														enable AI in your settings
+														{t("enable AI in your settings")}
 													</Link>
 													.
 												</span>
@@ -248,7 +255,7 @@ export const TemplateGenerator = ({ environmentId }: Props) => {
 														htmlFor="user-needs"
 														className="text-sm font-medium"
 													>
-														Select AI Provider
+														{t("Select AI Provider")}
 													</label>
 													<Select
 														value={templateInfo.aiId}
@@ -260,7 +267,9 @@ export const TemplateGenerator = ({ environmentId }: Props) => {
 														}
 													>
 														<SelectTrigger>
-															<SelectValue placeholder="Select an AI provider" />
+															<SelectValue
+																placeholder={t("Select an AI provider")}
+															/>
 														</SelectTrigger>
 														<SelectContent>
 															{aiSettings.map((ai) => (
@@ -316,7 +325,7 @@ export const TemplateGenerator = ({ environmentId }: Props) => {
 								disabled={stepper.isFirst}
 								variant="secondary"
 							>
-								Back
+								{t("Back")}
 							</Button>
 							<Button
 								disabled={isDisabled()}
@@ -342,7 +351,7 @@ export const TemplateGenerator = ({ environmentId }: Props) => {
 									// }
 								}}
 							>
-								{stepper.isLast ? "Create" : "Next"}
+								{stepper.isLast ? t("Create") : t("Next")}
 							</Button>
 						</div>
 					</div>

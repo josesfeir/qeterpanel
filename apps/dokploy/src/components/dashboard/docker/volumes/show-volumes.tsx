@@ -52,6 +52,7 @@ import {
 	TableHeader,
 	TableRow,
 } from "~/components/ui/table";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 type VolumeRow =
@@ -112,22 +113,27 @@ const ShowVolumeConfig = ({
 	return (
 		<Dialog open={open} onOpenChange={setOpen}>
 			<DialogTrigger asChild>
-				<Button variant="ghost" size="icon-sm" aria-label="View volume config">
+				<Button
+					variant="ghost"
+					size="icon-sm"
+					aria-label={t("View volume config")}
+				>
 					<Eye className="size-4" />
 				</Button>
 			</DialogTrigger>
 			<DialogContent className="w-full md:w-[70vw] min-w-[70vw]">
 				<DialogHeader>
-					<DialogTitle>Volume Config</DialogTitle>
+					<DialogTitle>{t("Volume Config")}</DialogTitle>
 					<DialogDescription>
-						docker volume inspect output for "{volumeName}"
+						{t('docker volume inspect output for "')}
+						{volumeName}"
 					</DialogDescription>
 				</DialogHeader>
 				{error ? (
-					<AlertBlock type="error">{error.message}</AlertBlock>
+					<AlertBlock type="error">{t(error.message)}</AlertBlock>
 				) : isLoading ? (
 					<div className="flex flex-row gap-2 items-center justify-center py-10 text-sm text-muted-foreground">
-						<span>Loading...</span>
+						<span>{t("Loading...")}</span>
 						<Loader2 className="animate-spin size-4" />
 					</div>
 				) : (
@@ -187,7 +193,9 @@ export const ShowVolumes = ({ serverId }: Props) => {
 		() => [
 			{
 				accessorKey: "Name",
-				header: ({ column }) => <SortableHeader column={column} title="Name" />,
+				header: ({ column }) => (
+					<SortableHeader column={column} title={t("Name")} />
+				),
 				cell: ({ row }) => (
 					<div
 						className="max-w-[280px] truncate font-medium"
@@ -200,7 +208,7 @@ export const ShowVolumes = ({ serverId }: Props) => {
 			{
 				accessorKey: "Driver",
 				header: ({ column }) => (
-					<SortableHeader column={column} title="Driver" />
+					<SortableHeader column={column} title={t("Driver")} />
 				),
 				cell: ({ row }) => (
 					<Badge variant="outline">{row.original.Driver}</Badge>
@@ -209,7 +217,7 @@ export const ShowVolumes = ({ serverId }: Props) => {
 			{
 				accessorKey: "Scope",
 				header: ({ column }) => (
-					<SortableHeader column={column} title="Scope" />
+					<SortableHeader column={column} title={t("Scope")} />
 				),
 				cell: ({ row }) => (
 					<span className="text-muted-foreground">{row.original.Scope}</span>
@@ -217,7 +225,9 @@ export const ShowVolumes = ({ serverId }: Props) => {
 			},
 			{
 				id: "Size",
-				header: ({ column }) => <SortableHeader column={column} title="Size" />,
+				header: ({ column }) => (
+					<SortableHeader column={column} title={t("Size")} />
+				),
 				sortingFn: (a, b) =>
 					parseSize(sizeByName.get(a.original.Name) ?? undefined) -
 					parseSize(sizeByName.get(b.original.Name) ?? undefined),
@@ -233,7 +243,7 @@ export const ShowVolumes = ({ serverId }: Props) => {
 			{
 				accessorKey: "Mountpoint",
 				header: ({ column }) => (
-					<SortableHeader column={column} title="Mountpoint" />
+					<SortableHeader column={column} title={t("Mountpoint")} />
 				),
 				cell: ({ row }) => (
 					<div
@@ -247,7 +257,7 @@ export const ShowVolumes = ({ serverId }: Props) => {
 			{
 				id: "actions",
 				enableSorting: false,
-				header: () => <div className="text-right">Actions</div>,
+				header: () => <div className="text-right">{t("Actions")}</div>,
 				cell: ({ row }) => (
 					<div className="flex items-center justify-end gap-3">
 						<FilesExplorerModal
@@ -258,7 +268,7 @@ export const ShowVolumes = ({ serverId }: Props) => {
 							<Button
 								variant="ghost"
 								size="icon-sm"
-								aria-label="Browse volume files"
+								aria-label={t("Browse volume files")}
 							>
 								<FolderOpen className="size-4" />
 							</Button>
@@ -268,25 +278,34 @@ export const ShowVolumes = ({ serverId }: Props) => {
 							serverId={serverId}
 						/>
 						<DialogAction
-							title="Delete volume"
-							description={`The volume "${row.original.Name}" will be removed from Docker. This action cannot be undone.`}
+							title={t("Delete volume")}
+							description={t(
+								'The volume "{Name}" will be removed from Docker. This action cannot be undone.',
+								{ Name: row.original.Name },
+							)}
 							onClick={async () => {
 								try {
 									await removeVolume({
 										volumeName: row.original.Name,
 										serverId,
 									});
-									toast.success("Volume deleted");
+									toast.success(t("Volume deleted"));
 									await utils.dockerVolume.getVolumes.invalidate();
 								} catch (error) {
-									toast.error("Error deleting volume", {
+									toast.error(t("Error deleting volume"), {
 										description:
-											error instanceof Error ? error.message : "Unknown error",
+											error instanceof Error
+												? t(error.message)
+												: t("Unknown error"),
 									});
 								}
 							}}
 						>
-							<Button variant="ghost" size="icon-sm" aria-label="Delete volume">
+							<Button
+								variant="ghost"
+								size="icon-sm"
+								aria-label={t("Delete volume")}
+							>
 								<Trash2 className="size-4 text-destructive" />
 							</Button>
 						</DialogAction>
@@ -317,17 +336,17 @@ export const ShowVolumes = ({ serverId }: Props) => {
 				<div className="rounded-md bg-card  ">
 					<CardHeader className="">
 						<CardTitle className="text-xl flex flex-row gap-2">
-							Volumes
+							{t("Volumes")}
 						</CardTitle>
 						<CardDescription>
-							Manage the Docker volumes of the selected server.
+							{t("Manage the Docker volumes of the selected server.")}
 						</CardDescription>
 					</CardHeader>
 
 					<CardContent className="space-y-4 py-8 border-t px-3 sm:px-6">
 						{isLoading ? (
 							<div className="flex flex-row gap-2 items-center justify-center text-sm text-muted-foreground min-h-[45vh]">
-								<span>Loading...</span>
+								<span>{t("Loading...")}</span>
 								<Loader2 className="animate-spin size-4" />
 							</div>
 						) : !volumes?.length ? (
@@ -336,9 +355,11 @@ export const ShowVolumes = ({ serverId }: Props) => {
 									<HardDrive className="size-10 text-muted-foreground" />
 								</div>
 								<div className="space-y-1 text-center">
-									<p className="text-sm font-medium">No volumes found</p>
+									<p className="text-sm font-medium">{t("No volumes found")}</p>
 									<p className="max-w-sm text-sm text-muted-foreground">
-										Docker volumes created on this server will appear here.
+										{t(
+											"Docker volumes created on this server will appear here.",
+										)}
 									</p>
 								</div>
 							</div>
@@ -346,7 +367,7 @@ export const ShowVolumes = ({ serverId }: Props) => {
 							<>
 								<div className="flex flex-wrap items-center gap-2">
 									<Input
-										placeholder="Search by name..."
+										placeholder={t("Search by name...")}
 										value={globalFilter}
 										onChange={(e) => setGlobalFilter(e.target.value)}
 										className="max-w-xs"
@@ -390,7 +411,7 @@ export const ShowVolumes = ({ serverId }: Props) => {
 														colSpan={columns.length}
 														className="h-24 text-center text-muted-foreground"
 													>
-														No volumes match your filters.
+														{t("No volumes match your filters.")}
 													</TableCell>
 												</TableRow>
 											)}
@@ -400,8 +421,8 @@ export const ShowVolumes = ({ serverId }: Props) => {
 								{table.getPageCount() > 1 && (
 									<div className="flex items-center justify-end gap-4">
 										<span className="text-sm text-muted-foreground">
-											Page {table.getState().pagination.pageIndex + 1} of{" "}
-											{table.getPageCount()}
+											{t("Page")} {table.getState().pagination.pageIndex + 1}{" "}
+											{t("of")} {table.getPageCount()}
 										</span>
 										<div className="flex gap-2">
 											<Button
@@ -410,7 +431,7 @@ export const ShowVolumes = ({ serverId }: Props) => {
 												onClick={() => table.previousPage()}
 												disabled={!table.getCanPreviousPage()}
 											>
-												Previous
+												{t("Previous")}
 											</Button>
 											<Button
 												variant="outline"
@@ -418,7 +439,7 @@ export const ShowVolumes = ({ serverId }: Props) => {
 												onClick={() => table.nextPage()}
 												disabled={!table.getCanNextPage()}
 											>
-												Next
+												{t("Next")}
 											</Button>
 										</div>
 									</div>

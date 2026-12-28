@@ -13,6 +13,7 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from "~/components/ui/dialog";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 interface Props {
@@ -30,22 +31,27 @@ export const ShowNetworkConfig = ({ networkId, networkName }: Props) => {
 	return (
 		<Dialog open={open} onOpenChange={setOpen}>
 			<DialogTrigger asChild>
-				<Button variant="ghost" size="icon-sm" aria-label="View network config">
+				<Button
+					variant="ghost"
+					size="icon-sm"
+					aria-label={t("View network config")}
+				>
 					<Eye className="size-4" />
 				</Button>
 			</DialogTrigger>
 			<DialogContent className="w-full md:w-[70vw] min-w-[70vw]">
 				<DialogHeader>
-					<DialogTitle>Network Config</DialogTitle>
+					<DialogTitle>{t("Network Config")}</DialogTitle>
 					<DialogDescription>
-						docker network inspect output for "{networkName}"
+						{t('docker network inspect output for "')}
+						{networkName}"
 					</DialogDescription>
 				</DialogHeader>
 				{error ? (
-					<AlertBlock type="error">{error.message}</AlertBlock>
+					<AlertBlock type="error">{t(error.message)}</AlertBlock>
 				) : isLoading ? (
 					<div className="flex flex-row gap-2 items-center justify-center py-10 text-sm text-muted-foreground">
-						<span>Loading...</span>
+						<span>{t("Loading...")}</span>
 						<Loader2 className="animate-spin size-4" />
 					</div>
 				) : (

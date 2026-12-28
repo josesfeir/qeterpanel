@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Logo } from "~/components/shared/logo";
 import { buttonVariants } from "~/components/ui/button";
+import { useT } from "~/lib/i18n";
 import { useWhitelabelingPublic } from "~/utils/hooks/use-whitelabeling";
 
 interface Props {
@@ -8,6 +9,8 @@ interface Props {
 }
 
 export function ErrorPage({ statusCode }: Props) {
+	// Rendered outside the route that follows language changes, so it subscribes itself.
+	const t = useT();
 	const displayStatusCode = statusCode || 500;
 	const { config: whitelabeling } = useWhitelabelingPublic();
 	const appName = whitelabeling?.appName || "QeterPanel";
@@ -20,7 +23,7 @@ export function ErrorPage({ statusCode }: Props) {
 		<div className="h-screen">
 			<div className="max-w-200 flex flex-col mx-auto size-full">
 				<header className="mb-auto flex justify-center z-50 w-full py-4">
-					<nav className="px-4 sm:px-6 lg:px-8" aria-label="Global">
+					<nav className="px-4 sm:px-6 lg:px-8" aria-label={t("Global")}>
 						<Link to="/" className="flex flex-row items-center gap-2">
 							<Logo logoUrl={logoUrl} logoLightUrl={logoLightUrl} />
 							<span className="font-medium text-sm">{appName}</span>
@@ -36,8 +39,8 @@ export function ErrorPage({ statusCode }: Props) {
 							{errorTitle
 								? errorTitle
 								: statusCode === 404
-									? "Sorry, we couldn't find your page."
-									: "Oops, something went wrong."}
+									? t("Sorry, we couldn't find your page.")
+									: t("Oops, something went wrong.")}
 						</p>
 						{errorDescription && (
 							<p className="mt-2 text-muted-foreground text-sm">
@@ -66,7 +69,7 @@ export function ErrorPage({ statusCode }: Props) {
 								>
 									<path d="m15 18-6-6 6-6" />
 								</svg>
-								Go to homepage
+								{t("Go to homepage")}
 							</Link>
 						</div>
 					</div>
@@ -84,7 +87,7 @@ export function ErrorPage({ statusCode }: Props) {
 									rel="noreferrer"
 									className="underline hover:text-primary transition-colors"
 								>
-									Submit Log in issue on Github
+									{t("Submit Log in issue on Github")}
 								</a>
 							)}
 						</p>

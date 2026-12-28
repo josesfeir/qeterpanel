@@ -1,13 +1,13 @@
 import { Link, type LinkProps, linkOptions } from "@tanstack/react-router";
 import { formatDistanceToNow } from "date-fns";
-import { es } from "date-fns/locale";
 import { ArrowRight, Server } from "lucide-react";
 import { useMemo } from "react";
 import { Contours } from "~/components/shared/contours";
 import { SurveyMark } from "~/components/shared/survey-mark";
 import { Button } from "~/components/ui/button";
 import { Card, CardContent, CardHeader } from "~/components/ui/card";
-import { useLanguage, useT } from "~/lib/i18n";
+import { useT } from "~/lib/i18n";
+import { pluralize } from "~/lib/utils";
 import { api } from "~/utils/api";
 
 type DeploymentStatus = "idle" | "running" | "done" | "error";
@@ -124,7 +124,6 @@ function StatusListCard({
 
 export const ShowHome = () => {
 	const t = useT();
-	const locale = useLanguage() === "es" ? es : undefined;
 	const { data: auth } = api.user.get.useQuery();
 	const { data: homeStats } = api.project.homeStats.useQuery();
 	const { data: permissions } = api.user.getPermissions.useQuery();
@@ -218,7 +217,7 @@ export const ShowHome = () => {
 						<StatCard
 							label={t("Services")}
 							value={String(totals.services)}
-							delta={`${totals.applications} apps · ${totals.compose} compose · ${totals.databases} ${t("databases")}`}
+							delta={`${pluralize(totals.applications, "app")} · ${totals.compose} compose · ${pluralize(totals.databases, "database")}`}
 						/>
 						<StatCard
 							label={t("Deployments in 7 days")}
@@ -306,7 +305,6 @@ export const ShowHome = () => {
 												<span className="text-xs text-muted-foreground w-24 text-right hidden md:inline">
 													{formatDistanceToNow(new Date(d.createdAt), {
 														addSuffix: true,
-														locale,
 													})}
 												</span>
 											</Link>

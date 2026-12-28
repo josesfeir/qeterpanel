@@ -61,6 +61,7 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { t } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
 import { api } from "~/utils/api";
 import { ScheduleFormField } from "../../application/schedules/handle-schedules";
@@ -341,12 +342,16 @@ export const HandleBackup = ({
 			metadata: data.metadata,
 		})
 			.then(async () => {
-				toast.success(`Backup ${backupId ? "Updated" : "Created"}`);
+				toast.success(backupId ? t("Backup Updated") : t("Backup Created"));
 				refetch();
 				setIsOpen(false);
 			})
 			.catch(() => {
-				toast.error(`Error ${backupId ? "updating" : "creating"} a backup`);
+				toast.error(
+					backupId
+						? t("Error updating a backup")
+						: t("Error creating a backup"),
+				);
 			});
 	};
 
@@ -364,17 +369,17 @@ export const HandleBackup = ({
 				) : (
 					<Button>
 						<PlusIcon className="h-4 w-4" />
-						{backupId ? "Update Backup" : "Create Backup"}
+						{backupId ? t("Update Backup") : t("Create Backup")}
 					</Button>
 				)}
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-2xl">
 				<DialogHeader>
 					<DialogTitle>
-						{backupId ? "Update Backup" : "Create Backup"}
+						{backupId ? t("Update Backup") : t("Create Backup")}
 					</DialogTitle>
 					<DialogDescription>
-						{backupId ? "Update a backup" : "Add a new backup"}
+						{backupId ? t("Update a backup") : t("Add a new backup")}
 					</DialogDescription>
 				</DialogHeader>
 
@@ -396,7 +401,7 @@ export const HandleBackup = ({
 									name="databaseType"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Database Type</FormLabel>
+											<FormLabel>{t("Database Type")}</FormLabel>
 											<Select
 												value={field.value}
 												onValueChange={(value) => {
@@ -405,7 +410,9 @@ export const HandleBackup = ({
 												}}
 											>
 												<SelectTrigger className="w-full">
-													<SelectValue placeholder="Select a database type" />
+													<SelectValue
+														placeholder={t("Select a database type")}
+													/>
 												</SelectTrigger>
 												<SelectContent>
 													<SelectItem value="postgres">PostgreSQL</SelectItem>
@@ -425,11 +432,11 @@ export const HandleBackup = ({
 								render={({ field }) => (
 									<FormItem className="">
 										<FormLabel className="flex items-center gap-2">
-											Destination
+											{t("Destination")}
 											{selectedDestination?.encryptionEnabled && (
 												<Badge variant="outline">
 													<Lock className="size-3" />
-													Encrypted
+													{t("Encrypted")}
 												</Badge>
 											)}
 										</FormLabel>
@@ -444,13 +451,13 @@ export const HandleBackup = ({
 														)}
 													>
 														{isPending
-															? "Loading...."
+															? t("Loading....")
 															: field.value
 																? data?.find(
 																		(destination) =>
 																			destination.destinationId === field.value,
 																	)?.name
-																: "Select Destination"}
+																: t("Select Destination")}
 
 														<ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
 													</Button>
@@ -459,15 +466,17 @@ export const HandleBackup = ({
 											<PopoverContent className="p-0" align="start">
 												<Command>
 													<CommandInput
-														placeholder="Search Destination..."
+														placeholder={t("Search Destination...")}
 														className="h-9"
 													/>
 													{isPending && (
 														<span className="py-6 text-center text-sm">
-															Loading Destinations....
+															{t("Loading Destinations....")}
 														</span>
 													)}
-													<CommandEmpty>No destinations found.</CommandEmpty>
+													<CommandEmpty>
+														{t("No destinations found.")}
+													</CommandEmpty>
 													<CommandList className="max-h-64">
 														<CommandGroup>
 															{data?.map((destination) => (
@@ -505,10 +514,9 @@ export const HandleBackup = ({
 							{databaseType === "web-server" &&
 								selectedDestination?.encryptionEnabled && (
 									<AlertBlock type="info">
-										The encryption key is stored in the QeterPanel database,
-										which is inside this backup. To restore it on a new
-										installation, create a destination with the key you saved
-										outside QeterPanel.
+										{t(
+											"The encryption key is stored in the QeterPanel database, which is inside this backup. To restore it on a new installation, create a destination with the key you saved outside QeterPanel.",
+										)}
 									</AlertBlock>
 								)}
 							{backupType === "compose" && (
@@ -518,7 +526,7 @@ export const HandleBackup = ({
 										name="serviceName"
 										render={({ field }) => (
 											<FormItem className="w-full">
-												<FormLabel>Service Name</FormLabel>
+												<FormLabel>{t("Service Name")}</FormLabel>
 												<div className="flex gap-2">
 													<Select
 														onValueChange={field.onChange}
@@ -526,7 +534,9 @@ export const HandleBackup = ({
 													>
 														<FormControl>
 															<SelectTrigger>
-																<SelectValue placeholder="Select a service name" />
+																<SelectValue
+																	placeholder={t("Select a service name")}
+																/>
 															</SelectTrigger>
 														</FormControl>
 
@@ -541,7 +551,7 @@ export const HandleBackup = ({
 															))}
 															{(!services || services.length === 0) && (
 																<SelectItem value="none" disabled>
-																	Empty
+																	{t("Empty")}
 																</SelectItem>
 															)}
 														</SelectContent>
@@ -570,8 +580,9 @@ export const HandleBackup = ({
 																className="max-w-40"
 															>
 																<p>
-																	Fetch: Will clone the repository and load the
-																	services
+																	{t(
+																		"Fetch: Will clone the repository and load the services",
+																	)}
 																</p>
 															</TooltipContent>
 														</Tooltip>
@@ -600,9 +611,9 @@ export const HandleBackup = ({
 																className="max-w-40"
 															>
 																<p>
-																	Cache: If you previously deployed this
-																	compose, it will read the services from the
-																	last deployment/fetch from the repository
+																	{t(
+																		"Cache: If you previously deployed this compose, it will read the services from the last deployment/fetch from the repository",
+																	)}
 																</p>
 															</TooltipContent>
 														</Tooltip>
@@ -621,7 +632,7 @@ export const HandleBackup = ({
 								render={({ field }) => {
 									return (
 										<FormItem>
-											<FormLabel>Database</FormLabel>
+											<FormLabel>{t("Database")}</FormLabel>
 											<FormControl>
 												<Input
 													disabled={
@@ -646,13 +657,14 @@ export const HandleBackup = ({
 								render={({ field }) => {
 									return (
 										<FormItem>
-											<FormLabel>Prefix Destination</FormLabel>
+											<FormLabel>{t("Prefix Destination")}</FormLabel>
 											<FormControl>
 												<Input placeholder={"dokploy/"} {...field} />
 											</FormControl>
 											<FormDescription>
-												Path in your bucket where backups are stored. Each
-												service gets its own folder inside it.
+												{t(
+													"Path in your bucket where backups are stored. Each service gets its own folder inside it.",
+												)}
 											</FormDescription>
 
 											<FormMessage />
@@ -666,16 +678,14 @@ export const HandleBackup = ({
 								render={({ field }) => {
 									return (
 										<FormItem>
-											<FormLabel>Custom File Name</FormLabel>
+											<FormLabel>{t("Custom File Name")}</FormLabel>
 											<FormControl>
 												<Input placeholder={"my-backup"} {...field} />
 											</FormControl>
 											<FormDescription>
-												Optional. Added before the automatically generated
-												timestamp, e.g.
-												"...-my-backup-2026-08-03T20-58-22-123Z.sql.gz". Only
-												letters, numbers, dots, hyphens and underscores are
-												allowed.
+												{t(
+													'Optional. Added before the automatically generated timestamp, e.g. "...-my-backup-2026-08-03T20-58-22-123Z.sql.gz". Only letters, numbers, dots, hyphens and underscores are allowed.',
+												)}
 											</FormDescription>
 											<FormMessage />
 										</FormItem>
@@ -688,18 +698,19 @@ export const HandleBackup = ({
 								render={({ field }) => {
 									return (
 										<FormItem>
-											<FormLabel>Keep the latest</FormLabel>
+											<FormLabel>{t("Keep the latest")}</FormLabel>
 											<FormControl>
 												<Input
 													type="number"
-													placeholder={"keeps all the backups if left empty"}
+													placeholder={t("keeps all the backups if left empty")}
 													{...field}
 													value={field.value as string}
 												/>
 											</FormControl>
 											<FormDescription>
-												Optional. If provided, only keeps the latest N backups
-												in the cloud.
+												{t(
+													"Optional. If provided, only keeps the latest N backups in the cloud.",
+												)}
 											</FormDescription>
 											<FormMessage />
 										</FormItem>
@@ -712,9 +723,9 @@ export const HandleBackup = ({
 								render={({ field }) => (
 									<FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 ">
 										<div className="space-y-0.5">
-											<FormLabel>Enabled</FormLabel>
+											<FormLabel>{t("Enabled")}</FormLabel>
 											<FormDescription>
-												Enable or disable the backup
+												{t("Enable or disable the backup")}
 											</FormDescription>
 										</div>
 										<FormControl>
@@ -733,12 +744,11 @@ export const HandleBackup = ({
 									render={({ field }) => (
 										<FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 ">
 											<div className="space-y-0.5">
-												<FormLabel>Include encryption key</FormLabel>
+												<FormLabel>{t("Include encryption key")}</FormLabel>
 												<FormDescription>
-													Stores the encryption key inside the backup so
-													environment variables can be restored on a new server.
-													Anyone with access to the backup file can decrypt
-													them.
+													{t(
+														"Stores the encryption key inside the backup so environment variables can be restored on a new server. Anyone with access to the backup file can decrypt them.",
+													)}
 												</FormDescription>
 											</div>
 											<FormControl>
@@ -759,7 +769,7 @@ export const HandleBackup = ({
 											name="metadata.postgres.databaseUser"
 											render={({ field }) => (
 												<FormItem>
-													<FormLabel>Database User</FormLabel>
+													<FormLabel>{t("Database User")}</FormLabel>
 													<FormControl>
 														<Input placeholder="postgres" {...field} />
 													</FormControl>
@@ -776,7 +786,7 @@ export const HandleBackup = ({
 												name="metadata.mariadb.databaseUser"
 												render={({ field }) => (
 													<FormItem>
-														<FormLabel>Database User</FormLabel>
+														<FormLabel>{t("Database User")}</FormLabel>
 														<FormControl>
 															<Input placeholder="mariadb" {...field} />
 														</FormControl>
@@ -789,7 +799,7 @@ export const HandleBackup = ({
 												name="metadata.mariadb.databasePassword"
 												render={({ field }) => (
 													<FormItem>
-														<FormLabel>Database Password</FormLabel>
+														<FormLabel>{t("Database Password")}</FormLabel>
 														<FormControl>
 															<Input
 																type="password"
@@ -811,7 +821,7 @@ export const HandleBackup = ({
 												name="metadata.mongo.databaseUser"
 												render={({ field }) => (
 													<FormItem>
-														<FormLabel>Database User</FormLabel>
+														<FormLabel>{t("Database User")}</FormLabel>
 														<FormControl>
 															<Input placeholder="mongo" {...field} />
 														</FormControl>
@@ -824,7 +834,7 @@ export const HandleBackup = ({
 												name="metadata.mongo.databasePassword"
 												render={({ field }) => (
 													<FormItem>
-														<FormLabel>Database Password</FormLabel>
+														<FormLabel>{t("Database Password")}</FormLabel>
 														<FormControl>
 															<Input
 																type="password"
@@ -845,7 +855,7 @@ export const HandleBackup = ({
 											name="metadata.mysql.databaseRootPassword"
 											render={({ field }) => (
 												<FormItem>
-													<FormLabel>Root Password</FormLabel>
+													<FormLabel>{t("Root Password")}</FormLabel>
 													<FormControl>
 														<Input
 															type="password"
@@ -867,7 +877,7 @@ export const HandleBackup = ({
 								form="hook-form-add-backup"
 								type="submit"
 							>
-								{backupId ? "Update" : "Create"}
+								{backupId ? t("Update") : t("Create")}
 							</Button>
 						</DialogFooter>
 					</form>

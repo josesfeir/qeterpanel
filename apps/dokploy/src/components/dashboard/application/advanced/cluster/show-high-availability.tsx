@@ -13,6 +13,7 @@ import {
 } from "~/components/ui/card";
 import { Label } from "~/components/ui/label";
 import { Switch } from "~/components/ui/switch";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 interface Props {
@@ -57,8 +58,8 @@ export const ShowHighAvailability = ({ applicationId }: Props) => {
 			.then(async () => {
 				toast.success(
 					enabled
-						? "High availability saved. Redeploy to apply it."
-						: "High availability disabled. Redeploy to apply it.",
+						? t("High availability saved. Redeploy to apply it.")
+						: t("High availability disabled. Redeploy to apply it."),
 				);
 				setWorkersOnlyDraft(undefined);
 				await Promise.all([
@@ -67,7 +68,7 @@ export const ShowHighAvailability = ({ applicationId }: Props) => {
 				]);
 			})
 			.catch((error) => {
-				toast.error(error.message);
+				toast.error(t(error.message));
 			});
 	};
 
@@ -75,11 +76,11 @@ export const ShowHighAvailability = ({ applicationId }: Props) => {
 		await rebalance
 			.mutateAsync({ applicationId })
 			.then(async () => {
-				toast.success("Rebalancing replicas, one at a time.");
+				toast.success(t("Rebalancing replicas, one at a time."));
 				await replicas.refetch();
 			})
 			.catch((error) => {
-				toast.error(error.message);
+				toast.error(t(error.message));
 			});
 	};
 
@@ -98,17 +99,18 @@ export const ShowHighAvailability = ({ applicationId }: Props) => {
 			<CardHeader className="flex flex-row justify-between gap-4">
 				<div>
 					<CardTitle className="text-xl flex items-center gap-2">
-						High Availability
+						{t("High Availability")}
 						{data &&
 							(data.enabled ? (
-								<Badge>Enabled</Badge>
+								<Badge>{t("Enabled")}</Badge>
 							) : (
-								<Badge variant="secondary">Disabled</Badge>
+								<Badge variant="secondary">{t("Disabled")}</Badge>
 							))}
 					</CardTitle>
 					<CardDescription>
-						Run at least 2 replicas spread across swarm nodes, with rolling
-						updates and automatic rollback. For stateless applications only.
+						{t(
+							"Run at least 2 replicas spread across swarm nodes, with rolling updates and automatic rollback. For stateless applications only.",
+						)}
 					</CardDescription>
 				</div>
 				{data &&
@@ -118,7 +120,7 @@ export const ShowHighAvailability = ({ applicationId }: Props) => {
 							isLoading={isPending}
 							onClick={() => save(false, false)}
 						>
-							Disable
+							{t("Disable")}
 						</Button>
 					) : (
 						<Button
@@ -126,7 +128,7 @@ export const ShowHighAvailability = ({ applicationId }: Props) => {
 							disabled={!data.canEnable}
 							onClick={() => save(true, workersOnly)}
 						>
-							Enable
+							{t("Enable")}
 						</Button>
 					))}
 			</CardHeader>
@@ -134,12 +136,12 @@ export const ShowHighAvailability = ({ applicationId }: Props) => {
 				<div className="flex items-start justify-between gap-4 rounded-lg border p-3">
 					<div className="flex flex-col gap-1">
 						<Label htmlFor="ha-workers-only">
-							Run replicas only on worker nodes
+							{t("Run replicas only on worker nodes")}
 						</Label>
 						<span className="text-sm text-muted-foreground">
-							All traffic enters through Traefik on the manager. Keeping
-							replicas off the manager leaves its CPU and network for routing.
-							Needs at least 2 workers.
+							{t(
+								"All traffic enters through Traefik on the manager. Keeping replicas off the manager leaves its CPU and network for routing. Needs at least 2 workers.",
+							)}
 						</span>
 					</div>
 					<Switch
@@ -165,7 +167,7 @@ export const ShowHighAvailability = ({ applicationId }: Props) => {
 						))}
 					</ul>
 				) : (
-					<Loading label="Checking requirements..." />
+					<Loading label={t("Checking requirements...")} />
 				)}
 				{data?.enabled && (
 					<div className="flex flex-col gap-3 rounded-lg border p-3">
@@ -173,12 +175,12 @@ export const ShowHighAvailability = ({ applicationId }: Props) => {
 							<>
 								<div className="flex items-center justify-between gap-2">
 									<span className="text-sm font-medium">
-										{health.running}/{data.replicas} replicas running
+										{health.running}/{data.replicas} {t("replicas running")}
 									</span>
 									{health.degraded ? (
-										<Badge variant="destructive">Degraded</Badge>
+										<Badge variant="destructive">{t("Degraded")}</Badge>
 									) : (
-										<Badge>Healthy</Badge>
+										<Badge>{t("Healthy")}</Badge>
 									)}
 								</div>
 								<ul className="flex flex-col gap-1 text-sm text-muted-foreground">
@@ -204,7 +206,7 @@ export const ShowHighAvailability = ({ applicationId }: Props) => {
 													isLoading={rebalance.isPending}
 													onClick={onRebalance}
 												>
-													Rebalance
+													{t("Rebalance")}
 												</Button>
 											)}
 										</div>
@@ -212,12 +214,12 @@ export const ShowHighAvailability = ({ applicationId }: Props) => {
 								)}
 							</>
 						) : (
-							<Loading label="Loading replicas..." />
+							<Loading label={t("Loading replicas...")} />
 						)}
 						<span className="text-xs text-muted-foreground">
-							Protects against an application or worker node going down. Traefik
-							runs on the manager node, so if the manager goes down, traffic
-							stops.
+							{t(
+								"Protects against an application or worker node going down. Traefik runs on the manager node, so if the manager goes down, traffic stops.",
+							)}
 						</span>
 					</div>
 				)}

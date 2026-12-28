@@ -36,6 +36,7 @@ import {
 	PopoverContent,
 	PopoverTrigger,
 } from "~/components/ui/popover";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { useUrl } from "~/utils/hooks/use-url";
 import { extractServices } from "../users/add-permissions";
@@ -228,10 +229,10 @@ export const SetupMonitoring = ({ serverId }: Props) => {
 			metricsConfig: values.metricsConfig,
 		})
 			.then(() => {
-				toast.success("Server updated successfully");
+				toast.success(t("Server updated successfully"));
 			})
 			.catch(() => {
-				toast.error("Error updating the server");
+				toast.error(t("Error updating the server"));
 			});
 	};
 
@@ -239,11 +240,12 @@ export const SetupMonitoring = ({ serverId }: Props) => {
 		<>
 			<CardHeader className="">
 				<CardTitle className="text-xl flex flex-row gap-2">
-					Monitoring
+					{t("Monitoring")}
 				</CardTitle>
 				<CardDescription>
-					Monitor your servers and containers in realtime with notifications
-					when they reach their thresholds.
+					{t(
+						"Monitor your servers and containers in realtime with notifications when they reach their thresholds.",
+					)}
 				</CardDescription>
 			</CardHeader>
 			<CardContent className="px-3 sm:px-6 space-y-6 py-6 border-t">
@@ -253,8 +255,9 @@ export const SetupMonitoring = ({ serverId }: Props) => {
 						className="flex w-full flex-col gap-4"
 					>
 						<AlertBlock>
-							Using a lower refresh rate will make your CPU and memory usage
-							higher, we recommend 30-60 seconds
+							{t(
+								"Using a lower refresh rate will make your CPU and memory usage higher, we recommend 30-60 seconds",
+							)}
 						</AlertBlock>
 						<div className="flex flex-col gap-4">
 							<FormField
@@ -262,12 +265,14 @@ export const SetupMonitoring = ({ serverId }: Props) => {
 								name="metricsConfig.server.refreshRate"
 								render={({ field }) => (
 									<FormItem className="flex flex-col justify-center max-sm:items-center">
-										<FormLabel>Server Refresh Rate</FormLabel>
+										<FormLabel>{t("Server Refresh Rate")}</FormLabel>
 										<FormControl>
 											<NumberInput placeholder="10" {...field} />
 										</FormControl>
 										<FormDescription>
-											Please set the refresh rate for the server in seconds
+											{t(
+												"Please set the refresh rate for the server in seconds",
+											)}
 										</FormDescription>
 										<FormMessage />
 									</FormItem>
@@ -279,12 +284,14 @@ export const SetupMonitoring = ({ serverId }: Props) => {
 								name="metricsConfig.containers.refreshRate"
 								render={({ field }) => (
 									<FormItem className="flex flex-col justify-center max-sm:items-center">
-										<FormLabel>Container Refresh Rate</FormLabel>
+										<FormLabel>{t("Container Refresh Rate")}</FormLabel>
 										<FormControl>
 											<NumberInput placeholder="10" {...field} />
 										</FormControl>
 										<FormDescription>
-											Please set the refresh rate for the containers in seconds
+											{t(
+												"Please set the refresh rate for the containers in seconds",
+											)}
 										</FormDescription>
 										<FormMessage />
 									</FormItem>
@@ -296,12 +303,12 @@ export const SetupMonitoring = ({ serverId }: Props) => {
 								name="metricsConfig.server.cronJob"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Cron Job</FormLabel>
+										<FormLabel>{t("Cron Job")}</FormLabel>
 										<FormControl>
 											<Input {...field} placeholder="0 0 * * *" />
 										</FormControl>
 										<FormDescription>
-											Cron job for cleaning up metrics
+											{t("Cron job for cleaning up metrics")}
 										</FormDescription>
 										<FormMessage />
 									</FormItem>
@@ -313,12 +320,12 @@ export const SetupMonitoring = ({ serverId }: Props) => {
 								name="metricsConfig.server.retentionDays"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Server Retention Days</FormLabel>
+										<FormLabel>{t("Server Retention Days")}</FormLabel>
 										<FormControl>
 											<NumberInput {...field} />
 										</FormControl>
 										<FormDescription>
-											Number of days to retain server metrics data
+											{t("Number of days to retain server metrics data")}
 										</FormDescription>
 										<FormMessage />
 									</FormItem>
@@ -329,12 +336,12 @@ export const SetupMonitoring = ({ serverId }: Props) => {
 								name="metricsConfig.server.port"
 								render={({ field }) => (
 									<FormItem className="flex flex-col justify-center max-sm:items-center">
-										<FormLabel>Port</FormLabel>
+										<FormLabel>{t("Port")}</FormLabel>
 										<FormControl>
 											<NumberInput placeholder="4500" {...field} />
 										</FormControl>
 										<FormDescription>
-											Please set the port for the metrics server
+											{t("Please set the port for the metrics server")}
 										</FormDescription>
 										<FormMessage />
 									</FormItem>
@@ -345,13 +352,15 @@ export const SetupMonitoring = ({ serverId }: Props) => {
 								name="metricsConfig.containers.services.include"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Include Services</FormLabel>
+										<FormLabel>{t("Include Services")}</FormLabel>
 										<FormControl>
 											<div className="flex flex-col gap-4">
 												<div className="flex gap-2">
 													<Popover>
 														<PopoverTrigger asChild>
-															<Button variant="outline">Add Service</Button>
+															<Button variant="outline">
+																{t("Add Service")}
+															</Button>
 														</PopoverTrigger>
 														<PopoverContent
 															className="w-[calc(100vw-4rem)] sm:w-[300px] p-0"
@@ -359,18 +368,18 @@ export const SetupMonitoring = ({ serverId }: Props) => {
 														>
 															<Command>
 																<CommandInput
-																	placeholder="Search service..."
+																	placeholder={t("Search service...")}
 																	value={search}
 																	onValueChange={setSearch}
 																/>
 																{availableServices?.length === 0 ? (
 																	<div className="p-4 text-sm text-muted-foreground">
-																		No services available.
+																		{t("No services available.")}
 																	</div>
 																) : (
 																	<CommandList>
 																		<CommandEmpty>
-																			No service found.
+																			{t("No service found.")}
 																		</CommandEmpty>
 																		<CommandGroup>
 																			{availableServices?.map((service) => (
@@ -419,7 +428,7 @@ export const SetupMonitoring = ({ serverId }: Props) => {
 														</Badge>
 													))}
 													<FormDescription>
-														Services to monitor.
+														{t("Services to monitor.")}
 													</FormDescription>
 												</div>
 											</div>
@@ -434,13 +443,15 @@ export const SetupMonitoring = ({ serverId }: Props) => {
 								name="metricsConfig.containers.services.exclude"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Exclude Services</FormLabel>
+										<FormLabel>{t("Exclude Services")}</FormLabel>
 										<FormControl>
 											<div className="flex flex-col gap-4">
 												<div className="flex gap-2">
 													<Popover>
 														<PopoverTrigger asChild>
-															<Button variant="outline">Add Service</Button>
+															<Button variant="outline">
+																{t("Add Service")}
+															</Button>
 														</PopoverTrigger>
 														<PopoverContent
 															className="w-[calc(100vw-4rem)] sm:w-[300px] p-0"
@@ -448,18 +459,18 @@ export const SetupMonitoring = ({ serverId }: Props) => {
 														>
 															<Command>
 																<CommandInput
-																	placeholder="Search service..."
+																	placeholder={t("Search service...")}
 																	value={searchExclude}
 																	onValueChange={setSearchExclude}
 																/>
 																{availableServicesToExclude?.length === 0 ? (
 																	<div className="p-4 text-sm text-muted-foreground">
-																		No services available.
+																		{t("No services available.")}
 																	</div>
 																) : (
 																	<CommandList>
 																		<CommandEmpty>
-																			No service found.
+																			{t("No service found.")}
 																		</CommandEmpty>
 																		<CommandGroup>
 																			{availableServicesToExclude.map(
@@ -510,7 +521,7 @@ export const SetupMonitoring = ({ serverId }: Props) => {
 														</Badge>
 													))}
 													<FormDescription>
-														Services to exclude from monitoring
+														{t("Services to exclude from monitoring")}
 													</FormDescription>
 												</div>
 											</div>
@@ -526,12 +537,12 @@ export const SetupMonitoring = ({ serverId }: Props) => {
 								name="metricsConfig.server.thresholds.cpu"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>CPU Threshold (%)</FormLabel>
+										<FormLabel>{t("CPU Threshold (%)")}</FormLabel>
 										<FormControl>
 											<NumberInput {...field} />
 										</FormControl>
 										<FormDescription>
-											Alert when CPU usage exceeds this percentage
+											{t("Alert when CPU usage exceeds this percentage")}
 										</FormDescription>
 										<FormMessage />
 									</FormItem>
@@ -543,12 +554,12 @@ export const SetupMonitoring = ({ serverId }: Props) => {
 								name="metricsConfig.server.thresholds.memory"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Memory Threshold (%)</FormLabel>
+										<FormLabel>{t("Memory Threshold (%)")}</FormLabel>
 										<FormControl>
 											<NumberInput {...field} />
 										</FormControl>
 										<FormDescription>
-											Alert when memory usage exceeds this percentage
+											{t("Alert when memory usage exceeds this percentage")}
 										</FormDescription>
 										<FormMessage />
 									</FormItem>
@@ -560,13 +571,13 @@ export const SetupMonitoring = ({ serverId }: Props) => {
 								name="metricsConfig.server.token"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Metrics Token</FormLabel>
+										<FormLabel>{t("Metrics Token")}</FormLabel>
 										<FormControl>
 											<div className="flex gap-2">
 												<div className="relative flex-1">
 													<Input
 														type={showToken ? "text" : "password"}
-														placeholder="Enter your metrics token"
+														placeholder={t("Enter your metrics token")}
 														{...field}
 													/>
 													<Button
@@ -575,7 +586,9 @@ export const SetupMonitoring = ({ serverId }: Props) => {
 														size="icon"
 														className="absolute right-0 top-1/2 -translate-y-1/2"
 														onClick={() => setShowToken(!showToken)}
-														title={showToken ? "Hide token" : "Show token"}
+														title={
+															showToken ? t("Hide token") : t("Show token")
+														}
 													>
 														{showToken ? (
 															<EyeOff className="h-4 w-4" />
@@ -594,16 +607,16 @@ export const SetupMonitoring = ({ serverId }: Props) => {
 															"metricsConfig.server.token",
 															newToken,
 														);
-														toast.success("Token generated successfully");
+														toast.success(t("Token generated successfully"));
 													}}
-													title="Generate new token"
+													title={t("Generate new token")}
 												>
 													<RefreshCw className="h-4 w-4" />
 												</Button>
 											</div>
 										</FormControl>
 										<FormDescription>
-											Token for authenticating metrics requests
+											{t("Token for authenticating metrics requests")}
 										</FormDescription>
 										<FormMessage />
 									</FormItem>
@@ -615,7 +628,7 @@ export const SetupMonitoring = ({ serverId }: Props) => {
 								name="metricsConfig.server.urlCallback"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Metrics Callback URL</FormLabel>
+										<FormLabel>{t("Metrics Callback URL")}</FormLabel>
 										<FormControl>
 											<Input
 												placeholder="https://your-callback-url.com"
@@ -623,7 +636,7 @@ export const SetupMonitoring = ({ serverId }: Props) => {
 											/>
 										</FormControl>
 										<FormDescription>
-											URL where metrics will be sent
+											{t("URL where metrics will be sent")}
 										</FormDescription>
 										<FormMessage />
 									</FormItem>
@@ -632,7 +645,7 @@ export const SetupMonitoring = ({ serverId }: Props) => {
 						</div>
 						<div className="flex items-center justify-end gap-2">
 							<Button type="submit" isLoading={form.formState.isSubmitting}>
-								Save changes
+								{t("Save changes")}
 							</Button>
 						</div>
 					</form>

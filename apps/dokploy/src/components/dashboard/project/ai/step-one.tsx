@@ -12,6 +12,7 @@ import {
 	SelectValue,
 } from "~/components/ui/select";
 import { Textarea } from "~/components/ui/textarea";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const examples = [
@@ -39,12 +40,18 @@ export const StepOne = ({ setTemplateInfo, templateInfo }: any) => {
 		<div className="flex flex-col h-full gap-4">
 			<div className="">
 				<div className="space-y-4 ">
-					<h2 className="text-lg font-semibold">Step 1: Describe Your Needs</h2>
+					<h2 className="text-lg font-semibold">
+						{t("Step 1: Describe Your Needs")}
+					</h2>
 					<div className="space-y-2">
-						<Label htmlFor="user-needs">Describe your template needs</Label>
+						<Label htmlFor="user-needs">
+							{t("Describe your template needs")}
+						</Label>
 						<Textarea
 							id="user-needs"
-							placeholder="Describe the type of template you need, its purpose, and any specific features you'd like to include."
+							placeholder={t(
+								"Describe the type of template you need, its purpose, and any specific features you'd like to include.",
+							)}
 							value={templateInfo?.userInput}
 							onChange={(e) =>
 								setTemplateInfo({ ...templateInfo, userInput: e.target.value })
@@ -56,7 +63,7 @@ export const StepOne = ({ setTemplateInfo, templateInfo }: any) => {
 					{shouldShowServerDropdown && (
 						<div className="space-y-2">
 							<Label htmlFor="server-deploy">
-								Select the server where you want to deploy (optional)
+								{t("Select the server where you want to deploy (optional)")}
 							</Label>
 							<Select
 								value={
@@ -82,7 +89,7 @@ export const StepOne = ({ setTemplateInfo, templateInfo }: any) => {
 							>
 								<SelectTrigger className="w-full">
 									<SelectValue
-										placeholder={!isCloud ? "QeterPanel" : "Select a Server"}
+										placeholder={!isCloud ? "QeterPanel" : t("Select a Server")}
 									/>
 								</SelectTrigger>
 								<SelectContent>
@@ -92,7 +99,7 @@ export const StepOne = ({ setTemplateInfo, templateInfo }: any) => {
 												<span className="flex items-center gap-2 justify-between w-full">
 													<span>QeterPanel</span>
 													<span className="text-muted-foreground text-xs self-center">
-														Default
+														{t("Default")}
 													</span>
 												</span>
 											</SelectItem>
@@ -103,7 +110,8 @@ export const StepOne = ({ setTemplateInfo, templateInfo }: any) => {
 											</SelectItem>
 										))}
 										<SelectLabel>
-											Servers ({servers?.length + (!isCloud ? 1 : 0)})
+											{t("Servers (")}
+											{servers?.length + (!isCloud ? 1 : 0)})
 										</SelectLabel>
 									</SelectGroup>
 								</SelectContent>
@@ -112,16 +120,16 @@ export const StepOne = ({ setTemplateInfo, templateInfo }: any) => {
 					)}
 
 					<div className="space-y-2">
-						<Label>Examples:</Label>
+						<Label>{t("Examples:")}</Label>
 						<div className="flex flex-wrap gap-2">
 							{examples.map((example, index) => (
 								<Button
 									key={index}
 									variant="outline"
 									size="sm"
-									onClick={() => handleExampleClick(example)}
+									onClick={() => handleExampleClick(t(example))}
 								>
-									{example}
+									{t(example)}
 								</Button>
 							))}
 						</div>

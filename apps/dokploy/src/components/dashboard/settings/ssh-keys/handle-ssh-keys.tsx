@@ -30,6 +30,7 @@ import {
 } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
 import { Textarea } from "~/components/ui/textarea";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 type SSHKey = z.infer<typeof sshKeyCreate>;
@@ -90,8 +91,8 @@ export const HandleSSHKeys = ({ sshKeyId }: Props) => {
 			.then(async () => {
 				toast.success(
 					sshKeyId
-						? "SSH key updated successfully"
-						: "SSH key created successfully",
+						? t("SSH key updated successfully")
+						: t("SSH key created successfully"),
 				);
 				await utils.sshKey.all.invalidate();
 				form.reset();
@@ -100,8 +101,8 @@ export const HandleSSHKeys = ({ sshKeyId }: Props) => {
 			.catch(() => {
 				toast.error(
 					sshKeyId
-						? "Error updating the SSH key"
-						: "Error creating the SSH key",
+						? t("Error updating the SSH key")
+						: t("Error creating the SSH key"),
 				);
 			});
 	};
@@ -110,12 +111,12 @@ export const HandleSSHKeys = ({ sshKeyId }: Props) => {
 		generateMutation
 			.mutateAsync(type)
 			.then(async (data) => {
-				toast.success("SSH Key Generated");
+				toast.success(t("SSH Key Generated"));
 				form.setValue("privateKey", data.privateKey);
 				form.setValue("publicKey", data.publicKey);
 			})
 			.catch(() => {
-				toast.error("Error generating the SSH Key");
+				toast.error(t("Error generating the SSH Key"));
 			});
 
 	const downloadKey = (content: string, keyType: "private" | "public") => {
@@ -154,17 +155,18 @@ export const HandleSSHKeys = ({ sshKeyId }: Props) => {
 				) : (
 					<Button className="cursor-pointer space-x-3">
 						<PlusIcon className="h-4 w-4" />
-						Add SSH Key
+						{t("Add SSH Key")}
 					</Button>
 				)}
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-2xl">
 				<DialogHeader>
-					<DialogTitle>SSH Key</DialogTitle>
+					<DialogTitle>{t("SSH Key")}</DialogTitle>
 					<DialogDescription className="space-y-4">
 						<div>
-							In this section you can add one of your keys or generate a new
-							one.
+							{t(
+								"In this section you can add one of your keys or generate a new one.",
+							)}
 						</div>
 						{!sshKeyId && (
 							<div className="flex gap-4">
@@ -179,7 +181,7 @@ export const HandleSSHKeys = ({ sshKeyId }: Props) => {
 									}
 									type="button"
 								>
-									Generate RSA SSH Key
+									{t("Generate RSA SSH Key")}
 								</Button>
 								<Button
 									variant={"secondary"}
@@ -192,13 +194,13 @@ export const HandleSSHKeys = ({ sshKeyId }: Props) => {
 									}
 									type="button"
 								>
-									Generate ED25519 SSH Key
+									{t("Generate ED25519 SSH Key")}
 								</Button>
 							</div>
 						)}
 					</DialogDescription>
 				</DialogHeader>
-				{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
+				{isError && <AlertBlock type="error">{t(error?.message)}</AlertBlock>}
 
 				<Form {...form}>
 					<form
@@ -211,9 +213,9 @@ export const HandleSSHKeys = ({ sshKeyId }: Props) => {
 							render={({ field }) => {
 								return (
 									<FormItem>
-										<FormLabel>Name</FormLabel>
+										<FormLabel>{t("Name")}</FormLabel>
 										<FormControl>
-											<Input placeholder={"Personal projects"} {...field} />
+											<Input placeholder={t("Personal projects")} {...field} />
 										</FormControl>
 										<FormMessage />
 									</FormItem>
@@ -227,10 +229,10 @@ export const HandleSSHKeys = ({ sshKeyId }: Props) => {
 							render={({ field }) => {
 								return (
 									<FormItem>
-										<FormLabel>Description</FormLabel>
+										<FormLabel>{t("Description")}</FormLabel>
 										<FormControl>
 											<Input
-												placeholder={"Used on my personal Hetzner VPS"}
+												placeholder={t("Used on my personal Hetzner VPS")}
 												{...field}
 											/>
 										</FormControl>
@@ -245,11 +247,11 @@ export const HandleSSHKeys = ({ sshKeyId }: Props) => {
 							render={({ field }) => (
 								<FormItem>
 									<div className="space-y-0.5">
-										<FormLabel>Private Key</FormLabel>
+										<FormLabel>{t("Private Key")}</FormLabel>
 									</div>
 									<FormControl>
 										<Textarea
-											placeholder={"-----BEGIN RSA PRIVATE KEY-----"}
+											placeholder={t("-----BEGIN RSA PRIVATE KEY-----")}
 											rows={5}
 											{...field}
 										/>
@@ -264,10 +266,13 @@ export const HandleSSHKeys = ({ sshKeyId }: Props) => {
 							render={({ field }) => (
 								<FormItem>
 									<div className="space-y-0.5">
-										<FormLabel>Public Key</FormLabel>
+										<FormLabel>{t("Public Key")}</FormLabel>
 									</div>
 									<FormControl>
-										<Input placeholder={"ssh-rsa AAAAB3NzaC1yc2E"} {...field} />
+										<Input
+											placeholder={t("ssh-rsa AAAAB3NzaC1yc2E")}
+											{...field}
+										/>
 									</FormControl>
 									<FormMessage />
 								</FormItem>
@@ -286,7 +291,7 @@ export const HandleSSHKeys = ({ sshKeyId }: Props) => {
 										className="flex items-center gap-2"
 									>
 										<DownloadIcon className="h-4 w-4" />
-										Private Key
+										{t("Private Key")}
 									</Button>
 								)}
 								{form.watch("publicKey") && (
@@ -300,12 +305,12 @@ export const HandleSSHKeys = ({ sshKeyId }: Props) => {
 										className="flex items-center gap-2"
 									>
 										<DownloadIcon className="h-4 w-4" />
-										Public Key
+										{t("Public Key")}
 									</Button>
 								)}
 							</div>
 							<Button isLoading={isPending} type="submit">
-								{sshKeyId ? "Update" : "Create"}
+								{sshKeyId ? t("Update") : t("Create")}
 							</Button>
 						</DialogFooter>
 					</form>

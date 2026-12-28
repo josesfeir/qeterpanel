@@ -24,6 +24,7 @@ import {
 	FormLabel,
 	FormMessage,
 } from "~/components/ui/form";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 interface Props {
@@ -83,10 +84,10 @@ export const EditScript = ({ serverId }: Props) => {
 				serverId,
 			})
 				.then((_data) => {
-					toast.success("Script modified successfully");
+					toast.success(t("Script modified successfully"));
 				})
 				.catch(() => {
-					toast.error("Error modifying the script");
+					toast.error(t("Error modifying the script"));
 				});
 		}
 	};
@@ -95,21 +96,23 @@ export const EditScript = ({ serverId }: Props) => {
 		<Dialog open={isOpen} onOpenChange={setIsOpen}>
 			<DialogTrigger asChild>
 				<Button variant="outline">
-					Modify Script
+					{t("Modify Script")}
 					<FileTerminal className="size-4 text-muted-foreground" />
 				</Button>
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-5xl overflow-x-hidden">
 				<DialogHeader>
-					<DialogTitle>Modify Script</DialogTitle>
+					<DialogTitle>{t("Modify Script")}</DialogTitle>
 					<DialogDescription>
-						Modify the script which install everything necessary to deploy
-						applications on your server,
+						{t(
+							"Modify the script which install everything necessary to deploy applications on your server,",
+						)}
 					</DialogDescription>
 
 					<AlertBlock type="warning">
-						We recommend not modifying this script unless you know what you are
-						doing.
+						{t(
+							"We recommend not modifying this script unless you know what you are doing.",
+						)}
 					</AlertBlock>
 				</DialogHeader>
 				<div className="grid gap-4">
@@ -124,16 +127,13 @@ export const EditScript = ({ serverId }: Props) => {
 								name="command"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Command</FormLabel>
+										<FormLabel>{t("Command")}</FormLabel>
 										<FormControl className="max-h-[75vh] max-w-240 overflow-y-scroll overflow-x-hidden">
 											<CodeEditor
 												language="shell"
 												wrapperClassName="font-mono"
 												{...field}
-												placeholder={`
-set -e
-echo "Hello world"
-`}
+												placeholder={t('\nset -e\necho "Hello world"\n')}
 											/>
 										</FormControl>
 										<FormMessage />
@@ -152,14 +152,14 @@ echo "Hello world"
 							});
 						}}
 					>
-						Reset
+						{t("Reset")}
 					</Button>
 					<Button
 						isLoading={isPending}
 						form="hook-form-delete-application"
 						type="submit"
 					>
-						Save
+						{t("Save")}
 					</Button>
 				</DialogFooter>
 			</DialogContent>

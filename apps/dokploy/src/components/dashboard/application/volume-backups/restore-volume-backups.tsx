@@ -41,6 +41,7 @@ import {
 	PopoverContent,
 	PopoverTrigger,
 } from "~/components/ui/popover";
+import { t } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
 import { api } from "~/utils/api";
 import { formatBytes } from "../../database/backups/restore-backup";
@@ -148,7 +149,9 @@ export const RestoreVolumeBackups = ({
 		try {
 			await ensureVerified.mutateAsync();
 		} catch (error) {
-			toast.error(error instanceof Error ? error.message : "Restore cancelled");
+			toast.error(
+				error instanceof Error ? t(error.message) : t("Restore cancelled"),
+			);
 			return;
 		}
 		setIsDeploying(true);
@@ -160,7 +163,7 @@ export const RestoreVolumeBackups = ({
 				{trigger ?? (
 					<Button variant="outline">
 						<RotateCcw className="mr-2 size-4" />
-						Restore Volume Backup
+						{t("Restore Volume Backup")}
 					</Button>
 				)}
 			</DialogTrigger>
@@ -168,13 +171,15 @@ export const RestoreVolumeBackups = ({
 				<DialogHeader>
 					<DialogTitle className="flex items-center">
 						<RotateCcw className="mr-2 size-4" />
-						Restore Volume Backup
+						{t("Restore Volume Backup")}
 					</DialogTitle>
 					<DialogDescription>
-						Select a destination and search for volume backup files
+						{t("Select a destination and search for volume backup files")}
 					</DialogDescription>
 					<AlertBlock>
-						Make sure the volume name is not being used by another container.
+						{t(
+							"Make sure the volume name is not being used by another container.",
+						)}
 					</AlertBlock>
 				</DialogHeader>
 
@@ -189,7 +194,7 @@ export const RestoreVolumeBackups = ({
 							name="destinationId"
 							render={({ field }) => (
 								<FormItem className="">
-									<FormLabel>Destination</FormLabel>
+									<FormLabel>{t("Destination")}</FormLabel>
 									<Popover>
 										<PopoverTrigger asChild>
 											<FormControl>
@@ -204,7 +209,7 @@ export const RestoreVolumeBackups = ({
 														? destinations.find(
 																(d) => d.destinationId === field.value,
 															)?.name
-														: "Select Destination"}
+														: t("Select Destination")}
 													<ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
 												</Button>
 											</FormControl>
@@ -212,10 +217,12 @@ export const RestoreVolumeBackups = ({
 										<PopoverContent className="p-0" align="start">
 											<Command>
 												<CommandInput
-													placeholder="Search destinations..."
+													placeholder={t("Search destinations...")}
 													className="h-9"
 												/>
-												<CommandEmpty>No destinations found.</CommandEmpty>
+												<CommandEmpty>
+													{t("No destinations found.")}
+												</CommandEmpty>
 												<CommandList className="max-h-64">
 													<CommandGroup>
 														{destinations.map((destination) => (
@@ -256,7 +263,7 @@ export const RestoreVolumeBackups = ({
 							render={({ field }) => (
 								<FormItem className="">
 									<FormLabel className="flex items-center">
-										Search Backup Files
+										{t("Search Backup Files")}
 										{field.value && (
 											<Badge variant="outline" className="truncate w-52">
 												{field.value}
@@ -266,7 +273,7 @@ export const RestoreVolumeBackups = ({
 														e.stopPropagation();
 														e.preventDefault();
 														copy(field.value);
-														toast.success("Backup file copied to clipboard");
+														toast.success(t("Backup file copied to clipboard"));
 													}}
 												/>
 											</Badge>
@@ -283,7 +290,8 @@ export const RestoreVolumeBackups = ({
 													)}
 												>
 													<span className="truncate text-left flex-1 w-52">
-														{field.value || "Search and select a backup file"}
+														{field.value ||
+															t("Search and select a backup file")}
 													</span>
 													<ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
 												</Button>
@@ -292,22 +300,23 @@ export const RestoreVolumeBackups = ({
 										<PopoverContent className="p-0" align="start">
 											<Command>
 												<CommandInput
-													placeholder="Search backup files..."
+													placeholder={t("Search backup files...")}
 													value={search}
 													onValueChange={handleSearchChange}
 													className="h-9"
 												/>
 												{isPending ? (
 													<div className="py-6 text-center text-sm">
-														Loading backup files...
+														{t("Loading backup files...")}
 													</div>
 												) : files.length === 0 && search ? (
 													<div className="py-6 text-center text-sm text-muted-foreground">
-														No backup files found for "{search}"
+														{t('No backup files found for "')}
+														{search}"
 													</div>
 												) : files.length === 0 ? (
 													<div className="py-6 text-center text-sm text-muted-foreground">
-														No backup files available
+														{t("No backup files available")}
 													</div>
 												) : (
 													<CommandList className="max-h-64">
@@ -347,11 +356,11 @@ export const RestoreVolumeBackups = ({
 																		</div>
 																		<div className="flex items-center gap-4 text-xs text-muted-foreground">
 																			<span>
-																				Size: {formatBytes(file.Size)}
+																				{t("Size:")} {formatBytes(file.Size)}
 																			</span>
 																			{file.IsDir && (
 																				<span className="text-info">
-																					Directory
+																					{t("Directory")}
 																				</span>
 																			)}
 																			{file.Hashes?.MD5 && (
@@ -376,9 +385,9 @@ export const RestoreVolumeBackups = ({
 							name="volumeName"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Volume Name</FormLabel>
+									<FormLabel>{t("Volume Name")}</FormLabel>
 									<FormControl>
-										<Input placeholder="Enter volume name" {...field} />
+										<Input placeholder={t("Enter volume name")} {...field} />
 									</FormControl>
 									<FormMessage />
 								</FormItem>
@@ -395,7 +404,7 @@ export const RestoreVolumeBackups = ({
 								// 	(backupType === "compose" && !form.watch("databaseType"))
 								// }
 							>
-								Restore
+								{t("Restore")}
 							</Button>
 						</DialogFooter>
 					</form>

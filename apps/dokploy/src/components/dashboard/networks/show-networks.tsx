@@ -52,6 +52,7 @@ import {
 	TableHeader,
 	TableRow,
 } from "~/components/ui/table";
+import { getLanguage, t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 type NetworkRow = inferRouterOutputs<AppRouter>["network"]["all"][number];
@@ -118,17 +119,19 @@ export const ShowNetworks = ({ serverId }: Props) => {
 		setVerified(true);
 		const { data: result, error } = await refetchVerify();
 		if (error) {
-			toast.error("Error verifying networks", {
-				description: error.message,
+			toast.error(t("Error verifying networks"), {
+				description: t(error.message),
 			});
 			return;
 		}
 		if (!result) return;
 		if (result.missing.length === 0) {
-			toast.success("All networks exist in Docker");
+			toast.success(t("All networks exist in Docker"));
 		} else {
 			toast.warning(
-				`${result.missing.length} network(s) no longer exist in Docker`,
+				t("{missing} network(s) no longer exist in Docker", {
+					missing: result.missing.length,
+				}),
 			);
 		}
 	};
@@ -158,7 +161,9 @@ export const ShowNetworks = ({ serverId }: Props) => {
 		() => [
 			{
 				accessorKey: "name",
-				header: ({ column }) => <SortableHeader column={column} title="Name" />,
+				header: ({ column }) => (
+					<SortableHeader column={column} title={t("Name")} />
+				),
 				cell: ({ row }) => (
 					<div className="flex items-center gap-2 font-medium">
 						{row.original.name}
@@ -166,7 +171,7 @@ export const ShowNetworks = ({ serverId }: Props) => {
 							syncStatus &&
 							(missingIds.has(row.original.networkId) ? (
 								<>
-									<Badge variant="red">Missing in Docker</Badge>
+									<Badge variant="red">{t("Missing in Docker")}</Badge>
 									<Button
 										variant="outline"
 										size="xs"
@@ -177,25 +182,27 @@ export const ShowNetworks = ({ serverId }: Props) => {
 													networkId: row.original.networkId,
 												});
 												toast.success(
-													`Network "${row.original.name}" recreated in Docker`,
+													t('Network "{name}" recreated in Docker', {
+														name: row.original.name,
+													}),
 												);
 												await utils.network.networksToSync.invalidate();
 											} catch (error) {
-												toast.error("Error recreating network", {
+												toast.error(t("Error recreating network"), {
 													description:
 														error instanceof Error
-															? error.message
-															: "Unknown error",
+															? t(error.message)
+															: t("Unknown error"),
 												});
 											}
 										}}
 									>
 										<RotateCcw className="size-3.5" />
-										Recreate
+										{t("Recreate")}
 									</Button>
 								</>
 							) : (
-								<Badge variant="green">In sync</Badge>
+								<Badge variant="green">{t("In sync")}</Badge>
 							))}
 					</div>
 				),
@@ -203,13 +210,13 @@ export const ShowNetworks = ({ serverId }: Props) => {
 			{
 				accessorKey: "driver",
 				header: ({ column }) => (
-					<SortableHeader column={column} title="Driver" />
+					<SortableHeader column={column} title={t("Driver")} />
 				),
 				cell: ({ row }) => (
 					<div className="flex items-center gap-2">
 						<Badge variant="outline">{row.original.driver}</Badge>
 						<span className="text-xs text-muted-foreground">
-							{row.original.driver === "overlay" ? "swarm" : "local"}
+							{row.original.driver === "overlay" ? t("swarm") : t("local")}
 						</span>
 					</div>
 				),
@@ -218,12 +225,12 @@ export const ShowNetworks = ({ serverId }: Props) => {
 				id: "subnet",
 				accessorFn: (row) => getIpamEntries(row)[0]?.subnet ?? "",
 				header: ({ column }) => (
-					<SortableHeader column={column} title="Subnet" />
+					<SortableHeader column={column} title={t("Subnet")} />
 				),
 				cell: ({ row }) => {
 					const ipamEntries = getIpamEntries(row.original);
 					if (ipamEntries.length === 0) {
-						return <span className="text-muted-foreground">Auto</span>;
+						return <span className="text-muted-foreground">{t("Auto")}</span>;
 					}
 					return (
 						<div className="flex flex-col gap-1">
@@ -237,7 +244,7 @@ export const ShowNetworks = ({ serverId }: Props) => {
 										<span className="text-xs text-muted-foreground">
 											{[
 												c.gateway && `gw ${c.gateway}`,
-												c.ipRange && `range ${c.ipRange}`,
+												c.ipRange && t("range {range}", { range: c.ipRange }),
 											]
 												.filter(Boolean)
 												.join(" · ")}
@@ -252,40 +259,40 @@ export const ShowNetworks = ({ serverId }: Props) => {
 			{
 				accessorKey: "internal",
 				header: ({ column }) => (
-					<SortableHeader column={column} title="Internal" />
+					<SortableHeader column={column} title={t("Internal")} />
 				),
 				cell: ({ row }) => (
 					<span className="text-muted-foreground">
-						{row.original.internal ? "Yes" : "No"}
+						{row.original.internal ? t("Yes") : t("No")}
 					</span>
 				),
 			},
 			{
 				accessorKey: "attachable",
 				header: ({ column }) => (
-					<SortableHeader column={column} title="Attachable" />
+					<SortableHeader column={column} title={t("Attachable")} />
 				),
 				cell: ({ row }) => (
 					<span className="text-muted-foreground">
-						{row.original.attachable ? "Yes" : "No"}
+						{row.original.attachable ? t("Yes") : t("No")}
 					</span>
 				),
 			},
 			{
 				accessorKey: "createdAt",
 				header: ({ column }) => (
-					<SortableHeader column={column} title="Created" />
+					<SortableHeader column={column} title={t("Created")} />
 				),
 				cell: ({ row }) => (
 					<span className="text-muted-foreground whitespace-nowrap">
-						{new Date(row.original.createdAt).toLocaleDateString()}
+						{new Date(row.original.createdAt).toLocaleDateString(getLanguage())}
 					</span>
 				),
 			},
 			{
 				id: "actions",
 				enableSorting: false,
-				header: () => <div className="text-right">Actions</div>,
+				header: () => <div className="text-right">{t("Actions")}</div>,
 				cell: ({ row }) => (
 					<div className="flex items-center justify-end gap-3">
 						<ShowNetworkConfig
@@ -293,20 +300,25 @@ export const ShowNetworks = ({ serverId }: Props) => {
 							networkName={row.original.name}
 						/>
 						<DialogAction
-							title="Delete network"
-							description={`The network "${row.original.name}" will be removed from Docker and QeterPanel. This action cannot be undone.`}
+							title={t("Delete network")}
+							description={t(
+								'The network "{name}" will be removed from Docker and QeterPanel. This action cannot be undone.',
+								{ name: row.original.name },
+							)}
 							onClick={async () => {
 								try {
 									await removeNetwork({
 										networkId: row.original.networkId,
 									});
-									toast.success("Network deleted");
+									toast.success(t("Network deleted"));
 									await utils.network.all.invalidate();
 									await utils.network.networksToSync.invalidate();
 								} catch (error) {
-									toast.error("Error deleting network", {
+									toast.error(t("Error deleting network"), {
 										description:
-											error instanceof Error ? error.message : "Unknown error",
+											error instanceof Error
+												? t(error.message)
+												: t("Unknown error"),
 									});
 								}
 							}}
@@ -314,7 +326,7 @@ export const ShowNetworks = ({ serverId }: Props) => {
 							<Button
 								variant="ghost"
 								size="icon-sm"
-								aria-label="Delete network"
+								aria-label={t("Delete network")}
 							>
 								<Trash2 className="size-4 text-destructive" />
 							</Button>
@@ -346,10 +358,10 @@ export const ShowNetworks = ({ serverId }: Props) => {
 				<div className="rounded-md bg-card  ">
 					<CardHeader className="">
 						<CardTitle className="text-xl flex flex-row gap-2">
-							Networks
+							{t("Networks")}
 						</CardTitle>
 						<CardDescription>
-							Manage the Docker networks of the selected server.
+							{t("Manage the Docker networks of the selected server.")}
 						</CardDescription>
 						<CardAction className="self-center">
 							<div className="flex items-center gap-2">
@@ -360,7 +372,7 @@ export const ShowNetworks = ({ serverId }: Props) => {
 										onClick={onVerify}
 									>
 										<ShieldCheck className="size-4" />
-										Verify
+										{t("Verify")}
 									</Button>
 								)}
 								<SyncNetworks serverId={serverId} />
@@ -374,7 +386,7 @@ export const ShowNetworks = ({ serverId }: Props) => {
 					<CardContent className="space-y-4 py-8 border-t px-3 sm:px-6">
 						{isLoading ? (
 							<div className="flex flex-row gap-2 items-center justify-center text-sm text-muted-foreground min-h-[45vh]">
-								<span>Loading...</span>
+								<span>{t("Loading...")}</span>
 								<Loader2 className="animate-spin size-4" />
 							</div>
 						) : !networks?.length ? (
@@ -383,11 +395,11 @@ export const ShowNetworks = ({ serverId }: Props) => {
 									<Network className="size-10 text-muted-foreground" />
 								</div>
 								<div className="space-y-1 text-center">
-									<p className="text-sm font-medium">No networks yet</p>
+									<p className="text-sm font-medium">{t("No networks yet")}</p>
 									<p className="max-w-sm text-sm text-muted-foreground">
-										Create Docker networks for your organization and optionally
-										attach them to a server. Add your first network to get
-										started.
+										{t(
+											"Create Docker networks for your organization and optionally attach them to a server. Add your first network to get started.",
+										)}
 									</p>
 								</div>
 								<HandleNetwork serverId={serverId} />
@@ -396,17 +408,17 @@ export const ShowNetworks = ({ serverId }: Props) => {
 							<>
 								<div className="flex flex-wrap items-center gap-2">
 									<Input
-										placeholder="Search by name, subnet, gateway..."
+										placeholder={t("Search by name, subnet, gateway...")}
 										value={globalFilter}
 										onChange={(e) => setGlobalFilter(e.target.value)}
 										className="max-w-xs"
 									/>
 									<Select value={driverFilter} onValueChange={setDriverFilter}>
 										<SelectTrigger className="w-[150px]">
-											<SelectValue placeholder="Driver" />
+											<SelectValue placeholder={t("Driver")} />
 										</SelectTrigger>
 										<SelectContent>
-											<SelectItem value="all">All drivers</SelectItem>
+											<SelectItem value="all">{t("All drivers")}</SelectItem>
 											<SelectItem value="bridge">bridge</SelectItem>
 											<SelectItem value="overlay">overlay</SelectItem>
 										</SelectContent>
@@ -450,7 +462,7 @@ export const ShowNetworks = ({ serverId }: Props) => {
 														colSpan={columns.length}
 														className="h-24 text-center text-muted-foreground"
 													>
-														No networks match your filters.
+														{t("No networks match your filters.")}
 													</TableCell>
 												</TableRow>
 											)}
@@ -460,8 +472,8 @@ export const ShowNetworks = ({ serverId }: Props) => {
 								{table.getPageCount() > 1 && (
 									<div className="flex items-center justify-end gap-4">
 										<span className="text-sm text-muted-foreground">
-											Page {table.getState().pagination.pageIndex + 1} of{" "}
-											{table.getPageCount()}
+											{t("Page")} {table.getState().pagination.pageIndex + 1}{" "}
+											{t("of")} {table.getPageCount()}
 										</span>
 										<div className="flex gap-2">
 											<Button
@@ -470,7 +482,7 @@ export const ShowNetworks = ({ serverId }: Props) => {
 												onClick={() => table.previousPage()}
 												disabled={!table.getCanPreviousPage()}
 											>
-												Previous
+												{t("Previous")}
 											</Button>
 											<Button
 												variant="outline"
@@ -478,7 +490,7 @@ export const ShowNetworks = ({ serverId }: Props) => {
 												onClick={() => table.nextPage()}
 												disabled={!table.getCanNextPage()}
 											>
-												Next
+												{t("Next")}
 											</Button>
 										</div>
 									</div>

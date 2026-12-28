@@ -8,6 +8,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "~/components/ui/select";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { ContainerBlockChart } from "./container-block-chart";
 import { ContainerCPUChart } from "./container-cpu-chart";
@@ -29,7 +30,9 @@ const DATA_POINTS_OPTIONS = {
 	"1200": "1200 points",
 	"1600": "1600 points",
 	"2000": "2000 points",
-	all: "All points",
+	get all() {
+		return t("All points");
+	},
 } as const;
 
 interface ContainerMetric {
@@ -115,15 +118,19 @@ export const ContainerPaidMonitoring = ({ appName, baseUrl, token }: Props) => {
 			<div className="mt-5 flex min-h-[55vh] w-full items-center justify-center p-4">
 				<div className="max-w-xl text-center">
 					<p className="mb-2 text-base font-medium leading-none text-muted-foreground">
-						Error fetching metrics for{" "}
+						{t("Error fetching metrics for")}{" "}
 						<strong className="text-primary">{appName}</strong>
 					</p>
 					<p className="whitespace-pre-line text-sm text-destructive">
 						{queryError instanceof Error
-							? queryError.message
-							: "Failed to fetch metrics, Please check your monitoring Instance is Configured correctly."}
+							? t(queryError.message)
+							: t(
+									"Failed to fetch metrics, Please check your monitoring Instance is Configured correctly.",
+								)}
 					</p>
-					<p className="text-sm text-muted-foreground">URL: {baseUrl}</p>
+					<p className="text-sm text-muted-foreground">
+						{t("URL:")} {baseUrl}
+					</p>
 				</div>
 			</div>
 		);
@@ -133,11 +140,13 @@ export const ContainerPaidMonitoring = ({ appName, baseUrl, token }: Props) => {
 		<>
 			<div className="flex items-center justify-between flex-wrap	 gap-2">
 				<h2 className="text-2xl font-bold tracking-tight">
-					Container Monitoring
+					{t("Container Monitoring")}
 				</h2>
 				<div className="flex items-center gap-4 flex-wrap">
 					<div>
-						<span className="text-sm text-muted-foreground">Data points:</span>
+						<span className="text-sm text-muted-foreground">
+							{t("Data points:")}
+						</span>
 						<Select
 							value={dataPoints}
 							onValueChange={(value: keyof typeof DATA_POINTS_OPTIONS) =>
@@ -145,7 +154,7 @@ export const ContainerPaidMonitoring = ({ appName, baseUrl, token }: Props) => {
 							}
 						>
 							<SelectTrigger className="w-[180px]">
-								<SelectValue placeholder="Select points" />
+								<SelectValue placeholder={t("Select points")} />
 							</SelectTrigger>
 							<SelectContent>
 								{Object.entries(DATA_POINTS_OPTIONS).map(([value, label]) => (
@@ -159,7 +168,7 @@ export const ContainerPaidMonitoring = ({ appName, baseUrl, token }: Props) => {
 
 					<div>
 						<span className="text-sm text-muted-foreground">
-							Refresh interval:
+							{t("Refresh interval:")}
 						</span>
 						<Select
 							value={refreshInterval}
@@ -168,7 +177,7 @@ export const ContainerPaidMonitoring = ({ appName, baseUrl, token }: Props) => {
 							}
 						>
 							<SelectTrigger className="w-[180px]">
-								<SelectValue placeholder="Select interval" />
+								<SelectValue placeholder={t("Select interval")} />
 							</SelectTrigger>
 							<SelectContent>
 								{Object.entries(REFRESH_INTERVALS).map(([value, label]) => (
@@ -187,7 +196,7 @@ export const ContainerPaidMonitoring = ({ appName, baseUrl, token }: Props) => {
 				<Card className="p-6 bg-transparent">
 					<div className="flex items-center gap-2">
 						<Cpu className="h-4 w-4 text-muted-foreground" />
-						<h3 className="text-sm font-medium">CPU Usage</h3>
+						<h3 className="text-sm font-medium">{t("CPU Usage")}</h3>
 					</div>
 					<p className="mt-2 text-2xl font-bold">{metrics.CPU}%</p>
 				</Card>
@@ -195,7 +204,7 @@ export const ContainerPaidMonitoring = ({ appName, baseUrl, token }: Props) => {
 				<Card className="p-6 bg-transparent">
 					<div className="flex items-center gap-2">
 						<MemoryStick className="h-4 w-4 text-muted-foreground" />
-						<h3 className="text-sm font-medium">Memory Usage</h3>
+						<h3 className="text-sm font-medium">{t("Memory Usage")}</h3>
 					</div>
 					<p className="mt-2 text-2xl font-bold">
 						{metrics?.Memory?.percentage}%
@@ -209,7 +218,7 @@ export const ContainerPaidMonitoring = ({ appName, baseUrl, token }: Props) => {
 				<Card className="p-6 bg-transparent">
 					<div className="flex items-center gap-2">
 						<Network className="h-4 w-4 text-muted-foreground" />
-						<h3 className="text-sm font-medium">Network I/O</h3>
+						<h3 className="text-sm font-medium">{t("Network I/O")}</h3>
 					</div>
 					<p className="mt-2 text-2xl font-bold">
 						{metrics?.Network?.input} {metrics?.Network?.inputUnit} /{" "}
@@ -220,7 +229,7 @@ export const ContainerPaidMonitoring = ({ appName, baseUrl, token }: Props) => {
 				<Card className="p-6 bg-transparent">
 					<div className="flex items-center gap-2">
 						<HardDrive className="h-4 w-4 text-muted-foreground" />
-						<h3 className="text-sm font-medium">Block I/O</h3>
+						<h3 className="text-sm font-medium">{t("Block I/O")}</h3>
 					</div>
 					<p className="mt-2 text-2xl font-bold">
 						{metrics?.BlockIO?.read} {metrics?.BlockIO?.readUnit} /{" "}
@@ -231,16 +240,20 @@ export const ContainerPaidMonitoring = ({ appName, baseUrl, token }: Props) => {
 
 			{/* Container Information */}
 			<Card className="p-6 bg-transparent">
-				<h3 className="text-lg font-medium mb-4">Container Information</h3>
+				<h3 className="text-lg font-medium mb-4">
+					{t("Container Information")}
+				</h3>
 				<div className="grid gap-4 md:grid-cols-2">
 					<div>
 						<h4 className="text-sm font-medium text-muted-foreground">
-							Container ID
+							{t("Container ID")}
 						</h4>
 						<p className="mt-1">{metrics.ID}</p>
 					</div>
 					<div>
-						<h4 className="text-sm font-medium text-muted-foreground">Name</h4>
+						<h4 className="text-sm font-medium text-muted-foreground">
+							{t("Name")}
+						</h4>
 						<p className="mt-1 truncate">{metrics.Name}</p>
 					</div>
 				</div>

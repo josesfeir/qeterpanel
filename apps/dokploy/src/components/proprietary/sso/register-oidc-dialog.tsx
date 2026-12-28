@@ -27,6 +27,7 @@ import {
 	FormMessage,
 } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { useUrl } from "~/utils/hooks/use-url";
 
@@ -105,16 +106,43 @@ const MAPPING_FIELDS: Array<{
 	placeholder: string;
 	optional?: boolean;
 }> = [
-	{ key: "id", label: "User ID", placeholder: "sub" },
-	{ key: "email", label: "Email", placeholder: "email" },
+	{
+		key: "id",
+		get label() {
+			return t("User ID");
+		},
+		placeholder: "sub",
+	},
+	{
+		key: "email",
+		get label() {
+			return t("Email");
+		},
+		placeholder: "email",
+	},
 	{
 		key: "emailVerified",
-		label: "Email verified",
+		get label() {
+			return t("Email verified");
+		},
 		placeholder: "email_verified",
 		optional: true,
 	},
-	{ key: "name", label: "Name", placeholder: "name" },
-	{ key: "image", label: "Image", placeholder: "picture", optional: true },
+	{
+		key: "name",
+		get label() {
+			return t("Name");
+		},
+		placeholder: "name",
+	},
+	{
+		key: "image",
+		get label() {
+			return t("Image");
+		},
+		placeholder: "picture",
+		optional: true,
+	},
 ];
 
 interface RegisterOidcDialogProps {
@@ -288,15 +316,17 @@ export function RegisterOidcDialog({
 
 			toast.success(
 				isEdit
-					? "OIDC provider updated successfully"
-					: "OIDC provider registered successfully",
+					? t("OIDC provider updated successfully")
+					: t("OIDC provider registered successfully"),
 			);
 			form.reset(formDefaultValues);
 			setOpen(false);
 			await utils.sso.listProviders.invalidate();
 		} catch (err) {
 			toast.error(
-				err instanceof Error ? err.message : "Failed to register SSO provider",
+				err instanceof Error
+					? t(err.message)
+					: t("Failed to register SSO provider"),
 			);
 		}
 	};
@@ -307,12 +337,16 @@ export function RegisterOidcDialog({
 			<DialogContent className="sm:max-w-[500px]">
 				<DialogHeader>
 					<DialogTitle>
-						{isEdit ? "Update OIDC provider" : "Register OIDC provider"}
+						{isEdit ? t("Update OIDC provider") : t("Register OIDC provider")}
 					</DialogTitle>
 					<DialogDescription>
 						{isEdit
-							? "Change issuer, domains, client settings or scopes. Provider ID cannot be changed."
-							: "Add any OIDC-compliant identity provider (e.g. Okta, Azure AD, Google Workspace, Auth0, Keycloak). Discovery will fill endpoints from the issuer URL when possible."}
+							? t(
+									"Change issuer, domains, client settings or scopes. Provider ID cannot be changed.",
+								)
+							: t(
+									"Add any OIDC-compliant identity provider (e.g. Okta, Azure AD, Google Workspace, Auth0, Keycloak). Discovery will fill endpoints from the issuer URL when possible.",
+								)}
 					</DialogDescription>
 				</DialogHeader>
 				<Form {...form}>
@@ -322,23 +356,23 @@ export function RegisterOidcDialog({
 							name="providerId"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Provider ID</FormLabel>
+									<FormLabel>{t("Provider ID")}</FormLabel>
 									<FormControl>
 										<Input
-											placeholder="e.g. okta or my-idp"
+											placeholder={t("e.g. okta or my-idp")}
 											{...field}
 											readOnly={isEdit}
 											className={isEdit ? "bg-muted" : undefined}
 										/>
 									</FormControl>
 									<FormDescription>
-										Unique identifier; used in callback URL path.
-										{isEdit && " Cannot be changed when editing."}
+										{t("Unique identifier; used in callback URL path.")}
+										{isEdit && t(" Cannot be changed when editing.")}
 									</FormDescription>
 									{baseURL && (
 										<div className="rounded-md bg-muted px-3 py-2 text-xs">
 											<p className="font-medium text-muted-foreground">
-												Callback URL (configure in your IdP)
+												{t("Callback URL (configure in your IdP)")}
 											</p>
 											<p className="mt-0.5 break-all font-mono">
 												{baseURL}/api/auth/sso/callback/
@@ -355,12 +389,12 @@ export function RegisterOidcDialog({
 							name="issuer"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Issuer URL</FormLabel>
+									<FormLabel>{t("Issuer URL")}</FormLabel>
 									<FormControl>
 										<Input placeholder="https://idp.example.com" {...field} />
 									</FormControl>
 									<FormDescription>
-										Discovery document is fetched from{" "}
+										{t("Discovery document is fetched from")}{" "}
 										<code className="rounded bg-muted px-1">
 											{"{issuer}"}/.well-known/openid-configuration
 										</code>
@@ -371,7 +405,7 @@ export function RegisterOidcDialog({
 						/>
 						<div className="space-y-2">
 							<div className="flex items-center justify-between">
-								<FormLabel>Domains</FormLabel>
+								<FormLabel>{t("Domains")}</FormLabel>
 								<Button
 									type="button"
 									variant="outline"
@@ -380,12 +414,13 @@ export function RegisterOidcDialog({
 									onClick={() => (append as (value: string) => void)("")}
 								>
 									<Plus className="mr-1 size-4" />
-									Add domain
+									{t("Add domain")}
 								</Button>
 							</div>
 							<p className="text-xs text-muted-foreground">
-								Email domains that use this provider (sign-in by email and org
-								assignment; subdomains matched automatically).
+								{t(
+									"Email domains that use this provider (sign-in by email and org assignment; subdomains matched automatically).",
+								)}
 							</p>
 							{fields.map((field, index) => (
 								<FormField
@@ -435,9 +470,9 @@ export function RegisterOidcDialog({
 							name="clientId"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Client ID</FormLabel>
+									<FormLabel>{t("Client ID")}</FormLabel>
 									<FormControl>
-										<Input placeholder="Client ID from IdP" {...field} />
+										<Input placeholder={t("Client ID from IdP")} {...field} />
 									</FormControl>
 									<FormMessage />
 								</FormItem>
@@ -448,11 +483,11 @@ export function RegisterOidcDialog({
 							name="clientSecret"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Client secret</FormLabel>
+									<FormLabel>{t("Client secret")}</FormLabel>
 									<FormControl>
 										<Input
 											type="password"
-											placeholder="Client secret from IdP"
+											placeholder={t("Client secret from IdP")}
 											{...field}
 										/>
 									</FormControl>
@@ -462,7 +497,7 @@ export function RegisterOidcDialog({
 						/>
 						<div className="space-y-2">
 							<div className="flex items-center justify-between">
-								<FormLabel>Scopes (optional)</FormLabel>
+								<FormLabel>{t("Scopes (optional)")}</FormLabel>
 								<Button
 									type="button"
 									variant="outline"
@@ -471,12 +506,13 @@ export function RegisterOidcDialog({
 									onClick={() => (appendScope as (value: string) => void)("")}
 								>
 									<Plus className="mr-1 size-4" />
-									Add scope
+									{t("Add scope")}
 								</Button>
 							</div>
 							<FormDescription>
-								OIDC scopes to request (e.g. openid, email, profile). If empty,
-								openid, email and profile are used.
+								{t(
+									"OIDC scopes to request (e.g. openid, email, profile). If empty, openid, email and profile are used.",
+								)}
 							</FormDescription>
 							{scopeFields.map((field, index) => (
 								<FormField
@@ -511,10 +547,11 @@ export function RegisterOidcDialog({
 							))}
 						</div>
 						<div className="space-y-2">
-							<FormLabel>Claim mapping</FormLabel>
+							<FormLabel>{t("Claim mapping")}</FormLabel>
 							<FormDescription>
-								Which provider claims map to each user field. Defaults adapt to
-								the issuer.
+								{t(
+									"Which provider claims map to each user field. Defaults adapt to the issuer.",
+								)}
 							</FormDescription>
 							<div className="grid grid-cols-2 gap-3">
 								{MAPPING_FIELDS.map(({ key, label, placeholder, optional }) => (
@@ -526,7 +563,7 @@ export function RegisterOidcDialog({
 											<FormItem>
 												<FormLabel className="text-xs text-muted-foreground">
 													{label}
-													{optional ? " (optional)" : ""}
+													{optional ? t(" (optional)") : ""}
 												</FormLabel>
 												<FormControl>
 													<Input placeholder={placeholder} {...field} />
@@ -545,10 +582,10 @@ export function RegisterOidcDialog({
 								onClick={() => setOpen(false)}
 								disabled={isSubmitting}
 							>
-								Cancel
+								{t("Cancel")}
 							</Button>
 							<Button type="submit" isLoading={isLoading}>
-								{isEdit ? "Update provider" : "Register provider"}
+								{isEdit ? t("Update provider") : t("Register provider")}
 							</Button>
 						</DialogFooter>
 					</form>

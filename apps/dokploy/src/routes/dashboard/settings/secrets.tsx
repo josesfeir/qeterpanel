@@ -1,6 +1,7 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { ShowVaultProviders } from "~/components/dashboard/settings/vault/show-vault-providers";
 import { pageTitle } from "~/lib/head";
+import { t } from "~/lib/i18n";
 
 export const Route = createFileRoute("/dashboard/settings/secrets")({
 	beforeLoad: async ({ context }) => {
@@ -12,7 +13,7 @@ export const Route = createFileRoute("/dashboard/settings/secrets")({
 	loader: async ({ context }) => {
 		await context.trpc.settings.isCloud.prefetch();
 	},
-	head: ({ matches }) => pageTitle(matches, "Secrets"),
+	head: ({ matches }) => pageTitle(matches, t("Secrets")),
 	component: Page,
 });
 

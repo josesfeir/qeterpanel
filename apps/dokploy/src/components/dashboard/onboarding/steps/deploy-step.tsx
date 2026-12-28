@@ -11,6 +11,7 @@ import { toast } from "sonner";
 import { AlertBlock } from "~/components/shared/alert-block";
 import { warnSkippedDomains } from "~/components/shared/skipped-domains-toast";
 import { Button } from "~/components/ui/button";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 interface Props {
@@ -80,17 +81,21 @@ export const DeployStep = ({ environmentId, onNext, plainTitle }: Props) => {
 			<div className="flex flex-col gap-8">
 				<div className="flex flex-col gap-4">
 					<span className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
-						First deploy
+						{t("First deploy")}
 					</span>
-					<h1 className={titleClassName}>Deploy something.</h1>
+					<h1 className={titleClassName}>{t("Deploy something.")}</h1>
 				</div>
 				<AlertBlock type="info" className="max-w-md">
 					{isCloud
-						? "You'll need a project and a connected server before deploying — you can do that anytime from the dashboard."
-						: "You'll need a project before deploying — you can do that anytime from the dashboard."}
+						? t(
+								"You'll need a project and a connected server before deploying — you can do that anytime from the dashboard.",
+							)
+						: t(
+								"You'll need a project before deploying — you can do that anytime from the dashboard.",
+							)}
 				</AlertBlock>
 				<Button onClick={onNext} className="w-fit px-8">
-					Continue
+					{t("Continue")}
 				</Button>
 			</div>
 		);
@@ -107,7 +112,9 @@ export const DeployStep = ({ environmentId, onNext, plainTitle }: Props) => {
 			});
 		} catch (error) {
 			toast.error(
-				error instanceof Error ? error.message : "Error deploying the app",
+				error instanceof Error
+					? t(error.message)
+					: t("Error deploying the app"),
 			);
 		} finally {
 			setStarting(null);
@@ -137,7 +144,9 @@ export const DeployStep = ({ environmentId, onNext, plainTitle }: Props) => {
 			});
 		} catch (error) {
 			toast.error(
-				error instanceof Error ? error.message : "Error deploying the template",
+				error instanceof Error
+					? t(error.message)
+					: t("Error deploying the template"),
 			);
 		} finally {
 			setStarting(null);
@@ -163,25 +172,31 @@ export const DeployStep = ({ environmentId, onNext, plainTitle }: Props) => {
 						) : (
 							<Loader2 className="size-3.5 animate-spin" />
 						)}
-						{isDone ? "Live" : isError ? "Deploy failed" : "Deploying"}
+						{isDone ? t("Live") : isError ? t("Deploy failed") : t("Deploying")}
 					</span>
 					<h1 className={titleClassName}>
 						{isDone
-							? "It's live."
+							? t("It's live.")
 							: isError
-								? "Something went wrong."
-								: "Building your app..."}
+								? t("Something went wrong.")
+								: t("Building your app...")}
 					</h1>
 					<p className="text-muted-foreground text-lg max-w-md leading-relaxed">
 						{isDone && !deploying.url
 							? domainRestriction
-								? "Your app is deployed but has no domain yet. Add one from the allowed list in the Domains tab."
-								: "Your app is deployed but has no domain yet. Add one in the Domains tab."
+								? t(
+										"Your app is deployed but has no domain yet. Add one from the allowed list in the Domains tab.",
+									)
+								: t(
+										"Your app is deployed but has no domain yet. Add one in the Domains tab.",
+									)
 							: isDone
-								? "Your app is up and reachable at:"
+								? t("Your app is up and reachable at:")
 								: isError
-									? "The deployment failed — you can check the logs from the dashboard later."
-									: "This usually takes a minute or two the first time."}
+									? t(
+											"The deployment failed — you can check the logs from the dashboard later.",
+										)
+									: t("This usually takes a minute or two the first time.")}
 					</p>
 				</div>
 
@@ -190,7 +205,7 @@ export const DeployStep = ({ environmentId, onNext, plainTitle }: Props) => {
 						<div className="flex items-center gap-2 px-5 py-3 border-b bg-muted/30">
 							<span className="size-2 rounded-full bg-ok shrink-0" />
 							<span className="font-mono text-xs text-muted-foreground">
-								Reachable now
+								{t("Reachable now")}
 							</span>
 						</div>
 						<div className="flex items-center justify-between gap-3 p-5">
@@ -203,7 +218,7 @@ export const DeployStep = ({ environmentId, onNext, plainTitle }: Props) => {
 									size="icon"
 									onClick={() => {
 										copy(deploying.url);
-										toast.success("Copied to clipboard");
+										toast.success(t("Copied to clipboard"));
 									}}
 								>
 									<CopyIcon className="size-4" />
@@ -220,7 +235,7 @@ export const DeployStep = ({ environmentId, onNext, plainTitle }: Props) => {
 					<div className="rounded-2xl border p-5 max-w-md">
 						<div className="flex items-center gap-3 text-sm text-muted-foreground">
 							<Loader2 className="size-4 animate-spin shrink-0" />
-							Waiting for the build to finish...
+							{t("Waiting for the build to finish...")}
 						</div>
 					</div>
 				) : null}
@@ -230,7 +245,7 @@ export const DeployStep = ({ environmentId, onNext, plainTitle }: Props) => {
 					className="w-fit px-8"
 					disabled={!isDone && !isError}
 				>
-					Continue
+					{t("Continue")}
 				</Button>
 			</div>
 		);
@@ -240,11 +255,13 @@ export const DeployStep = ({ environmentId, onNext, plainTitle }: Props) => {
 		<div className="flex flex-col gap-10">
 			<div className="flex flex-col gap-4">
 				<span className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
-					First deploy
+					{t("First deploy")}
 				</span>
-				<h1 className={titleClassName}>Ship something.</h1>
+				<h1 className={titleClassName}>{t("Ship something.")}</h1>
 				<p className="text-muted-foreground text-lg max-w-md leading-relaxed">
-					Pick a quickstart — we'll generate a domain and deploy it for you.
+					{t(
+						"Pick a quickstart — we'll generate a domain and deploy it for you.",
+					)}
 				</p>
 			</div>
 
@@ -256,28 +273,28 @@ export const DeployStep = ({ environmentId, onNext, plainTitle }: Props) => {
 					className="flex flex-col items-start justify-between gap-8 bg-background p-7 text-left hover:bg-muted/40 transition-colors disabled:opacity-60"
 				>
 					<div>
-						<p className="font-medium">Simple app</p>
+						<p className="font-medium">{t("Simple app")}</p>
 						<p className="text-sm text-muted-foreground mt-1">
-							A "Hello World" demo app, live in seconds.
+							{t('A "Hello World" demo app, live in seconds.')}
 						</p>
 					</div>
 					<span className="font-mono text-xs uppercase tracking-wider text-muted-foreground flex items-center gap-2">
 						{starting === "nginx" ? (
 							<>
 								<Loader2 className="size-3.5 animate-spin" />
-								Starting...
+								{t("Starting...")}
 							</>
 						) : (
-							"Deploy now →"
+							t("Deploy now →")
 						)}
 					</span>
 				</button>
 
 				<div className="flex flex-col justify-between gap-8 bg-background p-7">
 					<div>
-						<p className="font-medium">Docker Compose template</p>
+						<p className="font-medium">{t("Docker Compose template")}</p>
 						<p className="text-sm text-muted-foreground mt-1">
-							Popular open source stacks, one click away.
+							{t("Popular open source stacks, one click away.")}
 						</p>
 					</div>
 					<div className="flex flex-col gap-2">

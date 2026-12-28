@@ -44,6 +44,7 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { t } from "~/lib/i18n";
 import { slugify } from "~/lib/slug";
 import { api } from "~/utils/api";
 import { APP_NAME_MESSAGE, APP_NAME_REGEX } from "~/utils/schema";
@@ -131,7 +132,9 @@ export const AddImport = ({ environmentId, projectName }: Props) => {
 			setPreviewOpen(true);
 		} catch (error) {
 			toast.error(
-				error instanceof Error ? error.message : "Error processing template",
+				error instanceof Error
+					? t(error.message)
+					: t("Error processing template"),
 			);
 		}
 	};
@@ -150,14 +153,16 @@ export const AddImport = ({ environmentId, projectName }: Props) => {
 				composeId: compose.composeId,
 				base64: data.base64.trim(),
 			});
-			toast.success("Compose imported successfully");
+			toast.success(t("Compose imported successfully"));
 			warnSkippedDomains(skippedDomains);
 			await utils.environment.one.invalidate({ environmentId });
 			resetAll();
 			setVisible(false);
 		} catch (error) {
 			toast.error(
-				error instanceof Error ? error.message : "Error importing compose",
+				error instanceof Error
+					? t(error.message)
+					: t("Error importing compose"),
 			);
 		}
 	};
@@ -176,14 +181,16 @@ export const AddImport = ({ environmentId, projectName }: Props) => {
 						onSelect={(e) => e.preventDefault()}
 					>
 						<FileInput className="size-4 text-muted-foreground" />
-						<span>Import</span>
+						<span>{t("Import")}</span>
 					</DropdownMenuItem>
 				</DialogTrigger>
 				<DialogContent className="sm:max-w-xl">
 					<DialogHeader>
-						<DialogTitle>Import Compose</DialogTitle>
+						<DialogTitle>{t("Import Compose")}</DialogTitle>
 						<DialogDescription>
-							Paste a base64-encoded compose export to preview and import it
+							{t(
+								"Paste a base64-encoded compose export to preview and import it",
+							)}
 						</DialogDescription>
 					</DialogHeader>
 
@@ -198,10 +205,10 @@ export const AddImport = ({ environmentId, projectName }: Props) => {
 								name="name"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Name</FormLabel>
+										<FormLabel>{t("Name")}</FormLabel>
 										<FormControl>
 											<Input
-												placeholder="My App"
+												placeholder={t("My App")}
 												{...field}
 												onChange={(e) => {
 													const val = e.target.value || "";
@@ -228,7 +235,8 @@ export const AddImport = ({ environmentId, projectName }: Props) => {
 												<Tooltip>
 													<TooltipTrigger asChild>
 														<FormLabel className="break-all w-fit flex flex-row gap-1 items-center">
-															Select a Server {!isCloud ? "(Optional)" : ""}
+															{t("Select a Server")}{" "}
+															{!isCloud ? t("(Optional)") : ""}
 															<HelpCircle className="size-4 text-muted-foreground" />
 														</FormLabel>
 													</TooltipTrigger>
@@ -238,9 +246,9 @@ export const AddImport = ({ environmentId, projectName }: Props) => {
 														side="top"
 													>
 														<span>
-															If no server is selected, the compose will be
-															deployed on the server where the user is logged
-															in.
+															{t(
+																"If no server is selected, the compose will be deployed on the server where the user is logged in.",
+															)}
 														</span>
 													</TooltipContent>
 												</Tooltip>
@@ -254,7 +262,7 @@ export const AddImport = ({ environmentId, projectName }: Props) => {
 												<SelectTrigger>
 													<SelectValue
 														placeholder={
-															!isCloud ? "QeterPanel" : "Select a Server"
+															!isCloud ? "QeterPanel" : t("Select a Server")
 														}
 													/>
 												</SelectTrigger>
@@ -265,7 +273,7 @@ export const AddImport = ({ environmentId, projectName }: Props) => {
 																<span className="flex items-center gap-2 justify-between w-full">
 																	<span>QeterPanel</span>
 																	<span className="text-muted-foreground text-xs self-center">
-																		Default
+																		{t("Default")}
 																	</span>
 																</span>
 															</SelectItem>
@@ -284,7 +292,7 @@ export const AddImport = ({ environmentId, projectName }: Props) => {
 															</SelectItem>
 														))}
 														<SelectLabel>
-															Servers (
+															{t("Servers (")}
 															{(servers?.length ?? 0) + (!isCloud ? 1 : 0)})
 														</SelectLabel>
 													</SelectGroup>
@@ -301,7 +309,7 @@ export const AddImport = ({ environmentId, projectName }: Props) => {
 								name="appName"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>App Name</FormLabel>
+										<FormLabel>{t("App Name")}</FormLabel>
 										<FormControl>
 											<Input placeholder="my-app" {...field} />
 										</FormControl>
@@ -315,10 +323,12 @@ export const AddImport = ({ environmentId, projectName }: Props) => {
 								name="base64"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Configuration (Base64)</FormLabel>
+										<FormLabel>{t("Configuration (Base64)")}</FormLabel>
 										<FormControl>
 											<Textarea
-												placeholder="Paste your base64-encoded compose export here..."
+												placeholder={t(
+													"Paste your base64-encoded compose export here...",
+												)}
 												className="font-mono resize-none h-32"
 												{...field}
 											/>
@@ -334,7 +344,7 @@ export const AddImport = ({ environmentId, projectName }: Props) => {
 									variant="outline"
 									isLoading={isCreating || isProcessing}
 								>
-									Load
+									{t("Load")}
 								</Button>
 							</div>
 						</form>
@@ -350,13 +360,14 @@ export const AddImport = ({ environmentId, projectName }: Props) => {
 				<DialogContent className="max-w-[60vw]">
 					<DialogHeader>
 						<DialogTitle className="text-2xl font-bold">
-							Template Information
+							{t("Template Information")}
 						</DialogTitle>
 						<DialogDescription className="space-y-2">
-							<p>Review the template information before importing</p>
+							<p>{t("Review the template information before importing")}</p>
 							<AlertBlock type="warning">
-								Warning: This will remove all existing environment variables,
-								mounts, and domains from this service.
+								{t(
+									"Warning: This will remove all existing environment variables, mounts, and domains from this service.",
+								)}
 							</AlertBlock>
 						</DialogDescription>
 					</DialogHeader>
@@ -365,7 +376,7 @@ export const AddImport = ({ environmentId, projectName }: Props) => {
 						<div className="space-y-4">
 							<div className="flex items-center gap-2">
 								<Code2 className="h-5 w-5 text-primary" />
-								<h3 className="text-lg font-semibold">Docker Compose</h3>
+								<h3 className="text-lg font-semibold">{t("Docker Compose")}</h3>
 							</div>
 							<CodeEditor
 								language="yaml"
@@ -382,7 +393,7 @@ export const AddImport = ({ environmentId, projectName }: Props) => {
 									<div className="space-y-4">
 										<div className="flex items-center gap-2">
 											<Globe2 className="h-5 w-5 text-primary" />
-											<h3 className="text-lg font-semibold">Domains</h3>
+											<h3 className="text-lg font-semibold">{t("Domains")}</h3>
 										</div>
 										<div className="grid grid-cols-1 gap-3">
 											{templateInfo.template.domains.map((domain, index) => (
@@ -394,9 +405,19 @@ export const AddImport = ({ environmentId, projectName }: Props) => {
 														{domain.serviceName}
 													</div>
 													<div className="text-sm text-muted-foreground space-y-1">
-														<div>Port: {domain.port}</div>
-														{domain.host && <div>Host: {domain.host}</div>}
-														{domain.path && <div>Path: {domain.path}</div>}
+														<div>
+															{t("Port:")} {domain.port}
+														</div>
+														{domain.host && (
+															<div>
+																{t("Host:")} {domain.host}
+															</div>
+														)}
+														{domain.path && (
+															<div>
+																{t("Path:")} {domain.path}
+															</div>
+														)}
 													</div>
 												</div>
 											))}
@@ -413,7 +434,7 @@ export const AddImport = ({ environmentId, projectName }: Props) => {
 										<div className="flex items-center gap-2">
 											<Code2 className="h-5 w-5 text-primary" />
 											<h3 className="text-lg font-semibold">
-												Environment Variables
+												{t("Environment Variables")}
 											</h3>
 										</div>
 										<div className="grid grid-cols-1 gap-2">
@@ -437,7 +458,7 @@ export const AddImport = ({ environmentId, projectName }: Props) => {
 									<div className="space-y-4">
 										<div className="flex items-center gap-2">
 											<HardDrive className="h-5 w-5 text-primary" />
-											<h3 className="text-lg font-semibold">Mounts</h3>
+											<h3 className="text-lg font-semibold">{t("Mounts")}</h3>
 										</div>
 										<div className="grid grid-cols-1 gap-2">
 											{templateInfo.template.mounts.map((mount, index) => (
@@ -460,10 +481,10 @@ export const AddImport = ({ environmentId, projectName }: Props) => {
 
 					<div className="flex justify-end gap-2 pt-4">
 						<Button variant="outline" onClick={handleCancelPreview}>
-							Cancel
+							{t("Cancel")}
 						</Button>
 						<Button isLoading={isImporting} onClick={handleImport}>
-							Import
+							{t("Import")}
 						</Button>
 					</div>
 				</DialogContent>
@@ -476,7 +497,7 @@ export const AddImport = ({ environmentId, projectName }: Props) => {
 						<DialogTitle className="text-xl font-bold">
 							{selectedMount?.filePath}
 						</DialogTitle>
-						<DialogDescription>Mount File Content</DialogDescription>
+						<DialogDescription>{t("Mount File Content")}</DialogDescription>
 					</DialogHeader>
 					<ScrollArea className="h-[45vh] pr-4">
 						<CodeEditor
@@ -487,7 +508,7 @@ export const AddImport = ({ environmentId, projectName }: Props) => {
 						/>
 					</ScrollArea>
 					<div className="flex justify-end gap-2 pt-4">
-						<Button onClick={() => setMountOpen(false)}>Close</Button>
+						<Button onClick={() => setMountOpen(false)}>{t("Close")}</Button>
 					</div>
 				</DialogContent>
 			</Dialog>

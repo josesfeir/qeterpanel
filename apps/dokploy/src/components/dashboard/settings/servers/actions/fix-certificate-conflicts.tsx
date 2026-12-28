@@ -4,21 +4,28 @@ import { DialogAction } from "~/components/shared/dialog-action";
 import { ViewAllDialog } from "~/components/shared/view-all-dialog";
 import { DropdownMenuItem } from "~/components/ui/dropdown-menu";
 import { useHealthCheckAfterMutation } from "~/hooks/use-health-check-after-mutation";
-import { useT } from "~/lib/i18n";
+import { t, useT } from "~/lib/i18n";
+import { pluralize } from "~/lib/utils";
+
 import { api } from "~/utils/api";
 
 const INLINE_LIMIT = 3;
 
 const describeHosts = (hosts: string[]) =>
-	hosts.length <= INLINE_LIMIT ? hosts.join(", ") : `${hosts.length} hosts`;
+	hosts.length <= INLINE_LIMIT
+		? hosts.join(", ")
+		: pluralize(hosts.length, "host");
 
 export const showCertificateConflictsHint = (hosts?: string[]) => {
 	if (!hosts?.length) return;
 	toast.warning(
-		`An old Let's Encrypt certificate is still served for ${describeHosts(hosts)}`,
+		t("An old Let's Encrypt certificate is still served for {describeHosts}", {
+			describeHosts: describeHosts(hosts),
+		}),
 		{
-			description:
+			description: t(
 				"Use Fix Certificate Conflicts in this server's Traefik actions to remove it.",
+			),
 			duration: 10000,
 		},
 	);
@@ -39,7 +46,7 @@ export const FixCertificateConflicts = ({
 	const { execute, isExecuting } = useHealthCheckAfterMutation({
 		initialDelay: 5000,
 		pollInterval: 4000,
-		successMessage: "Certificate conflicts fixed",
+		successMessage: t("Certificate conflicts fixed"),
 		onSuccess: () => utils.settings.certificateConflicts.invalidate(),
 	});
 
@@ -56,19 +63,20 @@ export const FixCertificateConflicts = ({
 						)}
 					</AlertBlock>
 					<span className="block">
-						An old Let's Encrypt certificate is served instead of the one you
-						chose.{" "}
+						{t(
+							"An old Let's Encrypt certificate is served instead of the one you chose.",
+						)}{" "}
 						{hosts.length > INLINE_LIMIT ? (
 							<>
-								It will be removed for {hosts.length} hosts.{" "}
+								{t("It will be removed for")} {hosts.length} {t("hosts.")}{" "}
 								<ViewAllDialog
 									items={hosts.map((host) => ({ id: host, label: host }))}
 									title={t("Hosts to fix")}
-									noun={{ one: "host", other: "hosts" }}
+									noun={{ one: t("host"), other: t("hosts") }}
 								/>
 							</>
 						) : (
-							"It will be removed for:"
+							t("It will be removed for:")
 						)}
 					</span>
 					{hosts.length <= INLINE_LIMIT && (
@@ -95,7 +103,8 @@ export const FixCertificateConflicts = ({
 					await execute(async () => removed);
 				} catch (error) {
 					toast.error(
-						(error as Error)?.message || "Failed to fix certificate conflicts",
+						(error as Error)?.message ||
+							t("Failed to fix certificate conflicts"),
 					);
 				}
 			}}

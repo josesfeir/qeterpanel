@@ -13,6 +13,7 @@ import {
 } from "~/components/ui/alert-dialog";
 import { Button } from "~/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 interface Props {
@@ -44,11 +45,12 @@ export const RebuildDatabase = ({ id, type }: Props) => {
 				postgresId: type === "postgres" ? id : "",
 				redisId: type === "redis" ? id : "",
 			});
-			toast.success("Database rebuilt successfully");
+			toast.success(t("Database rebuilt successfully"));
 			await utils.invalidate();
 		} catch (error) {
-			toast.error("Error rebuilding database", {
-				description: error instanceof Error ? error.message : "Unknown error",
+			toast.error(t("Error rebuilding database"), {
+				description:
+					error instanceof Error ? t(error.message) : t("Unknown error"),
 			});
 		}
 	};
@@ -57,16 +59,17 @@ export const RebuildDatabase = ({ id, type }: Props) => {
 		<Card className="bg-background border-destructive/50">
 			<CardHeader>
 				<CardTitle className="text-xl flex items-center gap-2">
-					Danger Zone
+					{t("Danger Zone")}
 				</CardTitle>
 			</CardHeader>
 			<CardContent>
 				<div className="flex flex-col gap-4">
 					<div className="flex flex-col gap-2">
-						<h3 className="text-base font-semibold">Rebuild Database</h3>
+						<h3 className="text-base font-semibold">{t("Rebuild Database")}</h3>
 						<p className="text-sm text-muted-foreground">
-							This action will completely reset your database to its initial
-							state. All data, tables, and configurations will be removed.
+							{t(
+								"This action will completely reset your database to its initial state. All data, tables, and configurations will be removed.",
+							)}
 						</p>
 					</div>
 					<AlertDialog>
@@ -77,38 +80,38 @@ export const RebuildDatabase = ({ id, type }: Props) => {
 								className="w-full border-destructive/50 hover:bg-destructive/10 hover:text-destructive text-destructive"
 							>
 								<DatabaseIcon className="mr-2 h-4 w-4" />
-								Rebuild Database
+								{t("Rebuild Database")}
 							</Button>
 						</AlertDialogTrigger>
 						<AlertDialogContent>
 							<AlertDialogHeader>
 								<AlertDialogTitle className="flex items-center gap-2">
 									<AlertTriangle className="h-5 w-5 text-destructive" />
-									Are you absolutely sure?
+									{t("Are you absolutely sure?")}
 								</AlertDialogTitle>
 								<AlertDialogDescription asChild>
 									<div className="space-y-2">
-										<p>This action will:</p>
+										<p>{t("This action will:")}</p>
 										<ul className="list-disc list-inside space-y-1">
-											<li>Stop the current database service</li>
-											<li>Delete all existing data and volumes</li>
-											<li>Reset to the default configuration</li>
-											<li>Restart the service with a clean state</li>
+											<li>{t("Stop the current database service")}</li>
+											<li>{t("Delete all existing data and volumes")}</li>
+											<li>{t("Reset to the default configuration")}</li>
+											<li>{t("Restart the service with a clean state")}</li>
 										</ul>
 										<p className="font-medium text-destructive mt-4">
-											This action cannot be undone.
+											{t("This action cannot be undone.")}
 										</p>
 									</div>
 								</AlertDialogDescription>
 							</AlertDialogHeader>
 							<AlertDialogFooter>
-								<AlertDialogCancel>Cancel</AlertDialogCancel>
+								<AlertDialogCancel>{t("Cancel")}</AlertDialogCancel>
 								<AlertDialogAction
 									onClick={handleRebuild}
 									disabled={isPending}
 									variant="destructive"
 								>
-									Yes, rebuild database
+									{t("Yes, rebuild database")}
 								</AlertDialogAction>
 							</AlertDialogFooter>
 						</AlertDialogContent>

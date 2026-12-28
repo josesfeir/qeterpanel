@@ -13,6 +13,7 @@ import {
 	ChartLegendContent,
 	ChartTooltip,
 } from "~/components/ui/chart";
+import { t } from "~/lib/i18n";
 import { formatTimestamp } from "~/lib/utils";
 
 interface NetworkChartProps {
@@ -26,11 +27,15 @@ function formatNetworkGB(valueInMB: number) {
 
 const chartConfig = {
 	networkIn: {
-		label: "Network In",
+		get label() {
+			return t("Network In");
+		},
 		color: "hsl(var(--chart-3))",
 	},
 	networkOut: {
-		label: "Network Out",
+		get label() {
+			return t("Network Out");
+		},
 		color: "hsl(var(--chart-4))",
 	},
 } satisfies ChartConfig;
@@ -41,10 +46,11 @@ export function NetworkChart({ data }: NetworkChartProps) {
 	return (
 		<Card className="bg-transparent">
 			<CardHeader className="border-b py-5">
-				<CardTitle>Network</CardTitle>
+				<CardTitle>{t("Network")}</CardTitle>
 				<CardDescription>
-					Network Total: ↑ {formatNetworkGB(latestData.networkOut)} GB ↓{" "}
-					{formatNetworkGB(latestData.networkIn)} GB (since Boot)
+					{t("Network Total: ↑")} {formatNetworkGB(latestData.networkOut)}{" "}
+					{t("GB ↓")} {formatNetworkGB(latestData.networkIn)}{" "}
+					{t("GB (since Boot)")}
 				</CardDescription>
 			</CardHeader>
 			<CardContent className="px-2 pt-4 sm:px-6 sm:pt-6">
@@ -99,7 +105,7 @@ export function NetworkChart({ data }: NetworkChartProps) {
 											<div className="grid grid-cols-2 gap-2">
 												<div className="flex flex-col">
 													<span className="text-[0.70rem] uppercase text-muted-foreground">
-														Time
+														{t("Time")}
 													</span>
 													<span className="font-bold">
 														{formatTimestamp(label)}
@@ -107,11 +113,11 @@ export function NetworkChart({ data }: NetworkChartProps) {
 												</div>
 												<div className="flex flex-col">
 													<span className="text-[0.70rem] uppercase text-muted-foreground">
-														Network
+														{t("Network")}
 													</span>
 													<span className="font-bold">
-														↑ {formatNetworkGB(data.networkOut)} GB
-														<br />↓ {formatNetworkGB(data.networkIn)} GB
+														↑ {formatNetworkGB(data.networkOut)} {t("GB")}
+														<br />↓ {formatNetworkGB(data.networkIn)} {t("GB")}
 													</span>
 												</div>
 											</div>

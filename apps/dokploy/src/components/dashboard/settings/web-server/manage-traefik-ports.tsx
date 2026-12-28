@@ -36,6 +36,7 @@ import {
 } from "~/components/ui/select";
 import { useHealthCheckAfterMutation } from "~/hooks/use-health-check-after-mutation";
 import { useT } from "~/lib/i18n";
+import { pluralize } from "~/lib/utils";
 import { api } from "~/utils/api";
 
 interface Props {
@@ -84,7 +85,7 @@ export const ManageTraefikPorts = ({ children, serverId }: Props) => {
 		isExecuting: isHealthCheckExecuting,
 	} = useHealthCheckAfterMutation({
 		initialDelay: 5000,
-		successMessage: "Ports updated successfully",
+		successMessage: t("Ports updated successfully"),
 		onSuccess: () => {
 			refetchPorts();
 			setOpen(false);
@@ -116,7 +117,9 @@ export const ManageTraefikPorts = ({ children, serverId }: Props) => {
 			);
 			setOpen(false);
 		} catch (error) {
-			toast.error((error as Error).message || "Error updating Traefik ports");
+			toast.error(
+				(error as Error).message || t("Error updating Traefik ports"),
+			);
 		}
 	};
 
@@ -136,8 +139,7 @@ export const ManageTraefikPorts = ({ children, serverId }: Props) => {
 								<div className="flex flex-col gap-1">
 									{t("Add or remove additional ports for Traefik")}
 									<span className="text-sm text-muted-foreground">
-										{fields.length} port mapping{fields.length !== 1 ? "s" : ""}{" "}
-										configured
+										{pluralize(fields.length, "configured port mapping")}
 									</span>
 								</div>
 								<Button

@@ -16,6 +16,7 @@ import {
 } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
 import { authClient } from "~/lib/auth-client";
+import { t } from "~/lib/i18n";
 
 const ssoEmailSchema = z.object({
 	email: z
@@ -53,7 +54,7 @@ export function SignInWithSSO({
 				errorCallbackURL: "/",
 			});
 			if (error) {
-				toast.error(error.message ?? "Failed to sign in with SSO");
+				toast.error(t(error.message) ?? t("Failed to sign in with SSO"));
 				return;
 			}
 			if (data?.url) {
@@ -61,7 +62,7 @@ export function SignInWithSSO({
 			}
 		} catch (err) {
 			toast.error(
-				err instanceof Error ? err.message : "Failed to sign in with SSO",
+				err instanceof Error ? t(err.message) : t("Failed to sign in with SSO"),
 			);
 		}
 	};
@@ -76,7 +77,7 @@ export function SignInWithSSO({
 					onClick={() => setExpanded(true)}
 				>
 					<LogIn className="mr-2 size-4" />
-					Sign in with SSO
+					{t("Sign in with SSO")}
 				</Button>
 				{!enforce && children}
 			</div>
@@ -110,7 +111,7 @@ export function SignInWithSSO({
 											{form.formState.isSubmitting ? (
 												<Loader2 className="size-4 animate-spin" />
 											) : (
-												"Continue"
+												t("Continue")
 											)}
 										</Button>
 									</div>
@@ -125,7 +126,7 @@ export function SignInWithSSO({
 							onClick={() => setExpanded(false)}
 							className="text-xs text-muted-foreground hover:underline"
 						>
-							Use email and password instead
+							{t("Use email and password instead")}
 						</button>
 					)}
 				</form>

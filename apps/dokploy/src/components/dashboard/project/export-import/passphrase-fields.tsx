@@ -2,6 +2,7 @@ import { Wand2 } from "lucide-react";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
+import { t } from "~/lib/i18n";
 import { generateRandomPassword } from "~/lib/password-utils";
 
 export const MIN_PASSPHRASE_LENGTH = 12;
@@ -64,13 +65,18 @@ export const PassphraseFields = ({
 		<AutofillDecoy />
 		<PassphraseField
 			id="passphrase"
-			label={`Passphrase (min. ${MIN_PASSPHRASE_LENGTH} characters)`}
+			label={t("Passphrase (min. {MIN_PASSPHRASE_LENGTH} characters)", {
+				MIN_PASSPHRASE_LENGTH,
+			})}
 			value={value}
 			onChange={onValueChange}
 			copyable
 			errorMessage={
 				value.length > 0 && value.length < MIN_PASSPHRASE_LENGTH
-					? `Passphrase must be at least ${MIN_PASSPHRASE_LENGTH} characters`
+					? t(
+							"Passphrase must be at least {MIN_PASSPHRASE_LENGTH} characters",
+							{ MIN_PASSPHRASE_LENGTH },
+						)
 					: undefined
 			}
 			action={
@@ -86,18 +92,18 @@ export const PassphraseFields = ({
 					}}
 				>
 					<Wand2 className="size-3" />
-					Generate
+					{t("Generate")}
 				</Button>
 			}
 		/>
 		<PassphraseField
 			id="passphrase-confirm"
-			label="Confirm passphrase"
+			label={t("Confirm passphrase")}
 			value={confirm}
 			onChange={onConfirmChange}
 			errorMessage={
 				confirm.length > 0 && confirm !== value
-					? "Passphrases don't match"
+					? t("Passphrases don't match")
 					: undefined
 			}
 		/>

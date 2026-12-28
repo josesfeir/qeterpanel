@@ -14,6 +14,7 @@ import {
 	FormMessage,
 } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const driverOptEntrySchema = z.object({
@@ -145,10 +146,10 @@ export const NetworkForm = ({ id, type }: NetworkFormProps) => {
 				networkSwarm: networksToSend,
 			});
 
-			toast.success("Network configuration updated successfully");
+			toast.success(t("Network configuration updated successfully"));
 			refetch();
 		} catch {
-			toast.error("Error updating network configuration");
+			toast.error(t("Error updating network configuration"));
 		} finally {
 			setIsLoading(false);
 		}
@@ -158,9 +159,9 @@ export const NetworkForm = ({ id, type }: NetworkFormProps) => {
 		<Form {...form}>
 			<form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
 				<div>
-					<FormLabel>Networks</FormLabel>
+					<FormLabel>{t("Networks")}</FormLabel>
 					<FormDescription>
-						Configure network attachments for your service
+						{t("Configure network attachments for your service")}
 					</FormDescription>
 					<div className="space-y-2 mt-2">
 						{fields.map((field, index) => (
@@ -170,12 +171,12 @@ export const NetworkForm = ({ id, type }: NetworkFormProps) => {
 									name={`networks.${index}.Target`}
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Network Name</FormLabel>
+											<FormLabel>{t("Network Name")}</FormLabel>
 											<FormControl>
 												<Input {...field} placeholder="my-network" />
 											</FormControl>
 											<FormDescription>
-												The name of the network to attach to
+												{t("The name of the network to attach to")}
 											</FormDescription>
 											<FormMessage />
 										</FormItem>
@@ -186,25 +187,26 @@ export const NetworkForm = ({ id, type }: NetworkFormProps) => {
 									name={`networks.${index}.Aliases`}
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Aliases (optional)</FormLabel>
+											<FormLabel>{t("Aliases (optional)")}</FormLabel>
 											<FormControl>
 												<Input
 													{...field}
-													placeholder="alias1, alias2, alias3"
+													placeholder={t("alias1, alias2, alias3")}
 												/>
 											</FormControl>
 											<FormDescription>
-												Comma-separated list of network aliases
+												{t("Comma-separated list of network aliases")}
 											</FormDescription>
 											<FormMessage />
 										</FormItem>
 									)}
 								/>
 								<div className="space-y-2">
-									<FormLabel>Driver options (optional)</FormLabel>
+									<FormLabel>{t("Driver options (optional)")}</FormLabel>
 									<FormDescription>
-										e.g. com.docker.network.driver.mtu,
-										com.docker.network.driver.host_binding
+										{t(
+											"e.g. com.docker.network.driver.mtu, com.docker.network.driver.host_binding",
+										)}
 									</FormDescription>
 									{(
 										form.watch(`networks.${index}.DriverOptsEntries`) ?? []
@@ -255,7 +257,7 @@ export const NetworkForm = ({ id, type }: NetworkFormProps) => {
 													);
 												}}
 											>
-												Remove
+												{t("Remove")}
 											</Button>
 										</div>
 									))}
@@ -273,7 +275,7 @@ export const NetworkForm = ({ id, type }: NetworkFormProps) => {
 											]);
 										}}
 									>
-										Add driver option
+										{t("Add driver option")}
 									</Button>
 								</div>
 								<Button
@@ -282,7 +284,7 @@ export const NetworkForm = ({ id, type }: NetworkFormProps) => {
 									size="sm"
 									onClick={() => remove(index)}
 								>
-									Remove Network
+									{t("Remove Network")}
 								</Button>
 							</div>
 						))}
@@ -298,7 +300,7 @@ export const NetworkForm = ({ id, type }: NetworkFormProps) => {
 								})
 							}
 						>
-							Add Network
+							{t("Add Network")}
 						</Button>
 					</div>
 				</div>
@@ -311,10 +313,10 @@ export const NetworkForm = ({ id, type }: NetworkFormProps) => {
 							form.reset({ networks: [] });
 						}}
 					>
-						Clear
+						{t("Clear")}
 					</Button>
 					<Button type="submit" isLoading={isLoading}>
-						Save Networks
+						{t("Save Networks")}
 					</Button>
 				</div>
 			</form>

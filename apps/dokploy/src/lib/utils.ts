@@ -1,5 +1,6 @@
 import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { getLanguage, t } from "~/lib/i18n";
 
 export function cn(...inputs: ClassValue[]) {
 	return twMerge(clsx(inputs));
@@ -19,12 +20,12 @@ export function formatTimestamp(timestamp: string | number | undefined) {
 		if (typeof timestamp === "string" && timestamp.includes("T")) {
 			const date = new Date(timestamp);
 			if (!Number.isNaN(date.getTime())) {
-				return date.toLocaleString();
+				return date.toLocaleString(getLanguage());
 			}
 		}
-		return "Fecha inválida";
+		return t("Invalid date");
 	} catch {
-		return "Fecha inválida";
+		return t("Invalid date");
 	}
 }
 
@@ -41,7 +42,7 @@ export function getFallbackAvatarInitials(
 
 /** "1 service", "2 services". */
 export function pluralize(count: number, noun: string) {
-	return `${count} ${noun}${count === 1 ? "" : "s"}`;
+	return t(count === 1 ? `{count} ${noun}` : `{count} ${noun}s`, { count });
 }
 
 /** True when any of the values contains the search text (case-insensitive); an empty search matches everything. */

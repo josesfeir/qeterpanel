@@ -34,6 +34,7 @@ import {
 	SelectValue,
 } from "~/components/ui/select";
 import { Switch } from "~/components/ui/switch";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 // Only bridge and overlay can be created: "host"/"none" are Docker
@@ -101,24 +102,41 @@ const defaultValues: NetworkFormValues = {
 const toggleOptions = [
 	{
 		name: "internal",
-		label: "Internal",
-		description: "Containers on this network cannot reach external networks.",
+		get label() {
+			return t("Internal");
+		},
+		get description() {
+			return t("Containers on this network cannot reach external networks.");
+		},
 	},
 	{
 		name: "attachable",
-		label: "Attachable",
-		description:
-			"Allow standalone containers to attach (overlay networks only).",
+		get label() {
+			return t("Attachable");
+		},
+		get description() {
+			return t(
+				"Allow standalone containers to attach (overlay networks only).",
+			);
+		},
 	},
 	{
 		name: "enableIPv4",
-		label: "Enable IPv4",
-		description: "Enable IPv4 addressing on the network.",
+		get label() {
+			return t("Enable IPv4");
+		},
+		get description() {
+			return t("Enable IPv4 addressing on the network.");
+		},
 	},
 	{
 		name: "enableIPv6",
-		label: "Enable IPv6",
-		description: "Enable IPv6 addressing on the network.",
+		get label() {
+			return t("Enable IPv6");
+		},
+		get description() {
+			return t("Enable IPv6 addressing on the network.");
+		},
 	},
 ] as const;
 
@@ -163,13 +181,14 @@ export const HandleNetwork = ({ serverId, children }: HandleNetworkProps) => {
 				},
 			});
 
-			toast.success("Network created");
+			toast.success(t("Network created"));
 			await utils.network.all.invalidate();
 			setIsOpen(false);
 			form.reset(defaultValues);
 		} catch (error) {
-			toast.error("Error creating network", {
-				description: error instanceof Error ? error.message : "Unknown error",
+			toast.error(t("Error creating network"), {
+				description:
+					error instanceof Error ? t(error.message) : t("Unknown error"),
 			});
 		}
 	};
@@ -177,7 +196,7 @@ export const HandleNetwork = ({ serverId, children }: HandleNetworkProps) => {
 	const trigger = children ?? (
 		<Button>
 			<Plus className=" size-4" />
-			Add network
+			{t("Add network")}
 		</Button>
 	);
 
@@ -188,11 +207,12 @@ export const HandleNetwork = ({ serverId, children }: HandleNetworkProps) => {
 				<DialogHeader>
 					<DialogTitle className="flex items-center gap-2">
 						<Network className="size-5 text-muted-foreground" />
-						Add network
+						{t("Add network")}
 					</DialogTitle>
 					<DialogDescription>
-						Create a new Docker network for your organization. Networks are
-						immutable: to change one, delete it and create it again.
+						{t(
+							"Create a new Docker network for your organization. Networks are immutable: to change one, delete it and create it again.",
+						)}
 					</DialogDescription>
 				</DialogHeader>
 				<Form {...form}>
@@ -206,7 +226,7 @@ export const HandleNetwork = ({ serverId, children }: HandleNetworkProps) => {
 								name="name"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Name</FormLabel>
+										<FormLabel>{t("Name")}</FormLabel>
 										<FormControl>
 											<Input placeholder="my-network" {...field} />
 										</FormControl>
@@ -219,11 +239,11 @@ export const HandleNetwork = ({ serverId, children }: HandleNetworkProps) => {
 								name="driver"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Driver</FormLabel>
+										<FormLabel>{t("Driver")}</FormLabel>
 										<Select onValueChange={field.onChange} value={field.value}>
 											<FormControl>
 												<SelectTrigger>
-													<SelectValue placeholder="Select driver" />
+													<SelectValue placeholder={t("Select driver")} />
 												</SelectTrigger>
 											</FormControl>
 											<SelectContent>
@@ -235,8 +255,9 @@ export const HandleNetwork = ({ serverId, children }: HandleNetworkProps) => {
 											</SelectContent>
 										</Select>
 										<FormDescription className="text-muted-foreground">
-											bridge for single-server containers; overlay for Swarm
-											services.
+											{t(
+												"bridge for single-server containers; overlay for Swarm services.",
+											)}
 										</FormDescription>
 										<FormMessage />
 									</FormItem>
@@ -247,7 +268,7 @@ export const HandleNetwork = ({ serverId, children }: HandleNetworkProps) => {
 								name="mtu"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>MTU (optional)</FormLabel>
+										<FormLabel>{t("MTU (optional)")}</FormLabel>
 										<FormControl>
 											<Input
 												placeholder="1500"
@@ -256,8 +277,9 @@ export const HandleNetwork = ({ serverId, children }: HandleNetworkProps) => {
 											/>
 										</FormControl>
 										<FormDescription className="text-muted-foreground">
-											Maximum transmission unit. Leave empty to use Docker's
-											default.
+											{t(
+												"Maximum transmission unit. Leave empty to use Docker's default.",
+											)}
 										</FormDescription>
 										<FormMessage />
 									</FormItem>
@@ -291,9 +313,9 @@ export const HandleNetwork = ({ serverId, children }: HandleNetworkProps) => {
 						</div>
 						<div className="space-y-4 rounded-lg border p-4">
 							<div className="space-y-1">
-								<FormLabel>IPAM</FormLabel>
+								<FormLabel>{t("IPAM")}</FormLabel>
 								<p className="text-sm text-muted-foreground">
-									IP address management settings for this network.
+									{t("IP address management settings for this network.")}
 								</p>
 							</div>
 							<FormField
@@ -302,7 +324,7 @@ export const HandleNetwork = ({ serverId, children }: HandleNetworkProps) => {
 								render={({ field }) => (
 									<FormItem>
 										<FormLabel className="text-muted-foreground">
-											Driver (optional)
+											{t("Driver (optional)")}
 										</FormLabel>
 										<FormControl>
 											<Input {...field} placeholder="default" />
@@ -313,7 +335,7 @@ export const HandleNetwork = ({ serverId, children }: HandleNetworkProps) => {
 							/>
 							<div className="space-y-2">
 								<FormLabel className="text-muted-foreground">
-									Config (subnet / gateway / IP range)
+									{t("Config (subnet / gateway / IP range)")}
 								</FormLabel>
 								{ipamConfigFieldArray.fields.map((field, index) => (
 									<div key={field.id} className="flex flex-wrap gap-2">
@@ -325,7 +347,7 @@ export const HandleNetwork = ({ serverId, children }: HandleNetworkProps) => {
 													<FormControl>
 														<Input
 															{...f}
-															placeholder="Subnet (e.g. 172.20.0.0/16)"
+															placeholder={t("Subnet (e.g. 172.20.0.0/16)")}
 														/>
 													</FormControl>
 													<FormMessage />
@@ -338,7 +360,7 @@ export const HandleNetwork = ({ serverId, children }: HandleNetworkProps) => {
 											render={({ field: f }) => (
 												<FormItem className="min-w-[120px] flex-1">
 													<FormControl>
-														<Input {...f} placeholder="IP range" />
+														<Input {...f} placeholder={t("IP range")} />
 													</FormControl>
 													<FormMessage />
 												</FormItem>
@@ -350,7 +372,7 @@ export const HandleNetwork = ({ serverId, children }: HandleNetworkProps) => {
 											render={({ field: f }) => (
 												<FormItem className="min-w-[120px] flex-1">
 													<FormControl>
-														<Input {...f} placeholder="Gateway" />
+														<Input {...f} placeholder={t("Gateway")} />
 													</FormControl>
 													<FormMessage />
 												</FormItem>
@@ -360,7 +382,7 @@ export const HandleNetwork = ({ serverId, children }: HandleNetworkProps) => {
 											type="button"
 											variant="outline"
 											size="icon"
-											aria-label="Remove IPAM config"
+											aria-label={t("Remove IPAM config")}
 											onClick={() => ipamConfigFieldArray.remove(index)}
 										>
 											<Trash2 className="size-4" />
@@ -380,7 +402,7 @@ export const HandleNetwork = ({ serverId, children }: HandleNetworkProps) => {
 									}
 								>
 									<Plus className="size-4" />
-									Add IPAM config
+									{t("Add IPAM config")}
 								</Button>
 							</div>
 						</div>
@@ -390,10 +412,10 @@ export const HandleNetwork = ({ serverId, children }: HandleNetworkProps) => {
 								variant="outline"
 								onClick={() => setIsOpen(false)}
 							>
-								Cancel
+								{t("Cancel")}
 							</Button>
 							<Button type="submit" isLoading={isPending}>
-								Create network
+								{t("Create network")}
 							</Button>
 						</DialogFooter>
 					</form>

@@ -36,6 +36,7 @@ import {
 } from "~/components/ui/select";
 import { Tabs, TabsList, TabsTrigger } from "~/components/ui/tabs";
 import { Textarea } from "~/components/ui/textarea";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const schema = z
@@ -115,7 +116,7 @@ export const AddSandbox = ({ serverId }: Props) => {
 				envVars: values.envVars?.trim() || undefined,
 				runtime: values.runtime?.trim() || undefined,
 			});
-			toast.success("Sandbox created");
+			toast.success(t("Sandbox created"));
 			await utils.sandbox.list.invalidate();
 			setOpen(false);
 			form.reset();
@@ -124,7 +125,7 @@ export const AddSandbox = ({ serverId }: Props) => {
 				params: { sandboxId: sandbox.sandboxId },
 			});
 		} catch {
-			toast.error("Error creating the sandbox");
+			toast.error(t("Error creating the sandbox"));
 		}
 	};
 
@@ -133,21 +134,22 @@ export const AddSandbox = ({ serverId }: Props) => {
 			<DialogTrigger asChild>
 				<Button>
 					<PlusIcon className="size-4" />
-					Create Sandbox
+					{t("Create Sandbox")}
 				</Button>
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-2xl md:max-h-[90vh] overflow-y-auto">
 				<DialogHeader>
 					<DialogTitle className="flex items-center gap-2">
 						<Box className="size-5 text-muted-foreground" />
-						New Sandbox
+						{t("New Sandbox")}
 					</DialogTitle>
 					<DialogDescription>
-						An ephemeral, resource-limited container you can drive through the
-						API. It is removed automatically when its timeout expires.
+						{t(
+							"An ephemeral, resource-limited container you can drive through the API. It is removed automatically when its timeout expires.",
+						)}
 					</DialogDescription>
 				</DialogHeader>
-				{error && <AlertBlock type="error">{error.message}</AlertBlock>}
+				{error && <AlertBlock type="error">{t(error.message)}</AlertBlock>}
 				<Form {...form}>
 					<form
 						id="add-sandbox-form"
@@ -159,7 +161,7 @@ export const AddSandbox = ({ serverId }: Props) => {
 							name="name"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Name</FormLabel>
+									<FormLabel>{t("Name")}</FormLabel>
 									<FormControl>
 										<Input placeholder="my-sandbox" {...field} />
 									</FormControl>
@@ -173,11 +175,15 @@ export const AddSandbox = ({ serverId }: Props) => {
 							name="source"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Image</FormLabel>
+									<FormLabel>{t("Image")}</FormLabel>
 									<Tabs value={field.value} onValueChange={field.onChange}>
 										<TabsList>
-											<TabsTrigger value="template">Template</TabsTrigger>
-											<TabsTrigger value="image">Custom image</TabsTrigger>
+											<TabsTrigger value="template">
+												{t("Template")}
+											</TabsTrigger>
+											<TabsTrigger value="image">
+												{t("Custom image")}
+											</TabsTrigger>
 										</TabsList>
 									</Tabs>
 								</FormItem>
@@ -192,7 +198,7 @@ export const AddSandbox = ({ serverId }: Props) => {
 									<FormItem>
 										<Select value={field.value} onValueChange={field.onChange}>
 											<SelectTrigger>
-												<SelectValue placeholder="Select a template" />
+												<SelectValue placeholder={t("Select a template")} />
 											</SelectTrigger>
 											<SelectContent>
 												{(templates ?? []).map((template) => (
@@ -220,7 +226,7 @@ export const AddSandbox = ({ serverId }: Props) => {
 											<Input placeholder="alpine:3.20" {...field} />
 										</FormControl>
 										<FormDescription>
-											The image must contain a POSIX shell (sh) and tail.
+											{t("The image must contain a POSIX shell (sh) and tail.")}
 										</FormDescription>
 										<FormMessage />
 									</FormItem>
@@ -234,7 +240,7 @@ export const AddSandbox = ({ serverId }: Props) => {
 								name="serverId"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Server</FormLabel>
+										<FormLabel>{t("Server")}</FormLabel>
 										<Select
 											value={field.value ?? "dokploy"}
 											onValueChange={(value) =>
@@ -242,12 +248,12 @@ export const AddSandbox = ({ serverId }: Props) => {
 											}
 										>
 											<SelectTrigger>
-												<SelectValue placeholder="Select a server" />
+												<SelectValue placeholder={t("Select a server")} />
 											</SelectTrigger>
 											<SelectContent>
 												{showLocalOption && (
 													<SelectItem value="dokploy">
-														QeterPanel Server
+														{t("QeterPanel Server")}
 													</SelectItem>
 												)}
 												{servers?.map((server) => (
@@ -272,7 +278,7 @@ export const AddSandbox = ({ serverId }: Props) => {
 								name="cpu"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>CPU cores</FormLabel>
+										<FormLabel>{t("CPU cores")}</FormLabel>
 										<FormControl>
 											<Input
 												type="number"
@@ -293,7 +299,7 @@ export const AddSandbox = ({ serverId }: Props) => {
 								name="memoryMb"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Memory (MB)</FormLabel>
+										<FormLabel>{t("Memory (MB)")}</FormLabel>
 										<FormControl>
 											<Input
 												type="number"
@@ -314,7 +320,7 @@ export const AddSandbox = ({ serverId }: Props) => {
 								name="timeoutMinutes"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Timeout (minutes)</FormLabel>
+										<FormLabel>{t("Timeout (minutes)")}</FormLabel>
 										<FormControl>
 											<Input
 												type="number"
@@ -337,21 +343,24 @@ export const AddSandbox = ({ serverId }: Props) => {
 							name="networkMode"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Network</FormLabel>
+									<FormLabel>{t("Network")}</FormLabel>
 									<Select value={field.value} onValueChange={field.onChange}>
 										<SelectTrigger>
 											<SelectValue />
 										</SelectTrigger>
 										<SelectContent>
 											<SelectItem value="isolated">
-												Isolated (no network access)
+												{t("Isolated (no network access)")}
 											</SelectItem>
-											<SelectItem value="internet">Internet access</SelectItem>
+											<SelectItem value="internet">
+												{t("Internet access")}
+											</SelectItem>
 										</SelectContent>
 									</Select>
 									<FormDescription>
-										Sandboxes are never attached to dokploy-network or any
-										application network.
+										{t(
+											"Sandboxes are never attached to dokploy-network or any application network.",
+										)}
 									</FormDescription>
 									<FormMessage />
 								</FormItem>
@@ -363,17 +372,18 @@ export const AddSandbox = ({ serverId }: Props) => {
 							name="runtime"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Runtime</FormLabel>
+									<FormLabel>{t("Runtime")}</FormLabel>
 									<FormControl>
 										<Input
-											placeholder="runc (default)"
+											placeholder={t("runc (default)")}
 											className="font-mono"
 											{...field}
 										/>
 									</FormControl>
 									<FormDescription>
-										Optional Docker runtime, for example runsc (gVisor). It must
-										be installed and registered on the server.
+										{t(
+											"Optional Docker runtime, for example runsc (gVisor). It must be installed and registered on the server.",
+										)}
 									</FormDescription>
 									<FormMessage />
 								</FormItem>
@@ -385,10 +395,10 @@ export const AddSandbox = ({ serverId }: Props) => {
 							name="envVars"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Environment variables</FormLabel>
+									<FormLabel>{t("Environment variables")}</FormLabel>
 									<FormControl>
 										<Textarea
-											placeholder={"KEY=value\nOTHER=value"}
+											placeholder={t("KEY=value\nOTHER=value")}
 											className="font-mono min-h-[80px]"
 											{...field}
 										/>
@@ -406,7 +416,7 @@ export const AddSandbox = ({ serverId }: Props) => {
 						isLoading={isPending}
 						disabled={isPending}
 					>
-						Create
+						{t("Create")}
 					</Button>
 				</DialogFooter>
 			</DialogContent>

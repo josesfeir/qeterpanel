@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "~/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card";
 import { Input } from "~/components/ui/input";
+import { t } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
 
 type Line = {
@@ -67,7 +68,7 @@ export const SandboxConsole = ({ sandboxId, enabled, workdir }: Props) => {
 			setConnected(false);
 			setRunning(false);
 			if (event.code >= 4000) {
-				append({ kind: "error", text: event.reason || "Connection closed" });
+				append({ kind: "error", text: event.reason || t("Connection closed") });
 			}
 		};
 		ws.onmessage = (event) => {
@@ -85,8 +86,10 @@ export const SandboxConsole = ({ sandboxId, enabled, workdir }: Props) => {
 				append({
 					kind: "exit",
 					text: message.timedOut
-						? `[timed out, exit code ${message.exitCode}]`
-						: `[exit code ${message.exitCode}]`,
+						? t("[timed out, exit code {exitCode}]", {
+								exitCode: message.exitCode,
+							})
+						: t("[exit code {exitCode}]", { exitCode: message.exitCode }),
 				});
 				setRunning(false);
 			} else if (message.type === "error") {
@@ -118,13 +121,13 @@ export const SandboxConsole = ({ sandboxId, enabled, workdir }: Props) => {
 		<Card className="bg-background">
 			<CardHeader className="flex flex-row items-center justify-between">
 				<CardTitle className="text-xl flex items-center gap-2">
-					Console
+					{t("Console")}
 					<span className="text-xs font-normal text-muted-foreground">
 						{enabled
 							? connected
-								? "connected"
-								: "connecting..."
-							: "sandbox is not running"}
+								? t("connected")
+								: t("connecting...")
+							: t("sandbox is not running")}
 					</span>
 				</CardTitle>
 				<Button
@@ -134,7 +137,7 @@ export const SandboxConsole = ({ sandboxId, enabled, workdir }: Props) => {
 					disabled={lines.length === 0}
 				>
 					<Eraser className="size-4" />
-					Clear
+					{t("Clear")}
 				</Button>
 			</CardHeader>
 			<CardContent className="flex flex-col gap-3">
@@ -144,7 +147,8 @@ export const SandboxConsole = ({ sandboxId, enabled, workdir }: Props) => {
 				>
 					{lines.length === 0 ? (
 						<span className="text-muted-foreground">
-							Commands run with `sh -c` inside {workdir}. Output streams here.
+							{t("Commands run with `sh -c` inside")} {workdir}
+							{t(". Output streams here.")}
 						</span>
 					) : (
 						lines.map((line, index) => (
@@ -164,7 +168,7 @@ export const SandboxConsole = ({ sandboxId, enabled, workdir }: Props) => {
 					<Input
 						value={command}
 						onChange={(event) => setCommand(event.target.value)}
-						placeholder="echo hello"
+						placeholder={t("echo hello")}
 						className="font-mono"
 						disabled={!enabled || !connected}
 						autoComplete="off"
@@ -175,7 +179,7 @@ export const SandboxConsole = ({ sandboxId, enabled, workdir }: Props) => {
 						) : (
 							<Play className="size-4" />
 						)}
-						Run
+						{t("Run")}
 					</Button>
 				</form>
 			</CardContent>

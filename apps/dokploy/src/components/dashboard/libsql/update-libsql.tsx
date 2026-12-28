@@ -25,6 +25,7 @@ import {
 } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
 import { Textarea } from "~/components/ui/textarea";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const updateLibsqlSchema = z.object({
@@ -75,13 +76,13 @@ export const UpdateLibsql = ({ libsqlId }: Props) => {
 			description: formData.description || "",
 		})
 			.then(() => {
-				toast.success("Libsql updated successfully");
+				toast.success(t("Libsql updated successfully"));
 				utils.libsql.one.invalidate({
 					libsqlId: libsqlId,
 				});
 			})
 			.catch(() => {
-				toast.error("Error updating the Libsql");
+				toast.error(t("Error updating the Libsql"));
 			})
 			.finally(() => {});
 	};
@@ -95,10 +96,10 @@ export const UpdateLibsql = ({ libsqlId }: Props) => {
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-lg">
 				<DialogHeader>
-					<DialogTitle>Modify Libsql</DialogTitle>
-					<DialogDescription>Update the Libsql data</DialogDescription>
+					<DialogTitle>{t("Modify Libsql")}</DialogTitle>
+					<DialogDescription>{t("Update the Libsql data")}</DialogDescription>
 				</DialogHeader>
-				{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
+				{isError && <AlertBlock type="error">{t(error?.message)}</AlertBlock>}
 
 				<div className="grid gap-4">
 					<div className="grid items-center gap-4">
@@ -113,9 +114,12 @@ export const UpdateLibsql = ({ libsqlId }: Props) => {
 									name="name"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Name</FormLabel>
+											<FormLabel>{t("Name")}</FormLabel>
 											<FormControl>
-												<Input placeholder="Vandelay Industries" {...field} />
+												<Input
+													placeholder={t("Vandelay Industries")}
+													{...field}
+												/>
 											</FormControl>
 
 											<FormMessage />
@@ -127,10 +131,10 @@ export const UpdateLibsql = ({ libsqlId }: Props) => {
 									name="description"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Description</FormLabel>
+											<FormLabel>{t("Description")}</FormLabel>
 											<FormControl>
 												<Textarea
-													placeholder="Description about your project..."
+													placeholder={t("Description about your project...")}
 													className="resize-none"
 													{...field}
 												/>
@@ -146,7 +150,7 @@ export const UpdateLibsql = ({ libsqlId }: Props) => {
 										form="hook-form-update-libsql"
 										type="submit"
 									>
-										Update
+										{t("Update")}
 									</Button>
 								</DialogFooter>
 							</form>

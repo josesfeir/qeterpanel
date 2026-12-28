@@ -42,7 +42,7 @@ export const ShowTraefikActions = ({ serverId }: Props) => {
 	} = useHealthCheckAfterMutation({
 		initialDelay: 5000,
 		pollInterval: 4000,
-		successMessage: "Traefik dashboard updated successfully",
+		successMessage: t("Traefik dashboard updated successfully"),
 		onSuccess: () => {
 			refetchDashboard();
 		},
@@ -54,7 +54,7 @@ export const ShowTraefikActions = ({ serverId }: Props) => {
 	} = useHealthCheckAfterMutation({
 		initialDelay: 5000,
 		pollInterval: 4000,
-		successMessage: "Traefik Reloaded",
+		successMessage: t("Traefik Reloaded"),
 	});
 
 	return (
@@ -93,7 +93,7 @@ export const ShowTraefikActions = ({ serverId }: Props) => {
 							} catch (error) {
 								const errorMessage =
 									(error as Error)?.message ||
-									"Failed to reload Traefik. Please try again.";
+									t("Failed to reload Traefik. Please try again.");
 								toast.error(errorMessage);
 							}
 						}}
@@ -137,9 +137,9 @@ export const ShowTraefikActions = ({ serverId }: Props) => {
 									)}
 								</AlertBlock>
 								<p>
-									Are you sure you want to{" "}
-									{haveTraefikDashboardPortEnabled ? "disable" : "enable"} the
-									Traefik dashboard?
+									{t("Are you sure you want to")}{" "}
+									{haveTraefikDashboardPortEnabled ? t("disable") : t("enable")}{" "}
+									{t("the Traefik dashboard?")}
 								</p>
 							</div>
 						}
@@ -154,7 +154,9 @@ export const ShowTraefikActions = ({ serverId }: Props) => {
 							} catch (error) {
 								const errorMessage =
 									(error as Error)?.message ||
-									"Failed to toggle dashboard. Please check if port 8080 is available.";
+									t(
+										"Failed to toggle dashboard. Please check if port 8080 is available.",
+									);
 								toast.error(errorMessage);
 							}
 						}}
@@ -167,7 +169,7 @@ export const ShowTraefikActions = ({ serverId }: Props) => {
 						>
 							<span>
 								{haveTraefikDashboardPortEnabled ? t("Disable") : t("Enable")}{" "}
-								Dashboard
+								{t("Dashboard")}
 							</span>
 						</DropdownMenuItem>
 					</DialogAction>

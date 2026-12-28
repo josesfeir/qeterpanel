@@ -2,6 +2,7 @@ import { Box, Cpu, Database, HardDrive, Loader2 } from "lucide-react";
 import { Badge } from "~/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card";
 import { Separator } from "~/components/ui/separator";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { ShowNodeApplications } from "../applications/show-applications";
 import { ShowNodeConfig } from "./show-node-config";
@@ -33,7 +34,7 @@ export function NodeCard({ node, serverId }: Props) {
 				<CardHeader>
 					<CardTitle className="flex items-center justify-between text-lg">
 						<span className="flex items-center gap-2">{node.Hostname}</span>
-						<Badge variant="green">{node.ManagerStatus || "Worker"}</Badge>
+						<Badge variant="green">{node.ManagerStatus || t("Worker")}</Badge>
 					</CardTitle>
 				</CardHeader>
 				<CardContent>
@@ -48,7 +49,7 @@ export function NodeCard({ node, serverId }: Props) {
 	return (
 		<Card className="w-full bg-background">
 			<CardHeader>
-				<CardTitle className="text-lg">Node Status</CardTitle>
+				<CardTitle className="text-lg">{t("Node Status")}</CardTitle>
 			</CardHeader>
 			<CardContent>
 				<div className="space-y-6">
@@ -58,11 +59,15 @@ export function NodeCard({ node, serverId }: Props) {
 								className={`h-2.5 w-2.5 rounded-full ${node.Status === "Ready" ? "bg-ok" : "bg-destructive"}`}
 							/>
 							<div className="font-medium">{node.Hostname}</div>
-							<Badge variant="green">{node.ManagerStatus || "Worker"}</Badge>
+							<Badge variant="green">{node.ManagerStatus || t("Worker")}</Badge>
 						</div>
 						<div className="flex flex-wrap items-center gap-4">
-							<Badge variant="green">TLS Status: {node.TLSStatus}</Badge>
-							<Badge variant="blue">Availability: {node.Availability}</Badge>
+							<Badge variant="green">
+								{t("TLS Status:")} {node.TLSStatus}
+							</Badge>
+							<Badge variant="blue">
+								{t("Availability:")} {node.Availability}
+							</Badge>
 						</div>
 					</div>
 
@@ -72,7 +77,7 @@ export function NodeCard({ node, serverId }: Props) {
 						<div className="space-y-2 flex flex-col items-center text-center">
 							<div className="flex items-center text-sm text-muted-foreground">
 								<HardDrive className="mr-2 h-4 w-4" />
-								Engine Version
+								{t("Engine Version")}
 							</div>
 							<div>{node.EngineVersion}</div>
 						</div>
@@ -84,13 +89,13 @@ export function NodeCard({ node, serverId }: Props) {
 							<div>
 								{data &&
 									(data.Description?.Resources?.NanoCPUs / 1e9).toFixed(2)}{" "}
-								Core(s)
+								{t("Core(s)")}
 							</div>
 						</div>
 						<div className="space-y-2 flex flex-col items-center text-center">
 							<div className="flex items-center text-sm text-muted-foreground">
 								<Database className="mr-2 h-4 w-4" />
-								Memory
+								{t("Memory")}
 							</div>
 							<div>
 								{data &&
@@ -98,13 +103,13 @@ export function NodeCard({ node, serverId }: Props) {
 										data.Description?.Resources?.MemoryBytes /
 										1024 ** 3
 									).toFixed(2)}{" "}
-								GB
+								{t("GB")}
 							</div>
 						</div>
 						<div className="space-y-2 flex flex-col items-center text-center">
 							<div className="flex items-center text-sm text-muted-foreground">
 								<Box className="mr-2 h-4 w-4" />
-								IP Address
+								{t("IP Address")}
 							</div>
 							<div>{data?.Status?.Addr}</div>
 						</div>

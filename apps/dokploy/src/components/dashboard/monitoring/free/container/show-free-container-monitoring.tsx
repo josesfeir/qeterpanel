@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card";
 import { Progress } from "~/components/ui/progress";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { DockerBlockChart } from "./docker-block-chart";
 import { DockerCpuChart } from "./docker-cpu-chart";
@@ -206,7 +207,7 @@ export const ContainerFreeMonitoring = ({
 
 		ws.onclose = (e) => {
 			if (e.reason) {
-				toast.error(e.reason);
+				toast.error(t(e.reason));
 			}
 		};
 
@@ -220,9 +221,11 @@ export const ContainerFreeMonitoring = ({
 				className="flex items-center justify-between rounded-md px-6 py-4"
 			>
 				<div className="space-y-1">
-					<h1 className="text-2xl font-semibold tracking-tight">Monitoring</h1>
+					<h1 className="text-2xl font-semibold tracking-tight">
+						{t("Monitoring")}
+					</h1>
 					<p className="text-sm text-muted-foreground">
-						Watch the usage of your server in the current app
+						{t("Watch the usage of your server in the current app")}
 					</p>
 				</div>
 			</header>
@@ -230,12 +233,14 @@ export const ContainerFreeMonitoring = ({
 			<div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
 				<Card className="bg-background">
 					<CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-						<CardTitle className="text-sm font-medium">CPU Usage</CardTitle>
+						<CardTitle className="text-sm font-medium">
+							{t("CPU Usage")}
+						</CardTitle>
 					</CardHeader>
 					<CardContent>
 						<div className="flex flex-col gap-2 w-full">
 							<span className="text-sm text-muted-foreground">
-								Used: {String(currentData.cpu.value ?? "0%")}
+								{t("Used:")} {String(currentData.cpu.value ?? "0%")}
 							</span>
 							<Progress
 								value={Number.parseInt(
@@ -250,12 +255,17 @@ export const ContainerFreeMonitoring = ({
 				</Card>
 				<Card className="bg-background">
 					<CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-						<CardTitle className="text-sm font-medium">Memory Usage</CardTitle>
+						<CardTitle className="text-sm font-medium">
+							{t("Memory Usage")}
+						</CardTitle>
 					</CardHeader>
 					<CardContent>
 						<div className="flex flex-col gap-2 w-full">
 							<span className="text-sm text-muted-foreground">
-								{`Used:  ${currentData.memory.value.used} / Limit: ${currentData.memory.value.total} `}
+								{t("Used:  {used} / Limit: {total} ", {
+									used: currentData.memory.value.used,
+									total: currentData.memory.value.total,
+								})}
 							</span>
 							<Progress
 								value={
@@ -281,12 +291,17 @@ export const ContainerFreeMonitoring = ({
 				{appName === "dokploy" && (
 					<Card className="bg-background">
 						<CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-							<CardTitle className="text-sm font-medium">Disk Space</CardTitle>
+							<CardTitle className="text-sm font-medium">
+								{t("Disk Space")}
+							</CardTitle>
 						</CardHeader>
 						<CardContent>
 							<div className="flex flex-col gap-2 w-full">
 								<span className="text-sm text-muted-foreground">
-									{`Used:  ${currentData.disk.value.diskUsage} GB / Limit: ${currentData.disk.value.diskTotal} GB`}
+									{t("Used:  {diskUsage} GB / Limit: {diskTotal} GB", {
+										diskUsage: currentData.disk.value.diskUsage,
+										diskTotal: currentData.disk.value.diskTotal,
+									})}
 								</span>
 								<Progress
 									value={currentData.disk.value.diskUsedPercentage}
@@ -304,7 +319,7 @@ export const ContainerFreeMonitoring = ({
 					<Card className="bg-background">
 						<CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
 							<CardTitle className="text-sm font-medium">
-								Docker Disk Usage
+								{t("Docker Disk Usage")}
 							</CardTitle>
 						</CardHeader>
 						<CardContent>
@@ -315,12 +330,17 @@ export const ContainerFreeMonitoring = ({
 
 				<Card className="bg-background">
 					<CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-						<CardTitle className="text-sm font-medium">Block I/O</CardTitle>
+						<CardTitle className="text-sm font-medium">
+							{t("Block I/O")}
+						</CardTitle>
 					</CardHeader>
 					<CardContent>
 						<div className="flex flex-col gap-2 w-full">
 							<span className="text-sm text-muted-foreground">
-								{`Read: ${formatMb(currentData.block.value.readMb)} / Write: ${formatMb(currentData.block.value.writeMb)}`}
+								{t("Read: {value} / Write: {value2}", {
+									value: formatMb(currentData.block.value.readMb),
+									value2: formatMb(currentData.block.value.writeMb),
+								})}
 							</span>
 							<DockerBlockChart accumulativeData={accumulativeData.block} />
 						</div>
@@ -328,12 +348,17 @@ export const ContainerFreeMonitoring = ({
 				</Card>
 				<Card className="bg-background">
 					<CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-						<CardTitle className="text-sm font-medium">Network I/O</CardTitle>
+						<CardTitle className="text-sm font-medium">
+							{t("Network I/O")}
+						</CardTitle>
 					</CardHeader>
 					<CardContent>
 						<div className="flex flex-col gap-2 w-full">
 							<span className="text-sm text-muted-foreground">
-								{`In: ${formatMb(currentData.network.value.inputMb)} / Out: ${formatMb(currentData.network.value.outputMb)}`}
+								{t("In: {value} / Out: {value2}", {
+									value: formatMb(currentData.network.value.inputMb),
+									value2: formatMb(currentData.network.value.outputMb),
+								})}
 							</span>
 							<DockerNetworkChart accumulativeData={accumulativeData.network} />
 						</div>

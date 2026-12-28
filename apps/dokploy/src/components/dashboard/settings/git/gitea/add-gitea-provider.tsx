@@ -25,6 +25,7 @@ import {
 	FormMessage,
 } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import {
 	type GiteaProviderResponse,
@@ -107,19 +108,21 @@ export const AddGiteaProvider = () => {
 
 			// Check if we have a giteaId from the response
 			if (!result || !result.giteaId) {
-				toast.error("Failed to get Gitea ID from response");
+				toast.error(t("Failed to get Gitea ID from response"));
 				return;
 			}
 
 			window.open(getGiteaOAuthUrl(result.giteaId), "_blank");
 
-			toast.success("Gitea provider created successfully");
+			toast.success(t("Gitea provider created successfully"));
 			setIsOpen(false);
 		} catch (error: unknown) {
 			if (error instanceof Error) {
-				toast.error(`Error configuring Gitea: ${error.message}`);
+				toast.error(
+					t("Error configuring Gitea: {message}", { message: error.message }),
+				);
 			} else {
-				toast.error("An unknown error occurred.");
+				toast.error(t("An unknown error occurred."));
 			}
 		}
 	};
@@ -138,11 +141,11 @@ export const AddGiteaProvider = () => {
 			<DialogContent className="sm:max-w-2xl">
 				<DialogHeader>
 					<DialogTitle className="flex items-center gap-2">
-						Gitea Provider <GiteaIcon className="size-5" />
+						{t("Gitea Provider")} <GiteaIcon className="size-5" />
 					</DialogTitle>
 				</DialogHeader>
 
-				{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
+				{isError && <AlertBlock type="error">{t(error?.message)}</AlertBlock>}
 				<Form {...form}>
 					<form
 						id="hook-form-add-gitea"
@@ -152,12 +155,13 @@ export const AddGiteaProvider = () => {
 						<CardContent className="p-0">
 							<div className="flex flex-col gap-4">
 								<p className="text-muted-foreground text-sm">
-									To integrate your Gitea account, you need to create a new
-									application in your Gitea settings. Follow these steps:
+									{t(
+										"To integrate your Gitea account, you need to create a new application in your Gitea settings. Follow these steps:",
+									)}
 								</p>
 								<ol className="list-decimal list-inside text-sm text-muted-foreground">
 									<li className="flex flex-row gap-2 items-center">
-										Go to your Gitea settings{" "}
+										{t("Go to your Gitea settings")}{" "}
 										<a
 											href={`${giteaUrl}/user/settings/applications`}
 											target="_blank"
@@ -167,22 +171,23 @@ export const AddGiteaProvider = () => {
 										</a>
 									</li>
 									<li>
-										Navigate to Applications {"->"} Create new OAuth2
-										Application
+										{t("Navigate to Applications")} {"->"}{" "}
+										{t("Create new OAuth2 Application")}
 									</li>
 									<li>
-										Create a new application with the following details:
+										{t("Create a new application with the following details:")}
 										<ul className="list-disc list-inside ml-4">
-											<li>Name: QeterPanel</li>
+											<li>{t("Name: QeterPanel")}</li>
 											<li>
-												Redirect URI:{" "}
+												{t("Redirect URI:")}{" "}
 												<span className="text-primary">{webhookUrl}</span>{" "}
 											</li>
 										</ul>
 									</li>
 									<li>
-										After creating, you'll receive an ID and Secret, copy them
-										and paste them below.
+										{t(
+											"After creating, you'll receive an ID and Secret, copy them and paste them below.",
+										)}
 									</li>
 								</ol>
 								<FormField
@@ -190,10 +195,10 @@ export const AddGiteaProvider = () => {
 									name="name"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Name</FormLabel>
+											<FormLabel>{t("Name")}</FormLabel>
 											<FormControl>
 												<Input
-													placeholder="Random Name eg(my-personal-account)"
+													placeholder={t("Random Name eg(my-personal-account)")}
 													{...field}
 												/>
 											</FormControl>
@@ -207,7 +212,7 @@ export const AddGiteaProvider = () => {
 									name="giteaUrl"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Gitea URL</FormLabel>
+											<FormLabel>{t("Gitea URL")}</FormLabel>
 											<FormControl>
 												<Input placeholder="https://gitea.com/" {...field} />
 											</FormControl>
@@ -221,7 +226,7 @@ export const AddGiteaProvider = () => {
 									name="giteaInternalUrl"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Internal URL (Optional)</FormLabel>
+											<FormLabel>{t("Internal URL (Optional)")}</FormLabel>
 											<FormControl>
 												<Input
 													placeholder="http://gitea:3000"
@@ -230,9 +235,9 @@ export const AddGiteaProvider = () => {
 												/>
 											</FormControl>
 											<FormDescription>
-												Use when Gitea runs on the same instance as QeterPanel.
-												Used for OAuth token exchange to reach Gitea via
-												internal network (e.g. Docker service name).
+												{t(
+													"Use when Gitea runs on the same instance as QeterPanel. Used for OAuth token exchange to reach Gitea via internal network (e.g. Docker service name).",
+												)}
 											</FormDescription>
 											<FormMessage />
 										</FormItem>
@@ -244,11 +249,11 @@ export const AddGiteaProvider = () => {
 									name="redirectUri"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Redirect URI</FormLabel>
+											<FormLabel>{t("Redirect URI")}</FormLabel>
 											<FormControl>
 												<Input
 													disabled
-													placeholder="Random Name eg(my-personal-account)"
+													placeholder={t("Random Name eg(my-personal-account)")}
 													{...field}
 												/>
 											</FormControl>
@@ -262,9 +267,9 @@ export const AddGiteaProvider = () => {
 									name="clientId"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Client ID</FormLabel>
+											<FormLabel>{t("Client ID")}</FormLabel>
 											<FormControl>
-												<Input placeholder="Client ID" {...field} />
+												<Input placeholder={t("Client ID")} {...field} />
 											</FormControl>
 											<FormMessage />
 										</FormItem>
@@ -276,11 +281,11 @@ export const AddGiteaProvider = () => {
 									name="clientSecret"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Client Secret</FormLabel>
+											<FormLabel>{t("Client Secret")}</FormLabel>
 											<FormControl>
 												<Input
 													type="password"
-													placeholder="Client Secret"
+													placeholder={t("Client Secret")}
 													{...field}
 												/>
 											</FormControl>
@@ -290,7 +295,7 @@ export const AddGiteaProvider = () => {
 								/>
 
 								<Button isLoading={form.formState.isSubmitting}>
-									Configure Gitea App
+									{t("Configure Gitea App")}
 								</Button>
 							</div>
 						</CardContent>

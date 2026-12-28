@@ -1,11 +1,12 @@
 "use client";
 
-// import { ScrollArea } from "@acme/components/ui/scroll-area";
-// import { cn } from "@acme/components/lib/utils";
 import { ChevronRight, type LucideIcon } from "lucide-react";
 import { Accordion as AccordionPrimitive } from "radix-ui";
 import React from "react";
 import useResizeObserver from "use-resize-observer";
+// import { ScrollArea } from "@acme/components/ui/scroll-area";
+// import { cn } from "@acme/components/lib/utils";
+import { t } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
 import { ScrollArea } from "./scroll-area";
 
@@ -171,7 +172,7 @@ const TreeItem = React.forwardRef<HTMLDivElement, TreeItemProps>(
 											<AccordionContent className="pl-6">
 												{item.children.length === 0 && (
 													<div className="text-sm text-muted-foreground pl-6">
-														No items
+														{t("No items")}
 													</div>
 												)}
 												<TreeItem

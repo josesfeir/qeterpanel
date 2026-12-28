@@ -1,6 +1,7 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { ShowServers } from "~/components/dashboard/settings/servers/show-servers";
 import { pageTitle } from "~/lib/head";
+import { t } from "~/lib/i18n";
 
 export const Route = createFileRoute("/dashboard/settings/servers")({
 	validateSearch: (
@@ -19,7 +20,7 @@ export const Route = createFileRoute("/dashboard/settings/servers")({
 	loader: async ({ context }) => {
 		await context.trpc.settings.isCloud.prefetch();
 	},
-	head: ({ matches }) => pageTitle(matches, "Servers"),
+	head: ({ matches }) => pageTitle(matches, t("Servers")),
 	component: Page,
 });
 

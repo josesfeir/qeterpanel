@@ -11,6 +11,7 @@ import {
 	TableHeader,
 	TableRow,
 } from "~/components/ui/table";
+import { getLanguage, t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { ErrorState, LoadingState, SectionHeader } from "./section-header";
 import { SessionActions } from "./session-actions";
@@ -23,7 +24,9 @@ interface Props {
 const Stat = ({ label, value }: { label: string; value: number }) => (
 	<div className="rounded-lg border p-4">
 		<p className="text-xs uppercase text-muted-foreground">{label}</p>
-		<p className="text-2xl font-semibold">{value.toLocaleString()}</p>
+		<p className="text-2xl font-semibold">
+			{value.toLocaleString(getLanguage())}
+		</p>
 	</div>
 );
 
@@ -43,11 +46,11 @@ export const ActivityTab = ({ serverId, canEdit }: Props) => {
 	const [failedSearch, setFailedSearch] = useState("");
 	const [failedPage, setFailedPage] = useState(0);
 
-	if (isPending) return <LoadingState label="Reading login activity..." />;
+	if (isPending) return <LoadingState label={t("Reading login activity...")} />;
 	if (isError)
 		return (
 			<ErrorState
-				message={error.message}
+				message={t(error.message)}
 				onRetry={() => refetch()}
 				isRetrying={isRefetching}
 			/>
@@ -72,43 +75,43 @@ export const ActivityTab = ({ serverId, canEdit }: Props) => {
 	return (
 		<div className="flex flex-col gap-4">
 			<SectionHeader
-				title="Activity"
-				description="Who is connected and recent SSH login attempts."
+				title={t("Activity")}
+				description={t("Who is connected and recent SSH login attempts.")}
 				onRefresh={() => refetch()}
 				isRefreshing={isRefetching}
 			/>
 
 			<div className="grid gap-4 md:grid-cols-3">
 				<Stat
-					label="Active sessions"
+					label={t("Active sessions")}
 					value={(data.activeSessions ?? []).length}
 				/>
 				<Stat
-					label={`Failed logins (${failedWindow})`}
+					label={t("Failed logins ({failedWindow})", { failedWindow })}
 					value={data.failedLoginsTotal ?? 0}
 				/>
 				<Stat
-					label={`Attacking IPs (${failedWindow})`}
+					label={t("Attacking IPs ({failedWindow})", { failedWindow })}
 					value={data.failedLoginsUniqueIps ?? 0}
 				/>
 			</div>
 
 			<div className="space-y-2">
-				<h4 className="text-sm font-semibold">Active sessions</h4>
+				<h4 className="text-sm font-semibold">{t("Active sessions")}</h4>
 				<div className="rounded-lg border">
 					<Table>
 						<TableHeader>
 							<TableRow>
-								<TableHead>User</TableHead>
-								<TableHead>Terminal</TableHead>
-								<TableHead>From</TableHead>
-								<TableHead>Since</TableHead>
-								<TableHead className="text-right">Actions</TableHead>
+								<TableHead>{t("User")}</TableHead>
+								<TableHead>{t("Terminal")}</TableHead>
+								<TableHead>{t("From")}</TableHead>
+								<TableHead>{t("Since")}</TableHead>
+								<TableHead className="text-right">{t("Actions")}</TableHead>
 							</TableRow>
 						</TableHeader>
 						<TableBody>
 							{(data.activeSessions ?? []).length === 0 ? (
-								<EmptyRow colSpan={5} label="No active sessions" />
+								<EmptyRow colSpan={5} label={t("No active sessions")} />
 							) : (
 								(data.activeSessions ?? []).map((session) => {
 									const isPanelSession =
@@ -120,7 +123,7 @@ export const ActivityTab = ({ serverId, canEdit }: Props) => {
 											<TableCell>{session.terminal}</TableCell>
 											<TableCell className="font-mono text-xs">
 												<div className="flex items-center gap-2">
-													{session.from ?? "local"}
+													{session.from ?? t("local")}
 													{isPanelSession && (
 														<Badge variant="blue">QeterPanel</Badge>
 													)}
@@ -149,19 +152,22 @@ export const ActivityTab = ({ serverId, canEdit }: Props) => {
 
 			<div className="grid gap-4 lg:grid-cols-2">
 				<div className="space-y-2">
-					<h4 className="text-sm font-semibold">Recent logins</h4>
+					<h4 className="text-sm font-semibold">{t("Recent logins")}</h4>
 					<div className="rounded-lg border">
 						<Table>
 							<TableHeader>
 								<TableRow>
-									<TableHead>User</TableHead>
-									<TableHead>From</TableHead>
-									<TableHead>When</TableHead>
+									<TableHead>{t("User")}</TableHead>
+									<TableHead>{t("From")}</TableHead>
+									<TableHead>{t("When")}</TableHead>
 								</TableRow>
 							</TableHeader>
 							<TableBody>
 								{(data.recentLogins ?? []).length === 0 ? (
-									<EmptyRow colSpan={3} label="No login history available" />
+									<EmptyRow
+										colSpan={3}
+										label={t("No login history available")}
+									/>
 								) : (
 									(data.recentLogins ?? []).map((login, index) => (
 										<TableRow key={`${login.user}-${login.when}-${index}`}>
@@ -181,13 +187,14 @@ export const ActivityTab = ({ serverId, canEdit }: Props) => {
 				<div className="space-y-2">
 					<div className="flex items-center justify-between gap-2">
 						<h4 className="text-sm font-semibold">
-							Top failed login sources ({failedWindow})
+							{t("Top failed login sources (")}
+							{failedWindow})
 						</h4>
 						{failedLogins.length > 0 && (
 							<div className="relative w-48">
 								<Search className="absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
 								<Input
-									placeholder="Search IP"
+									placeholder={t("Search IP")}
 									className="h-8 pl-8 text-xs"
 									value={failedSearch}
 									onChange={(e) => {
@@ -202,8 +209,8 @@ export const ActivityTab = ({ serverId, canEdit }: Props) => {
 						<Table>
 							<TableHeader>
 								<TableRow>
-									<TableHead>IP address</TableHead>
-									<TableHead className="text-right">Attempts</TableHead>
+									<TableHead>{t("IP address")}</TableHead>
+									<TableHead className="text-right">{t("Attempts")}</TableHead>
 								</TableRow>
 							</TableHeader>
 							<TableBody>
@@ -212,8 +219,8 @@ export const ActivityTab = ({ serverId, canEdit }: Props) => {
 										colSpan={2}
 										label={
 											failedLogins.length === 0
-												? "No failed logins"
-												: "No matches"
+												? t("No failed logins")
+												: t("No matches")
 										}
 									/>
 								) : (
@@ -223,7 +230,7 @@ export const ActivityTab = ({ serverId, canEdit }: Props) => {
 												{source.ip}
 											</TableCell>
 											<TableCell className="text-right">
-												{source.attempts.toLocaleString()}
+												{source.attempts.toLocaleString(getLanguage())}
 											</TableCell>
 										</TableRow>
 									))
@@ -234,8 +241,9 @@ export const ActivityTab = ({ serverId, canEdit }: Props) => {
 					{filteredFailedLogins.length > FAILED_LOGINS_PAGE_SIZE && (
 						<div className="flex items-center justify-between text-xs text-muted-foreground">
 							<span>
-								{filteredFailedLogins.length.toLocaleString()} IPs · Page{" "}
-								{currentFailedPage + 1} of {failedPageCount}
+								{filteredFailedLogins.length.toLocaleString(getLanguage())}{" "}
+								{t("IPs · Page")} {currentFailedPage + 1} {t("of")}{" "}
+								{failedPageCount}
 							</span>
 							<div className="flex gap-1">
 								<Button

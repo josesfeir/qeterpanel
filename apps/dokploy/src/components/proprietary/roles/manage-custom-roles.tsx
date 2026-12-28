@@ -57,147 +57,284 @@ import {
 } from "~/components/ui/select";
 import { Switch } from "~/components/ui/switch";
 import { Textarea } from "~/components/ui/textarea";
+import { t } from "~/lib/i18n";
+import { pluralize } from "~/lib/utils";
 import { api } from "~/utils/api";
 
 /** Labels and descriptions for each resource */
 const RESOURCE_META: Record<string, { label: string; description: string }> = {
 	project: {
-		label: "Projects",
-		description: "Manage project creation and deletion",
+		get label() {
+			return t("Projects");
+		},
+		get description() {
+			return t("Manage project creation and deletion");
+		},
 	},
 	service: {
-		label: "Services",
-		description:
-			"Manage services (applications, databases, compose) within projects",
+		get label() {
+			return t("Services");
+		},
+		get description() {
+			return t(
+				"Manage services (applications, databases, compose) within projects",
+			);
+		},
 	},
 	environment: {
-		label: "Environments",
-		description: "Manage environment creation, viewing, and deletion",
+		get label() {
+			return t("Environments");
+		},
+		get description() {
+			return t("Manage environment creation, viewing, and deletion");
+		},
 	},
 	docker: {
 		label: "Docker",
-		description: "Access to Docker containers, images, and volumes management",
+		get description() {
+			return t("Access to Docker containers, images, and volumes management");
+		},
 	},
 	sshKeys: {
-		label: "SSH Keys",
-		description: "Manage SSH key configurations for servers and repositories",
+		get label() {
+			return t("SSH Keys");
+		},
+		get description() {
+			return t("Manage SSH key configurations for servers and repositories");
+		},
 	},
 	gitProviders: {
-		label: "Git Providers",
-		description: "Access to Git providers (GitHub, GitLab, Bitbucket, Gitea)",
+		get label() {
+			return t("Git Providers");
+		},
+		get description() {
+			return t("Access to Git providers (GitHub, GitLab, Bitbucket, Gitea)");
+		},
 	},
 	traefikFiles: {
-		label: "Traefik Files",
-		description: "Access to the Traefik file system configuration",
+		get label() {
+			return t("Traefik Files");
+		},
+		get description() {
+			return t("Access to the Traefik file system configuration");
+		},
 	},
 	api: {
-		label: "API / CLI",
-		description: "Access to API keys and CLI usage",
+		get label() {
+			return t("API / CLI");
+		},
+		get description() {
+			return t("Access to API keys and CLI usage");
+		},
 	},
 	// Enterprise-only resources
 	volume: {
-		label: "Volumes",
-		description: "Manage persistent volumes and mounts attached to services",
+		get label() {
+			return t("Volumes");
+		},
+		get description() {
+			return t("Manage persistent volumes and mounts attached to services");
+		},
 	},
 	deployment: {
-		label: "Deployments",
-		description: "Trigger, view, and cancel service deployments",
+		get label() {
+			return t("Deployments");
+		},
+		get description() {
+			return t("Trigger, view, and cancel service deployments");
+		},
 	},
 	envVars: {
-		label: "Service Env Vars",
-		description: "View and edit environment variables of services",
+		get label() {
+			return t("Service Env Vars");
+		},
+		get description() {
+			return t("View and edit environment variables of services");
+		},
 	},
 	projectEnvVars: {
-		label: "Project Shared Env Vars",
-		description: "View and edit shared environment variables at project level",
+		get label() {
+			return t("Project Shared Env Vars");
+		},
+		get description() {
+			return t("View and edit shared environment variables at project level");
+		},
 	},
 	environmentEnvVars: {
-		label: "Environment Shared Env Vars",
-		description:
-			"View and edit shared environment variables at environment level",
+		get label() {
+			return t("Environment Shared Env Vars");
+		},
+		get description() {
+			return t(
+				"View and edit shared environment variables at environment level",
+			);
+		},
 	},
 	server: {
-		label: "Servers",
-		description: "Manage remote servers and nodes",
+		get label() {
+			return t("Servers");
+		},
+		get description() {
+			return t("Manage remote servers and nodes");
+		},
 	},
 	registry: {
-		label: "Registries",
-		description: "Manage Docker image registries",
+		get label() {
+			return t("Registries");
+		},
+		get description() {
+			return t("Manage Docker image registries");
+		},
 	},
 	certificate: {
-		label: "Certificates",
-		description: "Manage SSL/TLS certificates",
+		get label() {
+			return t("Certificates");
+		},
+		get description() {
+			return t("Manage SSL/TLS certificates");
+		},
 	},
 	backup: {
-		label: "Backups",
-		description: "Manage database backups and restores",
+		get label() {
+			return t("Backups");
+		},
+		get description() {
+			return t("Manage database backups and restores");
+		},
 	},
 	volumeBackup: {
-		label: "Volume Backups",
-		description: "Manage Docker volume backups and restores",
+		get label() {
+			return t("Volume Backups");
+		},
+		get description() {
+			return t("Manage Docker volume backups and restores");
+		},
 	},
 	schedule: {
-		label: "Schedules",
-		description: "Manage scheduled jobs (commands, deployments, scripts)",
+		get label() {
+			return t("Schedules");
+		},
+		get description() {
+			return t("Manage scheduled jobs (commands, deployments, scripts)");
+		},
 	},
 	domain: {
-		label: "Domains",
-		description: "Manage custom domains assigned to services",
+		get label() {
+			return t("Domains");
+		},
+		get description() {
+			return t("Manage custom domains assigned to services");
+		},
 	},
 	destination: {
-		label: "S3 Destinations",
-		description:
-			"Manage S3-compatible backup destinations (AWS, Cloudflare R2, etc.)",
+		get label() {
+			return t("S3 Destinations");
+		},
+		get description() {
+			return t(
+				"Manage S3-compatible backup destinations (AWS, Cloudflare R2, etc.)",
+			);
+		},
 	},
 	notification: {
-		label: "Notifications",
-		description:
-			"Manage notification providers (Slack, Discord, Telegram, etc.)",
+		get label() {
+			return t("Notifications");
+		},
+		get description() {
+			return t(
+				"Manage notification providers (Slack, Discord, Telegram, etc.)",
+			);
+		},
 	},
 	tag: {
-		label: "Tags",
-		description: "Manage tags to organize and categorize projects",
+		get label() {
+			return t("Tags");
+		},
+		get description() {
+			return t("Manage tags to organize and categorize projects");
+		},
 	},
 	member: {
-		label: "Users",
-		description: "Manage organization members, invitations, and roles",
+		get label() {
+			return t("Users");
+		},
+		get description() {
+			return t("Manage organization members, invitations, and roles");
+		},
 	},
 	logs: {
-		label: "Logs",
-		description: "View service and deployment logs",
+		get label() {
+			return t("Logs");
+		},
+		get description() {
+			return t("View service and deployment logs");
+		},
 	},
 	monitoring: {
-		label: "Monitoring",
-		description: "View server and service metrics (CPU, RAM, disk)",
+		get label() {
+			return t("Monitoring");
+		},
+		get description() {
+			return t("View server and service metrics (CPU, RAM, disk)");
+		},
 	},
 	auditLog: {
-		label: "Audit Logs",
-		description: "View the audit log of actions performed in the organization",
+		get label() {
+			return t("Audit Logs");
+		},
+		get description() {
+			return t("View the audit log of actions performed in the organization");
+		},
 	},
 	vaultProvider: {
-		label: "Secrets Providers",
-		description:
-			"Manage external secret managers (HashiCorp Vault, AWS, Azure, Infisical, Doppler, Scaleway, Phase) and where their secrets can be referenced",
+		get label() {
+			return t("Secrets Providers");
+		},
+		get description() {
+			return t(
+				"Manage external secret managers (HashiCorp Vault, AWS, Azure, Infisical, Doppler, Scaleway, Phase) and where their secrets can be referenced",
+			);
+		},
 	},
 	dnsProvider: {
-		label: "DNS Providers",
-		description:
-			"Manage DNS providers (Cloudflare, AWS Route53) and create, update, or delete their DNS records",
+		get label() {
+			return t("DNS Providers");
+		},
+		get description() {
+			return t(
+				"Manage DNS providers (Cloudflare, AWS Route53) and create, update, or delete their DNS records",
+			);
+		},
 	},
 	sandbox: {
-		label: "Sandboxes",
-		description:
-			"Create ephemeral sandbox containers, run commands and manage files inside them",
+		get label() {
+			return t("Sandboxes");
+		},
+		get description() {
+			return t(
+				"Create ephemeral sandbox containers, run commands and manage files inside them",
+			);
+		},
 	},
 	telemetryProvider: {
-		label: "Logs & Metrics",
-		description:
-			"Manage the providers (Grafana Loki, Prometheus, Datadog, New Relic, etc.) that container logs and metrics are shipped to",
+		get label() {
+			return t("Logs & Metrics");
+		},
+		get description() {
+			return t(
+				"Manage the providers (Grafana Loki, Prometheus, Datadog, New Relic, etc.) that container logs and metrics are shipped to",
+			);
+		},
 	},
 	ai: {
-		label: "AI Settings",
-		description:
-			"Manage AI providers, models, and use AI features (log analysis, suggestions)",
+		get label() {
+			return t("AI Settings");
+		},
+		get description() {
+			return t(
+				"Manage AI providers, models, and use AI features (log analysis, suggestions)",
+			);
+		},
 	},
 };
 
@@ -207,340 +344,805 @@ const ACTION_META: Record<
 	Record<string, { label: string; description: string }>
 > = {
 	project: {
-		create: { label: "Create", description: "Create new projects" },
+		create: {
+			get label() {
+				return t("Create");
+			},
+			get description() {
+				return t("Create new projects");
+			},
+		},
 		delete: {
-			label: "Delete",
-			description: "Delete projects and all their content",
+			get label() {
+				return t("Delete");
+			},
+			get description() {
+				return t("Delete projects and all their content");
+			},
 		},
 	},
 	service: {
 		create: {
-			label: "Create",
-			description: "Create new services inside projects",
+			get label() {
+				return t("Create");
+			},
+			get description() {
+				return t("Create new services inside projects");
+			},
 		},
 		read: {
-			label: "Read",
-			description: "View services, logs, and deployments",
+			get label() {
+				return t("Read");
+			},
+			get description() {
+				return t("View services, logs, and deployments");
+			},
 		},
 		delete: {
-			label: "Delete",
-			description: "Delete services from projects",
+			get label() {
+				return t("Delete");
+			},
+			get description() {
+				return t("Delete services from projects");
+			},
 		},
 	},
 	environment: {
 		create: {
-			label: "Create",
-			description: "Create new environments in projects",
+			get label() {
+				return t("Create");
+			},
+			get description() {
+				return t("Create new environments in projects");
+			},
 		},
 		read: {
-			label: "Read",
-			description: "View environments and their services",
+			get label() {
+				return t("Read");
+			},
+			get description() {
+				return t("View environments and their services");
+			},
 		},
 		delete: {
-			label: "Delete",
-			description: "Delete environments and their content",
+			get label() {
+				return t("Delete");
+			},
+			get description() {
+				return t("Delete environments and their content");
+			},
 		},
 	},
 	docker: {
 		read: {
-			label: "Read",
-			description: "View Docker containers, images, networks, and volumes",
+			get label() {
+				return t("Read");
+			},
+			get description() {
+				return t("View Docker containers, images, networks, and volumes");
+			},
 		},
 	},
 	sshKeys: {
 		read: {
-			label: "Read",
-			description: "View SSH key configurations",
+			get label() {
+				return t("Read");
+			},
+			get description() {
+				return t("View SSH key configurations");
+			},
 		},
 		create: {
-			label: "Create",
-			description: "Create and edit SSH keys",
+			get label() {
+				return t("Create");
+			},
+			get description() {
+				return t("Create and edit SSH keys");
+			},
 		},
 		delete: {
-			label: "Delete",
-			description: "Remove SSH keys",
+			get label() {
+				return t("Delete");
+			},
+			get description() {
+				return t("Remove SSH keys");
+			},
 		},
 	},
 	gitProviders: {
 		read: {
-			label: "Read",
-			description: "View Git provider connections",
+			get label() {
+				return t("Read");
+			},
+			get description() {
+				return t("View Git provider connections");
+			},
 		},
 		create: {
-			label: "Create",
-			description: "Create and update Git provider connections",
+			get label() {
+				return t("Create");
+			},
+			get description() {
+				return t("Create and update Git provider connections");
+			},
 		},
 		delete: {
-			label: "Delete",
-			description: "Remove Git provider connections",
+			get label() {
+				return t("Delete");
+			},
+			get description() {
+				return t("Remove Git provider connections");
+			},
 		},
 	},
 	traefikFiles: {
 		read: {
-			label: "Read",
-			description: "View Traefik configuration files",
+			get label() {
+				return t("Read");
+			},
+			get description() {
+				return t("View Traefik configuration files");
+			},
 		},
 		write: {
-			label: "Write",
-			description: "Edit and save Traefik configuration files",
+			get label() {
+				return t("Write");
+			},
+			get description() {
+				return t("Edit and save Traefik configuration files");
+			},
 		},
 	},
 	api: {
 		read: {
-			label: "Read",
-			description: "Create and manage API keys for CLI access",
+			get label() {
+				return t("Read");
+			},
+			get description() {
+				return t("Create and manage API keys for CLI access");
+			},
 		},
 	},
 	volume: {
 		read: {
-			label: "Read",
-			description: "View volumes and mounts attached to services",
+			get label() {
+				return t("Read");
+			},
+			get description() {
+				return t("View volumes and mounts attached to services");
+			},
 		},
-		create: { label: "Create", description: "Add and edit volumes and mounts" },
+		create: {
+			get label() {
+				return t("Create");
+			},
+			get description() {
+				return t("Add and edit volumes and mounts");
+			},
+		},
 		delete: {
-			label: "Delete",
-			description: "Remove volumes and mounts from services",
+			get label() {
+				return t("Delete");
+			},
+			get description() {
+				return t("Remove volumes and mounts from services");
+			},
 		},
 	},
 	deployment: {
-		read: { label: "Read", description: "View deployment history and status" },
-		create: {
-			label: "Deploy",
-			description: "Trigger new deployments manually",
+		read: {
+			get label() {
+				return t("Read");
+			},
+			get description() {
+				return t("View deployment history and status");
+			},
 		},
-		cancel: { label: "Cancel", description: "Cancel running deployments" },
+		create: {
+			get label() {
+				return t("Deploy");
+			},
+			get description() {
+				return t("Trigger new deployments manually");
+			},
+		},
+		cancel: {
+			get label() {
+				return t("Cancel");
+			},
+			get description() {
+				return t("Cancel running deployments");
+			},
+		},
 	},
 	envVars: {
-		read: { label: "Read", description: "View environment variable values" },
+		read: {
+			get label() {
+				return t("Read");
+			},
+			get description() {
+				return t("View environment variable values");
+			},
+		},
 		write: {
-			label: "Write",
-			description: "Create, update, and delete environment variables",
+			get label() {
+				return t("Write");
+			},
+			get description() {
+				return t("Create, update, and delete environment variables");
+			},
 		},
 	},
 	projectEnvVars: {
 		read: {
-			label: "Read",
-			description: "View project-level shared environment variables",
+			get label() {
+				return t("Read");
+			},
+			get description() {
+				return t("View project-level shared environment variables");
+			},
 		},
 		write: {
-			label: "Write",
-			description: "Edit project-level shared environment variables",
+			get label() {
+				return t("Write");
+			},
+			get description() {
+				return t("Edit project-level shared environment variables");
+			},
 		},
 	},
 	environmentEnvVars: {
 		read: {
-			label: "Read",
-			description: "View environment-level shared environment variables",
+			get label() {
+				return t("Read");
+			},
+			get description() {
+				return t("View environment-level shared environment variables");
+			},
 		},
 		write: {
-			label: "Write",
-			description: "Edit environment-level shared environment variables",
+			get label() {
+				return t("Write");
+			},
+			get description() {
+				return t("Edit environment-level shared environment variables");
+			},
 		},
 	},
 	server: {
 		read: {
-			label: "Read",
-			description: "View server list and connection details",
+			get label() {
+				return t("Read");
+			},
+			get description() {
+				return t("View server list and connection details");
+			},
 		},
-		create: { label: "Create", description: "Add new remote servers" },
+		create: {
+			get label() {
+				return t("Create");
+			},
+			get description() {
+				return t("Add new remote servers");
+			},
+		},
 		delete: {
-			label: "Delete",
-			description: "Remove servers from the organization",
+			get label() {
+				return t("Delete");
+			},
+			get description() {
+				return t("Remove servers from the organization");
+			},
 		},
 		terminal: {
-			label: "Terminal",
-			description: "Open an SSH root shell on remote servers",
+			get label() {
+				return t("Terminal");
+			},
+			get description() {
+				return t("Open an SSH root shell on remote servers");
+			},
 		},
 	},
 	registry: {
-		read: { label: "Read", description: "View configured Docker registries" },
-		create: { label: "Create", description: "Add new Docker registries" },
-		delete: { label: "Delete", description: "Remove Docker registries" },
+		read: {
+			get label() {
+				return t("Read");
+			},
+			get description() {
+				return t("View configured Docker registries");
+			},
+		},
+		create: {
+			get label() {
+				return t("Create");
+			},
+			get description() {
+				return t("Add new Docker registries");
+			},
+		},
+		delete: {
+			get label() {
+				return t("Delete");
+			},
+			get description() {
+				return t("Remove Docker registries");
+			},
+		},
 	},
 	certificate: {
-		read: { label: "Read", description: "View SSL/TLS certificates" },
-		create: {
-			label: "Create",
-			description: "Issue and configure new certificates",
+		read: {
+			get label() {
+				return t("Read");
+			},
+			get description() {
+				return t("View SSL/TLS certificates");
+			},
 		},
-		delete: { label: "Delete", description: "Remove certificates" },
+		create: {
+			get label() {
+				return t("Create");
+			},
+			get description() {
+				return t("Issue and configure new certificates");
+			},
+		},
+		delete: {
+			get label() {
+				return t("Delete");
+			},
+			get description() {
+				return t("Remove certificates");
+			},
+		},
 	},
 	backup: {
-		read: { label: "Read", description: "View backup history and status" },
-		create: { label: "Create", description: "Trigger manual backups" },
-		delete: { label: "Delete", description: "Delete backup files" },
+		read: {
+			get label() {
+				return t("Read");
+			},
+			get description() {
+				return t("View backup history and status");
+			},
+		},
+		create: {
+			get label() {
+				return t("Create");
+			},
+			get description() {
+				return t("Trigger manual backups");
+			},
+		},
+		delete: {
+			get label() {
+				return t("Delete");
+			},
+			get description() {
+				return t("Delete backup files");
+			},
+		},
 		restore: {
-			label: "Restore",
-			description: "Restore a database from a backup",
+			get label() {
+				return t("Restore");
+			},
+			get description() {
+				return t("Restore a database from a backup");
+			},
 		},
 	},
 	volumeBackup: {
 		read: {
-			label: "Read",
-			description: "View volume backup history and status",
+			get label() {
+				return t("Read");
+			},
+			get description() {
+				return t("View volume backup history and status");
+			},
 		},
 		create: {
-			label: "Create",
-			description: "Create and trigger volume backups",
+			get label() {
+				return t("Create");
+			},
+			get description() {
+				return t("Create and trigger volume backups");
+			},
 		},
 		update: {
-			label: "Update",
-			description: "Update volume backup configuration",
+			get label() {
+				return t("Update");
+			},
+			get description() {
+				return t("Update volume backup configuration");
+			},
 		},
-		delete: { label: "Delete", description: "Delete volume backup files" },
+		delete: {
+			get label() {
+				return t("Delete");
+			},
+			get description() {
+				return t("Delete volume backup files");
+			},
+		},
 		restore: {
-			label: "Restore",
-			description: "Restore a Docker volume from a backup",
+			get label() {
+				return t("Restore");
+			},
+			get description() {
+				return t("Restore a Docker volume from a backup");
+			},
 		},
 	},
 	schedule: {
 		read: {
-			label: "Read",
-			description: "View scheduled jobs and their history",
+			get label() {
+				return t("Read");
+			},
+			get description() {
+				return t("View scheduled jobs and their history");
+			},
 		},
-		create: { label: "Create", description: "Create and run scheduled jobs" },
+		create: {
+			get label() {
+				return t("Create");
+			},
+			get description() {
+				return t("Create and run scheduled jobs");
+			},
+		},
 		update: {
-			label: "Update",
-			description: "Update scheduled job configuration",
+			get label() {
+				return t("Update");
+			},
+			get description() {
+				return t("Update scheduled job configuration");
+			},
 		},
-		delete: { label: "Delete", description: "Delete scheduled jobs" },
+		delete: {
+			get label() {
+				return t("Delete");
+			},
+			get description() {
+				return t("Delete scheduled jobs");
+			},
+		},
 	},
 	domain: {
-		read: { label: "Read", description: "View domains assigned to services" },
-		create: { label: "Create", description: "Assign new domains to services" },
-		delete: { label: "Delete", description: "Remove domains from services" },
+		read: {
+			get label() {
+				return t("Read");
+			},
+			get description() {
+				return t("View domains assigned to services");
+			},
+		},
+		create: {
+			get label() {
+				return t("Create");
+			},
+			get description() {
+				return t("Assign new domains to services");
+			},
+		},
+		delete: {
+			get label() {
+				return t("Delete");
+			},
+			get description() {
+				return t("Remove domains from services");
+			},
+		},
 	},
 	destination: {
-		read: { label: "Read", description: "View S3 backup destinations" },
-		create: { label: "Create", description: "Add and edit S3 destinations" },
-		delete: { label: "Delete", description: "Remove S3 destinations" },
+		read: {
+			get label() {
+				return t("Read");
+			},
+			get description() {
+				return t("View S3 backup destinations");
+			},
+		},
+		create: {
+			get label() {
+				return t("Create");
+			},
+			get description() {
+				return t("Add and edit S3 destinations");
+			},
+		},
+		delete: {
+			get label() {
+				return t("Delete");
+			},
+			get description() {
+				return t("Remove S3 destinations");
+			},
+		},
 	},
 	notification: {
-		read: { label: "Read", description: "View notification providers" },
-		create: {
-			label: "Create",
-			description: "Add and edit notification providers",
+		read: {
+			get label() {
+				return t("Read");
+			},
+			get description() {
+				return t("View notification providers");
+			},
 		},
-		delete: { label: "Delete", description: "Remove notification providers" },
+		create: {
+			get label() {
+				return t("Create");
+			},
+			get description() {
+				return t("Add and edit notification providers");
+			},
+		},
+		delete: {
+			get label() {
+				return t("Delete");
+			},
+			get description() {
+				return t("Remove notification providers");
+			},
+		},
 	},
 	tag: {
-		read: { label: "Read", description: "View tags" },
-		create: { label: "Create", description: "Create new tags" },
-		update: { label: "Update", description: "Edit existing tags" },
-		delete: { label: "Delete", description: "Delete tags" },
+		read: {
+			get label() {
+				return t("Read");
+			},
+			get description() {
+				return t("View tags");
+			},
+		},
+		create: {
+			get label() {
+				return t("Create");
+			},
+			get description() {
+				return t("Create new tags");
+			},
+		},
+		update: {
+			get label() {
+				return t("Update");
+			},
+			get description() {
+				return t("Edit existing tags");
+			},
+		},
+		delete: {
+			get label() {
+				return t("Delete");
+			},
+			get description() {
+				return t("Delete tags");
+			},
+		},
 	},
 	member: {
 		read: {
-			label: "Read",
-			description: "View the list of organization members",
+			get label() {
+				return t("Read");
+			},
+			get description() {
+				return t("View the list of organization members");
+			},
 		},
 		create: {
-			label: "Create",
-			description: "Invite new members to the organization",
+			get label() {
+				return t("Create");
+			},
+			get description() {
+				return t("Invite new members to the organization");
+			},
 		},
 		update: {
-			label: "Update",
-			description: "Change member roles and permissions",
+			get label() {
+				return t("Update");
+			},
+			get description() {
+				return t("Change member roles and permissions");
+			},
 		},
 		delete: {
-			label: "Delete",
-			description: "Remove members from the organization",
+			get label() {
+				return t("Delete");
+			},
+			get description() {
+				return t("Remove members from the organization");
+			},
 		},
 	},
 	logs: {
-		read: { label: "Read", description: "View real-time and historical logs" },
+		read: {
+			get label() {
+				return t("Read");
+			},
+			get description() {
+				return t("View real-time and historical logs");
+			},
+		},
 	},
 	monitoring: {
 		read: {
-			label: "Read",
-			description: "View CPU, RAM, disk, and network metrics",
+			get label() {
+				return t("Read");
+			},
+			get description() {
+				return t("View CPU, RAM, disk, and network metrics");
+			},
 		},
 	},
 	auditLog: {
-		read: { label: "Read", description: "View the audit log history" },
+		read: {
+			get label() {
+				return t("Read");
+			},
+			get description() {
+				return t("View the audit log history");
+			},
+		},
 	},
 	vaultProvider: {
 		read: {
-			label: "Read",
-			description: "View providers and secret names for env autocomplete",
+			get label() {
+				return t("Read");
+			},
+			get description() {
+				return t("View providers and secret names for env autocomplete");
+			},
 		},
 		create: {
-			label: "Create",
-			description: "Connect new secret providers and test their connection",
+			get label() {
+				return t("Create");
+			},
+			get description() {
+				return t("Connect new secret providers and test their connection");
+			},
 		},
 		update: {
-			label: "Update",
-			description:
-				"Edit provider credentials and project/environment assignments",
+			get label() {
+				return t("Update");
+			},
+			get description() {
+				return t(
+					"Edit provider credentials and project/environment assignments",
+				);
+			},
 		},
-		delete: { label: "Delete", description: "Remove secret providers" },
+		delete: {
+			get label() {
+				return t("Delete");
+			},
+			get description() {
+				return t("Remove secret providers");
+			},
+		},
 	},
 	dnsProvider: {
 		read: {
-			label: "Read",
-			description: "View configured DNS providers and their zones/records",
+			get label() {
+				return t("Read");
+			},
+			get description() {
+				return t("View configured DNS providers and their zones/records");
+			},
 		},
 		create: {
-			label: "Create",
-			description:
-				"Connect new DNS providers, test their connection, and create records",
+			get label() {
+				return t("Create");
+			},
+			get description() {
+				return t(
+					"Connect new DNS providers, test their connection, and create records",
+				);
+			},
 		},
 		update: {
-			label: "Update",
-			description: "Edit provider credentials and update existing records",
+			get label() {
+				return t("Update");
+			},
+			get description() {
+				return t("Edit provider credentials and update existing records");
+			},
 		},
 		delete: {
-			label: "Delete",
-			description: "Remove DNS providers and delete their records",
+			get label() {
+				return t("Delete");
+			},
+			get description() {
+				return t("Remove DNS providers and delete their records");
+			},
 		},
 	},
 	sandbox: {
 		read: {
-			label: "Read",
-			description: "View sandboxes, their files and details",
+			get label() {
+				return t("Read");
+			},
+			get description() {
+				return t("View sandboxes, their files and details");
+			},
 		},
 		create: {
-			label: "Create",
-			description:
-				"Create sandboxes, run commands, write files, extend timeouts and kill them",
+			get label() {
+				return t("Create");
+			},
+			get description() {
+				return t(
+					"Create sandboxes, run commands, write files, extend timeouts and kill them",
+				);
+			},
 		},
 		delete: {
-			label: "Delete",
-			description: "Delete sandbox records and their containers",
+			get label() {
+				return t("Delete");
+			},
+			get description() {
+				return t("Delete sandbox records and their containers");
+			},
 		},
 	},
 	telemetryProvider: {
 		read: {
-			label: "Read",
-			description: "View configured logs and metrics providers",
+			get label() {
+				return t("Read");
+			},
+			get description() {
+				return t("View configured logs and metrics providers");
+			},
 		},
 		create: {
-			label: "Create",
-			description:
-				"Add new providers, test their connection and deploy the Vector agent",
+			get label() {
+				return t("Create");
+			},
+			get description() {
+				return t(
+					"Add new providers, test their connection and deploy the Vector agent",
+				);
+			},
 		},
 		delete: {
-			label: "Delete",
-			description: "Remove logs and metrics providers",
+			get label() {
+				return t("Delete");
+			},
+			get description() {
+				return t("Remove logs and metrics providers");
+			},
 		},
 	},
 	ai: {
 		read: {
-			label: "Read",
-			description:
-				"View AI providers and use AI features (log analysis, suggestions)",
+			get label() {
+				return t("Read");
+			},
+			get description() {
+				return t(
+					"View AI providers and use AI features (log analysis, suggestions)",
+				);
+			},
 		},
 		create: {
-			label: "Create",
-			description: "Add new AI provider configurations",
+			get label() {
+				return t("Create");
+			},
+			get description() {
+				return t("Add new AI provider configurations");
+			},
 		},
 		update: {
-			label: "Update",
-			description: "Edit AI provider settings and custom providers",
+			get label() {
+				return t("Update");
+			},
+			get description() {
+				return t("Edit AI provider settings and custom providers");
+			},
 		},
 		delete: {
-			label: "Delete",
-			description: "Remove AI provider configurations",
+			get label() {
+				return t("Delete");
+			},
+			get description() {
+				return t("Remove AI provider configurations");
+			},
 		},
 	},
 };
@@ -557,8 +1159,12 @@ const ROLE_PRESETS: {
 }[] = [
 	{
 		name: "viewer",
-		label: "Viewer",
-		description: "Read-only access across all resources",
+		get label() {
+			return t("Viewer");
+		},
+		get description() {
+			return t("Read-only access across all resources");
+		},
 		permissions: {
 			service: ["read"],
 			environment: ["read"],
@@ -590,8 +1196,12 @@ const ROLE_PRESETS: {
 	},
 	{
 		name: "developer",
-		label: "Developer",
-		description: "Deploy services, manage env vars, domains, and view logs",
+		get label() {
+			return t("Developer");
+		},
+		get description() {
+			return t("Deploy services, manage env vars, domains, and view logs");
+		},
 		permissions: {
 			project: ["create"],
 			service: ["create", "read"],
@@ -612,8 +1222,12 @@ const ROLE_PRESETS: {
 	},
 	{
 		name: "deployer",
-		label: "Deployer",
-		description: "Trigger and manage deployments only",
+		get label() {
+			return t("Deployer");
+		},
+		get description() {
+			return t("Trigger and manage deployments only");
+		},
 		permissions: {
 			service: ["read"],
 			environment: ["read"],
@@ -624,9 +1238,14 @@ const ROLE_PRESETS: {
 	},
 	{
 		name: "devops",
-		label: "DevOps",
-		description:
-			"Full infrastructure access: servers, registries, certs, backups, and deployments",
+		get label() {
+			return t("DevOps");
+		},
+		get description() {
+			return t(
+				"Full infrastructure access: servers, registries, certs, backups, and deployments",
+			);
+		},
 		permissions: {
 			project: ["create", "delete"],
 			service: ["create", "read", "delete"],
@@ -679,19 +1298,20 @@ export const ManageCustomRoles = () => {
 				<CardHeader>
 					<CardTitle className="text-xl flex flex-row gap-2">
 						<ShieldCheck className="size-6 text-muted-foreground self-center" />
-						Custom Roles
+						{t("Custom Roles")}
 					</CardTitle>
 					<CardDescription>
-						Create and manage custom roles with fine-grained permissions
+						{t("Create and manage custom roles with fine-grained permissions")}
 					</CardDescription>
 				</CardHeader>
 				<CardContent className="px-3 sm:px-6 border-t pt-6">
 					<EnterpriseFeatureGate
 						lockedProps={{
-							title: "Custom Roles",
-							description:
+							title: t("Custom Roles"),
+							description: t(
 								"Custom roles with fine-grained permissions are part of Dokploy Enterprise. Add a valid license to create and assign custom roles.",
-							ctaLabel: "Go to License",
+							),
+							ctaLabel: t("Go to License"),
 						}}
 					>
 						<CustomRolesContent />
@@ -787,21 +1407,27 @@ function HandleCustomRole({
 					permissions,
 					...domainRestriction,
 				});
-				toast.success(`Role "${newName ?? roleName}" updated`);
+				toast.success(
+					t('Role "{roleName}" updated', { roleName: newName ?? roleName }),
+				);
 			} else {
 				await createRole({
 					roleName: data.roleName,
 					permissions,
 					...domainRestriction,
 				});
-				toast.success(`Role "${data.roleName}" created`);
+				toast.success(
+					t('Role "{roleName}" created', { roleName: data.roleName }),
+				);
 			}
 			if (!isEdit) {
 				setOpen(false);
 			}
 			onSuccess();
 		} catch (error) {
-			let message = `Error ${isEdit ? "updating" : "creating"} role`;
+			let message = isEdit
+				? t("Error updating role")
+				: t("Error creating role");
 			if (error instanceof Error) {
 				try {
 					const parsed = JSON.parse(error.message);
@@ -823,24 +1449,24 @@ function HandleCustomRole({
 			<DialogTrigger asChild>
 				{isEdit ? (
 					<Button variant="outline" size="sm" className="h-7 text-xs">
-						Edit
+						{t("Edit")}
 					</Button>
 				) : (
 					<Button size="sm">
 						<PlusIcon className="size-4 mr-1" />
-						Create Role
+						{t("Create Role")}
 					</Button>
 				)}
 			</DialogTrigger>
 			<DialogContent className="max-h-[85vh] sm:max-w-5xl overflow-y-auto space-y-2">
 				<DialogHeader>
 					<DialogTitle>
-						{isEdit ? "Edit Role" : "Create Custom Role"}
+						{isEdit ? t("Edit Role") : t("Create Custom Role")}
 					</DialogTitle>
 					<DialogDescription>
 						{isEdit
-							? "Update permissions for this role"
-							: "Define a new role with specific permissions"}
+							? t("Update permissions for this role")
+							: t("Define a new role with specific permissions")}
 					</DialogDescription>
 				</DialogHeader>
 				<Form {...form}>
@@ -854,10 +1480,10 @@ function HandleCustomRole({
 							name="roleName"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Role Name</FormLabel>
+									<FormLabel>{t("Role Name")}</FormLabel>
 									<FormControl>
 										<Input
-											placeholder="e.g. developer, viewer, deployer"
+											placeholder={t("e.g. developer, viewer, deployer")}
 											{...field}
 										/>
 									</FormControl>
@@ -871,7 +1497,7 @@ function HandleCustomRole({
 					<div className="space-y-2 mt-4">
 						<p className="text-sm font-medium flex items-center gap-1.5">
 							<Sparkles className="size-3.5 text-muted-foreground" />
-							Start from a preset
+							{t("Start from a preset")}
 						</p>
 						<div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
 							{ROLE_PRESETS.map((preset) => (
@@ -903,7 +1529,7 @@ function HandleCustomRole({
 							className={`size-4 text-muted-foreground transition-transform ${domainsOpen ? "rotate-90" : ""}`}
 						/>
 						<Globe className="size-4 text-muted-foreground" />
-						Domain restrictions
+						{t("Domain restrictions")}
 						{allowedDomains.length > 0 && (
 							<span className="text-xs font-normal text-muted-foreground">
 								({allowedDomains.length})
@@ -913,12 +1539,14 @@ function HandleCustomRole({
 					{domainsOpen && (
 						<div className="space-y-3 px-4 pb-4">
 							<div className="space-y-1">
-								<Label htmlFor="allowed-domains">Allowed domains</Label>
+								<Label htmlFor="allowed-domains">{t("Allowed domains")}</Label>
 								<p className="text-xs text-muted-foreground">
-									Members can only use one-level subdomains under these
-									wildcards (e.g. <code>*.lab.example.com</code> allows{" "}
-									<code>app.lab.example.com</code>). One per line. Leave empty
-									for no restriction.
+									{t(
+										"Members can only use one-level subdomains under these wildcards (e.g.",
+									)}{" "}
+									<code>*.lab.example.com</code> {t("allows")}{" "}
+									<code>app.lab.example.com</code>
+									{t("). One per line. Leave empty for no restriction.")}
 								</p>
 							</div>
 							<Textarea
@@ -931,9 +1559,11 @@ function HandleCustomRole({
 							/>
 							<div className="flex items-center justify-between gap-4">
 								<div className="space-y-0.5">
-									<Label htmlFor="require-https">Require HTTPS</Label>
+									<Label htmlFor="require-https">{t("Require HTTPS")}</Label>
 									<p className="text-xs text-muted-foreground">
-										Domains created by these members must have HTTPS enabled.
+										{t(
+											"Domains created by these members must have HTTPS enabled.",
+										)}
 									</p>
 								</div>
 								<Switch
@@ -945,9 +1575,9 @@ function HandleCustomRole({
 							</div>
 							{allowedDomains.length > 0 && (
 								<p className="text-xs text-muted-foreground">
-									Traefik labels inside compose files are not validated. Roles
-									with allowed domains cannot write Traefik files, use the
-									server terminal or set Traefik labels.
+									{t(
+										"Traefik labels inside compose files are not validated. Roles with allowed domains cannot write Traefik files, use the server terminal or set Traefik labels.",
+									)}
 								</p>
 							)}
 						</div>
@@ -964,7 +1594,7 @@ function HandleCustomRole({
 						form="handle-role-form"
 						type="submit"
 					>
-						{isEdit ? "Save Changes" : "Create Role"}
+						{isEdit ? t("Save Changes") : t("Create Role")}
 					</Button>
 				</DialogFooter>
 			</DialogContent>
@@ -995,14 +1625,14 @@ const DefaultRoleSection = ({ customRoles }: { customRoles: string[] }) => {
 			defaultRole: value,
 		})
 			.then(() => {
-				toast.success("Default role updated");
+				toast.success(t("Default role updated"));
 				utils.organization.active.invalidate();
 			})
 			.catch((error) => {
 				toast.error(
 					error instanceof Error
-						? error.message
-						: "Error updating default role",
+						? t(error.message)
+						: t("Error updating default role"),
 				);
 			});
 	};
@@ -1010,20 +1640,23 @@ const DefaultRoleSection = ({ customRoles }: { customRoles: string[] }) => {
 	return (
 		<div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-lg border bg-muted/20 p-4">
 			<div className="space-y-0.5">
-				<p className="text-sm font-medium">Default role for new members</p>
+				<p className="text-sm font-medium">
+					{t("Default role for new members")}
+				</p>
 				<p className="text-xs text-muted-foreground">
-					Assigned automatically to users joining through SSO and preselected
-					when creating invitations.
+					{t(
+						"Assigned automatically to users joining through SSO and preselected when creating invitations.",
+					)}
 				</p>
 			</div>
 			<div className="flex items-center gap-2">
 				<Select value={value} onValueChange={setSelectedRole}>
 					<SelectTrigger className="w-40">
-						<SelectValue placeholder="Select a role" />
+						<SelectValue placeholder={t("Select a role")} />
 					</SelectTrigger>
 					<SelectContent>
-						<SelectItem value="member">Member</SelectItem>
-						<SelectItem value="admin">Admin</SelectItem>
+						<SelectItem value="member">{t("Member")}</SelectItem>
+						<SelectItem value="admin">{t("Admin")}</SelectItem>
 						{customRoles.map((role) => (
 							<SelectItem key={role} value={role}>
 								{role}
@@ -1037,7 +1670,7 @@ const DefaultRoleSection = ({ customRoles }: { customRoles: string[] }) => {
 					disabled={value === currentRole}
 					onClick={onSave}
 				>
-					Save
+					{t("Save")}
 				</Button>
 			</div>
 		</div>
@@ -1055,10 +1688,10 @@ const CustomRolesContent = () => {
 	const handleDelete = async (roleName: string) => {
 		try {
 			await deleteRole({ roleName });
-			toast.success(`Role "${roleName}" deleted`);
+			toast.success(t('Role "{roleName}" deleted', { roleName }));
 			refetch();
 		} catch (error) {
-			let message = "Error deleting role";
+			let message = t("Error deleting role");
 			if (error instanceof Error) {
 				try {
 					const parsed = JSON.parse(error.message);
@@ -1077,7 +1710,7 @@ const CustomRolesContent = () => {
 	if (isPending) {
 		return (
 			<div className="flex flex-row gap-2 items-center justify-center text-sm text-muted-foreground min-h-[15vh]">
-				<span>Loading...</span>
+				<span>{t("Loading...")}</span>
 				<Loader2 className="animate-spin size-4" />
 			</div>
 		);
@@ -1098,9 +1731,11 @@ const CustomRolesContent = () => {
 						<ShieldCheck className="size-7 text-muted-foreground" />
 					</div>
 					<div className="space-y-1">
-						<p className="text-sm font-medium">No custom roles yet</p>
+						<p className="text-sm font-medium">{t("No custom roles yet")}</p>
 						<p className="text-xs text-muted-foreground">
-							Create a role to define fine-grained access for your team members.
+							{t(
+								"Create a role to define fine-grained access for your team members.",
+							)}
 						</p>
 					</div>
 				</div>
@@ -1135,10 +1770,8 @@ const CustomRolesContent = () => {
 												)}
 											</div>
 											<p className="text-xs text-muted-foreground">
-												{enabledResources.length} resource
-												{enabledResources.length !== 1 ? "s" : ""} ·{" "}
-												{totalPermissions} permission
-												{totalPermissions !== 1 ? "s" : ""}
+												{pluralize(enabledResources.length, "resource")} ·{" "}
+												{pluralize(totalPermissions, "permission")}
 											</p>
 										</div>
 									</div>
@@ -1151,23 +1784,25 @@ const CustomRolesContent = () => {
 											onSuccess={refetch}
 										/>
 										<DialogAction
-											title="Delete Role"
+											title={t("Delete Role")}
 											description={
 												<div className="space-y-3">
 													{role.memberCount > 0 && (
 														<AlertBlock type="error">
 															<strong>
-																{role.memberCount} member
-																{role.memberCount !== 1 ? "s are" : " is"}{" "}
-																currently assigned
+																{role.memberCount} {t("member")}
+																{role.memberCount !== 1 ? t("s are") : t(" is")}{" "}
+																{t("currently assigned")}
 															</strong>{" "}
-															to this role. Reassign them before deleting.
+															{t(
+																"to this role. Reassign them before deleting.",
+															)}
 														</AlertBlock>
 													)}
 													<span>
-														Are you sure you want to delete the{" "}
-														<strong>"{role.role}"</strong> role? This action
-														cannot be undone.
+														{t("Are you sure you want to delete the")}{" "}
+														<strong>"{role.role}"</strong>{" "}
+														{t("role? This action cannot be undone.")}
 													</span>
 												</div>
 											}
@@ -1236,7 +1871,7 @@ function MembersBadge({
 			</PopoverTrigger>
 			<PopoverContent className="w-64 p-2" align="start">
 				<p className="text-xs font-medium text-muted-foreground mb-2 px-1">
-					Assigned members
+					{t("Assigned members")}
 				</p>
 				{isLoading ? (
 					<div className="flex items-center justify-center py-4">
@@ -1267,7 +1902,7 @@ function MembersBadge({
 					</ul>
 				) : (
 					<p className="text-xs text-muted-foreground px-1 py-2">
-						No members found.
+						{t("No members found.")}
 					</p>
 				)}
 			</PopoverContent>
@@ -1287,7 +1922,7 @@ function PermissionEditor({
 }) {
 	return (
 		<div className="space-y-3 mt-4">
-			<p className="text-sm font-medium">Permissions</p>
+			<p className="text-sm font-medium">{t("Permissions")}</p>
 			<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
 				{resources.map(([resource, actions]) => {
 					const meta = RESOURCE_META[resource];

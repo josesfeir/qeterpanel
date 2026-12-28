@@ -14,6 +14,7 @@ import {
 	FormMessage,
 } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 export const labelsFormSchema = z.object({
@@ -125,11 +126,11 @@ export const LabelsForm = ({ id, type }: LabelsFormProps) => {
 				labelsSwarm: labelsToSend,
 			});
 
-			toast.success("Labels updated successfully");
+			toast.success(t("Labels updated successfully"));
 			refetch();
 		} catch (error) {
-			toast.error("Error updating labels", {
-				description: error instanceof Error ? error.message : undefined,
+			toast.error(t("Error updating labels"), {
+				description: error instanceof Error ? t(error.message) : undefined,
 			});
 		} finally {
 			setIsLoading(false);
@@ -140,9 +141,9 @@ export const LabelsForm = ({ id, type }: LabelsFormProps) => {
 		<Form {...form}>
 			<form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
 				<div>
-					<FormLabel>Labels</FormLabel>
+					<FormLabel>{t("Labels")}</FormLabel>
 					<FormDescription>
-						Add key-value labels to your service
+						{t("Add key-value labels to your service")}
 					</FormDescription>
 					<div className="space-y-2 mt-2">
 						{fields.map((field, index) => (
@@ -177,7 +178,7 @@ export const LabelsForm = ({ id, type }: LabelsFormProps) => {
 									size="sm"
 									onClick={() => remove(index)}
 								>
-									Remove
+									{t("Remove")}
 								</Button>
 							</div>
 						))}
@@ -187,7 +188,7 @@ export const LabelsForm = ({ id, type }: LabelsFormProps) => {
 							size="sm"
 							onClick={() => append({ key: "", value: "" })}
 						>
-							Add Label
+							{t("Add Label")}
 						</Button>
 					</div>
 				</div>
@@ -200,10 +201,10 @@ export const LabelsForm = ({ id, type }: LabelsFormProps) => {
 							form.reset({ labels: [] });
 						}}
 					>
-						Clear
+						{t("Clear")}
 					</Button>
 					<Button type="submit" isLoading={isLoading}>
-						Save Labels
+						{t("Save Labels")}
 					</Button>
 				</div>
 			</form>

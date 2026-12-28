@@ -27,6 +27,7 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { t } from "~/lib/i18n";
 import { api, type RouterOutputs } from "~/utils/api";
 import { RequestDistributionChart } from "./request-distribution-chart";
 import { RequestsTable } from "./requests-table";
@@ -92,21 +93,22 @@ export const ShowRequests = () => {
 					<div className="rounded-md bg-card  ">
 						<CardHeader className="">
 							<CardTitle className="text-xl flex flex-row gap-2">
-								Requests
+								{t("Requests")}
 							</CardTitle>
 							<CardDescription>
-								See all the incoming requests that pass trough Traefik
+								{t("See all the incoming requests that pass trough Traefik")}
 							</CardDescription>
 
 							{shouldShowWarning && (
 								<AlertBlock type="warning">
-									When you activate, you need to reload traefik to apply the
-									changes, you can reload traefik in{" "}
+									{t(
+										"When you activate, you need to reload traefik to apply the changes, you can reload traefik in",
+									)}{" "}
 									<Link
 										to="/dashboard/settings/server"
 										className="text-primary"
 									>
-										Settings
+										{t("Settings")}
 									</Link>
 								</AlertBlock>
 							)}
@@ -116,7 +118,7 @@ export const ShowRequests = () => {
 								<div className="flex-1 flex flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:gap-4">
 									<div className="flex items-center gap-2">
 										<Label htmlFor="cron" className="min-w-32">
-											Log Cleanup Schedule
+											{t("Log Cleanup Schedule")}
 										</Label>
 										<TooltipProvider>
 											<Tooltip>
@@ -125,10 +127,9 @@ export const ShowRequests = () => {
 												</TooltipTrigger>
 												<TooltipContent>
 													<p className="max-w-80">
-														At the scheduled time, the cleanup job will keep
-														only the last 1000 entries in the access log file
-														and signal Traefik to reopen its log files. The
-														default schedule is daily at midnight (0 0 * * *).
+														{t(
+															"At the scheduled time, the cleanup job will keep only the last 1000 entries in the access log file and signal Traefik to reopen its log files. The default schedule is daily at midnight (0 0 * * *).",
+														)}
 													</p>
 												</TooltipContent>
 											</Tooltip>
@@ -147,43 +148,59 @@ export const ShowRequests = () => {
 											variant="outline"
 											onClick={async () => {
 												if (!cronExpression?.trim()) {
-													toast.error("Please enter a valid cron expression");
+													toast.error(
+														t("Please enter a valid cron expression"),
+													);
 													return;
 												}
 												try {
 													await updateLogCleanup({
 														cronExpression: cronExpression,
 													});
-													toast.success("Log cleanup schedule updated");
+													toast.success(t("Log cleanup schedule updated"));
 												} catch (error) {
 													toast.error(
-														`Failed to update log cleanup schedule: ${error instanceof Error ? error.message : "Unknown error"}`,
+														t(
+															"Failed to update log cleanup schedule: {error}",
+															{
+																error:
+																	error instanceof Error
+																		? error.message
+																		: t("Unknown error"),
+															},
+														),
 													);
 												}
 											}}
 										>
-											Update Schedule
+											{t("Update Schedule")}
 										</Button>
 									</div>
 								</div>
 								<DialogAction
-									title={isActive ? "Deactivate Requests" : "Activate Requests"}
-									description="You will also need to restart Traefik to apply the changes"
+									title={
+										isActive ? t("Deactivate Requests") : t("Activate Requests")
+									}
+									description={t(
+										"You will also need to restart Traefik to apply the changes",
+									)}
 									type={isActive ? "destructive" : "default"}
 									onClick={async () => {
 										await toggleRequests({ enable: !isActive })
 											.then(() => {
 												refetch();
 												toast.success(
-													`Requests ${isActive ? "deactivated" : "activated"}`,
+													isActive
+														? t("Requests deactivated")
+														: t("Requests activated"),
 												);
 											})
 											.catch((err) => {
-												toast.error(err.message);
+												toast.error(t(err.message));
 											});
 									}}
 								>
-									<Button>{isActive ? "Deactivate" : "Activate"}</Button>
+									<Button>{isActive ? t("Deactivate") : t("Activate")}</Button>
 								</DialogAction>
 							</div>
 
@@ -195,7 +212,7 @@ export const ShowRequests = () => {
 											onClick={() => setDateRange(getDefaultDateRange())}
 											className="px-3"
 										>
-											Reset to Last 3 Days
+											{t("Reset to Last 3 Days")}
 										</Button>
 										<Popover>
 											<PopoverTrigger asChild>
@@ -214,7 +231,7 @@ export const ShowRequests = () => {
 															format(dateRange.from, "LLL dd, y")
 														)
 													) : (
-														<span>Pick a date range</span>
+														<span>{t("Pick a date range")}</span>
 													)}
 												</Button>
 											</PopoverTrigger>
@@ -246,12 +263,12 @@ export const ShowRequests = () => {
 									<AlertCircle className="size-12 text-muted-foreground/50" />
 									<div className="text-center space-y-2">
 										<h3 className="text-lg font-medium">
-											Requests are not activated
+											{t("Requests are not activated")}
 										</h3>
 										<p className="text-sm max-w-md">
-											Activate requests to see incoming traffic statistics and
-											monitor your application's usage. After activation, you'll
-											need to reload Traefik for the changes to take effect.
+											{t(
+												"Activate requests to see incoming traffic statistics and monitor your application's usage. After activation, you'll need to reload Traefik for the changes to take effect.",
+											)}
 										</p>
 									</div>
 								</div>

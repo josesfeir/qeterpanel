@@ -25,6 +25,7 @@ import {
 	FormMessage,
 } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const Schema = z.object({
@@ -93,12 +94,12 @@ export const EditGitlabProvider = ({ gitlabId }: Props) => {
 		})
 			.then(async () => {
 				await utils.gitProvider.getAll.invalidate();
-				toast.success("Gitlab updated successfully");
+				toast.success(t("Gitlab updated successfully"));
 				setIsOpen(false);
 				refetch();
 			})
 			.catch(() => {
-				toast.error("Error updating Gitlab");
+				toast.error(t("Error updating Gitlab"));
 			});
 	};
 
@@ -112,11 +113,11 @@ export const EditGitlabProvider = ({ gitlabId }: Props) => {
 			<DialogContent className="sm:max-w-2xl ">
 				<DialogHeader>
 					<DialogTitle className="flex items-center gap-2">
-						Update GitLab <GitlabIcon className="size-5" />
+						{t("Update GitLab")} <GitlabIcon className="size-5" />
 					</DialogTitle>
 				</DialogHeader>
 
-				{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
+				{isError && <AlertBlock type="error">{t(error?.message)}</AlertBlock>}
 				<Form {...form}>
 					<form
 						id="hook-form-add-bitbucket"
@@ -130,10 +131,10 @@ export const EditGitlabProvider = ({ gitlabId }: Props) => {
 									name="name"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Name</FormLabel>
+											<FormLabel>{t("Name")}</FormLabel>
 											<FormControl>
 												<Input
-													placeholder="Random Name eg(my-personal-account)"
+													placeholder={t("Random Name eg(my-personal-account)")}
 													{...field}
 												/>
 											</FormControl>
@@ -146,7 +147,7 @@ export const EditGitlabProvider = ({ gitlabId }: Props) => {
 									name="gitlabUrl"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Gitlab Url</FormLabel>
+											<FormLabel>{t("Gitlab Url")}</FormLabel>
 											<FormControl>
 												<Input placeholder="https://gitlab.com" {...field} />
 											</FormControl>
@@ -160,7 +161,7 @@ export const EditGitlabProvider = ({ gitlabId }: Props) => {
 									name="gitlabInternalUrl"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Internal URL (Optional)</FormLabel>
+											<FormLabel>{t("Internal URL (Optional)")}</FormLabel>
 											<FormControl>
 												<Input
 													placeholder="http://gitlab:80"
@@ -169,9 +170,9 @@ export const EditGitlabProvider = ({ gitlabId }: Props) => {
 												/>
 											</FormControl>
 											<FormDescription>
-												Use when GitLab runs on the same instance as QeterPanel.
-												Used for OAuth token exchange to reach GitLab via
-												internal network (e.g. Docker service name).
+												{t(
+													"Use when GitLab runs on the same instance as QeterPanel. Used for OAuth token exchange to reach GitLab via internal network (e.g. Docker service name).",
+												)}
 											</FormDescription>
 											<FormMessage />
 										</FormItem>
@@ -184,11 +185,13 @@ export const EditGitlabProvider = ({ gitlabId }: Props) => {
 									render={({ field }) => (
 										<FormItem>
 											<FormLabel>
-												Group Name (Optional, Comma-Separated List)
+												{t("Group Name (Optional, Comma-Separated List)")}
 											</FormLabel>
 											<FormControl>
 												<Input
-													placeholder="For organization/group access use the slug name of the group eg: my-org"
+													placeholder={t(
+														"For organization/group access use the slug name of the group eg: my-org",
+													)}
 													{...field}
 												/>
 											</FormControl>
@@ -208,17 +211,19 @@ export const EditGitlabProvider = ({ gitlabId }: Props) => {
 												groupName: groupName || "",
 											})
 												.then(async (message) => {
-													toast.info(`Message: ${message}`);
+													toast.info(t("Message: {message}", { message }));
 												})
 												.catch((error) => {
-													toast.error(`Error: ${error.message}`);
+													toast.error(
+														t("Error: {message}", { message: error.message }),
+													);
 												});
 										}}
 									>
-										Test Connection
+										{t("Test Connection")}
 									</Button>
 									<Button type="submit" isLoading={form.formState.isSubmitting}>
-										Update
+										{t("Update")}
 									</Button>
 								</div>
 							</div>

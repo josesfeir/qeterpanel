@@ -12,6 +12,7 @@ import {
 } from "~/components/icons/data-tools-icons";
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/components/ui/tabs";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { ComposeFileEditor } from "../compose-file-editor";
 import { ShowConvertedCompose } from "../show-converted-compose";
@@ -48,13 +49,13 @@ export const ShowProviderFormCompose = ({ composeId }: Props) => {
 	const handleDisconnect = async () => {
 		try {
 			await disconnectGitProvider({ composeId });
-			toast.success("Repository disconnected successfully");
+			toast.success(t("Repository disconnected successfully"));
 			await refetch();
 		} catch (error) {
 			toast.error(
-				`Failed to disconnect repository: ${
-					error instanceof Error ? error.message : "Unknown error"
-				}`,
+				t("Failed to disconnect repository: {error}", {
+					error: error instanceof Error ? error.message : t("Unknown error"),
+				}),
 			);
 		}
 	};
@@ -65,9 +66,9 @@ export const ShowProviderFormCompose = ({ composeId }: Props) => {
 				<CardHeader>
 					<CardTitle className="flex items-start justify-between">
 						<div className="flex flex-col gap-2">
-							<span className="flex flex-col space-y-0.5">Provider</span>
+							<span className="flex flex-col space-y-0.5">{t("Provider")}</span>
 							<p className="flex items-center text-sm font-normal text-muted-foreground">
-								Select the source of your code
+								{t("Select the source of your code")}
 							</p>
 						</div>
 						<div className="hidden space-y-1 text-sm font-normal md:block">
@@ -79,7 +80,7 @@ export const ShowProviderFormCompose = ({ composeId }: Props) => {
 					<div className="flex min-h-[25vh] items-center justify-center">
 						<div className="flex items-center gap-2 text-muted-foreground">
 							<Loader2 className="size-4 animate-spin" />
-							<span>Loading providers...</span>
+							<span>{t("Loading providers...")}</span>
 						</div>
 					</div>
 				</CardContent>
@@ -98,9 +99,9 @@ export const ShowProviderFormCompose = ({ composeId }: Props) => {
 				<CardHeader>
 					<CardTitle className="flex items-start justify-between">
 						<div className="flex flex-col gap-2">
-							<span className="flex flex-col space-y-0.5">Provider</span>
+							<span className="flex flex-col space-y-0.5">{t("Provider")}</span>
 							<p className="flex items-center text-sm font-normal text-muted-foreground">
-								Repository connection through unauthorized provider
+								{t("Repository connection through unauthorized provider")}
 							</p>
 						</div>
 						<div className="hidden space-y-1 text-sm font-normal md:block">
@@ -123,9 +124,9 @@ export const ShowProviderFormCompose = ({ composeId }: Props) => {
 			<CardHeader>
 				<CardTitle className="flex items-start justify-between">
 					<div className="flex flex-col gap-2">
-						<span className="flex flex-col space-y-0.5">Provider</span>
+						<span className="flex flex-col space-y-0.5">{t("Provider")}</span>
 						<p className="flex items-center text-sm font-normal text-muted-foreground">
-							Select the source of your code
+							{t("Select the source of your code")}
 						</p>
 					</div>
 					<div className="hidden space-y-1 text-sm font-normal md:flex flex-row items-center gap-2">
@@ -179,14 +180,14 @@ export const ShowProviderFormCompose = ({ composeId }: Props) => {
 								className="rounded-none border-b-2 gap-2 border-b-transparent data-[state=active]:border-b-2 data-[state=active]:border-b-border"
 							>
 								<GitIcon />
-								Git
+								{t("Git")}
 							</TabsTrigger>
 							<TabsTrigger
 								value="raw"
 								className="rounded-none border-b-2 gap-2 border-b-transparent data-[state=active]:border-b-2 data-[state=active]:border-b-border"
 							>
 								<CodeIcon className="size-4" />
-								Raw
+								{t("Raw")}
 							</TabsTrigger>
 						</TabsList>
 					</div>
@@ -198,15 +199,16 @@ export const ShowProviderFormCompose = ({ composeId }: Props) => {
 							<div className="flex flex-col items-center gap-3 min-h-[25vh] justify-center">
 								<GithubIcon className="size-8 text-muted-foreground" />
 								<span className="text-base text-muted-foreground">
-									To deploy using GitHub, you need to configure your account
-									first. Please, go to{" "}
+									{t(
+										"To deploy using GitHub, you need to configure your account first. Please, go to",
+									)}{" "}
 									<Link
 										to="/dashboard/settings/git-providers"
 										className="text-foreground"
 									>
-										Settings
+										{t("Settings")}
 									</Link>{" "}
-									to do so.
+									{t("to do so.")}
 								</span>
 							</div>
 						)}
@@ -218,15 +220,16 @@ export const ShowProviderFormCompose = ({ composeId }: Props) => {
 							<div className="flex flex-col items-center gap-3 min-h-[25vh] justify-center">
 								<GitlabIcon className="size-8 text-muted-foreground" />
 								<span className="text-base text-muted-foreground">
-									To deploy using GitLab, you need to configure your account
-									first. Please, go to{" "}
+									{t(
+										"To deploy using GitLab, you need to configure your account first. Please, go to",
+									)}{" "}
 									<Link
 										to="/dashboard/settings/git-providers"
 										className="text-foreground"
 									>
-										Settings
+										{t("Settings")}
 									</Link>{" "}
-									to do so.
+									{t("to do so.")}
 								</span>
 							</div>
 						)}
@@ -238,15 +241,16 @@ export const ShowProviderFormCompose = ({ composeId }: Props) => {
 							<div className="flex flex-col items-center gap-3 min-h-[25vh] justify-center">
 								<BitbucketIcon className="size-8 text-muted-foreground" />
 								<span className="text-base text-muted-foreground">
-									To deploy using Bitbucket, you need to configure your account
-									first. Please, go to{" "}
+									{t(
+										"To deploy using Bitbucket, you need to configure your account first. Please, go to",
+									)}{" "}
 									<Link
 										to="/dashboard/settings/git-providers"
 										className="text-foreground"
 									>
-										Settings
+										{t("Settings")}
 									</Link>{" "}
-									to do so.
+									{t("to do so.")}
 								</span>
 							</div>
 						)}
@@ -258,15 +262,16 @@ export const ShowProviderFormCompose = ({ composeId }: Props) => {
 							<div className="flex flex-col items-center gap-3 min-h-[25vh] justify-center">
 								<GiteaIcon className="size-8 text-muted-foreground" />
 								<span className="text-base text-muted-foreground">
-									To deploy using Gitea, you need to configure your account
-									first. Please, go to{" "}
+									{t(
+										"To deploy using Gitea, you need to configure your account first. Please, go to",
+									)}{" "}
 									<Link
 										to="/dashboard/settings/git-providers"
 										className="text-foreground"
 									>
-										Settings
+										{t("Settings")}
 									</Link>{" "}
-									to do so.
+									{t("to do so.")}
 								</span>
 							</div>
 						)}

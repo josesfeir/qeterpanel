@@ -8,6 +8,7 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "~/components/ui/dialog";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 interface Props {
@@ -22,18 +23,21 @@ export const AddWorker = ({ serverId }: Props) => {
 	return (
 		<CardContent className="sm:max-w-4xl   flex flex-col gap-4 px-0">
 			<DialogHeader>
-				<DialogTitle>Add a new worker</DialogTitle>
-				<DialogDescription>Add a new worker</DialogDescription>
+				<DialogTitle>{t("Add a new worker")}</DialogTitle>
+				<DialogDescription>{t("Add a new worker")}</DialogDescription>
 			</DialogHeader>
-			{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
+			{isError && <AlertBlock type="error">{t(error?.message)}</AlertBlock>}
 			{isPending ? (
 				<Loader2 className="w-full animate-spin text-muted-foreground" />
 			) : (
 				<>
 					<div className="flex flex-col gap-2.5 text-sm">
-						<span>1. Go to your new server and run the following command</span>
+						<span>
+							{t("1. Go to your new server and run the following command")}
+						</span>
 						<span className="bg-muted rounded-lg p-2 flex justify-between">
-							curl https://get.docker.com | sh -s -- --version {data?.version}
+							{t("curl https://get.docker.com | sh -s -- --version")}{" "}
+							{data?.version}
 							<button
 								type="button"
 								className="self-center"
@@ -41,7 +45,7 @@ export const AddWorker = ({ serverId }: Props) => {
 									copy(
 										`curl https://get.docker.com | sh -s -- --version ${data?.version}`,
 									);
-									toast.success("Copied to clipboard");
+									toast.success(t("Copied to clipboard"));
 								}}
 							>
 								<CopyIcon className="h-4 w-4 cursor-pointer" />
@@ -51,8 +55,9 @@ export const AddWorker = ({ serverId }: Props) => {
 
 					<div className="flex flex-col gap-2.5 text-sm">
 						<span>
-							2. Run the following command to add the node(worker) to your
-							cluster
+							{t(
+								"2. Run the following command to add the node(worker) to your cluster",
+							)}
 						</span>
 
 						<span className="bg-muted rounded-lg p-2  flex">
@@ -62,7 +67,7 @@ export const AddWorker = ({ serverId }: Props) => {
 								className="self-start"
 								onClick={() => {
 									copy(data?.command || "");
-									toast.success("Copied to clipboard");
+									toast.success(t("Copied to clipboard"));
 								}}
 							>
 								<CopyIcon className="h-4 w-4 cursor-pointer" />

@@ -38,6 +38,7 @@ import {
 	SelectValue,
 } from "~/components/ui/select";
 import { Switch } from "~/components/ui/switch";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const TOP_LEVEL_KEYS = new Set(["endpoint", "apiKey", "apiSecret"]);
@@ -47,11 +48,25 @@ const SIGNAL_OPTIONS: Array<{
 	label: string;
 	signals: TelemetrySignal[];
 }> = [
-	{ value: "logs", label: "Logs", signals: ["logs"] },
-	{ value: "metrics", label: "Metrics", signals: ["metrics"] },
+	{
+		value: "logs",
+		get label() {
+			return t("Logs");
+		},
+		signals: ["logs"],
+	},
+	{
+		value: "metrics",
+		get label() {
+			return t("Metrics");
+		},
+		signals: ["metrics"],
+	},
 	{
 		value: "logs,metrics",
-		label: "Logs & Metrics",
+		get label() {
+			return t("Logs & Metrics");
+		},
 		signals: ["logs", "metrics"],
 	},
 ];
@@ -221,7 +236,7 @@ export const HandleTelemetryProvider = ({ telemetryProviderId }: Props) => {
 				!clearedKeys[field.key];
 			if (field.required && !value && !keepsStored) {
 				form.setError(`fields.${field.key}`, {
-					message: `${field.label} is required`,
+					message: t("{label} is required", { label: field.label }),
 				});
 				valid = false;
 			}
@@ -252,7 +267,7 @@ export const HandleTelemetryProvider = ({ telemetryProviderId }: Props) => {
 		if (result.warning) {
 			toast.message(result.warning);
 		} else {
-			toast.success("Connection tested successfully");
+			toast.success(t("Connection tested successfully"));
 		}
 	};
 
@@ -266,7 +281,7 @@ export const HandleTelemetryProvider = ({ telemetryProviderId }: Props) => {
 				.then(showTestResult)
 				.catch((e) => {
 					toast.error(
-						e instanceof Error ? e.message : "Connection test failed",
+						e instanceof Error ? t(e.message) : t("Connection test failed"),
 					);
 				});
 			return;
@@ -275,7 +290,9 @@ export const HandleTelemetryProvider = ({ telemetryProviderId }: Props) => {
 		await testConnection(buildPayload())
 			.then(showTestResult)
 			.catch((e) => {
-				toast.error(e instanceof Error ? e.message : "Connection test failed");
+				toast.error(
+					e instanceof Error ? t(e.message) : t("Connection test failed"),
+				);
 			});
 	};
 
@@ -298,8 +315,8 @@ export const HandleTelemetryProvider = ({ telemetryProviderId }: Props) => {
 		} catch {
 			toast.error(
 				telemetryProviderId
-					? "Error updating provider"
-					: "Error adding provider",
+					? t("Error updating provider")
+					: t("Error adding provider"),
 			);
 			return;
 		}
@@ -315,12 +332,16 @@ export const HandleTelemetryProvider = ({ telemetryProviderId }: Props) => {
 				telemetryProviderId,
 			);
 		if (warning) {
-			toast.warning("Provider updated", { description: warning });
+			toast.warning(t("Provider updated"), { description: warning });
 		} else {
 			toast.success(
-				telemetryProviderId ? "Provider updated" : "Provider added",
+				telemetryProviderId ? t("Provider updated") : t("Provider added"),
 				reapplied && agents
-					? { description: `The Vector agent on ${agents} was re-applied.` }
+					? {
+							description: t("The Vector agent on {agents} was re-applied.", {
+								agents,
+							}),
+						}
 					: undefined,
 			);
 		}
@@ -343,23 +364,26 @@ export const HandleTelemetryProvider = ({ telemetryProviderId }: Props) => {
 				) : (
 					<Button className="cursor-pointer space-x-3">
 						<PlusIcon className="h-4 w-4" />
-						Add provider
+						{t("Add provider")}
 					</Button>
 				)}
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-lg max-h-[85vh] overflow-y-auto">
 				<DialogHeader>
 					<DialogTitle>
-						{telemetryProviderId ? "Edit provider" : "Add a provider"}
+						{telemetryProviderId ? t("Edit provider") : t("Add a provider")}
 					</DialogTitle>
 					<DialogDescription>
-						Vector ships container logs and host/container metrics from every
-						server you deploy it on to this provider.
+						{t(
+							"Vector ships container logs and host/container metrics from every server you deploy it on to this provider.",
+						)}
 					</DialogDescription>
 				</DialogHeader>
 				{(isError || testIsError || testByIdIsError) && (
 					<AlertBlock type="error" className="w-full">
-						{testError?.message || testByIdError?.message || error?.message}
+						{t(testError?.message) ||
+							t(testByIdError?.message) ||
+							t(error?.message)}
 					</AlertBlock>
 				)}
 
@@ -374,9 +398,9 @@ export const HandleTelemetryProvider = ({ telemetryProviderId }: Props) => {
 							name="name"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Name</FormLabel>
+									<FormLabel>{t("Name")}</FormLabel>
 									<FormControl>
-										<Input placeholder="e.g. Production Loki" {...field} />
+										<Input placeholder={t("e.g. Production Loki")} {...field} />
 									</FormControl>
 									<FormMessage />
 								</FormItem>
@@ -387,7 +411,7 @@ export const HandleTelemetryProvider = ({ telemetryProviderId }: Props) => {
 							name="providerType"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Provider</FormLabel>
+									<FormLabel>{t("Provider")}</FormLabel>
 									<Select
 										value={field.value}
 										onValueChange={(value) => {
@@ -400,7 +424,7 @@ export const HandleTelemetryProvider = ({ telemetryProviderId }: Props) => {
 									>
 										<FormControl>
 											<SelectTrigger>
-												<SelectValue placeholder="Select a provider" />
+												<SelectValue placeholder={t("Select a provider")} />
 											</SelectTrigger>
 										</FormControl>
 										<SelectContent>
@@ -433,11 +457,13 @@ export const HandleTelemetryProvider = ({ telemetryProviderId }: Props) => {
 								name="signals"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Sends</FormLabel>
+										<FormLabel>{t("Sends")}</FormLabel>
 										<Select value={field.value} onValueChange={field.onChange}>
 											<FormControl>
 												<SelectTrigger>
-													<SelectValue placeholder="Select what this provider sends" />
+													<SelectValue
+														placeholder={t("Select what this provider sends")}
+													/>
 												</SelectTrigger>
 											</FormControl>
 											<SelectContent>
@@ -463,7 +489,7 @@ export const HandleTelemetryProvider = ({ telemetryProviderId }: Props) => {
 									<FormItem>
 										<FormLabel>
 											{credentialField.label}
-											{!credentialField.required && " (Optional)"}
+											{!credentialField.required && t(" (Optional)")}
 										</FormLabel>
 										{credentialField.helpText && (
 											<FormDescription>
@@ -481,10 +507,10 @@ export const HandleTelemetryProvider = ({ telemetryProviderId }: Props) => {
 													disabled={!!clearedKeys[credentialField.key]}
 													placeholder={
 														clearedKeys[credentialField.key]
-															? "Will be cleared on update"
+															? t("Will be cleared on update")
 															: telemetryProviderId &&
 																	TOP_LEVEL_KEYS.has(credentialField.key)
-																? "Leave blank to keep existing"
+																? t("Leave blank to keep existing")
 																: credentialField.placeholder
 													}
 													autoComplete={
@@ -512,8 +538,8 @@ export const HandleTelemetryProvider = ({ telemetryProviderId }: Props) => {
 														}}
 													>
 														{clearedKeys[credentialField.key]
-															? "Keep"
-															: "Clear"}
+															? t("Keep")
+															: t("Clear")}
 													</Button>
 												)}
 										</div>
@@ -534,7 +560,7 @@ export const HandleTelemetryProvider = ({ telemetryProviderId }: Props) => {
 											onCheckedChange={field.onChange}
 										/>
 									</FormControl>
-									<FormLabel>Enabled</FormLabel>
+									<FormLabel>{t("Enabled")}</FormLabel>
 								</FormItem>
 							)}
 						/>
@@ -544,9 +570,9 @@ export const HandleTelemetryProvider = ({ telemetryProviderId }: Props) => {
 				<DialogFooter className="flex flex-col w-full sm:justify-between gap-4 flex-wrap sm:flex-col">
 					{isPartiallyTouched && (
 						<span className="text-xs text-muted-foreground">
-							You changed something that needs a fresh credential to test — fill
-							in every credential field to test with the new values, or revert
-							it to test with what's already saved.
+							{t(
+								"You changed something that needs a fresh credential to test — fill in every credential field to test with the new values, or revert it to test with what's already saved.",
+							)}
 						</span>
 					)}
 					<div className="flex flex-row gap-2 justify-between">
@@ -557,7 +583,7 @@ export const HandleTelemetryProvider = ({ telemetryProviderId }: Props) => {
 							disabled={!providerType || isPartiallyTouched}
 							onClick={onTest}
 						>
-							Test connection
+							{t("Test connection")}
 						</Button>
 						<Button
 							type="submit"
@@ -565,7 +591,7 @@ export const HandleTelemetryProvider = ({ telemetryProviderId }: Props) => {
 							isLoading={isSaving}
 							disabled={isSaving}
 						>
-							{telemetryProviderId ? "Update" : "Create"}
+							{telemetryProviderId ? t("Update") : t("Create")}
 						</Button>
 					</div>
 				</DialogFooter>

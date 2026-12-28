@@ -11,6 +11,7 @@ import {
 	AlertDialogTrigger,
 } from "~/components/ui/alert-dialog";
 import { DropdownMenuItem } from "~/components/ui/dropdown-menu";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 interface Props {
@@ -29,35 +30,36 @@ export const RemoveContainerDialog = ({ containerId, serverId }: Props) => {
 					className="w-full cursor-pointer text-destructive hover:text-destructive!"
 					onSelect={(e) => e.preventDefault()}
 				>
-					Remove Container
+					{t("Remove Container")}
 				</DropdownMenuItem>
 			</AlertDialogTrigger>
 			<AlertDialogContent>
 				<AlertDialogHeader>
-					<AlertDialogTitle>Are you sure?</AlertDialogTitle>
+					<AlertDialogTitle>{t("Are you sure?")}</AlertDialogTitle>
 					<AlertDialogDescription>
-						This will permanently remove the container{" "}
-						<span className="font-semibold">{containerId}</span>. If the
-						container is running, it will be forcefully stopped and removed.
-						This action cannot be undone.
+						{t("This will permanently remove the container")}{" "}
+						<span className="font-semibold">{containerId}</span>
+						{t(
+							". If the container is running, it will be forcefully stopped and removed. This action cannot be undone.",
+						)}
 					</AlertDialogDescription>
 				</AlertDialogHeader>
 				<AlertDialogFooter>
-					<AlertDialogCancel>Cancel</AlertDialogCancel>
+					<AlertDialogCancel>{t("Cancel")}</AlertDialogCancel>
 					<AlertDialogAction
 						disabled={isPending}
 						onClick={async () => {
 							await mutateAsync({ containerId, serverId })
 								.then(async () => {
-									toast.success("Container removed successfully");
+									toast.success(t("Container removed successfully"));
 									await utils.docker.getContainers.invalidate();
 								})
 								.catch((err) => {
-									toast.error(err.message);
+									toast.error(t(err.message));
 								});
 						}}
 					>
-						Confirm
+						{t("Confirm")}
 					</AlertDialogAction>
 				</AlertDialogFooter>
 			</AlertDialogContent>

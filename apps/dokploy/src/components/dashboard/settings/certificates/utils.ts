@@ -1,4 +1,5 @@
 // @ts-nocheck
+import { getLanguage, t } from "~/lib/i18n";
 
 // Split certificate chain into individual certificates
 export const splitCertificateChain = (certData: string): string[] => {
@@ -256,7 +257,7 @@ export const getExpirationStatus = (certData: string) => {
 		return {
 			status: "unknown" as const,
 			className: "text-muted-foreground",
-			message: "Could not determine expiration",
+			message: t("Could not determine expiration"),
 		};
 
 	const now = new Date();
@@ -268,11 +269,13 @@ export const getExpirationStatus = (certData: string) => {
 		return {
 			status: "expired" as const,
 			className: "text-red-500",
-			message: `Expired on ${expirationDate.toLocaleDateString([], {
-				year: "numeric",
-				month: "long",
-				day: "numeric",
-			})}`,
+			message: t("Expired on {date}", {
+				date: expirationDate.toLocaleDateString(getLanguage(), {
+					year: "numeric",
+					month: "long",
+					day: "numeric",
+				}),
+			}),
 		};
 	}
 
@@ -280,18 +283,22 @@ export const getExpirationStatus = (certData: string) => {
 		return {
 			status: "warning" as const,
 			className: "text-yellow-500",
-			message: `Expires in ${daysUntilExpiration} days`,
+			message: t("Expires in {daysUntilExpiration} days", {
+				daysUntilExpiration,
+			}),
 		};
 	}
 
 	return {
 		status: "valid" as const,
 		className: "text-muted-foreground",
-		message: `Expires ${expirationDate.toLocaleDateString([], {
-			year: "numeric",
-			month: "long",
-			day: "numeric",
-		})}`,
+		message: t("Expires {date}", {
+			date: expirationDate.toLocaleDateString(getLanguage(), {
+				year: "numeric",
+				month: "long",
+				day: "numeric",
+			}),
+		}),
 	};
 };
 
@@ -318,11 +325,11 @@ export const getCertificateChainExpirationDetails = (certData: string) => {
 		if (!expirationDate) {
 			return {
 				index,
-				label: `Certificate ${index + 1}`,
+				label: t("Certificate {value}", { value: index + 1 }),
 				commonName,
 				status: "unknown" as const,
 				className: "text-muted-foreground",
-				message: "Could not determine expiration",
+				message: t("Could not determine expiration"),
 				expirationDate: null,
 			};
 		}
@@ -338,31 +345,37 @@ export const getCertificateChainExpirationDetails = (certData: string) => {
 		if (daysUntilExpiration < 0) {
 			status = "expired";
 			className = "text-red-500";
-			message = `Expired on ${expirationDate.toLocaleDateString([], {
-				year: "numeric",
-				month: "long",
-				day: "numeric",
-			})}`;
+			message = t("Expired on {date}", {
+				date: expirationDate.toLocaleDateString(getLanguage(), {
+					year: "numeric",
+					month: "long",
+					day: "numeric",
+				}),
+			});
 		} else if (daysUntilExpiration <= 30) {
 			status = "warning";
 			className = "text-yellow-500";
-			message = `Expires in ${daysUntilExpiration} days`;
+			message = t("Expires in {daysUntilExpiration} days", {
+				daysUntilExpiration,
+			});
 		} else {
 			status = "valid";
 			className = "text-muted-foreground";
-			message = `Expires ${expirationDate.toLocaleDateString([], {
-				year: "numeric",
-				month: "long",
-				day: "numeric",
-			})}`;
+			message = t("Expires {date}", {
+				date: expirationDate.toLocaleDateString(getLanguage(), {
+					year: "numeric",
+					month: "long",
+					day: "numeric",
+				}),
+			});
 		}
 
 		return {
 			index,
 			label:
 				index === 0
-					? `Certificate ${index + 1} (Leaf)`
-					: `Certificate ${index + 1}`,
+					? t("Certificate {value} (Leaf)", { value: index + 1 })
+					: t("Certificate {value}", { value: index + 1 }),
 			commonName,
 			status,
 			className,

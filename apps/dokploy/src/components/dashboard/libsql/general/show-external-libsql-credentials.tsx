@@ -24,6 +24,7 @@ import {
 } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const DockerProviderSchema = z.object({
@@ -92,11 +93,13 @@ export const ShowExternalLibsqlCredentials = ({ libsqlId }: Props) => {
 			libsqlId,
 		})
 			.then(async () => {
-				toast.success("External port/ports updated");
+				toast.success(t("External port/ports updated"));
 				await refetch();
 			})
 			.catch((error: Error) => {
-				toast.error(error?.message || "Error saving the external port/ports");
+				toast.error(
+					t(error?.message) || t("Error saving the external port/ports"),
+				);
 			});
 	};
 
@@ -124,23 +127,25 @@ export const ShowExternalLibsqlCredentials = ({ libsqlId }: Props) => {
 		<div className="flex w-full flex-col gap-5">
 			<Card className="bg-background">
 				<CardHeader>
-					<CardTitle className="text-xl">External Credentials</CardTitle>
+					<CardTitle className="text-xl">{t("External Credentials")}</CardTitle>
 					<CardDescription>
-						In order to make the database reachable through the internet, you
-						must set a port and ensure that the port is not being used by
-						another application or database
+						{t(
+							"In order to make the database reachable through the internet, you must set a port and ensure that the port is not being used by another application or database",
+						)}
 					</CardDescription>
 				</CardHeader>
 				<CardContent className="flex w-full flex-col gap-4">
 					{!getIp && (
 						<AlertBlock type="warning">
-							You need to set an IP address in your{" "}
+							{t("You need to set an IP address in your")}{" "}
 							<Link to="/dashboard/settings/server" className="text-primary">
 								{data?.serverId
-									? "Remote Servers -> Server -> Edit Server -> Update IP Address"
-									: "Web Server -> Server -> Update Server IP"}
+									? t(
+											"Remote Servers -> Server -> Edit Server -> Update IP Address",
+										)
+									: t("Web Server -> Server -> Update Server IP")}
 							</Link>{" "}
-							to fix the database url connection.
+							{t("to fix the database url connection.")}
 						</AlertBlock>
 					)}
 					<Form {...form}>
@@ -155,7 +160,7 @@ export const ShowExternalLibsqlCredentials = ({ libsqlId }: Props) => {
 										name="externalPort"
 										render={({ field }) => (
 											<FormItem>
-												<FormLabel>External Port (Internet)</FormLabel>
+												<FormLabel>{t("External Port (Internet)")}</FormLabel>
 												<FormControl>
 													<Input
 														placeholder="8080"
@@ -172,7 +177,7 @@ export const ShowExternalLibsqlCredentials = ({ libsqlId }: Props) => {
 							{!!data?.externalPort && (
 								<div className="grid w-full gap-8">
 									<div className="flex flex-col gap-3">
-										<Label>External Host</Label>
+										<Label>{t("External Host")}</Label>
 										<ToggleVisibilityInput value={connectionUrl} disabled />
 									</div>
 								</div>
@@ -185,7 +190,9 @@ export const ShowExternalLibsqlCredentials = ({ libsqlId }: Props) => {
 										name="externalAdminPort"
 										render={({ field }) => (
 											<FormItem>
-												<FormLabel>External Admin Port (Internet)</FormLabel>
+												<FormLabel>
+													{t("External Admin Port (Internet)")}
+												</FormLabel>
 												<FormControl>
 													<Input
 														placeholder="5000"
@@ -209,7 +216,9 @@ export const ShowExternalLibsqlCredentials = ({ libsqlId }: Props) => {
 												name="externalGRPCPort"
 												render={({ field }) => (
 													<FormItem>
-														<FormLabel>External GRPC Port (Internet)</FormLabel>
+														<FormLabel>
+															{t("External GRPC Port (Internet)")}
+														</FormLabel>
 														<FormControl>
 															<Input
 																placeholder="5001"
@@ -226,7 +235,7 @@ export const ShowExternalLibsqlCredentials = ({ libsqlId }: Props) => {
 									{!!data?.externalGRPCPort && (
 										<div className="grid w-full gap-8">
 											<div className="flex flex-col gap-3">
-												<Label>External GRPC Host</Label>
+												<Label>{t("External GRPC Host")}</Label>
 												<ToggleVisibilityInput
 													value={connectionGRPCUrl}
 													disabled
@@ -239,7 +248,7 @@ export const ShowExternalLibsqlCredentials = ({ libsqlId }: Props) => {
 
 							<div className="flex justify-end">
 								<Button type="submit" isLoading={isPending}>
-									Save
+									{t("Save")}
 								</Button>
 							</div>
 						</form>

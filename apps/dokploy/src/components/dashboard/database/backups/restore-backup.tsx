@@ -61,6 +61,7 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { t } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
 import { api } from "~/utils/api";
 import type { ServiceType } from "../../application/advanced/show-resources";
@@ -289,13 +290,15 @@ export const RestoreBackup = ({
 
 	const onSubmit = async (data: z.infer<typeof RestoreBackupSchema>) => {
 		if (backupType === "compose" && !data.databaseType) {
-			toast.error("Please select a database type");
+			toast.error(t("Please select a database type"));
 			return;
 		}
 		try {
 			await ensureVerified.mutateAsync();
 		} catch (error) {
-			toast.error(error instanceof Error ? error.message : "Restore cancelled");
+			toast.error(
+				error instanceof Error ? t(error.message) : t("Restore cancelled"),
+			);
 			return;
 		}
 		setIsDeploying(true);
@@ -324,7 +327,7 @@ export const RestoreBackup = ({
 				{trigger ?? (
 					<Button variant="outline">
 						<RotateCcw className="mr-2 size-4" />
-						Restore Backup
+						{t("Restore Backup")}
 					</Button>
 				)}
 			</DialogTrigger>
@@ -332,10 +335,10 @@ export const RestoreBackup = ({
 				<DialogHeader>
 					<DialogTitle className="flex items-center">
 						<RotateCcw className="mr-2 size-4" />
-						Restore Backup
+						{t("Restore Backup")}
 					</DialogTitle>
 					<DialogDescription>
-						Select a destination and search for backup files
+						{t("Select a destination and search for backup files")}
 					</DialogDescription>
 				</DialogHeader>
 
@@ -350,7 +353,7 @@ export const RestoreBackup = ({
 							name="destinationId"
 							render={({ field }) => (
 								<FormItem className="">
-									<FormLabel>Destination</FormLabel>
+									<FormLabel>{t("Destination")}</FormLabel>
 									<Popover>
 										<PopoverTrigger asChild>
 											<FormControl>
@@ -365,7 +368,7 @@ export const RestoreBackup = ({
 														? destinations.find(
 																(d) => d.destinationId === field.value,
 															)?.name
-														: "Select Destination"}
+														: t("Select Destination")}
 													<ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
 												</Button>
 											</FormControl>
@@ -373,10 +376,12 @@ export const RestoreBackup = ({
 										<PopoverContent className="p-0" align="start">
 											<Command>
 												<CommandInput
-													placeholder="Search destinations..."
+													placeholder={t("Search destinations...")}
 													className="h-9"
 												/>
-												<CommandEmpty>No destinations found.</CommandEmpty>
+												<CommandEmpty>
+													{t("No destinations found.")}
+												</CommandEmpty>
 												<CommandList className="max-h-64">
 													<CommandGroup>
 														{destinations.map((destination) => (
@@ -417,7 +422,7 @@ export const RestoreBackup = ({
 							render={({ field }) => (
 								<FormItem className="">
 									<FormLabel className="flex items-center justify-between gap-2">
-										<span className="shrink-0">Search Backup Files</span>
+										<span className="shrink-0">{t("Search Backup Files")}</span>
 										{field.value && (
 											<Badge variant="outline" className="min-w-0 max-w-[70%]">
 												<span className="min-w-0 truncate">{field.value}</span>
@@ -427,7 +432,7 @@ export const RestoreBackup = ({
 														e.stopPropagation();
 														e.preventDefault();
 														copy(field.value);
-														toast.success("Backup file copied to clipboard");
+														toast.success(t("Backup file copied to clipboard"));
 													}}
 												/>
 											</Badge>
@@ -444,7 +449,8 @@ export const RestoreBackup = ({
 													)}
 												>
 													<span className="min-w-0 flex-1 truncate text-left">
-														{field.value || "Search and select a backup file"}
+														{field.value ||
+															t("Search and select a backup file")}
 													</span>
 													<ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
 												</Button>
@@ -456,22 +462,23 @@ export const RestoreBackup = ({
 										>
 											<Command>
 												<CommandInput
-													placeholder="Search backup files..."
+													placeholder={t("Search backup files...")}
 													value={search}
 													onValueChange={handleSearchChange}
 													className="h-9"
 												/>
 												{isPending ? (
 													<div className="py-6 text-center text-sm">
-														Loading backup files...
+														{t("Loading backup files...")}
 													</div>
 												) : files.length === 0 && search ? (
 													<div className="py-6 text-center text-sm text-muted-foreground">
-														No backup files found for "{search}"
+														{t('No backup files found for "')}
+														{search}"
 													</div>
 												) : files.length === 0 ? (
 													<div className="py-6 text-center text-sm text-muted-foreground">
-														No backup files available
+														{t("No backup files available")}
 													</div>
 												) : (
 													<CommandList className="max-h-64">
@@ -511,11 +518,11 @@ export const RestoreBackup = ({
 																		</div>
 																		<div className="flex items-center gap-4 text-xs text-muted-foreground">
 																			<span>
-																				Size: {formatBytes(file.Size)}
+																				{t("Size:")} {formatBytes(file.Size)}
 																			</span>
 																			{file.IsDir && (
 																				<span className="text-info">
-																					Directory
+																					{t("Directory")}
 																				</span>
 																			)}
 																			{file.Hashes?.MD5 && (
@@ -540,10 +547,10 @@ export const RestoreBackup = ({
 							name="databaseName"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Database Name</FormLabel>
+									<FormLabel>{t("Database Name")}</FormLabel>
 									<FormControl>
 										<Input
-											placeholder="Enter database name"
+											placeholder={t("Enter database name")}
 											{...field}
 											disabled={
 												databaseType === "web-server" ||
@@ -563,7 +570,7 @@ export const RestoreBackup = ({
 									name="databaseType"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Database Type</FormLabel>
+											<FormLabel>{t("Database Type")}</FormLabel>
 											<Select
 												value={field.value}
 												onValueChange={(value: DatabaseType) => {
@@ -575,7 +582,9 @@ export const RestoreBackup = ({
 												}}
 											>
 												<SelectTrigger>
-													<SelectValue placeholder="Select database type" />
+													<SelectValue
+														placeholder={t("Select database type")}
+													/>
 												</SelectTrigger>
 												<SelectContent>
 													<SelectItem value="postgres">PostgreSQL</SelectItem>
@@ -594,7 +603,7 @@ export const RestoreBackup = ({
 									name="metadata.serviceName"
 									render={({ field }) => (
 										<FormItem className="w-full">
-											<FormLabel>Service Name</FormLabel>
+											<FormLabel>{t("Service Name")}</FormLabel>
 											<div className="flex gap-2">
 												<Select
 													onValueChange={field.onChange}
@@ -602,7 +611,9 @@ export const RestoreBackup = ({
 												>
 													<FormControl>
 														<SelectTrigger>
-															<SelectValue placeholder="Select a service name" />
+															<SelectValue
+																placeholder={t("Select a service name")}
+															/>
 														</SelectTrigger>
 													</FormControl>
 
@@ -617,7 +628,7 @@ export const RestoreBackup = ({
 														))}
 														{(!services || services.length === 0) && (
 															<SelectItem value="none" disabled>
-																Empty
+																{t("Empty")}
 															</SelectItem>
 														)}
 													</SelectContent>
@@ -646,8 +657,9 @@ export const RestoreBackup = ({
 															className="max-w-40"
 														>
 															<p>
-																Fetch: Will clone the repository and load the
-																services
+																{t(
+																	"Fetch: Will clone the repository and load the services",
+																)}
 															</p>
 														</TooltipContent>
 													</Tooltip>
@@ -676,9 +688,9 @@ export const RestoreBackup = ({
 															className="max-w-40"
 														>
 															<p>
-																Cache: If you previously deployed this compose,
-																it will read the services from the last
-																deployment/fetch from the repository
+																{t(
+																	"Cache: If you previously deployed this compose, it will read the services from the last deployment/fetch from the repository",
+																)}
 															</p>
 														</TooltipContent>
 													</Tooltip>
@@ -696,9 +708,12 @@ export const RestoreBackup = ({
 										name="metadata.postgres.databaseUser"
 										render={({ field }) => (
 											<FormItem>
-												<FormLabel>Database User</FormLabel>
+												<FormLabel>{t("Database User")}</FormLabel>
 												<FormControl>
-													<Input placeholder="Enter database user" {...field} />
+													<Input
+														placeholder={t("Enter database user")}
+														{...field}
+													/>
 												</FormControl>
 												<FormMessage />
 											</FormItem>
@@ -713,10 +728,10 @@ export const RestoreBackup = ({
 											name="metadata.mariadb.databaseUser"
 											render={({ field }) => (
 												<FormItem>
-													<FormLabel>Database User</FormLabel>
+													<FormLabel>{t("Database User")}</FormLabel>
 													<FormControl>
 														<Input
-															placeholder="Enter database user"
+															placeholder={t("Enter database user")}
 															{...field}
 														/>
 													</FormControl>
@@ -729,11 +744,11 @@ export const RestoreBackup = ({
 											name="metadata.mariadb.databasePassword"
 											render={({ field }) => (
 												<FormItem>
-													<FormLabel>Database Password</FormLabel>
+													<FormLabel>{t("Database Password")}</FormLabel>
 													<FormControl>
 														<Input
 															type="password"
-															placeholder="Enter database password"
+															placeholder={t("Enter database password")}
 															{...field}
 														/>
 													</FormControl>
@@ -751,10 +766,10 @@ export const RestoreBackup = ({
 											name="metadata.mongo.databaseUser"
 											render={({ field }) => (
 												<FormItem>
-													<FormLabel>Database User</FormLabel>
+													<FormLabel>{t("Database User")}</FormLabel>
 													<FormControl>
 														<Input
-															placeholder="Enter database user"
+															placeholder={t("Enter database user")}
 															{...field}
 														/>
 													</FormControl>
@@ -767,11 +782,11 @@ export const RestoreBackup = ({
 											name="metadata.mongo.databasePassword"
 											render={({ field }) => (
 												<FormItem>
-													<FormLabel>Database Password</FormLabel>
+													<FormLabel>{t("Database Password")}</FormLabel>
 													<FormControl>
 														<Input
 															type="password"
-															placeholder="Enter database password"
+															placeholder={t("Enter database password")}
 															{...field}
 														/>
 													</FormControl>
@@ -788,11 +803,11 @@ export const RestoreBackup = ({
 										name="metadata.mysql.databaseRootPassword"
 										render={({ field }) => (
 											<FormItem>
-												<FormLabel>Root Password</FormLabel>
+												<FormLabel>{t("Root Password")}</FormLabel>
 												<FormControl>
 													<Input
 														type="password"
-														placeholder="Enter root password"
+														placeholder={t("Enter root password")}
 														{...field}
 													/>
 												</FormControl>
@@ -814,7 +829,7 @@ export const RestoreBackup = ({
 								// 	(backupType === "compose" && !form.watch("databaseType"))
 								// }
 							>
-								Restore
+								{t("Restore")}
 							</Button>
 						</DialogFooter>
 					</form>

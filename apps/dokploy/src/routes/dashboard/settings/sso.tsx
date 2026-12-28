@@ -12,6 +12,7 @@ import {
 	CardTitle,
 } from "~/components/ui/card";
 import { pageTitle } from "~/lib/head";
+import { t } from "~/lib/i18n";
 
 export const Route = createFileRoute("/dashboard/settings/sso")({
 	beforeLoad: async ({ context }) => {
@@ -37,10 +38,11 @@ function Page() {
 					<div className="rounded-md bg-card ">
 						<EnterpriseFeatureGate
 							lockedProps={{
-								title: "Enterprise SSO",
-								description:
+								title: t("Enterprise SSO"),
+								description: t(
 									"Single sign-on (SSO) with OIDC and SAML is part of QeterPanel Enterprise. Add a valid license to configure it.",
-								ctaLabel: "Go to License",
+								),
+								ctaLabel: t("Go to License"),
 							}}
 						>
 							<SSOSettings />
@@ -51,10 +53,11 @@ function Page() {
 					<div className="rounded-md bg-card ">
 						<EnterpriseFeatureGate
 							lockedProps={{
-								title: "Application Authentication",
-								description:
+								title: t("Application Authentication"),
+								description: t(
 									"Protect deployed applications behind an OIDC SSO gate (oauth2-proxy). Part of QeterPanel Enterprise.",
-								ctaLabel: "Go to License",
+								),
+								ctaLabel: t("Go to License"),
 							}}
 						>
 							<ForwardAuthServers />
@@ -66,18 +69,21 @@ function Page() {
 						<div className="rounded-md bg-card ">
 							<EnterpriseFeatureGate
 								lockedProps={{
-									title: "Self-hosted Restrictions",
-									description:
+									title: t("Self-hosted Restrictions"),
+									description: t(
 										"Deployment and authentication restrictions are part of QeterPanel Enterprise. Add a valid license to configure them.",
-									ctaLabel: "Go to License",
+									),
+									ctaLabel: t("Go to License"),
 								}}
 							>
 								<CardHeader>
 									<CardTitle className="text-xl">
-										Self-hosted Restrictions
+										{t("Self-hosted Restrictions")}
 									</CardTitle>
 									<CardDescription>
-										Control deployment targets and authentication behavior.
+										{t(
+											"Control deployment targets and authentication behavior.",
+										)}
 									</CardDescription>
 								</CardHeader>
 								<CardContent className="flex flex-col gap-4">

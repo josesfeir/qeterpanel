@@ -1,6 +1,7 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { ShowRegistry } from "~/components/dashboard/settings/cluster/registry/show-registry";
 import { pageTitle } from "~/lib/head";
+import { t } from "~/lib/i18n";
 
 export const Route = createFileRoute("/dashboard/settings/registry")({
 	beforeLoad: async ({ context }) => {
@@ -12,7 +13,7 @@ export const Route = createFileRoute("/dashboard/settings/registry")({
 	loader: async ({ context }) => {
 		await context.trpc.settings.isCloud.prefetch();
 	},
-	head: ({ matches }) => pageTitle(matches, "Registry"),
+	head: ({ matches }) => pageTitle(matches, t("Registry")),
 	component: Page,
 });
 

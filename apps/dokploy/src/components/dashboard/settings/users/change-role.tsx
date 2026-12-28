@@ -31,6 +31,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "~/components/ui/select";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const changeRoleSchema = z.object({
@@ -77,12 +78,12 @@ export const ChangeRole = ({ memberId, currentRole, userEmail }: Props) => {
 			role: data.role,
 		})
 			.then(async () => {
-				toast.success("Role updated successfully");
+				toast.success(t("Role updated successfully"));
 				await utils.user.all.invalidate();
 				setIsOpen(false);
 			})
 			.catch((error) => {
-				toast.error(error?.message || "Error updating role");
+				toast.error(t(error?.message) || t("Error updating role"));
 			});
 	};
 
@@ -93,17 +94,17 @@ export const ChangeRole = ({ memberId, currentRole, userEmail }: Props) => {
 					className="w-full cursor-pointer"
 					onSelect={(e) => e.preventDefault()}
 				>
-					Change Role
+					{t("Change Role")}
 				</DropdownMenuItem>
 			</DialogTrigger>
 			<DialogContent className="max-h-[85vh] sm:max-w-lg">
 				<DialogHeader>
-					<DialogTitle>Change User Role</DialogTitle>
+					<DialogTitle>{t("Change User Role")}</DialogTitle>
 					<DialogDescription>
-						Change the role for <strong>{userEmail}</strong>
+						{t("Change the role for")} <strong>{userEmail}</strong>
 					</DialogDescription>
 				</DialogHeader>
-				{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
+				{isError && <AlertBlock type="error">{t(error?.message)}</AlertBlock>}
 
 				<Form {...form}>
 					<form
@@ -116,19 +117,19 @@ export const ChangeRole = ({ memberId, currentRole, userEmail }: Props) => {
 							name="role"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Role</FormLabel>
+									<FormLabel>{t("Role")}</FormLabel>
 									<Select
 										onValueChange={field.onChange}
 										defaultValue={field.value}
 									>
 										<FormControl>
 											<SelectTrigger>
-												<SelectValue placeholder="Select a role" />
+												<SelectValue placeholder={t("Select a role")} />
 											</SelectTrigger>
 										</FormControl>
 										<SelectContent>
-											<SelectItem value="admin">Admin</SelectItem>
-											<SelectItem value="member">Member</SelectItem>
+											<SelectItem value="admin">{t("Admin")}</SelectItem>
+											<SelectItem value="member">{t("Member")}</SelectItem>
 											{customRoles?.map((customRole) => (
 												<SelectItem
 													key={customRole.role}
@@ -140,20 +141,21 @@ export const ChangeRole = ({ memberId, currentRole, userEmail }: Props) => {
 										</SelectContent>
 									</Select>
 									<FormDescription>
-										<strong>Admin:</strong> Can manage users and settings.
+										<strong>{t("Admin:")}</strong>{" "}
+										{t("Can manage users and settings.")}
 										<br />
-										<strong>Member:</strong> Limited permissions, can be
-										customized.
+										<strong>{t("Member:")}</strong>{" "}
+										{t("Limited permissions, can be customized.")}
 										{customRoles && customRoles.length > 0 && (
 											<>
 												<br />
-												<strong>Custom roles:</strong> Enterprise-defined
-												permissions.
+												<strong>{t("Custom roles:")}</strong>{" "}
+												{t("Enterprise-defined permissions.")}
 											</>
 										)}
 										<br />
 										<em className="text-muted-foreground text-xs">
-											Note: Owner role is nontransferable.
+											{t("Note: Owner role is nontransferable.")}
 										</em>
 									</FormDescription>
 									<FormMessage />
@@ -169,7 +171,7 @@ export const ChangeRole = ({ memberId, currentRole, userEmail }: Props) => {
 						form="hook-form-change-role"
 						type="submit"
 					>
-						Update Role
+						{t("Update Role")}
 					</Button>
 				</DialogFooter>
 			</DialogContent>

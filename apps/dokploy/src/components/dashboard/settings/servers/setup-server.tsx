@@ -22,6 +22,7 @@ import {
 	DialogTrigger,
 } from "~/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/components/ui/tabs";
+import { t } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
 import { api } from "~/utils/api";
 import { ShowDeployment } from "../../application/deployments/show-deployment";
@@ -95,7 +96,7 @@ export const SetupServer = ({
 			) : (
 				<DialogTrigger asChild>
 					<Button className="w-full cursor-pointer " size="sm">
-						Setup Server <Settings className="size-4" />
+						{t("Setup Server")} <Settings className="size-4" />
 					</Button>
 				</DialogTrigger>
 			)}
@@ -106,26 +107,27 @@ export const SetupServer = ({
 				<DialogHeader>
 					<div className="flex flex-col gap-1.5">
 						<DialogTitle className="flex items-center gap-2">
-							<ServerIcon className="size-5" /> Setup Server
+							<ServerIcon className="size-5" /> {t("Setup Server")}
 						</DialogTitle>
 						<p className="text-muted-foreground text-sm">
-							To setup a server, please click on the button below.
+							{t("To setup a server, please click on the button below.")}
 						</p>
 					</div>
 				</DialogHeader>
 				{!server?.sshKeyId ? (
 					<div className="flex flex-col gap-2 text-sm text-muted-foreground pt-3">
 						<AlertBlock type="warning">
-							Please add a SSH Key to your server before setting up the server.
-							you can assign a SSH Key to your server in Edit Server.
+							{t(
+								"Please add a SSH Key to your server before setting up the server. you can assign a SSH Key to your server in Edit Server.",
+							)}
 						</AlertBlock>
 					</div>
 				) : (
 					<div id="hook-form-add-gitlab" className="grid w-full gap-4">
 						<AlertBlock type="info">
-							You can connect as root or as a non-root user with passwordless
-							sudo access. If using a non-root user, ensure passwordless sudo is
-							configured.
+							{t(
+								"You can connect as root or as a non-root user with passwordless sudo access. If using a non-root user, ensure passwordless sudo is configured.",
+							)}
 						</AlertBlock>
 
 						<Tabs defaultValue={defaultTab} className="min-w-0">
@@ -139,16 +141,22 @@ export const SetupServer = ({
 											: "md:grid-cols-4",
 								)}
 							>
-								<TabsTrigger value="ssh-keys">SSH Keys</TabsTrigger>
-								<TabsTrigger value="deployments">Deployments</TabsTrigger>
-								<TabsTrigger value="validate">Validate</TabsTrigger>
+								<TabsTrigger value="ssh-keys">{t("SSH Keys")}</TabsTrigger>
+								<TabsTrigger value="deployments">
+									{t("Deployments")}
+								</TabsTrigger>
+								<TabsTrigger value="validate">{t("Validate")}</TabsTrigger>
 
 								{!isBuildServer && (
 									<>
 										{isCloud && (
-											<TabsTrigger value="monitoring">Monitoring</TabsTrigger>
+											<TabsTrigger value="monitoring">
+												{t("Monitoring")}
+											</TabsTrigger>
 										)}
-										<TabsTrigger value="gpu-setup">GPU Setup</TabsTrigger>
+										<TabsTrigger value="gpu-setup">
+											{t("GPU Setup")}
+										</TabsTrigger>
 									</>
 								)}
 							</TabsList>
@@ -158,21 +166,22 @@ export const SetupServer = ({
 							>
 								<div className="flex flex-col gap-2 text-sm text-muted-foreground pt-3">
 									<p className="text-primary text-base font-semibold">
-										You have two options to add SSH Keys to your server:
+										{t("You have two options to add SSH Keys to your server:")}
 									</p>
 
 									<ul>
 										<li>
-											1. Add the public SSH Key when you create a server in your
-											preferred provider (Hostinger, Digital Ocean, Hetzner,
-											etc){" "}
+											{t(
+												"1. Add the public SSH Key when you create a server in your preferred provider (Hostinger, Digital Ocean, Hetzner, etc)",
+											)}{" "}
 										</li>
-										<li>2. Add The SSH Key to Server Manually</li>
+										<li>{t("2. Add The SSH Key to Server Manually")}</li>
 									</ul>
 									<div className="flex flex-col gap-4 w-full overflow-auto">
 										<div className="flex relative flex-col gap-2 overflow-y-auto">
 											<div className="text-sm text-primary flex flex-row gap-2 items-center">
-												Copy Public Key ({server?.sshKey?.name})
+												{t("Copy Public Key (")}
+												{server?.sshKey?.name})
 												<button
 													type="button"
 													className="right-2 top-8"
@@ -180,7 +189,7 @@ export const SetupServer = ({
 														copy(
 															server?.sshKey?.publicKey || "Generate a SSH Key",
 														);
-														toast.success("SSH Copied to clipboard");
+														toast.success(t("SSH Copied to clipboard"));
 													}}
 												>
 													<CopyIcon className="size-4 text-muted-foreground" />
@@ -191,7 +200,7 @@ export const SetupServer = ({
 
 									<div className="flex flex-col gap-2 w-full mt-2 border rounded-lg p-4">
 										<span className="text-base font-semibold text-primary">
-											Automatic process
+											{t("Automatic process")}
 										</span>
 										<a
 											href="https://github.com/josesfeir/qeterpanel/blob/main/docs/ayuda.md#servidores-remotos"
@@ -199,16 +208,17 @@ export const SetupServer = ({
 											className="text-primary flex flex-row gap-2"
 											rel="noopener"
 										>
-											View Tutorial <ExternalLinkIcon className="size-4" />
+											{t("View Tutorial")}{" "}
+											<ExternalLinkIcon className="size-4" />
 										</a>
 									</div>
 									<div className="flex flex-col gap-2 w-full border rounded-lg p-4">
 										<span className="text-base font-semibold text-primary">
-											Manual process
+											{t("Manual process")}
 										</span>
 										<ul>
 											<li className="items-center flex gap-1">
-												1. Login to your server{" "}
+												{t("1. Login to your server")}{" "}
 												<span className="text-primary bg-secondary p-1 rounded-lg">
 													ssh {server?.username}@{server?.ipAddress}
 												</span>
@@ -218,14 +228,16 @@ export const SetupServer = ({
 														copy(
 															`ssh ${server?.username}@${server?.ipAddress}`,
 														);
-														toast.success("Copied to clipboard");
+														toast.success(t("Copied to clipboard"));
 													}}
 												>
 													<CopyIcon className="size-4" />
 												</button>
 											</li>
 											<li>
-												2. When you are logged in run the following command
+												{t(
+													"2. When you are logged in run the following command",
+												)}
 												<div className="flex  relative flex-col gap-4 w-full mt-2">
 													<CodeEditor
 														lineWrapping
@@ -241,7 +253,7 @@ export const SetupServer = ({
 															copy(
 																`echo "${server?.sshKey?.publicKey}" >> ~/.ssh/authorized_keys`,
 															);
-															toast.success("Copied to clipboard");
+															toast.success(t("Copied to clipboard"));
 														}}
 													>
 														<CopyIcon className="size-4" />
@@ -249,31 +261,33 @@ export const SetupServer = ({
 												</div>
 											</li>
 											<li className="mt-1">
-												3. You're done, you can test the connection by entering
-												to the terminal or by setting up the server tab.
+												{t(
+													"3. You're done, you can test the connection by entering to the terminal or by setting up the server tab.",
+												)}
 											</li>
 										</ul>
 									</div>
 									<div className="flex flex-col gap-2 w-full border rounded-lg p-4">
 										<span className="text-base font-semibold text-primary">
-											Supported Distros:
+											{t("Supported Distros:")}
 										</span>
 										<p>
-											We strongly recommend to use the following distros to
-											ensure the best experience:
+											{t(
+												"We strongly recommend to use the following distros to ensure the best experience:",
+											)}
 										</p>
 										<ul>
-											<li>1. Ubuntu 24.04 LTS</li>
-											<li>2. Ubuntu 23.10 LTS </li>
-											<li>3. Ubuntu 22.04 LTS</li>
-											<li>4. Ubuntu 20.04 LTS</li>
-											<li>5. Ubuntu 18.04 LTS</li>
-											<li>6. Debian 12</li>
-											<li>7. Debian 11</li>
-											<li>8. Debian 10</li>
-											<li>9. Fedora 40</li>
-											<li>10. Centos 9</li>
-											<li>11. Centos 8</li>
+											<li>{t("1. Ubuntu 24.04 LTS")}</li>
+											<li>{t("2. Ubuntu 23.10 LTS")} </li>
+											<li>{t("3. Ubuntu 22.04 LTS")}</li>
+											<li>{t("4. Ubuntu 20.04 LTS")}</li>
+											<li>{t("5. Ubuntu 18.04 LTS")}</li>
+											<li>{t("6. Debian 12")}</li>
+											<li>{t("7. Debian 11")}</li>
+											<li>{t("8. Debian 10")}</li>
+											<li>{t("9. Fedora 40")}</li>
+											<li>{t("10. Centos 9")}</li>
+											<li>{t("11. Centos 8")}</li>
 										</ul>
 									</div>
 								</div>
@@ -286,11 +300,12 @@ export const SetupServer = ({
 												<div className="flex flex-row gap-2 justify-between w-full max-sm:flex-col">
 													<div className="flex flex-col gap-1">
 														<CardTitle className="text-xl">
-															Setup Server
+															{t("Setup Server")}
 														</CardTitle>
 														<CardDescription>
-															To setup a server, please click on the button
-															below.
+															{t(
+																"To setup a server, please click on the button below.",
+															)}
 														</CardDescription>
 													</div>
 												</div>
@@ -298,21 +313,23 @@ export const SetupServer = ({
 											<CardContent className="flex flex-col gap-4 min-h-[25vh] items-center">
 												<div className="flex flex-col gap-4 items-center h-full max-w-xl mx-auto min-h-[25vh] justify-center">
 													<span className="text-sm text-muted-foreground text-center">
-														When your server is ready, you can click on the
-														button below, to directly run the script we use for
-														setup the server or directly modify the script
+														{t(
+															"When your server is ready, you can click on the button below, to directly run the script we use for setup the server or directly modify the script",
+														)}
 													</span>
 													<div className="flex flex-row gap-2">
 														<EditScript serverId={server?.serverId || ""} />
 														<DialogAction
-															title={"Setup Server?"}
+															title={t("Setup Server?")}
 															type="default"
-															description="This will setup the server and all associated data"
+															description={t(
+																"This will setup the server and all associated data",
+															)}
 															onClick={async () => {
 																setIsDeploying(true);
 															}}
 														>
-															<Button>Setup Server</Button>
+															<Button>{t("Setup Server")}</Button>
 														</DialogAction>
 													</div>
 												</div>

@@ -41,6 +41,7 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const schema = z
@@ -150,10 +151,10 @@ export const ShowPreviewSettings = ({ applicationId }: Props) => {
 				formData.previewRequireCollaboratorPermissions,
 		})
 			.then(() => {
-				toast.success("Preview Deployments settings updated");
+				toast.success(t("Preview Deployments settings updated"));
 			})
 			.catch((error) => {
-				toast.error(error.message);
+				toast.error(t(error.message));
 			});
 	};
 	return (
@@ -162,24 +163,25 @@ export const ShowPreviewSettings = ({ applicationId }: Props) => {
 				<DialogTrigger asChild>
 					<Button variant="outline">
 						<Settings2 className="size-4" />
-						Configure
+						{t("Configure")}
 					</Button>
 				</DialogTrigger>
 				<DialogContent className="sm:max-w-5xl w-full">
 					<DialogHeader>
-						<DialogTitle>Preview Deployment Settings</DialogTitle>
+						<DialogTitle>{t("Preview Deployment Settings")}</DialogTitle>
 						<DialogDescription>
-							Adjust the settings for preview deployments of this application,
-							including environment variables, build options, and deployment
-							rules.
+							{t(
+								"Adjust the settings for preview deployments of this application, including environment variables, build options, and deployment rules.",
+							)}
 						</DialogDescription>
 					</DialogHeader>
 					<div className="grid gap-4">
 						{isTraefikMeDomain && (
 							<AlertBlock type="info">
-								<strong>Note:</strong> sslip.io is a public HTTP service and
-								does not support SSL/HTTPS. HTTPS and certificate options will
-								not have any effect.
+								<strong>{t("Note:")}</strong>{" "}
+								{t(
+									"sslip.io is a public HTTP service and does not support SSL/HTTPS. HTTPS and certificate options will not have any effect.",
+								)}
 							</AlertBlock>
 						)}
 						<Form {...form}>
@@ -194,7 +196,7 @@ export const ShowPreviewSettings = ({ applicationId }: Props) => {
 										name="wildcardDomain"
 										render={({ field }) => (
 											<FormItem>
-												<FormLabel>Wildcard Domain</FormLabel>
+												<FormLabel>{t("Wildcard Domain")}</FormLabel>
 												<FormControl>
 													<Input placeholder="*.sslip.io" {...field} />
 												</FormControl>
@@ -207,7 +209,7 @@ export const ShowPreviewSettings = ({ applicationId }: Props) => {
 										name="previewPath"
 										render={({ field }) => (
 											<FormItem>
-												<FormLabel>Preview Path</FormLabel>
+												<FormLabel>{t("Preview Path")}</FormLabel>
 												<FormControl>
 													<Input placeholder="/" {...field} />
 												</FormControl>
@@ -220,7 +222,7 @@ export const ShowPreviewSettings = ({ applicationId }: Props) => {
 										name="port"
 										render={({ field }) => (
 											<FormItem>
-												<FormLabel>Port</FormLabel>
+												<FormLabel>{t("Port")}</FormLabel>
 												<FormControl>
 													<NumberInput placeholder="3000" {...field} />
 												</FormControl>
@@ -234,7 +236,7 @@ export const ShowPreviewSettings = ({ applicationId }: Props) => {
 										render={({ field }) => (
 											<FormItem className="md:col-span-2">
 												<div className="flex items-center gap-2">
-													<FormLabel>Preview Labels</FormLabel>
+													<FormLabel>{t("Preview Labels")}</FormLabel>
 													<TooltipProvider>
 														<Tooltip>
 															<TooltipTrigger asChild>
@@ -242,10 +244,9 @@ export const ShowPreviewSettings = ({ applicationId }: Props) => {
 															</TooltipTrigger>
 															<TooltipContent>
 																<p>
-																	Add a labels that will trigger a preview
-																	deployment for a pull request. If no labels
-																	are specified, all pull requests will trigger
-																	a preview deployment.
+																	{t(
+																		"Add a labels that will trigger a preview deployment for a pull request. If no labels are specified, all pull requests will trigger a preview deployment.",
+																	)}
 																</p>
 															</TooltipContent>
 														</Tooltip>
@@ -273,7 +274,10 @@ export const ShowPreviewSettings = ({ applicationId }: Props) => {
 												<div className="flex gap-2">
 													<FormControl>
 														<Input
-															placeholder="Enter a label (e.g. enhancements, needs-review)"
+															data-add-item
+															placeholder={t(
+																"Enter a label (e.g. enhancements, needs-review)",
+															)}
 															onKeyDown={(e) => {
 																if (e.key === "Enter") {
 																	e.preventDefault();
@@ -296,7 +300,7 @@ export const ShowPreviewSettings = ({ applicationId }: Props) => {
 														size="icon"
 														onClick={() => {
 															const input = document.querySelector(
-																'input[placeholder*="Enter a label"]',
+																"input[data-add-item]",
 															) as HTMLInputElement;
 															const label = input.value.trim();
 															if (label) {
@@ -317,7 +321,7 @@ export const ShowPreviewSettings = ({ applicationId }: Props) => {
 										name="previewLimit"
 										render={({ field }) => (
 											<FormItem>
-												<FormLabel>Preview Limit</FormLabel>
+												<FormLabel>{t("Preview Limit")}</FormLabel>
 												<FormControl>
 													<NumberInput placeholder="3000" {...field} />
 												</FormControl>
@@ -333,7 +337,7 @@ export const ShowPreviewSettings = ({ applicationId }: Props) => {
 												<div className="space-y-0.5">
 													<FormLabel>HTTPS</FormLabel>
 													<FormDescription>
-														Automatically provision SSL Certificate.
+														{t("Automatically provision SSL Certificate.")}
 													</FormDescription>
 													<FormMessage />
 												</div>
@@ -352,24 +356,28 @@ export const ShowPreviewSettings = ({ applicationId }: Props) => {
 											name="previewCertificateType"
 											render={({ field }) => (
 												<FormItem>
-													<FormLabel>Certificate Provider</FormLabel>
+													<FormLabel>{t("Certificate Provider")}</FormLabel>
 													<Select
 														onValueChange={field.onChange}
 														defaultValue={field.value || ""}
 													>
 														<FormControl>
 															<SelectTrigger>
-																<SelectValue placeholder="Select a certificate provider" />
+																<SelectValue
+																	placeholder={t(
+																		"Select a certificate provider",
+																	)}
+																/>
 															</SelectTrigger>
 														</FormControl>
 
 														<SelectContent>
-															<SelectItem value="none">None</SelectItem>
+															<SelectItem value="none">{t("None")}</SelectItem>
 															<SelectItem value={"letsencrypt"}>
 																Let's Encrypt
 															</SelectItem>
 															<SelectItem value={"custom"}>
-																Custom Resolver
+																{t("Custom Resolver")}
 															</SelectItem>
 														</SelectContent>
 													</Select>
@@ -385,7 +393,7 @@ export const ShowPreviewSettings = ({ applicationId }: Props) => {
 											name="previewCustomCertResolver"
 											render={({ field }) => (
 												<FormItem>
-													<FormLabel>Certificate Provider</FormLabel>
+													<FormLabel>{t("Certificate Provider")}</FormLabel>
 													<FormControl>
 														<Input
 															placeholder="my-custom-resolver"
@@ -402,11 +410,12 @@ export const ShowPreviewSettings = ({ applicationId }: Props) => {
 									<div className="flex flex-row items-center justify-between rounded-lg border p-4 col-span-2">
 										<div className="space-y-0.5">
 											<FormLabel className="text-base">
-												Enable preview deployments
+												{t("Enable preview deployments")}
 											</FormLabel>
 											<FormDescription>
-												Enable or disable preview deployments for this
-												application.
+												{t(
+													"Enable or disable preview deployments for this application.",
+												)}
 											</FormDescription>
 										</div>
 										<Switch
@@ -420,12 +429,12 @@ export const ShowPreviewSettings = ({ applicationId }: Props) => {
 														refetch();
 														toast.success(
 															checked
-																? "Preview deployments enabled"
-																: "Preview deployments disabled",
+																? t("Preview deployments enabled")
+																: t("Preview deployments disabled"),
 														);
 													})
 													.catch((error) => {
-														toast.error(error.message);
+														toast.error(t(error.message));
 													});
 											}}
 										/>
@@ -436,11 +445,12 @@ export const ShowPreviewSettings = ({ applicationId }: Props) => {
 									<div className="flex flex-row items-center justify-between rounded-lg border p-4">
 										<div className="space-y-0.5">
 											<FormLabel className="text-base">
-												Protect previews with SSO
+												{t("Protect previews with SSO")}
 											</FormLabel>
 											<FormDescription>
-												Require visitors to log in through your identity
-												provider.
+												{t(
+													"Require visitors to log in through your identity provider.",
+												)}
 											</FormDescription>
 										</div>
 										<Switch
@@ -455,12 +465,12 @@ export const ShowPreviewSettings = ({ applicationId }: Props) => {
 														refetch();
 														toast.success(
 															checked
-																? "SSO enabled for preview deployments"
-																: "SSO disabled for preview deployments",
+																? t("SSO enabled for preview deployments")
+																: t("SSO disabled for preview deployments"),
 														);
 													})
 													.catch((error) => {
-														toast.error(error.message);
+														toast.error(t(error.message));
 													});
 											}}
 										/>
@@ -475,15 +485,16 @@ export const ShowPreviewSettings = ({ applicationId }: Props) => {
 											<FormItem className="flex flex-row items-center justify-between p-3 mt-4 border rounded-lg shadow-xs col-span-2">
 												<div className="space-y-0.5">
 													<FormLabel>
-														Require Collaborator Permissions
+														{t("Require Collaborator Permissions")}
 													</FormLabel>
 													<FormDescription>
-														Require collaborator permissions to preview
-														deployments, valid roles are:
+														{t(
+															"Require collaborator permissions to preview deployments, valid roles are:",
+														)}
 														<ul>
-															<li>Admin</li>
-															<li>Maintain</li>
-															<li>Write</li>
+															<li>{t("Admin")}</li>
+															<li>{t("Maintain")}</li>
+															<li>{t("Write")}</li>
 														</ul>
 													</FormDescription>
 												</div>
@@ -506,8 +517,10 @@ export const ShowPreviewSettings = ({ applicationId }: Props) => {
 											<FormControl>
 												<Secrets
 													name="env"
-													title="Environment Settings"
-													description="You can add environment variables to your resource."
+													title={t("Environment Settings")}
+													description={t(
+														"You can add environment variables to your resource.",
+													)}
 													placeholder={[
 														"NODE_ENV=production",
 														"PORT=3000",
@@ -521,18 +534,19 @@ export const ShowPreviewSettings = ({ applicationId }: Props) => {
 								{data?.buildType === "dockerfile" && (
 									<Secrets
 										name="buildArgs"
-										title="Build-time Arguments"
+										title={t("Build-time Arguments")}
 										description={
 											<span>
-												Arguments are available only at build-time. See
-												documentation&nbsp;
+												{t(
+													"Arguments are available only at build-time. See documentation ",
+												)}
 												<a
 													className="text-primary"
 													href="https://docs.docker.com/build/building/variables/"
 													target="_blank"
 													rel="noopener noreferrer"
 												>
-													here
+													{t("here")}
 												</a>
 												.
 											</span>
@@ -543,19 +557,19 @@ export const ShowPreviewSettings = ({ applicationId }: Props) => {
 								{data?.buildType === "dockerfile" && (
 									<Secrets
 										name="buildSecrets"
-										title="Build-time Secrets"
+										title={t("Build-time Secrets")}
 										description={
 											<span>
-												Secrets are specially designed for sensitive information
-												and are only available at build-time. See
-												documentation&nbsp;
+												{t(
+													"Secrets are specially designed for sensitive information and are only available at build-time. See documentation ",
+												)}
 												<a
 													className="text-primary"
 													href="https://docs.docker.com/build/building/secrets/"
 													target="_blank"
 													rel="noopener noreferrer"
 												>
-													here
+													{t("here")}
 												</a>
 												.
 											</span>
@@ -573,14 +587,14 @@ export const ShowPreviewSettings = ({ applicationId }: Props) => {
 								setIsOpen(false);
 							}}
 						>
-							Cancel
+							{t("Cancel")}
 						</Button>
 						<Button
 							isLoading={isPending}
 							form="hook-form-delete-application"
 							type="submit"
 						>
-							Save
+							{t("Save")}
 						</Button>
 					</DialogFooter>
 				</DialogContent>

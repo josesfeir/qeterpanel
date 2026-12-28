@@ -28,6 +28,7 @@ import {
 import { Input } from "~/components/ui/input";
 import { Switch } from "~/components/ui/switch";
 import { Textarea } from "~/components/ui/textarea";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { WhitelabelingPreview } from "./whitelabeling-preview";
 
@@ -267,7 +268,7 @@ export function WhitelabelingSettings() {
 			<div className="flex items-center gap-2 justify-center min-h-[25vh]">
 				<Loader2 className="size-6 text-muted-foreground animate-spin" />
 				<span className="text-sm text-muted-foreground">
-					Loading whitelabeling settings...
+					{t("Loading whitelabeling settings...")}
 				</span>
 			</div>
 		);
@@ -297,14 +298,14 @@ export function WhitelabelingSettings() {
 			},
 		})
 			.then(async () => {
-				toast.success("Whitelabeling settings updated");
+				toast.success(t("Whitelabeling settings updated"));
 				await refetch();
 				await utils.whitelabeling.getPublic.invalidate();
 				await utils.whitelabeling.get.invalidate();
 			})
 			.catch((error) => {
 				toast.error(
-					error?.message || "Failed to update whitelabeling settings",
+					t(error?.message) || t("Failed to update whitelabeling settings"),
 				);
 			});
 	};
@@ -312,13 +313,15 @@ export function WhitelabelingSettings() {
 	const handleReset = async () => {
 		await resetWhitelabeling()
 			.then(async () => {
-				toast.success("Whitelabeling settings reset to defaults");
+				toast.success(t("Whitelabeling settings reset to defaults"));
 				await refetch();
 				await utils.whitelabeling.getPublic.invalidate();
 				await utils.whitelabeling.get.invalidate();
 			})
 			.catch((error) => {
-				toast.error(error?.message || "Failed to reset whitelabeling settings");
+				toast.error(
+					t(error?.message) || t("Failed to reset whitelabeling settings"),
+				);
 			});
 	};
 
@@ -332,10 +335,11 @@ export function WhitelabelingSettings() {
 					{/* Branding Section */}
 					<Card className="bg-transparent">
 						<CardHeader>
-							<CardTitle>Branding</CardTitle>
+							<CardTitle>{t("Branding")}</CardTitle>
 							<CardDescription>
-								Customize the application name, logos, and favicon to match your
-								brand identity.
+								{t(
+									"Customize the application name, logos, and favicon to match your brand identity.",
+								)}
 							</CardDescription>
 						</CardHeader>
 						<CardContent className="flex flex-col gap-4">
@@ -344,12 +348,12 @@ export function WhitelabelingSettings() {
 								name="appName"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Application Name</FormLabel>
+										<FormLabel>{t("Application Name")}</FormLabel>
 										<FormControl>
-											<Input placeholder="Dokploy" {...field} />
+											<Input placeholder={t("Dokploy")} {...field} />
 										</FormControl>
 										<FormDescription>
-											Replaces "Dokploy" across the entire interface.
+											{t('Replaces "Dokploy" across the entire interface.')}
 										</FormDescription>
 										<FormMessage />
 									</FormItem>
@@ -361,16 +365,19 @@ export function WhitelabelingSettings() {
 								name="appDescription"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Application Description</FormLabel>
+										<FormLabel>{t("Application Description")}</FormLabel>
 										<FormControl>
 											<Input
-												placeholder="The Open Source alternative to Netlify, Vercel, Heroku."
+												placeholder={t(
+													"The Open Source alternative to Netlify, Vercel, Heroku.",
+												)}
 												{...field}
 											/>
 										</FormControl>
 										<FormDescription>
-											Tagline shown on the login/onboarding pages. Defaults to
-											the standard Dokploy description if empty.
+											{t(
+												"Tagline shown on the login/onboarding pages. Defaults to the standard Dokploy description if empty.",
+											)}
 										</FormDescription>
 										<FormMessage />
 									</FormItem>
@@ -382,7 +389,7 @@ export function WhitelabelingSettings() {
 								name="logoUrl"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Logo URL</FormLabel>
+										<FormLabel>{t("Logo URL")}</FormLabel>
 										<FormControl>
 											<Input
 												placeholder="https://example.com/logo.svg"
@@ -390,8 +397,9 @@ export function WhitelabelingSettings() {
 											/>
 										</FormControl>
 										<FormDescription>
-											Main logo shown in the sidebar and header. Recommended
-											size: 128x128px.
+											{t(
+												"Main logo shown in the sidebar and header. Recommended size: 128x128px.",
+											)}
 										</FormDescription>
 										<FormMessage />
 									</FormItem>
@@ -403,7 +411,7 @@ export function WhitelabelingSettings() {
 								name="loginLogoUrl"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Login Page Logo URL</FormLabel>
+										<FormLabel>{t("Login Page Logo URL")}</FormLabel>
 										<FormControl>
 											<Input
 												placeholder="https://example.com/login-logo.svg"
@@ -411,8 +419,9 @@ export function WhitelabelingSettings() {
 											/>
 										</FormControl>
 										<FormDescription>
-											Logo displayed on the login page. If empty, the main logo
-											is used.
+											{t(
+												"Logo displayed on the login page. If empty, the main logo is used.",
+											)}
 										</FormDescription>
 										<FormMessage />
 									</FormItem>
@@ -424,7 +433,7 @@ export function WhitelabelingSettings() {
 								name="faviconUrl"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Favicon URL</FormLabel>
+										<FormLabel>{t("Favicon URL")}</FormLabel>
 										<FormControl>
 											<Input
 												placeholder="https://example.com/favicon.ico"
@@ -432,7 +441,9 @@ export function WhitelabelingSettings() {
 											/>
 										</FormControl>
 										<FormDescription>
-											Browser tab icon. Supports .ico, .png, and .svg formats.
+											{t(
+												"Browser tab icon. Supports .ico, .png, and .svg formats.",
+											)}
 										</FormDescription>
 										<FormMessage />
 									</FormItem>
@@ -444,7 +455,7 @@ export function WhitelabelingSettings() {
 								name="ogImageUrl"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>OG Image URL</FormLabel>
+										<FormLabel>{t("OG Image URL")}</FormLabel>
 										<FormControl>
 											<Input
 												placeholder="https://example.com/og.png"
@@ -452,8 +463,9 @@ export function WhitelabelingSettings() {
 											/>
 										</FormControl>
 										<FormDescription>
-											Open Graph image used for link previews on social media
-											and messaging platforms. Recommended size: 1200x630px.
+											{t(
+												"Open Graph image used for link previews on social media and messaging platforms. Recommended size: 1200x630px.",
+											)}
 										</FormDescription>
 										<FormMessage />
 									</FormItem>
@@ -467,10 +479,11 @@ export function WhitelabelingSettings() {
 						<CardHeader>
 							<div className="flex items-center justify-between">
 								<div className="flex flex-col gap-1.5">
-									<CardTitle>Light Mode Logos</CardTitle>
+									<CardTitle>{t("Light Mode Logos")}</CardTitle>
 									<CardDescription>
-										Use separate logos for light and dark themes. When enabled,
-										the logos in Branding are used for dark mode.
+										{t(
+											"Use separate logos for light and dark themes. When enabled, the logos in Branding are used for dark mode.",
+										)}
 									</CardDescription>
 								</div>
 								<FormField
@@ -480,7 +493,7 @@ export function WhitelabelingSettings() {
 										<FormItem>
 											<FormControl>
 												<Switch
-													aria-label="Enable light mode logos"
+													aria-label={t("Enable light mode logos")}
 													checked={field.value}
 													onCheckedChange={(checked) => {
 														field.onChange(checked);
@@ -514,7 +527,7 @@ export function WhitelabelingSettings() {
 										name="logoLightUrl"
 										render={({ field }) => (
 											<FormItem>
-												<FormLabel>Logo URL</FormLabel>
+												<FormLabel>{t("Logo URL")}</FormLabel>
 												<FormControl>
 													<Input
 														placeholder="https://example.com/logo-light.svg"
@@ -531,7 +544,7 @@ export function WhitelabelingSettings() {
 										name="loginLogoLightUrl"
 										render={({ field }) => (
 											<FormItem>
-												<FormLabel>Login Page Logo URL</FormLabel>
+												<FormLabel>{t("Login Page Logo URL")}</FormLabel>
 												<FormControl>
 													<Input
 														placeholder="https://example.com/login-logo-light.svg"
@@ -548,7 +561,7 @@ export function WhitelabelingSettings() {
 										name="faviconLightUrl"
 										render={({ field }) => (
 											<FormItem>
-												<FormLabel>Favicon URL</FormLabel>
+												<FormLabel>{t("Favicon URL")}</FormLabel>
 												<FormControl>
 													<Input
 														placeholder="https://example.com/favicon-light.ico"
@@ -556,7 +569,9 @@ export function WhitelabelingSettings() {
 													/>
 												</FormControl>
 												<FormDescription>
-													Follows the browser/OS theme, not the website theme.
+													{t(
+														"Follows the browser/OS theme, not the website theme.",
+													)}
 												</FormDescription>
 												<FormMessage />
 											</FormItem>
@@ -570,9 +585,11 @@ export function WhitelabelingSettings() {
 					{/* Appearance Section */}
 					<Card className="bg-transparent">
 						<CardHeader>
-							<CardTitle>Appearance</CardTitle>
+							<CardTitle>{t("Appearance")}</CardTitle>
 							<CardDescription>
-								Customize the look and feel of the application with custom CSS.
+								{t(
+									"Customize the look and feel of the application with custom CSS.",
+								)}
 							</CardDescription>
 						</CardHeader>
 						<CardContent className="flex flex-col gap-4">
@@ -582,7 +599,7 @@ export function WhitelabelingSettings() {
 								render={({ field }) => (
 									<FormItem>
 										<div className="flex items-center justify-between">
-											<FormLabel>Custom CSS</FormLabel>
+											<FormLabel>{t("Custom CSS")}</FormLabel>
 											<Button
 												type="button"
 												variant="outline"
@@ -591,7 +608,7 @@ export function WhitelabelingSettings() {
 													form.setValue("customCss", DEFAULT_CSS_TEMPLATE);
 												}}
 											>
-												Load Default Styles
+												{t("Load Default Styles")}
 											</Button>
 										</div>
 										<FormControl>
@@ -600,15 +617,17 @@ export function WhitelabelingSettings() {
 													language="css"
 													value={field.value}
 													onChange={field.onChange}
-													placeholder="/* Click 'Load Default Styles' to start with the base theme variables */"
+													placeholder={t(
+														"/* Click 'Load Default Styles' to start with the base theme variables */",
+													)}
 													lineWrapping
 												/>
 											</div>
 										</FormControl>
 										<FormDescription>
-											Inject custom CSS styles globally. Click "Load Default
-											Styles" to get the base theme CSS variables as a starting
-											point.
+											{t(
+												'Inject custom CSS styles globally. Click "Load Default Styles" to get the base theme CSS variables as a starting point.',
+											)}
 										</FormDescription>
 										<FormMessage />
 									</FormItem>
@@ -620,9 +639,9 @@ export function WhitelabelingSettings() {
 					{/* Links Section */}
 					<Card className="bg-transparent">
 						<CardHeader>
-							<CardTitle>Links</CardTitle>
+							<CardTitle>{t("Links")}</CardTitle>
 							<CardDescription>
-								Customize the footer text and sidebar links.
+								{t("Customize the footer text and sidebar links.")}
 							</CardDescription>
 						</CardHeader>
 						<CardContent className="flex flex-col gap-4">
@@ -631,12 +650,15 @@ export function WhitelabelingSettings() {
 								name="footerText"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Footer Text</FormLabel>
+										<FormLabel>{t("Footer Text")}</FormLabel>
 										<FormControl>
-											<Input placeholder="Powered by Your Company" {...field} />
+											<Input
+												placeholder={t("Powered by Your Company")}
+												{...field}
+											/>
 										</FormControl>
 										<FormDescription>
-											Custom text displayed in the footer area.
+											{t("Custom text displayed in the footer area.")}
 										</FormDescription>
 										<FormMessage />
 									</FormItem>
@@ -648,7 +670,7 @@ export function WhitelabelingSettings() {
 								name="supportUrl"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Support URL</FormLabel>
+										<FormLabel>{t("Support URL")}</FormLabel>
 										<FormControl>
 											<Input
 												placeholder="https://support.example.com"
@@ -656,7 +678,7 @@ export function WhitelabelingSettings() {
 											/>
 										</FormControl>
 										<FormDescription>
-											Custom URL for the "Support" link in the sidebar.
+											{t('Custom URL for the "Support" link in the sidebar.')}
 										</FormDescription>
 										<FormMessage />
 									</FormItem>
@@ -668,7 +690,7 @@ export function WhitelabelingSettings() {
 								name="docsUrl"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Documentation URL</FormLabel>
+										<FormLabel>{t("Documentation URL")}</FormLabel>
 										<FormControl>
 											<Input
 												placeholder="https://docs.example.com"
@@ -676,7 +698,9 @@ export function WhitelabelingSettings() {
 											/>
 										</FormControl>
 										<FormDescription>
-											Custom URL for the "Documentation" link in the sidebar.
+											{t(
+												'Custom URL for the "Documentation" link in the sidebar.',
+											)}
 										</FormDescription>
 										<FormMessage />
 									</FormItem>
@@ -688,9 +712,9 @@ export function WhitelabelingSettings() {
 					{/* Error Pages Section */}
 					<Card className="bg-transparent">
 						<CardHeader>
-							<CardTitle>Error Pages</CardTitle>
+							<CardTitle>{t("Error Pages")}</CardTitle>
 							<CardDescription>
-								Customize the error page messages shown to users.
+								{t("Customize the error page messages shown to users.")}
 							</CardDescription>
 						</CardHeader>
 						<CardContent className="flex flex-col gap-4">
@@ -699,9 +723,12 @@ export function WhitelabelingSettings() {
 								name="errorPageTitle"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Error Page Title</FormLabel>
+										<FormLabel>{t("Error Page Title")}</FormLabel>
 										<FormControl>
-											<Input placeholder="Something went wrong" {...field} />
+											<Input
+												placeholder={t("Something went wrong")}
+												{...field}
+											/>
 										</FormControl>
 										<FormMessage />
 									</FormItem>
@@ -713,10 +740,12 @@ export function WhitelabelingSettings() {
 								name="errorPageDescription"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Error Page Description</FormLabel>
+										<FormLabel>{t("Error Page Description")}</FormLabel>
 										<FormControl>
 											<Textarea
-												placeholder="We're sorry, but an unexpected error occurred. Please try again later."
+												placeholder={t(
+													"We're sorry, but an unexpected error occurred. Please try again later.",
+												)}
 												className="min-h-[80px]"
 												{...field}
 											/>
@@ -731,12 +760,11 @@ export function WhitelabelingSettings() {
 					{/* Forgot Password Section */}
 					<Card className="bg-transparent">
 						<CardHeader>
-							<CardTitle>Forgot Password</CardTitle>
+							<CardTitle>{t("Forgot Password")}</CardTitle>
 							<CardDescription>
-								Customize the password reset flow on the login page. When a
-								support email is set, the "Lost your password?" link shows your
-								guide and a "Get Support" button instead of the default Dokploy
-								reset guide.
+								{t(
+									'Customize the password reset flow on the login page. When a support email is set, the "Lost your password?" link shows your guide and a "Get Support" button instead of the default Dokploy reset guide.',
+								)}
 							</CardDescription>
 						</CardHeader>
 						<CardContent className="flex flex-col gap-4">
@@ -745,17 +773,20 @@ export function WhitelabelingSettings() {
 								name="passwordResetGuide"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Password Reset Guide</FormLabel>
+										<FormLabel>{t("Password Reset Guide")}</FormLabel>
 										<FormControl>
 											<Textarea
-												placeholder="To reset your password, please contact your administrator. They will help you regain access to your account."
+												placeholder={t(
+													"To reset your password, please contact your administrator. They will help you regain access to your account.",
+												)}
 												className="min-h-[80px]"
 												{...field}
 											/>
 										</FormControl>
 										<FormDescription>
-											Instructions shown to users when they click "Lost your
-											password?" on the login page.
+											{t(
+												'Instructions shown to users when they click "Lost your password?" on the login page.',
+											)}
 										</FormDescription>
 										<FormMessage />
 									</FormItem>
@@ -767,13 +798,14 @@ export function WhitelabelingSettings() {
 								name="supportEmail"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Support Email</FormLabel>
+										<FormLabel>{t("Support Email")}</FormLabel>
 										<FormControl>
 											<Input placeholder="support@example.com" {...field} />
 										</FormControl>
 										<FormDescription>
-											Email address for the "Get Support" button. Required to
-											enable the custom password reset flow.
+											{t(
+												'Email address for the "Get Support" button. Required to enable the custom password reset flow.',
+											)}
 										</FormDescription>
 										<FormMessage />
 									</FormItem>
@@ -785,19 +817,21 @@ export function WhitelabelingSettings() {
 					{/* Actions */}
 					<div className="flex items-center justify-between">
 						<DialogAction
-							title="Reset Whitelabeling"
-							description="Are you sure you want to reset all whitelabeling settings to their defaults? This action cannot be undone."
+							title={t("Reset Whitelabeling")}
+							description={t(
+								"Are you sure you want to reset all whitelabeling settings to their defaults? This action cannot be undone.",
+							)}
 							type="destructive"
 							onClick={handleReset}
 						>
 							<Button variant="outline" type="button" isLoading={isResetting}>
 								<RotateCcw className="size-4 mr-2" />
-								Reset to Defaults
+								{t("Reset to Defaults")}
 							</Button>
 						</DialogAction>
 
 						<Button type="submit" isLoading={isUpdating} disabled={isUpdating}>
-							Save Changes
+							{t("Save Changes")}
 						</Button>
 					</div>
 				</form>

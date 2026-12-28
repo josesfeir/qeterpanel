@@ -16,6 +16,7 @@ import {
 	Users,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { t } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
 
 interface ShowcaseItem {
@@ -28,78 +29,137 @@ const SLIDES: ShowcaseItem[][] = [
 	[
 		{
 			icon: Users,
-			title: "Team access",
-			description:
-				"Anyone in your team can deploy simply and securely in a safe, governed environment.",
+			get title() {
+				return t("Team access");
+			},
+			get description() {
+				return t(
+					"Anyone in your team can deploy simply and securely in a safe, governed environment.",
+				);
+			},
 		},
 		{
 			icon: Layers,
-			title: "Open source",
-			description:
-				"Deploy for free with the open-source alternative to Netlify, Vercel, and Heroku.",
+			get title() {
+				return t("Open source");
+			},
+			get description() {
+				return t(
+					"Deploy for free with the open-source alternative to Netlify, Vercel, and Heroku.",
+				);
+			},
 		},
 		{
 			icon: Bot,
-			title: "AI sandbox",
-			description:
-				"Unleash the power of AI and test AI-generated code in a sandbox before deploying to a live URL.",
+			get title() {
+				return t("AI sandbox");
+			},
+			get description() {
+				return t(
+					"Unleash the power of AI and test AI-generated code in a sandbox before deploying to a live URL.",
+				);
+			},
 		},
 		{
 			icon: Shield,
-			title: "Enterprise ready",
-			description:
-				"Scale when you're ready with granular RBAC, SSO, audit logs, rollback and multi-tenancy.",
+			get title() {
+				return t("Enterprise ready");
+			},
+			get description() {
+				return t(
+					"Scale when you're ready with granular RBAC, SSO, audit logs, rollback and multi-tenancy.",
+				);
+			},
 		},
 	],
 	[
 		{
 			icon: Rocket,
-			title: "Any stack",
-			description:
-				"Deploy any application using Nixpacks, Heroku Buildpacks, or your own Dockerfile.",
+			get title() {
+				return t("Any stack");
+			},
+			get description() {
+				return t(
+					"Deploy any application using Nixpacks, Heroku Buildpacks, or your own Dockerfile.",
+				);
+			},
 		},
 		{
 			icon: Boxes,
-			title: "Docker Compose",
-			description:
-				"Deploy complex applications natively with full Docker Compose integration.",
+			get title() {
+				return t("Docker Compose");
+			},
+			get description() {
+				return t(
+					"Deploy complex applications natively with full Docker Compose integration.",
+				);
+			},
 		},
 		{
 			icon: Cloud,
-			title: "Multi-server",
-			description:
-				"Effortlessly deploy your applications on remote servers, with zero configuration hassle.",
+			get title() {
+				return t("Multi-server");
+			},
+			get description() {
+				return t(
+					"Effortlessly deploy your applications on remote servers, with zero configuration hassle.",
+				);
+			},
 		},
 		{
 			icon: LayoutTemplate,
-			title: "Ready templates",
-			description:
-				"Get started quickly with pre-configured templates for Supabase, Cal.com, PocketBase, and more.",
+			get title() {
+				return t("Ready templates");
+			},
+			get description() {
+				return t(
+					"Get started quickly with pre-configured templates for Supabase, Cal.com, PocketBase, and more.",
+				);
+			},
 		},
 	],
 	[
 		{
 			icon: Database,
-			title: "Managed databases",
-			description:
-				"Manage and back up MySQL, PostgreSQL, MongoDB, MariaDB, and Redis directly from Dokploy.",
+			get title() {
+				return t("Managed databases");
+			},
+			get description() {
+				return t(
+					"Manage and back up MySQL, PostgreSQL, MongoDB, MariaDB, and Redis directly from Dokploy.",
+				);
+			},
 		},
 		{
 			icon: Terminal,
-			title: "API & CLI",
-			description: "Full API and CLI access to fit any custom workflow.",
+			get title() {
+				return t("API & CLI");
+			},
+			get description() {
+				return t("Full API and CLI access to fit any custom workflow.");
+			},
 		},
 		{
 			icon: Activity,
-			title: "Live monitoring",
-			description:
-				"Monitor CPU, memory, and network usage in real time across every deployment.",
+			get title() {
+				return t("Live monitoring");
+			},
+			get description() {
+				return t(
+					"Monitor CPU, memory, and network usage in real time across every deployment.",
+				);
+			},
 		},
 		{
 			icon: Unlock,
-			title: "No lock-in",
-			description:
-				"Modify, scale, and customize Dokploy however your project needs.",
+			get title() {
+				return t("No lock-in");
+			},
+			get description() {
+				return t(
+					"Modify, scale, and customize Dokploy however your project needs.",
+				);
+			},
 		},
 	],
 ];
@@ -178,7 +238,7 @@ export const SignupShowcase = () => {
 					<button
 						key={slide.map((item) => item.title).join("-")}
 						type="button"
-						aria-label={`Show showcase slide ${index + 1}`}
+						aria-label={t("Show showcase slide {value}", { value: index + 1 })}
 						aria-current={index === active}
 						onClick={() => goTo(index)}
 						className={cn(
@@ -193,7 +253,7 @@ export const SignupShowcase = () => {
 
 			<button
 				type="button"
-				aria-label="Next showcase slide"
+				aria-label={t("Next showcase slide")}
 				onClick={() => goTo(active + 1)}
 				className="absolute top-1/2 right-0 z-30 flex size-9 -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full border border-primary/15 bg-background text-primary shadow-sm transition-all duration-300 hover:scale-105 hover:border-primary/30 hover:shadow-md"
 			>

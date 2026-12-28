@@ -23,6 +23,7 @@ import {
 	SelectValue,
 } from "~/components/ui/select";
 import { Textarea } from "~/components/ui/textarea";
+import { t } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
 import { api } from "~/utils/api";
 
@@ -46,27 +47,77 @@ const valueFields: Record<
 	RecordType,
 	{ label: string; placeholder: string; hint?: string }
 > = {
-	A: { label: "IPv4 address", placeholder: "203.0.113.10" },
-	AAAA: { label: "IPv6 address", placeholder: "2001:db8::1" },
-	CNAME: { label: "Target", placeholder: "app.example.com" },
-	MX: {
-		label: "Mail server",
-		placeholder: "10 mail.example.com",
-		hint: "Start with the priority, then the mail server.",
+	A: {
+		get label() {
+			return t("IPv4 address");
+		},
+		placeholder: "203.0.113.10",
 	},
-	TXT: { label: "Value", placeholder: "v=spf1 include:_spf.example.com ~all" },
-	NS: { label: "Nameserver", placeholder: "ns1.example.com" },
+	AAAA: {
+		get label() {
+			return t("IPv6 address");
+		},
+		placeholder: "2001:db8::1",
+	},
+	CNAME: {
+		get label() {
+			return t("Target");
+		},
+		placeholder: "app.example.com",
+	},
+	MX: {
+		get label() {
+			return t("Mail server");
+		},
+		get placeholder() {
+			return t("10 mail.example.com");
+		},
+		get hint() {
+			return t("Start with the priority, then the mail server.");
+		},
+	},
+	TXT: {
+		get label() {
+			return t("Value");
+		},
+		get placeholder() {
+			return t("v=spf1 include:_spf.example.com ~all");
+		},
+	},
+	NS: {
+		get label() {
+			return t("Nameserver");
+		},
+		placeholder: "ns1.example.com",
+	},
 	SRV: {
-		label: "Target",
-		placeholder: "1 10 5269 talk.example.com",
-		hint: "Priority, weight, port, then target.",
+		get label() {
+			return t("Target");
+		},
+		get placeholder() {
+			return t("1 10 5269 talk.example.com");
+		},
+		get hint() {
+			return t("Priority, weight, port, then target.");
+		},
 	},
 	CAA: {
-		label: "Value",
-		placeholder: '0 issue "letsencrypt.org"',
-		hint: "Flags, tag, then the quoted value.",
+		get label() {
+			return t("Value");
+		},
+		get placeholder() {
+			return t('0 issue "letsencrypt.org"');
+		},
+		get hint() {
+			return t("Flags, tag, then the quoted value.");
+		},
 	},
-	PTR: { label: "Target", placeholder: "host.example.com" },
+	PTR: {
+		get label() {
+			return t("Target");
+		},
+		placeholder: "host.example.com",
+	},
 };
 
 const structuredValuePatterns: Partial<Record<RecordType, RegExp>> = {
@@ -145,7 +196,7 @@ export const DnsRecordPanel = ({
 
 	const panelIp = panelPublicIp || panelStoredIp;
 	const ipSuggestions = [
-		...(panelIp ? [{ ip: panelIp, label: "This QeterPanel server" }] : []),
+		...(panelIp ? [{ ip: panelIp, label: t("This QeterPanel server") }] : []),
 		...(servers ?? []).map((server) => ({
 			ip: server.ipAddress,
 			label: server.name,
@@ -192,7 +243,7 @@ export const DnsRecordPanel = ({
 		};
 		await mutateAsync(payload as any)
 			.then(() => {
-				toast.success(record ? "Record updated" : "Record created");
+				toast.success(record ? t("Record updated") : t("Record created"));
 				utils.dnsProvider.listRecords.invalidate({ dnsProviderId, zoneId });
 				onClose();
 			})
@@ -204,7 +255,7 @@ export const DnsRecordPanel = ({
 			<div className="flex items-start justify-between gap-2">
 				<div className="flex flex-col gap-0.5">
 					<span className="text-sm font-medium">
-						{record ? "Edit record" : "New record"}
+						{record ? t("Edit record") : t("New record")}
 					</span>
 					<span className="text-xs text-muted-foreground">{zoneName}</span>
 				</div>
@@ -212,13 +263,13 @@ export const DnsRecordPanel = ({
 					variant="ghost"
 					size="icon-sm"
 					onClick={onClose}
-					aria-label="Close panel"
+					aria-label={t("Close panel")}
 				>
 					<XIcon className="size-4" />
 				</Button>
 			</div>
 
-			{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
+			{isError && <AlertBlock type="error">{t(error?.message)}</AlertBlock>}
 
 			<Form {...form}>
 				<form
@@ -230,7 +281,7 @@ export const DnsRecordPanel = ({
 						name="type"
 						render={({ field }) => (
 							<FormItem>
-								<FormLabel>Type</FormLabel>
+								<FormLabel>{t("Type")}</FormLabel>
 								<Select onValueChange={field.onChange} value={field.value}>
 									<FormControl>
 										<SelectTrigger>
@@ -254,12 +305,12 @@ export const DnsRecordPanel = ({
 						name="name"
 						render={({ field }) => (
 							<FormItem>
-								<FormLabel>Name</FormLabel>
+								<FormLabel>{t("Name")}</FormLabel>
 								<FormControl>
 									<Input placeholder="app.example.com" {...field} />
 								</FormControl>
 								<FormDescription>
-									Use <code>@</code> for the root domain.
+									{t("Use")} <code>@</code> {t("for the root domain.")}
 								</FormDescription>
 								<FormMessage />
 							</FormItem>
@@ -267,7 +318,7 @@ export const DnsRecordPanel = ({
 					/>
 					{type === "A" && ipSuggestions.length > 0 && (
 						<FormItem>
-							<FormLabel>Fill from server (optional)</FormLabel>
+							<FormLabel>{t("Fill from server (optional)")}</FormLabel>
 							<Select
 								onValueChange={(ip) =>
 									form.setValue("content", ip, { shouldValidate: true })
@@ -275,7 +326,7 @@ export const DnsRecordPanel = ({
 							>
 								<FormControl>
 									<SelectTrigger>
-										<SelectValue placeholder="Select a server" />
+										<SelectValue placeholder={t("Select a server")} />
 									</SelectTrigger>
 								</FormControl>
 								<SelectContent>
@@ -318,7 +369,9 @@ export const DnsRecordPanel = ({
 										{[
 											valueFields[type].hint,
 											supportsMultipleValues &&
-												"One value per line: every line belongs to the same record set.",
+												t(
+													"One value per line: every line belongs to the same record set.",
+												),
 										]
 											.filter(Boolean)
 											.join(" ")}
@@ -334,9 +387,9 @@ export const DnsRecordPanel = ({
 							name="proxied"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Proxy status</FormLabel>
+									<FormLabel>{t("Proxy status")}</FormLabel>
 									<fieldset className="relative grid min-w-0 grid-cols-2 rounded-lg border bg-muted/40 p-1">
-										<legend className="sr-only">Proxy status</legend>
+										<legend className="sr-only">{t("Proxy status")}</legend>
 										<span
 											aria-hidden="true"
 											className={cn(
@@ -356,7 +409,7 @@ export const DnsRecordPanel = ({
 											)}
 										>
 											<CloudOff className="size-3.5" />
-											DNS only
+											{t("DNS only")}
 										</button>
 										<button
 											type="button"
@@ -370,13 +423,17 @@ export const DnsRecordPanel = ({
 											)}
 										>
 											<Cloud className="size-3.5" />
-											Proxied
+											{t("Proxied")}
 										</button>
 									</fieldset>
 									<FormDescription>
 										{field.value
-											? "Traffic runs through Cloudflare and the origin IP stays hidden."
-											: "Cloudflare only answers the DNS query; traffic reaches the origin directly."}
+											? t(
+													"Traffic runs through Cloudflare and the origin IP stays hidden.",
+												)
+											: t(
+													"Cloudflare only answers the DNS query; traffic reaches the origin directly.",
+												)}
 									</FormDescription>
 								</FormItem>
 							)}
@@ -387,11 +444,11 @@ export const DnsRecordPanel = ({
 						name="ttl"
 						render={({ field }) => (
 							<FormItem>
-								<FormLabel>TTL (optional)</FormLabel>
+								<FormLabel>{t("TTL (optional)")}</FormLabel>
 								<FormControl>
 									<Input
 										type="number"
-										placeholder="Auto"
+										placeholder={t("Auto")}
 										className="tabular-nums"
 										disabled={usesAutomaticTtl}
 										{...field}
@@ -399,7 +456,7 @@ export const DnsRecordPanel = ({
 								</FormControl>
 								{usesAutomaticTtl && (
 									<FormDescription>
-										Proxied records always use automatic TTL.
+										{t("Proxied records always use automatic TTL.")}
 									</FormDescription>
 								)}
 								<FormMessage />
@@ -408,10 +465,10 @@ export const DnsRecordPanel = ({
 					/>
 					<div className="flex flex-row justify-end gap-2">
 						<Button type="button" variant="ghost" onClick={onClose}>
-							Cancel
+							{t("Cancel")}
 						</Button>
 						<Button type="submit" isLoading={isPending}>
-							{record ? "Update" : "Create"}
+							{record ? t("Update") : t("Create")}
 						</Button>
 					</div>
 				</form>

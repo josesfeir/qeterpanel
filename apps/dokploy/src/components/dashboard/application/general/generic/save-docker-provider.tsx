@@ -14,6 +14,7 @@ import {
 	FormMessage,
 } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const DockerProviderSchema = z.object({
@@ -65,11 +66,11 @@ export const SaveDockerProvider = ({ applicationId }: Props) => {
 			registryUrl: values.registryURL || null,
 		})
 			.then(async () => {
-				toast.success("Docker Provider Saved");
+				toast.success(t("Docker Provider Saved"));
 				await refetch();
 			})
 			.catch(() => {
-				toast.error("Error saving the Docker provider");
+				toast.error(t("Error saving the Docker provider"));
 			});
 	};
 
@@ -87,14 +88,16 @@ export const SaveDockerProvider = ({ applicationId }: Props) => {
 							render={({ field }) => (
 								<FormItem>
 									<div className="space-y-0.5">
-										<FormLabel>Docker Image</FormLabel>
+										<FormLabel>{t("Docker Image")}</FormLabel>
 										<FormDescription>
-											Include the registry unless it's a Docker Hub image.
+											{t(
+												"Include the registry unless it's a Docker Hub image.",
+											)}
 										</FormDescription>
 									</div>
 									<FormControl>
 										<Input
-											placeholder="E.g. registry.example.com/app:latest"
+											placeholder={t("E.g. registry.example.com/app:latest")}
 											{...field}
 										/>
 									</FormControl>
@@ -109,13 +112,16 @@ export const SaveDockerProvider = ({ applicationId }: Props) => {
 						render={({ field }) => (
 							<FormItem>
 								<div className="space-y-0.5">
-									<FormLabel>Registry URL</FormLabel>
+									<FormLabel>{t("Registry URL")}</FormLabel>
 									<FormDescription>
-										Only used to log in. It isn't added to the image URL.
+										{t("Only used to log in. It isn't added to the image URL.")}
 									</FormDescription>
 								</div>
 								<FormControl>
-									<Input placeholder="E.g. registry.example.com" {...field} />
+									<Input
+										placeholder={t("E.g. registry.example.com")}
+										{...field}
+									/>
 								</FormControl>
 								<FormMessage />
 							</FormItem>
@@ -127,10 +133,10 @@ export const SaveDockerProvider = ({ applicationId }: Props) => {
 							name="username"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Username</FormLabel>
+									<FormLabel>{t("Username")}</FormLabel>
 									<FormControl>
 										<Input
-											placeholder="Username"
+											placeholder={t("Username")}
 											autoComplete="username"
 											{...field}
 										/>
@@ -146,10 +152,10 @@ export const SaveDockerProvider = ({ applicationId }: Props) => {
 							name="password"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Password</FormLabel>
+									<FormLabel>{t("Password")}</FormLabel>
 									<FormControl>
 										<Input
-											placeholder="Password"
+											placeholder={t("Password")}
 											autoComplete="one-time-code"
 											{...field}
 											type="password"
@@ -168,7 +174,7 @@ export const SaveDockerProvider = ({ applicationId }: Props) => {
 						className="w-fit"
 						isLoading={form.formState.isSubmitting}
 					>
-						Save{" "}
+						{t("Save")}{" "}
 					</Button>
 				</div>
 			</form>

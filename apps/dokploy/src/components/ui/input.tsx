@@ -2,6 +2,7 @@ import copy from "copy-to-clipboard";
 import { Clipboard, EyeIcon, EyeOffIcon, RefreshCcw } from "lucide-react";
 import * as React from "react";
 import { toast } from "sonner";
+import { t } from "~/lib/i18n";
 
 import { generateRandomPassword } from "~/lib/password-utils";
 import { cn } from "~/lib/utils";
@@ -72,7 +73,7 @@ function Input({
 
 	const handleCopy = () => {
 		copy(inputRef.current?.value || "");
-		toast.success("Value is copied to clipboard");
+		toast.success(t("Value is copied to clipboard"));
 	};
 
 	const inputElement = (
@@ -95,8 +96,8 @@ function Input({
 							type="button"
 							className="hover:text-foreground focus:outline-none"
 							onClick={handleGeneratePassword}
-							aria-label="Generate password"
-							title="Generate password"
+							aria-label={t("Generate password")}
+							title={t("Generate password")}
 							tabIndex={-1}
 						>
 							<RefreshCcw className="h-4 w-4" />

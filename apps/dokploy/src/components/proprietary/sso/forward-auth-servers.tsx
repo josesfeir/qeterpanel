@@ -39,6 +39,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "~/components/ui/select";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 type ServerStatus = "running" | "stopped" | "unknown";
@@ -122,11 +123,11 @@ export const ForwardAuthServers = () => {
 	const handleSaveDomain = async (serverId: string | null) => {
 		const f = forms[keyOf(serverId)];
 		if (!f?.host.trim()) {
-			toast.error("Enter an auth domain first");
+			toast.error(t("Enter an auth domain first"));
 			return false;
 		}
 		if (f.certificateType === "custom" && !f.customCertResolver.trim()) {
-			toast.error("Enter the custom certificate resolver");
+			toast.error(t("Enter the custom certificate resolver"));
 			return false;
 		}
 		try {
@@ -141,7 +142,9 @@ export const ForwardAuthServers = () => {
 			return true;
 		} catch (error) {
 			toast.error(
-				error instanceof Error ? error.message : "Error saving auth domain",
+				error instanceof Error
+					? t(error.message)
+					: t("Error saving auth domain"),
 			);
 			return false;
 		}
@@ -149,7 +152,7 @@ export const ForwardAuthServers = () => {
 
 	const handleDeploy = async () => {
 		if (!deployTarget || !selectedProviderId) {
-			toast.error("Select an SSO provider first");
+			toast.error(t("Select an SSO provider first"));
 			return;
 		}
 		try {
@@ -160,12 +163,12 @@ export const ForwardAuthServers = () => {
 				providerId: selectedProviderId,
 			});
 			await utils.forwardAuth.serverStatus.invalidate();
-			toast.success("Authentication proxy deployed");
+			toast.success(t("Authentication proxy deployed"));
 			setDeployTarget(null);
 			setSelectedProviderId("");
 		} catch (error) {
 			toast.error(
-				error instanceof Error ? error.message : "Error deploying proxy",
+				error instanceof Error ? t(error.message) : t("Error deploying proxy"),
 			);
 		}
 	};
@@ -174,10 +177,10 @@ export const ForwardAuthServers = () => {
 		try {
 			await removeOnServer({ serverId });
 			await utils.forwardAuth.serverStatus.invalidate();
-			toast.success("Authentication proxy removed");
+			toast.success(t("Authentication proxy removed"));
 		} catch (error) {
 			toast.error(
-				error instanceof Error ? error.message : "Error removing proxy",
+				error instanceof Error ? t(error.message) : t("Error removing proxy"),
 			);
 		}
 	};
@@ -191,7 +194,9 @@ export const ForwardAuthServers = () => {
 			patchForm(serverId, { host, https: false, certificateType: "none" });
 		} catch (error) {
 			toast.error(
-				error instanceof Error ? error.message : "Error generating domain",
+				error instanceof Error
+					? t(error.message)
+					: t("Error generating domain"),
 			);
 		}
 	};
@@ -204,7 +209,7 @@ export const ForwardAuthServers = () => {
 					className="border-emerald-500/40 text-emerald-500"
 				>
 					<ShieldCheck className="mr-1 size-3" />
-					Running
+					{t("Running")}
 				</Badge>
 			);
 		}
@@ -212,7 +217,7 @@ export const ForwardAuthServers = () => {
 			return (
 				<Badge variant="secondary">
 					<ShieldOff className="mr-1 size-3" />
-					Not deployed
+					{t("Not deployed")}
 				</Badge>
 			);
 		}
@@ -220,10 +225,10 @@ export const ForwardAuthServers = () => {
 			<Badge
 				variant="outline"
 				className="border-amber-500/40 text-amber-500"
-				title="Could not reach this server in time"
+				title={t("Could not reach this server in time")}
 			>
 				<HelpCircle className="mr-1 size-3" />
-				Unknown
+				{t("Unknown")}
 			</Badge>
 		);
 	};
@@ -233,16 +238,16 @@ export const ForwardAuthServers = () => {
 			<CardHeader>
 				<CardTitle className="flex items-center gap-2 text-xl">
 					<ShieldCheck className="size-5" />
-					Application Authentication
+					{t("Application Authentication")}
 				</CardTitle>
 				<CardDescription>
-					Each server has its own authentication domain and proxy. Set an auth
-					domain (e.g. auth.acme.com) per server, register its callback URL once
-					in your identity provider, then deploy the proxy. Apps on that server
-					under the same base domain are then one click to protect.
+					{t(
+						"Each server has its own authentication domain and proxy. Set an auth domain (e.g. auth.acme.com) per server, register its callback URL once in your identity provider, then deploy the proxy. Apps on that server under the same base domain are then one click to protect.",
+					)}
 					<span className="mt-2 block font-medium">
-						Only OIDC providers are supported — SAML is not compatible with the
-						forward-auth proxy.
+						{t(
+							"Only OIDC providers are supported — SAML is not compatible with the forward-auth proxy.",
+						)}
 					</span>
 				</CardDescription>
 			</CardHeader>
@@ -250,7 +255,7 @@ export const ForwardAuthServers = () => {
 				{isPending || !enabled ? (
 					<div className="flex items-center gap-2 justify-center py-6 text-muted-foreground">
 						<Loader2 className="size-5 animate-spin" />
-						<span className="text-sm">Checking servers...</span>
+						<span className="text-sm">{t("Checking servers...")}</span>
 					</div>
 				) : (
 					<div className="flex flex-col gap-4">
@@ -268,8 +273,10 @@ export const ForwardAuthServers = () => {
 											{statusBadge(srv.status)}
 											{srv.status === "running" && (
 												<DialogAction
-													title="Remove authentication proxy"
-													description="Domains on this server protected with SSO will stop requiring authentication until re-enabled. Continue?"
+													title={t("Remove authentication proxy")}
+													description={t(
+														"Domains on this server protected with SSO will stop requiring authentication until re-enabled. Continue?",
+													)}
 													type="destructive"
 													onClick={() => handleRemove(srv.serverId)}
 												>
@@ -278,7 +285,7 @@ export const ForwardAuthServers = () => {
 														size="sm"
 														isLoading={isRemoving}
 													>
-														Remove
+														{t("Remove")}
 													</Button>
 												</DialogAction>
 											)}
@@ -287,7 +294,9 @@ export const ForwardAuthServers = () => {
 
 									<div className="grid gap-3 sm:grid-cols-2">
 										<div className="flex flex-col gap-1">
-											<span className="text-xs font-medium">Auth domain</span>
+											<span className="text-xs font-medium">
+												{t("Auth domain")}
+											</span>
 											<div className="flex gap-2">
 												<Input
 													placeholder="auth.acme.com"
@@ -313,7 +322,7 @@ export const ForwardAuthServers = () => {
 													variant="secondary"
 													size="icon"
 													isLoading={isGenerating}
-													title="Generate sslip.io domain"
+													title={t("Generate sslip.io domain")}
 													onClick={() => handleGenerateDomain(srv.serverId)}
 												>
 													<Dices className="size-4 text-muted-foreground" />
@@ -322,7 +331,7 @@ export const ForwardAuthServers = () => {
 										</div>
 										<div className="flex flex-col gap-1">
 											<span className="text-xs font-medium">
-												Certificate provider
+												{t("Certificate provider")}
 											</span>
 											<Select
 												value={f?.https ? f.certificateType : "none"}
@@ -334,15 +343,19 @@ export const ForwardAuthServers = () => {
 												}
 											>
 												<SelectTrigger>
-													<SelectValue placeholder="Select a certificate provider" />
+													<SelectValue
+														placeholder={t("Select a certificate provider")}
+													/>
 												</SelectTrigger>
 												<SelectContent>
-													<SelectItem value="none">None (HTTP)</SelectItem>
+													<SelectItem value="none">
+														{t("None (HTTP)")}
+													</SelectItem>
 													<SelectItem value="letsencrypt">
 														Let's Encrypt
 													</SelectItem>
 													<SelectItem value="custom">
-														Custom Resolver
+														{t("Custom Resolver")}
 													</SelectItem>
 												</SelectContent>
 											</Select>
@@ -352,10 +365,12 @@ export const ForwardAuthServers = () => {
 									{f?.certificateType === "custom" && f?.https && (
 										<div className="flex flex-col gap-1">
 											<span className="text-xs font-medium">
-												Custom certificate resolver
+												{t("Custom certificate resolver")}
 											</span>
 											<Input
-												placeholder="Enter your custom certificate resolver"
+												placeholder={t(
+													"Enter your custom certificate resolver",
+												)}
 												value={f?.customCertResolver ?? ""}
 												onChange={(e) =>
 													patchForm(srv.serverId, {
@@ -377,14 +392,14 @@ export const ForwardAuthServers = () => {
 												})
 											}
 										>
-											Deploy
+											{t("Deploy")}
 										</Button>
 									</div>
 
 									{srv.callbackUrl && (
 										<div className="flex flex-col gap-1">
 											<span className="text-xs font-medium">
-												Callback URL (register once in your IdP)
+												{t("Callback URL (register once in your IdP)")}
 											</span>
 											<div className="flex gap-2">
 												<Input
@@ -400,7 +415,7 @@ export const ForwardAuthServers = () => {
 														navigator.clipboard.writeText(
 															srv.callbackUrl as string,
 														);
-														toast.success("Callback URL copied");
+														toast.success(t("Callback URL copied"));
 													}}
 												>
 													<Copy className="size-4" />
@@ -426,29 +441,33 @@ export const ForwardAuthServers = () => {
 			>
 				<DialogContent>
 					<DialogHeader>
-						<DialogTitle>Deploy authentication proxy</DialogTitle>
+						<DialogTitle>{t("Deploy authentication proxy")}</DialogTitle>
 						<DialogDescription>
-							Deploy the SSO proxy on{" "}
-							<span className="font-medium">{deployTarget?.name}</span> using an
-							OIDC provider.
+							{t("Deploy the SSO proxy on")}{" "}
+							<span className="font-medium">{deployTarget?.name}</span>{" "}
+							{t("using an OIDC provider.")}
 						</DialogDescription>
 					</DialogHeader>
 
 					{!hasProviders && (
 						<AlertBlock type="warning">
-							No SSO providers configured. Add an OIDC provider above first.
+							{t(
+								"No SSO providers configured. Add an OIDC provider above first.",
+							)}
 						</AlertBlock>
 					)}
 
 					<div className="flex flex-col gap-2 py-2">
-						<span className="text-sm font-medium">Identity provider</span>
+						<span className="text-sm font-medium">
+							{t("Identity provider")}
+						</span>
 						<Select
 							value={selectedProviderId}
 							onValueChange={setSelectedProviderId}
 							disabled={!hasProviders}
 						>
 							<SelectTrigger>
-								<SelectValue placeholder="Select an SSO provider">
+								<SelectValue placeholder={t("Select an SSO provider")}>
 									{selectedProviderId || ""}
 								</SelectValue>
 							</SelectTrigger>
@@ -476,7 +495,7 @@ export const ForwardAuthServers = () => {
 							disabled={!hasProviders || !selectedProviderId}
 							onClick={handleDeploy}
 						>
-							Deploy
+							{t("Deploy")}
 						</Button>
 					</DialogFooter>
 				</DialogContent>

@@ -33,6 +33,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "~/components/ui/select";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { type LogLine, parseLogs } from "../docker/logs/utils";
 
@@ -66,7 +67,7 @@ export const TransferService = ({ id, type, serverId }: Props) => {
 
 	const targets = [
 		...(!isCloud && serverId
-			? [{ serverId: LOCAL_SERVER, name: "QeterPanel Server" }]
+			? [{ serverId: LOCAL_SERVER, name: t("QeterPanel Server") }]
 			: []),
 		...(servers ?? []).filter((server) => server.serverId !== serverId),
 	];
@@ -89,17 +90,17 @@ export const TransferService = ({ id, type, serverId }: Props) => {
 				setLogs((prev) => [...prev, ...parseLogs(line)]);
 				if (line.startsWith("Transfer completed")) {
 					setIsTransferring(false);
-					toast.success("Service transferred successfully");
+					toast.success(t("Service transferred successfully"));
 					utils.invalidate();
 				} else if (line.startsWith("Transfer failed")) {
 					setIsTransferring(false);
-					toast.error("Transfer failed, check the logs");
+					toast.error(t("Transfer failed, check the logs"));
 					utils.invalidate();
 				}
 			},
 			onError(error) {
 				setIsTransferring(false);
-				toast.error(error.message);
+				toast.error(t(error.message));
 			},
 		},
 	);
@@ -131,15 +132,18 @@ export const TransferService = ({ id, type, serverId }: Props) => {
 				</DialogTrigger>
 				<DialogContent className="sm:max-w-lg">
 					<DialogHeader>
-						<DialogTitle>Transfer to another server</DialogTitle>
+						<DialogTitle>{t("Transfer to another server")}</DialogTitle>
 						<DialogDescription>
-							Moves this service with its volumes, bind mounts, file mounts and
-							configuration to the selected server, then deploys it there.
+							{t(
+								"Moves this service with its volumes, bind mounts, file mounts and configuration to the selected server, then deploys it there.",
+							)}
 						</DialogDescription>
 					</DialogHeader>
 					{targets.length === 0 ? (
 						<AlertBlock type="info">
-							There are no other servers available to transfer this service to.
+							{t(
+								"There are no other servers available to transfer this service to.",
+							)}
 						</AlertBlock>
 					) : (
 						<Form {...form}>
@@ -153,14 +157,14 @@ export const TransferService = ({ id, type, serverId }: Props) => {
 									name="targetServerId"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Target server</FormLabel>
+											<FormLabel>{t("Target server")}</FormLabel>
 											<Select
 												onValueChange={field.onChange}
 												defaultValue={field.value}
 											>
 												<FormControl>
 													<SelectTrigger>
-														<SelectValue placeholder="Select a server" />
+														<SelectValue placeholder={t("Select a server")} />
 													</SelectTrigger>
 												</FormControl>
 												<SelectContent>
@@ -191,8 +195,9 @@ export const TransferService = ({ id, type, serverId }: Props) => {
 													/>
 												</FormControl>
 												<FormLabel className="ml-2">
-													Remove volumes from the source server after the
-													transfer
+													{t(
+														"Remove volumes from the source server after the transfer",
+													)}
 												</FormLabel>
 											</div>
 											<FormMessage />
@@ -201,18 +206,23 @@ export const TransferService = ({ id, type, serverId }: Props) => {
 								/>
 								<AlertBlock type="warning">
 									<ul className="list-disc pl-4 space-y-1">
-										<li>The service is stopped while its data is copied.</li>
 										<li>
-											Point your DNS records to the new server, certificates are
-											issued again there.
+											{t("The service is stopped while its data is copied.")}
 										</li>
 										<li>
-											Networks that only exist on the current server are
-											detached.
+											{t(
+												"Point your DNS records to the new server, certificates are issued again there.",
+											)}
 										</li>
 										<li>
-											Bind mount host paths are copied but never deleted from
-											the source server.
+											{t(
+												"Networks that only exist on the current server are detached.",
+											)}
+										</li>
+										<li>
+											{t(
+												"Bind mount host paths are copied but never deleted from the source server.",
+											)}
 										</li>
 									</ul>
 								</AlertBlock>
@@ -221,7 +231,7 @@ export const TransferService = ({ id, type, serverId }: Props) => {
 					)}
 					<DialogFooter>
 						<Button variant="secondary" onClick={() => setIsOpen(false)}>
-							Cancel
+							{t("Cancel")}
 						</Button>
 						{targets.length > 0 && (
 							<Button
@@ -229,7 +239,7 @@ export const TransferService = ({ id, type, serverId }: Props) => {
 								form="hook-form-transfer-service"
 								type="submit"
 							>
-								Transfer
+								{t("Transfer")}
 							</Button>
 						)}
 					</DialogFooter>

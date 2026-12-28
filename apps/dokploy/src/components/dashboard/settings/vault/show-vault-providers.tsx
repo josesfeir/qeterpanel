@@ -11,6 +11,7 @@ import {
 	CardHeader,
 	CardTitle,
 } from "~/components/ui/card";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { HandleVaultProvider } from "./handle-vault-provider";
 
@@ -37,18 +38,19 @@ export const ShowVaultProviders = () => {
 				<div className="rounded-md bg-card ">
 					<CardHeader>
 						<CardTitle className="text-xl flex flex-row gap-2">
-							Secrets Providers
+							{t("Secrets Providers")}
 						</CardTitle>
 						<CardDescription>
-							Connect external secret managers and reference their secrets in
-							environment variables with{" "}
+							{t(
+								"Connect external secret managers and reference their secrets in environment variables with",
+							)}{" "}
 							<code>{"${{vault.<name>.<secret>}}"}</code>
 						</CardDescription>
 					</CardHeader>
 					<CardContent className="px-3 sm:px-6 space-y-2 py-8 border-t">
 						{isPending ? (
 							<div className="flex flex-row gap-2 items-center justify-center text-sm text-muted-foreground min-h-[25vh]">
-								<span>Loading...</span>
+								<span>{t("Loading...")}</span>
 								<Loader2 className="animate-spin size-4" />
 							</div>
 						) : (
@@ -57,7 +59,7 @@ export const ShowVaultProviders = () => {
 									<div className="flex flex-col items-center gap-3 min-h-[25vh] justify-center">
 										<Vault className="size-8 self-center text-muted-foreground" />
 										<span className="text-base text-muted-foreground text-center">
-											You don't have any secrets providers configured
+											{t("You don't have any secrets providers configured")}
 										</span>
 										{permissions?.vaultProvider.create && (
 											<HandleVaultProvider />
@@ -84,14 +86,14 @@ export const ShowVaultProviders = () => {
 																	<div className="flex flex-row gap-2 items-center">
 																		{provider.assignments.length === 0 ? (
 																			<Badge variant="destructive">
-																				Not assigned
+																				{t("Not assigned")}
 																			</Badge>
 																		) : (
 																			<Badge variant="secondary">
 																				{provider.assignments.length}{" "}
 																				{provider.assignments.length === 1
-																					? "project"
-																					: "projects"}
+																					? t("project")
+																					: t("projects")}
 																			</Badge>
 																		)}
 																		<Badge variant="outline">
@@ -113,8 +115,10 @@ export const ShowVaultProviders = () => {
 																)}
 																{permissions?.vaultProvider.delete && (
 																	<DialogAction
-																		title="Delete Secrets Provider"
-																		description="Deployments referencing this provider will fail. Are you sure?"
+																		title={t("Delete Secrets Provider")}
+																		description={t(
+																			"Deployments referencing this provider will fail. Are you sure?",
+																		)}
 																		type="destructive"
 																		onClick={async () => {
 																			await mutateAsync({
@@ -123,13 +127,15 @@ export const ShowVaultProviders = () => {
 																			})
 																				.then(() => {
 																					toast.success(
-																						"Secrets provider deleted",
+																						t("Secrets provider deleted"),
 																					);
 																					refetch();
 																				})
 																				.catch(() => {
 																					toast.error(
-																						"Error deleting the secrets provider",
+																						t(
+																							"Error deleting the secrets provider",
+																						),
 																					);
 																				});
 																		}}

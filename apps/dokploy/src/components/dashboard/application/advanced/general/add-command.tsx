@@ -21,6 +21,7 @@ import {
 	FormMessage,
 } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 interface Props {
@@ -81,13 +82,13 @@ export const AddCommand = ({ applicationId }: Props) => {
 			args: data?.args?.map((arg) => arg.value).filter(Boolean),
 		})
 			.then(async () => {
-				toast.success("Command Updated");
+				toast.success(t("Command Updated"));
 				await utils.application.one.invalidate({
 					applicationId,
 				});
 			})
 			.catch(() => {
-				toast.error("Error updating the command");
+				toast.error(t("Error updating the command"));
 			});
 	};
 
@@ -95,10 +96,11 @@ export const AddCommand = ({ applicationId }: Props) => {
 		<Card className="bg-background">
 			<CardHeader className="flex flex-row justify-between">
 				<div>
-					<CardTitle className="text-xl">Run Command</CardTitle>
+					<CardTitle className="text-xl">{t("Run Command")}</CardTitle>
 					<CardDescription>
-						Run a custom command in the container after the application
-						initialized
+						{t(
+							"Run a custom command in the container after the application initialized",
+						)}
 					</CardDescription>
 				</div>
 			</CardHeader>
@@ -114,7 +116,7 @@ export const AddCommand = ({ applicationId }: Props) => {
 								name="command"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Command</FormLabel>
+										<FormLabel>{t("Command")}</FormLabel>
 										<FormControl>
 											<Input placeholder="/bin/sh" {...field} />
 										</FormControl>
@@ -126,7 +128,7 @@ export const AddCommand = ({ applicationId }: Props) => {
 
 							<div className="space-y-2">
 								<div className="flex items-center justify-between">
-									<FormLabel>Arguments (Args)</FormLabel>
+									<FormLabel>{t("Arguments (Args)")}</FormLabel>
 									<Button
 										type="button"
 										variant="outline"
@@ -134,13 +136,15 @@ export const AddCommand = ({ applicationId }: Props) => {
 										onClick={() => append({ value: "" })}
 									>
 										<Plus className="h-4 w-4 mr-1" />
-										Add Argument
+										{t("Add Argument")}
 									</Button>
 								</div>
 
 								{fields.length === 0 && (
 									<p className="text-sm text-muted-foreground">
-										No arguments added yet. Click "Add Argument" to add one.
+										{t(
+											'No arguments added yet. Click "Add Argument" to add one.',
+										)}
 									</p>
 								)}
 
@@ -155,7 +159,7 @@ export const AddCommand = ({ applicationId }: Props) => {
 													<FormControl>
 														<Input
 															placeholder={
-																index === 0 ? "-c" : "echo Hello World"
+																index === 0 ? "-c" : t("echo Hello World")
 															}
 															{...field}
 														/>
@@ -178,7 +182,7 @@ export const AddCommand = ({ applicationId }: Props) => {
 						</div>
 						<div className="flex justify-end">
 							<Button isLoading={isPending} type="submit" className="w-fit">
-								Save
+								{t("Save")}
 							</Button>
 						</div>
 					</form>

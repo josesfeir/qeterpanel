@@ -1,6 +1,7 @@
 import { Terminal } from "@xterm/xterm";
 import React, { useEffect, useRef } from "react";
 import { FitAddon } from "xterm-addon-fit";
+import { t } from "~/lib/i18n";
 import "@xterm/xterm/css/xterm.css";
 import { AttachAddon } from "@xterm/addon-attach";
 import { ClipboardAddon } from "@xterm/addon-clipboard";
@@ -106,11 +107,11 @@ export const DockerTerminal: React.FC<Props> = ({
 			{hasContainer && (
 				<div className="flex flex-col gap-2  mt-4">
 					<span>
-						Select way to connect to <b>{containerId}</b>
+						{t("Select way to connect to")} <b>{containerId}</b>
 					</span>
 					<Tabs value={activeWay} onValueChange={setActiveWay}>
 						<TabsList>
-							<TabsTrigger value="bash">Bash</TabsTrigger>
+							<TabsTrigger value="bash">{t("Bash")}</TabsTrigger>
 							<TabsTrigger value="sh">/bin/sh</TabsTrigger>
 						</TabsList>
 					</Tabs>
@@ -122,8 +123,9 @@ export const DockerTerminal: React.FC<Props> = ({
 				</div>
 			) : (
 				<div className="flex h-[420px] w-full items-center justify-center rounded-lg border border-dashed p-4 text-center text-sm text-muted-foreground">
-					Select a container above to open a terminal. If none are listed, make
-					sure the service is deployed and running.
+					{t(
+						"Select a container above to open a terminal. If none are listed, make sure the service is deployed and running.",
+					)}
 				</div>
 			)}
 		</div>

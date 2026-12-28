@@ -14,6 +14,7 @@ import {
 } from "~/components/ui/dialog";
 import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
+import { t } from "~/lib/i18n";
 
 interface Props {
 	folderPath: string;
@@ -47,7 +48,7 @@ export const CreateFileDialog = ({
 					size="icon"
 					type="button"
 					className={`h-6 w-6 ${alwaysVisible ? "" : "opacity-0 group-hover:opacity-100"}`}
-					title="Create file"
+					title={t("Create file")}
 				>
 					<FilePlus className="h-3 w-3" />
 				</Button>
@@ -60,23 +61,25 @@ export const CreateFileDialog = ({
 					}}
 				>
 					<DialogHeader>
-						<DialogTitle>Create file</DialogTitle>
+						<DialogTitle>{t("Create file")}</DialogTitle>
 						<DialogDescription>
-							{folderPath ? `New file in ${folderPath}/` : "New file in root"}
+							{folderPath
+								? t("New file in {folderPath}/", { folderPath })
+								: t("New file in root")}
 						</DialogDescription>
 					</DialogHeader>
 					<div className="space-y-4 py-4">
 						<div className="space-y-2">
-							<Label htmlFor="filename">Filename</Label>
+							<Label htmlFor="filename">{t("Filename")}</Label>
 							<Input
 								id="filename"
-								placeholder="e.g. .env.example"
+								placeholder={t("e.g. .env.example")}
 								value={filename}
 								onChange={(e) => setFilename(e.target.value)}
 							/>
 						</div>
 						<div className="space-y-2">
-							<Label>Content</Label>
+							<Label>{t("Content")}</Label>
 							<div className="h-[200px] rounded-md border">
 								<CodeEditor
 									value={content}
@@ -91,12 +94,12 @@ export const CreateFileDialog = ({
 					<DialogFooter>
 						<DialogClose asChild>
 							<Button variant="outline" type="button">
-								Cancel
+								{t("Cancel")}
 							</Button>
 						</DialogClose>
 						<DialogClose asChild>
 							<Button type="submit" disabled={!filename.trim()}>
-								Create
+								{t("Create")}
 							</Button>
 						</DialogClose>
 					</DialogFooter>

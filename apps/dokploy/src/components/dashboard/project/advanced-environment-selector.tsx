@@ -24,6 +24,7 @@ import {
 import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
 import { Textarea } from "~/components/ui/textarea";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 type Environment = Awaited<
@@ -90,7 +91,7 @@ export const AdvancedEnvironmentSelector = ({
 				description: description.trim() || undefined,
 			});
 
-			toast.success("Environment created successfully");
+			toast.success(t("Environment created successfully"));
 			utils.environment.byProjectId.invalidate({ projectId });
 			// Invalidate the project query to refresh the project data for the advance-breadcrumb
 			utils.project.all.invalidate();
@@ -99,7 +100,9 @@ export const AdvancedEnvironmentSelector = ({
 			setDescription("");
 		} catch (error) {
 			toast.error(
-				`Failed to create environment: ${error instanceof Error ? error.message : error}`,
+				t("Failed to create environment: {error}", {
+					error: error instanceof Error ? error.message : error,
+				}),
 			);
 		}
 	};
@@ -114,7 +117,7 @@ export const AdvancedEnvironmentSelector = ({
 				description: description.trim() || undefined,
 			});
 
-			toast.success("Environment updated successfully");
+			toast.success(t("Environment updated successfully"));
 			utils.environment.byProjectId.invalidate({ projectId });
 			setIsEditDialogOpen(false);
 			setSelectedEnvironment(null);
@@ -122,7 +125,9 @@ export const AdvancedEnvironmentSelector = ({
 			setDescription("");
 		} catch (error) {
 			toast.error(
-				`Failed to update environment: ${error instanceof Error ? error.message : error}`,
+				t("Failed to update environment: {error}", {
+					error: error instanceof Error ? error.message : error,
+				}),
 			);
 		}
 	};
@@ -135,7 +140,7 @@ export const AdvancedEnvironmentSelector = ({
 				environmentId: selectedEnvironment.environmentId,
 			});
 
-			toast.success("Environment deleted successfully");
+			toast.success(t("Environment deleted successfully"));
 			utils.environment.byProjectId.invalidate({ projectId });
 			setIsDeleteDialogOpen(false);
 			setSelectedEnvironment(null);
@@ -156,7 +161,7 @@ export const AdvancedEnvironmentSelector = ({
 				}
 			}
 		} catch (error) {
-			toast.error("Failed to delete environment");
+			toast.error(t("Failed to delete environment"));
 		}
 	};
 
@@ -168,7 +173,7 @@ export const AdvancedEnvironmentSelector = ({
 				description: environment.description || undefined,
 			});
 
-			toast.success("Environment duplicated successfully");
+			toast.success(t("Environment duplicated successfully"));
 			utils.project.one.invalidate({ projectId });
 
 			// Navigate to the new duplicated environment
@@ -177,7 +182,7 @@ export const AdvancedEnvironmentSelector = ({
 				params: { projectId, environmentId: result.environmentId },
 			});
 		} catch (error) {
-			toast.error("Failed to duplicate environment");
+			toast.error(t("Failed to duplicate environment"));
 		}
 	};
 
@@ -208,14 +213,14 @@ export const AdvancedEnvironmentSelector = ({
 						<div className="flex min-w-0 items-center gap-1">
 							<span className="text-muted-foreground">/</span>
 							<span className="truncate">
-								{currentEnv?.name || "Select Environment"}
+								{currentEnv?.name || t("Select Environment")}
 							</span>
 							<ChevronDownIcon className="h-4 w-4 text-muted-foreground" />
 						</div>
 					</Button>
 				</DropdownMenuTrigger>
 				<DropdownMenuContent className="w-[300px]" align="start">
-					<DropdownMenuLabel>Environments</DropdownMenuLabel>
+					<DropdownMenuLabel>{t("Environments")}</DropdownMenuLabel>
 					<DropdownMenuSeparator />
 
 					{environments?.map((environment) => {
@@ -292,7 +297,7 @@ export const AdvancedEnvironmentSelector = ({
 							onClick={() => setIsCreateDialogOpen(true)}
 						>
 							<PlusIcon className="h-4 w-4 mr-2" />
-							Create Environment
+							{t("Create Environment")}
 						</DropdownMenuItem>
 					)}
 				</DropdownMenuContent>
@@ -301,29 +306,29 @@ export const AdvancedEnvironmentSelector = ({
 			<Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
 				<DialogContent>
 					<DialogHeader>
-						<DialogTitle>Create Environment</DialogTitle>
+						<DialogTitle>{t("Create Environment")}</DialogTitle>
 						<DialogDescription>
-							Create a new environment for your project.
+							{t("Create a new environment for your project.")}
 						</DialogDescription>
 					</DialogHeader>
 
 					<div className="space-y-4">
 						<div className="space-y-2">
-							<Label htmlFor="name">Name</Label>
+							<Label htmlFor="name">{t("Name")}</Label>
 							<Input
 								id="name"
 								value={name}
 								onChange={(e) => setName(e.target.value)}
-								placeholder="Environment name"
+								placeholder={t("Environment name")}
 							/>
 						</div>
 						<div className="space-y-2">
-							<Label htmlFor="description">Description (optional)</Label>
+							<Label htmlFor="description">{t("Description (optional)")}</Label>
 							<Textarea
 								id="description"
 								value={description}
 								onChange={(e) => setDescription(e.target.value)}
-								placeholder="Environment description"
+								placeholder={t("Environment description")}
 							/>
 						</div>
 					</div>
@@ -337,13 +342,13 @@ export const AdvancedEnvironmentSelector = ({
 								setDescription("");
 							}}
 						>
-							Cancel
+							{t("Cancel")}
 						</Button>
 						<Button
 							onClick={handleCreateEnvironment}
 							disabled={!name.trim() || createEnvironment.isPending}
 						>
-							{createEnvironment.isPending ? "Creating..." : "Create"}
+							{createEnvironment.isPending ? t("Creating...") : t("Create")}
 						</Button>
 					</DialogFooter>
 				</DialogContent>
@@ -353,29 +358,31 @@ export const AdvancedEnvironmentSelector = ({
 			<Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
 				<DialogContent>
 					<DialogHeader>
-						<DialogTitle>Edit Environment</DialogTitle>
+						<DialogTitle>{t("Edit Environment")}</DialogTitle>
 						<DialogDescription>
-							Update the environment details.
+							{t("Update the environment details.")}
 						</DialogDescription>
 					</DialogHeader>
 
 					<div className="space-y-4">
 						<div className="space-y-1">
-							<Label htmlFor="edit-name">Name</Label>
+							<Label htmlFor="edit-name">{t("Name")}</Label>
 							<Input
 								id="edit-name"
 								value={name}
 								onChange={(e) => setName(e.target.value)}
-								placeholder="Environment name"
+								placeholder={t("Environment name")}
 							/>
 						</div>
 						<div className="space-y-1">
-							<Label htmlFor="edit-description">Description (optional)</Label>
+							<Label htmlFor="edit-description">
+								{t("Description (optional)")}
+							</Label>
 							<Textarea
 								id="edit-description"
 								value={description}
 								onChange={(e) => setDescription(e.target.value)}
-								placeholder="Environment description"
+								placeholder={t("Environment description")}
 							/>
 						</div>
 					</div>
@@ -390,13 +397,13 @@ export const AdvancedEnvironmentSelector = ({
 								setDescription("");
 							}}
 						>
-							Cancel
+							{t("Cancel")}
 						</Button>
 						<Button
 							onClick={handleUpdateEnvironment}
 							disabled={!name.trim() || updateEnvironment.isPending}
 						>
-							{updateEnvironment.isPending ? "Updating..." : "Update"}
+							{updateEnvironment.isPending ? t("Updating...") : t("Update")}
 						</Button>
 					</DialogFooter>
 				</DialogContent>
@@ -406,17 +413,21 @@ export const AdvancedEnvironmentSelector = ({
 			<Dialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
 				<DialogContent>
 					<DialogHeader>
-						<DialogTitle>Delete Environment</DialogTitle>
+						<DialogTitle>{t("Delete Environment")}</DialogTitle>
 						<DialogDescription>
-							Are you sure you want to delete the environment "
-							{selectedEnvironment?.name}"? This action cannot be undone and
-							will also delete all services in this environment.
+							{t('Are you sure you want to delete the environment "')}
+							{selectedEnvironment?.name}
+							{t(
+								'"? This action cannot be undone and will also delete all services in this environment.',
+							)}
 						</DialogDescription>
 					</DialogHeader>
 
 					{haveServices && (
 						<AlertBlock type="warning">
-							This environment have active services, please delete them first.
+							{t(
+								"This environment have active services, please delete them first.",
+							)}
 						</AlertBlock>
 					)}
 
@@ -428,7 +439,7 @@ export const AdvancedEnvironmentSelector = ({
 								setSelectedEnvironment(null);
 							}}
 						>
-							Cancel
+							{t("Cancel")}
 						</Button>
 						<Button
 							variant="destructive"
@@ -439,7 +450,7 @@ export const AdvancedEnvironmentSelector = ({
 								!selectedEnvironment
 							}
 						>
-							{deleteEnvironment.isPending ? "Deleting..." : "Delete"}
+							{deleteEnvironment.isPending ? t("Deleting...") : t("Delete")}
 						</Button>
 					</DialogFooter>
 				</DialogContent>

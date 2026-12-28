@@ -13,6 +13,7 @@ import {
 	ChartLegendContent,
 	ChartTooltip,
 } from "~/components/ui/chart";
+import { t } from "~/lib/i18n";
 import { formatTimestamp } from "~/lib/utils";
 
 interface ContainerMetric {
@@ -32,7 +33,9 @@ interface Props {
 
 const chartConfig = {
 	memory: {
-		label: "Memory",
+		get label() {
+			return t("Memory");
+		},
 		color: "hsl(var(--chart-2))",
 	},
 } satisfies ChartConfig;
@@ -60,8 +63,10 @@ export const ContainerMemoryChart = ({ data }: Props) => {
 	return (
 		<Card className="bg-transparent">
 			<CardHeader className="border-b py-5">
-				<CardTitle>Memory</CardTitle>
-				<CardDescription>Memory Usage: {latestData.usage}</CardDescription>
+				<CardTitle>{t("Memory")}</CardTitle>
+				<CardDescription>
+					{t("Memory Usage:")} {latestData.usage}
+				</CardDescription>
 			</CardHeader>
 			<CardContent className="px-2 pt-4 sm:px-6 sm:pt-6">
 				<ChartContainer
@@ -103,7 +108,7 @@ export const ContainerMemoryChart = ({ data }: Props) => {
 											<div className="grid grid-cols-2 gap-2">
 												<div className="flex flex-col">
 													<span className="text-[0.70rem] uppercase text-muted-foreground">
-														Time
+														{t("Time")}
 													</span>
 													<span className="font-bold">
 														{formatTimestamp(label)}
@@ -111,13 +116,13 @@ export const ContainerMemoryChart = ({ data }: Props) => {
 												</div>
 												<div className="flex flex-col">
 													<span className="text-[0.70rem] uppercase text-muted-foreground">
-														Memory
+														{t("Memory")}
 													</span>
 													<span className="font-bold">{data.memory}%</span>
 												</div>
 												<div className="flex flex-col col-span-2">
 													<span className="text-[0.70rem] uppercase text-muted-foreground">
-														Usage
+														{t("Usage")}
 													</span>
 													<span className="font-bold">{data.usage}</span>
 												</div>

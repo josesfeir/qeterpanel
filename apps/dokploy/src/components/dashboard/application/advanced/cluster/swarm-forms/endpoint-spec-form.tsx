@@ -20,6 +20,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "~/components/ui/select";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 export const endpointSpecFormSchema = z.object({
@@ -107,10 +108,10 @@ export const EndpointSpecForm = ({ id, type }: EndpointSpecFormProps) => {
 				endpointSpecSwarm: hasAnyValue ? formData : null,
 			});
 
-			toast.success("Endpoint spec updated successfully");
+			toast.success(t("Endpoint spec updated successfully"));
 			refetch();
 		} catch {
-			toast.error("Error updating endpoint spec");
+			toast.error(t("Error updating endpoint spec"));
 		} finally {
 			setIsLoading(false);
 		}
@@ -124,17 +125,19 @@ export const EndpointSpecForm = ({ id, type }: EndpointSpecFormProps) => {
 					name="Mode"
 					render={({ field }) => (
 						<FormItem>
-							<FormLabel>Mode</FormLabel>
-							<FormDescription>Endpoint mode (vip or dnsrr)</FormDescription>
+							<FormLabel>{t("Mode")}</FormLabel>
+							<FormDescription>
+								{t("Endpoint mode (vip or dnsrr)")}
+							</FormDescription>
 							<Select onValueChange={field.onChange} value={field.value}>
 								<FormControl>
 									<SelectTrigger>
-										<SelectValue placeholder="Select endpoint mode" />
+										<SelectValue placeholder={t("Select endpoint mode")} />
 									</SelectTrigger>
 								</FormControl>
 								<SelectContent>
-									<SelectItem value="vip">VIP (Virtual IP)</SelectItem>
-									<SelectItem value="dnsrr">DNS Round Robin</SelectItem>
+									<SelectItem value="vip">{t("VIP (Virtual IP)")}</SelectItem>
+									<SelectItem value="dnsrr">{t("DNS Round Robin")}</SelectItem>
 								</SelectContent>
 							</Select>
 							<FormMessage />
@@ -152,10 +155,10 @@ export const EndpointSpecForm = ({ id, type }: EndpointSpecFormProps) => {
 							});
 						}}
 					>
-						Clear
+						{t("Clear")}
 					</Button>
 					<Button type="submit" isLoading={isLoading}>
-						Save Endpoint Spec
+						{t("Save Endpoint Spec")}
 					</Button>
 				</div>
 			</form>

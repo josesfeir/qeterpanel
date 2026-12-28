@@ -1,6 +1,7 @@
 import type { IUpdateData } from "@dokploy/server/index";
 import { Download } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import UpdateServer from "../dashboard/settings/web-server/update-server";
 import { Button } from "../ui/button";
@@ -92,11 +93,11 @@ export const UpdateServerButton = () => {
 								<Download className="h-4 w-4 shrink-0" />
 								{updateData ? (
 									<span className="font-medium overflow-hidden transition-opacity duration-200 ease-linear group-data-[collapsible=icon]:opacity-0">
-										Update Available
+										{t("Update Available")}
 									</span>
 								) : (
 									<span className="font-medium overflow-hidden transition-opacity duration-200 ease-linear group-data-[collapsible=icon]:opacity-0">
-										Check for updates
+										{t("Check for updates")}
 									</span>
 								)}
 								{updateData && (
@@ -109,7 +110,7 @@ export const UpdateServerButton = () => {
 						</TooltipTrigger>
 						{updateData && (
 							<TooltipContent side="right" sideOffset={10}>
-								<p>Update Available</p>
+								<p>{t("Update Available")}</p>
 							</TooltipContent>
 						)}
 					</Tooltip>

@@ -4,6 +4,7 @@ import { UpdateDatabasePassword } from "~/components/shared/update-database-pass
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card";
 import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 interface Props {
@@ -19,16 +20,18 @@ export const ShowInternalRedisCredentials = ({ redisId }: Props) => {
 			<div className="flex w-full flex-col gap-5 ">
 				<Card className="bg-background">
 					<CardHeader>
-						<CardTitle className="text-xl">Internal Credentials</CardTitle>
+						<CardTitle className="text-xl">
+							{t("Internal Credentials")}
+						</CardTitle>
 					</CardHeader>
 					<CardContent className="flex w-full flex-row gap-4">
 						<div className="grid w-full md:grid-cols-2 gap-4 md:gap-8">
 							<div className="flex flex-col gap-2">
-								<Label>User</Label>
+								<Label>{t("User")}</Label>
 								<Input enableCopyButton disabled value="default" />
 							</div>
 							<div className="flex flex-col gap-2">
-								<Label>Password</Label>
+								<Label>{t("Password")}</Label>
 								<div className="flex flex-row gap-2 items-center">
 									<ToggleVisibilityInput
 										value={data?.databasePassword}
@@ -40,24 +43,24 @@ export const ShowInternalRedisCredentials = ({ redisId }: Props) => {
 												redisId,
 												password: newPassword,
 											});
-											toast.success("Password updated successfully");
+											toast.success(t("Password updated successfully"));
 											utils.redis.one.invalidate({ redisId });
 										}}
 									/>
 								</div>
 							</div>
 							<div className="flex flex-col gap-2">
-								<Label>Internal Port (Container)</Label>
+								<Label>{t("Internal Port (Container)")}</Label>
 								<Input disabled value="6379" />
 							</div>
 
 							<div className="flex flex-col gap-2">
-								<Label>Internal Host</Label>
+								<Label>{t("Internal Host")}</Label>
 								<Input enableCopyButton disabled value={data?.appName} />
 							</div>
 
 							<div className="flex flex-col gap-2 md:col-span-2">
-								<Label>Internal Connection URL </Label>
+								<Label>{t("Internal Connection URL")} </Label>
 								<ToggleVisibilityInput
 									disabled
 									value={`redis://default:${data?.databasePassword}@${data?.appName}:6379`}

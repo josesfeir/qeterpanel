@@ -1,5 +1,6 @@
 import type { ServiceType } from "@dokploy/server/db/schema";
 import { toast } from "sonner";
+import { t } from "~/lib/i18n";
 import { pluralize } from "~/lib/utils";
 import { api } from "~/utils/api";
 import { useServiceActions } from "~/utils/hooks/use-service-actions";
@@ -23,7 +24,7 @@ export const useResourceActions = () => {
 	const removeProject = api.project.remove.useMutation();
 
 	const runEach = async <T extends { name: string }>(
-		verb: string,
+		doneMessage: (items: string) => string,
 		items: T[],
 		step: (item: T) => Promise<unknown>,
 	) => {
@@ -37,15 +38,20 @@ export const useResourceActions = () => {
 			} catch (error) {
 				failed.push(item);
 				messages.push(
-					`${item.name}: ${error instanceof Error ? error.message : "failed"}`,
+					`${item.name}: ${error instanceof Error ? t(error.message) : t("failed")}`,
 				);
 			}
 		}
-		if (done > 0) toast.success(`${verb} ${pluralize(done, "item")}`);
+		if (done > 0) toast.success(doneMessage(pluralize(done, "item")));
 		if (failed.length > 0) {
-			toast.error(`${pluralize(failed.length, "item")} failed`, {
-				description: messages.join("\n"),
-			});
+			toast.error(
+				t("{pluralize} failed", {
+					pluralize: pluralize(failed.length, "item"),
+				}),
+				{
+					description: messages.join("\n"),
+				},
+			);
 		}
 		return failed;
 	};
@@ -57,12 +63,20 @@ export const useResourceActions = () => {
 		]);
 
 	const startServices = async (services: ServiceRef[]) => {
-		await runEach("Started", services, (s) => runServiceAction("start", s));
+		await runEach(
+			(items) => t("Started {items}", { items }),
+			services,
+			(s) => runServiceAction("start", s),
+		);
 		await refresh();
 	};
 
 	const stopServices = async (services: ServiceRef[]) => {
-		await runEach("Stopped", services, (s) => runServiceAction("stop", s));
+		await runEach(
+			(items) => t("Stopped {items}", { items }),
+			services,
+			(s) => runServiceAction("stop", s),
+		);
 		await refresh();
 	};
 
@@ -77,20 +91,22 @@ export const useResourceActions = () => {
 		environments: (NamedRef & { projectId: string })[];
 		projects: NamedRef[];
 	}) => {
-		const failedServices = await runEach("Deleted", resources.services, (s) =>
-			runServiceAction("delete", s),
+		const failedServices = await runEach(
+			(items) => t("Deleted {items}", { items }),
+			resources.services,
+			(s) => runServiceAction("delete", s),
 		);
 		const blocked = new Set(
 			failedServices.flatMap((s) => [s.environmentId, s.projectId]),
 		);
 		const failedEnvironments = await runEach(
-			"Deleted",
+			(items) => t("Deleted {items}", { items }),
 			resources.environments.filter((env) => !blocked.has(env.id)),
 			(env) => removeEnvironment.mutateAsync({ environmentId: env.id }),
 		);
 		for (const env of failedEnvironments) blocked.add(env.projectId);
 		await runEach(
-			"Deleted",
+			(items) => t("Deleted {items}", { items }),
 			resources.projects.filter((project) => !blocked.has(project.id)),
 			(project) => removeProject.mutateAsync({ projectId: project.id }),
 		);
@@ -99,7 +115,9 @@ export const useResourceActions = () => {
 		);
 		if (kept.length > 0) {
 			toast.error(
-				`Kept ${pluralize(kept.length, "item")} because something inside could not be deleted`,
+				t("Kept {pluralize} because something inside could not be deleted", {
+					pluralize: pluralize(kept.length, "item"),
+				}),
 				{ description: kept.map((item) => item.name).join("\n") },
 			);
 		}

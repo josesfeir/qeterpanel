@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Button } from "~/components/ui/button";
 import { authClient } from "~/lib/auth-client";
+import { t } from "~/lib/i18n";
 
 export const Route = createFileRoute("/accept-invitation/$acceptInvitation")({
 	component: AcceptInvitation,
@@ -23,7 +24,7 @@ function AcceptInvitation() {
 					console.log(result);
 				}}
 			>
-				Accept Invitation
+				{t("Accept Invitation")}
 			</Button>
 		</div>
 	);

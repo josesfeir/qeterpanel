@@ -61,20 +61,61 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { t } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
 import { api } from "~/utils/api";
 import type { CacheType } from "../domains/handle-domain";
 import { getTimezoneLabel, TIMEZONES } from "./timezones";
 
 export const commonCronExpressions = [
-	{ label: "Every minute", value: "* * * * *" },
-	{ label: "Every hour", value: "0 * * * *" },
-	{ label: "Every day at midnight", value: "0 0 * * *" },
-	{ label: "Every Sunday at midnight", value: "0 0 * * 0" },
-	{ label: "Every month on the 1st at midnight", value: "0 0 1 * *" },
-	{ label: "Every 15 minutes", value: "*/15 * * * *" },
-	{ label: "Every weekday at midnight", value: "0 0 * * 1-5" },
-	{ label: "Custom", value: "custom" },
+	{
+		get label() {
+			return t("Every minute");
+		},
+		value: "* * * * *",
+	},
+	{
+		get label() {
+			return t("Every hour");
+		},
+		value: "0 * * * *",
+	},
+	{
+		get label() {
+			return t("Every day at midnight");
+		},
+		value: "0 0 * * *",
+	},
+	{
+		get label() {
+			return t("Every Sunday at midnight");
+		},
+		value: "0 0 * * 0",
+	},
+	{
+		get label() {
+			return t("Every month on the 1st at midnight");
+		},
+		value: "0 0 1 * *",
+	},
+	{
+		get label() {
+			return t("Every 15 minutes");
+		},
+		value: "*/15 * * * *",
+	},
+	{
+		get label() {
+			return t("Every weekday at midnight");
+		},
+		value: "0 0 * * 1-5",
+	},
+	{
+		get label() {
+			return t("Custom");
+		},
+		value: "custom",
+	},
 ];
 
 const formSchema = z
@@ -151,15 +192,17 @@ export const ScheduleFormField = ({
 			render={({ field }) => (
 				<FormItem>
 					<FormLabel className="flex items-center gap-2">
-						Schedule
+						{t("Schedule")}
 						<TooltipProvider>
 							<Tooltip>
 								<TooltipTrigger asChild>
 									<Info className="w-4 h-4 text-muted-foreground cursor-help" />
 								</TooltipTrigger>
 								<TooltipContent>
-									<p>Cron expression format: minute hour day month weekday</p>
-									<p>Example: 0 0 * * * (daily at midnight)</p>
+									<p>
+										{t("Cron expression format: minute hour day month weekday")}
+									</p>
+									<p>{t("Example: 0 0 * * * (daily at midnight)")}</p>
 								</TooltipContent>
 							</Tooltip>
 						</TooltipProvider>
@@ -174,7 +217,9 @@ export const ScheduleFormField = ({
 						>
 							<FormControl>
 								<SelectTrigger>
-									<SelectValue placeholder="Select a predefined schedule" />
+									<SelectValue
+										placeholder={t("Select a predefined schedule")}
+									/>
 								</SelectTrigger>
 							</FormControl>
 							<SelectContent>
@@ -189,7 +234,7 @@ export const ScheduleFormField = ({
 						<div className="relative">
 							<FormControl>
 								<Input
-									placeholder="Custom cron expression (e.g., 0 0 * * *)"
+									placeholder={t("Custom cron expression (e.g., 0 0 * * *)")}
 									{...field}
 									onChange={(e) => {
 										const value = e.target.value;
@@ -208,7 +253,9 @@ export const ScheduleFormField = ({
 						</div>
 					</div>
 					<FormDescription>
-						Choose a predefined schedule or enter a custom cron expression
+						{t(
+							"Choose a predefined schedule or enter a custom cron expression",
+						)}
 					</FormDescription>
 					<FormMessage />
 				</FormItem>
@@ -303,7 +350,9 @@ export const HandleSchedules = ({ id, scheduleId, scheduleType }: Props) => {
 		})
 			.then(() => {
 				toast.success(
-					`Schedule ${scheduleId ? "updated" : "created"} successfully`,
+					scheduleId
+						? t("Schedule updated successfully")
+						: t("Schedule created successfully"),
 				);
 				utils.schedule.list.invalidate({
 					id,
@@ -313,7 +362,9 @@ export const HandleSchedules = ({ id, scheduleId, scheduleType }: Props) => {
 			})
 			.catch((error) => {
 				toast.error(
-					error instanceof Error ? error.message : "An unknown error occurred",
+					error instanceof Error
+						? t(error.message)
+						: t("An unknown error occurred"),
 				);
 			});
 	};
@@ -332,7 +383,7 @@ export const HandleSchedules = ({ id, scheduleId, scheduleType }: Props) => {
 				) : (
 					<Button>
 						<PlusCircle className="w-4 h-4 mr-2" />
-						Add Schedule
+						{t("Add Schedule")}
 					</Button>
 				)}
 			</DialogTrigger>
@@ -344,10 +395,12 @@ export const HandleSchedules = ({ id, scheduleId, scheduleType }: Props) => {
 				)}
 			>
 				<DialogHeader>
-					<DialogTitle>{scheduleId ? "Edit" : "Create"} Schedule</DialogTitle>
+					<DialogTitle>
+						{scheduleId ? t("Edit") : t("Create")} {t("Schedule")}
+					</DialogTitle>
 					<DialogDescription>
-						{scheduleId ? "Manage" : "Create"} a schedule to run a task at a
-						specific time or interval.
+						{scheduleId ? t("Manage") : t("Create")}{" "}
+						{t("a schedule to run a task at a specific time or interval.")}
 					</DialogDescription>
 				</DialogHeader>
 				<Form {...form}>
@@ -364,7 +417,7 @@ export const HandleSchedules = ({ id, scheduleId, scheduleType }: Props) => {
 									name="serviceName"
 									render={({ field }) => (
 										<FormItem className="w-full">
-											<FormLabel>Service Name</FormLabel>
+											<FormLabel>{t("Service Name")}</FormLabel>
 											<div className="flex gap-2">
 												<Select
 													onValueChange={field.onChange}
@@ -372,7 +425,9 @@ export const HandleSchedules = ({ id, scheduleId, scheduleType }: Props) => {
 												>
 													<FormControl>
 														<SelectTrigger>
-															<SelectValue placeholder="Select a service name" />
+															<SelectValue
+																placeholder={t("Select a service name")}
+															/>
 														</SelectTrigger>
 													</FormControl>
 
@@ -386,7 +441,7 @@ export const HandleSchedules = ({ id, scheduleId, scheduleType }: Props) => {
 															</SelectItem>
 														))}
 														<SelectItem value="none" disabled>
-															Empty
+															{t("Empty")}
 														</SelectItem>
 													</SelectContent>
 												</Select>
@@ -414,8 +469,9 @@ export const HandleSchedules = ({ id, scheduleId, scheduleType }: Props) => {
 															className="max-w-40"
 														>
 															<p>
-																Fetch: Will clone the repository and load the
-																services
+																{t(
+																	"Fetch: Will clone the repository and load the services",
+																)}
 															</p>
 														</TooltipContent>
 													</Tooltip>
@@ -444,9 +500,9 @@ export const HandleSchedules = ({ id, scheduleId, scheduleType }: Props) => {
 															className="max-w-40"
 														>
 															<p>
-																Cache: If you previously deployed this compose,
-																it will read the services from the last
-																deployment/fetch from the repository
+																{t(
+																	"Cache: If you previously deployed this compose, it will read the services from the last deployment/fetch from the repository",
+																)}
 															</p>
 														</TooltipContent>
 													</Tooltip>
@@ -466,13 +522,16 @@ export const HandleSchedules = ({ id, scheduleId, scheduleType }: Props) => {
 							render={({ field }) => (
 								<FormItem>
 									<FormLabel className="flex items-center gap-2">
-										Task Name
+										{t("Task Name")}
 									</FormLabel>
 									<FormControl>
-										<Input placeholder="Daily Database Backup" {...field} />
+										<Input
+											placeholder={t("Daily Database Backup")}
+											{...field}
+										/>
 									</FormControl>
 									<FormDescription>
-										A descriptive name for your scheduled task
+										{t("A descriptive name for your scheduled task")}
 									</FormDescription>
 									<FormMessage />
 								</FormItem>
@@ -484,15 +543,17 @@ export const HandleSchedules = ({ id, scheduleId, scheduleType }: Props) => {
 							name="description"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Description</FormLabel>
+									<FormLabel>{t("Description")}</FormLabel>
 									<FormControl>
 										<Input
-											placeholder="Backs up the database every day at midnight"
+											placeholder={t(
+												"Backs up the database every day at midnight",
+											)}
 											{...field}
 										/>
 									</FormControl>
 									<FormDescription>
-										Optional description of what this schedule does
+										{t("Optional description of what this schedule does")}
 									</FormDescription>
 									<FormMessage />
 								</FormItem>
@@ -510,7 +571,7 @@ export const HandleSchedules = ({ id, scheduleId, scheduleType }: Props) => {
 							render={({ field }) => (
 								<FormItem>
 									<FormLabel className="flex items-center gap-2">
-										Timezone
+										{t("Timezone")}
 										<TooltipProvider>
 											<Tooltip>
 												<TooltipTrigger asChild>
@@ -518,8 +579,9 @@ export const HandleSchedules = ({ id, scheduleId, scheduleType }: Props) => {
 												</TooltipTrigger>
 												<TooltipContent>
 													<p>
-														Select a timezone for the schedule. If not
-														specified, UTC will be used.
+														{t(
+															"Select a timezone for the schedule. If not specified, UTC will be used.",
+														)}
 													</p>
 												</TooltipContent>
 											</Tooltip>
@@ -543,11 +605,11 @@ export const HandleSchedules = ({ id, scheduleId, scheduleType }: Props) => {
 										<PopoverContent className="w-[400px] p-0" align="start">
 											<Command>
 												<CommandInput
-													placeholder="Search timezone..."
+													placeholder={t("Search timezone...")}
 													className="h-9"
 												/>
 												<CommandList>
-													<CommandEmpty>No timezone found.</CommandEmpty>
+													<CommandEmpty>{t("No timezone found.")}</CommandEmpty>
 													<ScrollArea className="h-72">
 														{Object.entries(TIMEZONES).map(
 															([region, zones]) => (
@@ -580,7 +642,9 @@ export const HandleSchedules = ({ id, scheduleId, scheduleType }: Props) => {
 										</PopoverContent>
 									</Popover>
 									<FormDescription>
-										Optional: Choose a timezone for the schedule execution time
+										{t(
+											"Optional: Choose a timezone for the schedule execution time",
+										)}
 									</FormDescription>
 									<FormMessage />
 								</FormItem>
@@ -596,7 +660,7 @@ export const HandleSchedules = ({ id, scheduleId, scheduleType }: Props) => {
 									render={({ field }) => (
 										<FormItem>
 											<FormLabel className="flex items-center gap-2">
-												Shell Type
+												{t("Shell Type")}
 											</FormLabel>
 											<Select
 												onValueChange={field.onChange}
@@ -604,16 +668,16 @@ export const HandleSchedules = ({ id, scheduleId, scheduleType }: Props) => {
 											>
 												<FormControl>
 													<SelectTrigger>
-														<SelectValue placeholder="Select shell type" />
+														<SelectValue placeholder={t("Select shell type")} />
 													</SelectTrigger>
 												</FormControl>
 												<SelectContent>
-													<SelectItem value="bash">Bash</SelectItem>
-													<SelectItem value="sh">Sh</SelectItem>
+													<SelectItem value="bash">{t("Bash")}</SelectItem>
+													<SelectItem value="sh">{t("Sh")}</SelectItem>
 												</SelectContent>
 											</Select>
 											<FormDescription>
-												Choose the shell to execute your command
+												{t("Choose the shell to execute your command")}
 											</FormDescription>
 											<FormMessage />
 										</FormItem>
@@ -625,13 +689,13 @@ export const HandleSchedules = ({ id, scheduleId, scheduleType }: Props) => {
 									render={({ field }) => (
 										<FormItem>
 											<FormLabel className="flex items-center gap-2">
-												Command
+												{t("Command")}
 											</FormLabel>
 											<FormControl>
-												<Input placeholder="npm run backup" {...field} />
+												<Input placeholder={t("npm run backup")} {...field} />
 											</FormControl>
 											<FormDescription>
-												The command to execute in your container
+												{t("The command to execute in your container")}
 											</FormDescription>
 											<FormMessage />
 										</FormItem>
@@ -647,14 +711,14 @@ export const HandleSchedules = ({ id, scheduleId, scheduleType }: Props) => {
 								name="script"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Script</FormLabel>
+										<FormLabel>{t("Script")}</FormLabel>
 										<FormControl>
 											<FormControl>
 												<CodeEditor
 													language="shell"
-													placeholder={`# This is a comment
-echo "Hello, world!"
-`}
+													placeholder={t(
+														'# This is a comment\necho "Hello, world!"\n',
+													)}
 													className="h-96 font-mono"
 													{...field}
 												/>
@@ -676,14 +740,14 @@ echo "Hello, world!"
 											checked={field.value}
 											onCheckedChange={field.onChange}
 										/>
-										Enabled
+										{t("Enabled")}
 									</FormLabel>
 								</FormItem>
 							)}
 						/>
 
 						<Button type="submit" isLoading={isPending} className="w-full">
-							{scheduleId ? "Update" : "Create"} Schedule
+							{scheduleId ? t("Update") : t("Create")} {t("Schedule")}
 						</Button>
 					</form>
 				</Form>

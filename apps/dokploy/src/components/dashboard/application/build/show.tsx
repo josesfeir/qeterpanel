@@ -27,7 +27,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "~/components/ui/select";
-import { useT } from "~/lib/i18n";
+import { t, useT } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 // Railpack versions from https://github.com/railwayapp/railpack/releases
@@ -118,7 +118,9 @@ const buildTypeDisplayMap: Record<BuildType, string> = {
 	[BuildType.nixpacks]: "Nixpacks",
 	[BuildType.heroku_buildpacks]: "Heroku Buildpacks",
 	[BuildType.paketo_buildpacks]: "Paketo Buildpacks",
-	[BuildType.static]: "Static",
+	get [BuildType.static]() {
+		return t("Static");
+	},
 };
 
 const mySchema = z.discriminatedUnion("buildType", [
@@ -314,9 +316,9 @@ export const ShowBuildChooseForm = ({ applicationId }: Props) => {
 			<CardContent>
 				<Form {...form}>
 					<AlertBlock>
-						Builders can consume significant memory and CPU resources
-						(recommended: 4+ GB RAM and 2+ CPU cores). For production
-						environments, please review our{" "}
+						{t(
+							"Builders can consume significant memory and CPU resources (recommended: 4+ GB RAM and 2+ CPU cores). For production environments, please review our",
+						)}{" "}
 						<a
 							href="https://github.com/josesfeir/qeterpanel/blob/main/docs/ayuda.md#apps-en-producción"
 							target="_blank"
@@ -325,9 +327,9 @@ export const ShowBuildChooseForm = ({ applicationId }: Props) => {
 						>
 							{t("Production Guide")}
 						</a>{" "}
-						for best practices and optimization recommendations. Builders are
-						suitable for development and prototyping purposes when you have
-						sufficient resources available.
+						{t(
+							"for best practices and optimization recommendations. Builders are suitable for development and prototyping purposes when you have sufficient resources available.",
+						)}
 					</AlertBlock>
 					<form
 						onSubmit={form.handleSubmit(onSubmit)}
@@ -401,11 +403,11 @@ export const ShowBuildChooseForm = ({ applicationId }: Props) => {
 											<div className="space-y-0.5">
 												<FormLabel>{t("Docker File")}</FormLabel>
 												<FormDescription>
-													Path relative to the Build Path. If empty,{" "}
+													{t("Path relative to the Build Path. If empty,")}{" "}
 													<code className="bg-muted px-1.5 py-0.5 rounded text-xs">
 														{t("Dockerfile")}
 													</code>{" "}
-													is used.
+													{t("is used.")}
 												</FormDescription>
 											</div>
 											<FormControl>
@@ -427,11 +429,11 @@ export const ShowBuildChooseForm = ({ applicationId }: Props) => {
 											<div className="space-y-0.5">
 												<FormLabel>{t("Docker Context Path")}</FormLabel>
 												<FormDescription>
-													If empty, the Dockerfile's folder is used. Use{" "}
+													{t("If empty, the Dockerfile's folder is used. Use")}{" "}
 													<code className="bg-muted px-1.5 py-0.5 rounded text-xs">
 														.
 													</code>{" "}
-													for the repository root.
+													{t("for the repository root.")}
 												</FormDescription>
 											</div>
 											<FormControl>
@@ -615,8 +617,9 @@ export const ShowBuildChooseForm = ({ applicationId }: Props) => {
 												)}
 											</FormControl>
 											<FormDescription>
-												Select a Railpack version or choose manual to enter a
-												custom version.{" "}
+												{t(
+													"Select a Railpack version or choose manual to enter a custom version.",
+												)}{" "}
 												<a
 													href="https://github.com/railwayapp/railpack/releases"
 													target="_blank"

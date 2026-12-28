@@ -5,6 +5,7 @@ import {
 	ChartTooltip,
 	ChartTooltipContent,
 } from "~/components/ui/chart";
+import { getLanguage, t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 export interface RequestDistributionChartProps {
@@ -16,10 +17,14 @@ export interface RequestDistributionChartProps {
 
 const chartConfig = {
 	views: {
-		label: "Page Views",
+		get label() {
+			return t("Page Views");
+		},
 	},
 	count: {
-		label: "Count",
+		get label() {
+			return t("Count");
+		},
 		color: "hsl(var(--chart-1))",
 	},
 } satisfies ChartConfig;
@@ -63,7 +68,7 @@ export const RequestDistributionChart = ({
 					axisLine={false}
 					tickMargin={8}
 					tickFormatter={(value) =>
-						new Date(value).toLocaleTimeString([], {
+						new Date(value).toLocaleTimeString(getLanguage(), {
 							hour: "2-digit",
 							minute: "2-digit",
 						})
@@ -80,7 +85,7 @@ export const RequestDistributionChart = ({
 					cursor={false}
 					content={<ChartTooltipContent indicator="line" />}
 					labelFormatter={(value) =>
-						new Date(value).toLocaleString([], {
+						new Date(value).toLocaleString(getLanguage(), {
 							month: "short",
 							day: "numeric",
 							hour: "2-digit",

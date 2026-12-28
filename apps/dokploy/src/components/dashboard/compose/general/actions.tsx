@@ -11,6 +11,7 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { DockerTerminalModal } from "../../settings/web-server/docker-terminal-modal";
 
@@ -40,15 +41,15 @@ export const ComposeActions = ({ composeId }: Props) => {
 			<TooltipProvider delayDuration={0} disableHoverableContent={false}>
 				{canDeploy && (
 					<DialogAction
-						title="Deploy Compose"
-						description="Are you sure you want to deploy this compose?"
+						title={t("Deploy Compose")}
+						description={t("Are you sure you want to deploy this compose?")}
 						type="default"
 						onClick={async () => {
 							await deploy({
 								composeId: composeId,
 							})
 								.then(() => {
-									toast.success("Compose deployed successfully");
+									toast.success(t("Compose deployed successfully"));
 									refetch();
 									navigate({
 										to: "/dashboard/project/$projectId/environment/$environmentId/services/compose/$composeId",
@@ -61,7 +62,7 @@ export const ComposeActions = ({ composeId }: Props) => {
 									});
 								})
 								.catch(() => {
-									toast.error("Error deploying compose");
+									toast.error(t("Error deploying compose"));
 								});
 						}}
 					>
@@ -74,13 +75,15 @@ export const ComposeActions = ({ composeId }: Props) => {
 								<TooltipTrigger asChild>
 									<div className="flex items-center">
 										<Rocket className="size-4 mr-1" />
-										Deploy
+										{t("Deploy")}
 									</div>
 								</TooltipTrigger>
 								<TooltipPrimitive.Portal>
 									<TooltipContent sideOffset={5} className="z-60">
 										<p>
-											Downloads the source code and performs a complete build
+											{t(
+												"Downloads the source code and performs a complete build",
+											)}
 										</p>
 									</TooltipContent>
 								</TooltipPrimitive.Portal>
@@ -90,19 +93,19 @@ export const ComposeActions = ({ composeId }: Props) => {
 				)}
 				{canDeploy && (
 					<DialogAction
-						title="Rebuild Compose"
-						description="Are you sure you want to rebuild this compose?"
+						title={t("Rebuild Compose")}
+						description={t("Are you sure you want to rebuild this compose?")}
 						type="default"
 						onClick={async () => {
 							await redeploy({
 								composeId: composeId,
 							})
 								.then(() => {
-									toast.success("Compose rebuilt successfully");
+									toast.success(t("Compose rebuilt successfully"));
 									refetch();
 								})
 								.catch(() => {
-									toast.error("Error rebuilding compose");
+									toast.error(t("Error rebuilding compose"));
 								});
 						}}
 					>
@@ -115,13 +118,15 @@ export const ComposeActions = ({ composeId }: Props) => {
 								<TooltipTrigger asChild>
 									<div className="flex items-center">
 										<RefreshCcw className="size-4 mr-1" />
-										Rebuild
+										{t("Rebuild")}
 									</div>
 								</TooltipTrigger>
 								<TooltipPrimitive.Portal>
 									<TooltipContent sideOffset={5} className="z-60">
 										<p>
-											Rebuilds the compose without downloading the source code
+											{t(
+												"Rebuilds the compose without downloading the source code",
+											)}
 										</p>
 									</TooltipContent>
 								</TooltipPrimitive.Portal>
@@ -133,19 +138,19 @@ export const ComposeActions = ({ composeId }: Props) => {
 					(data?.composeType === "docker-compose" &&
 					data?.composeStatus === "idle" ? (
 						<DialogAction
-							title="Start Compose"
-							description="Are you sure you want to start this compose?"
+							title={t("Start Compose")}
+							description={t("Are you sure you want to start this compose?")}
 							type="default"
 							onClick={async () => {
 								await start({
 									composeId: composeId,
 								})
 									.then(() => {
-										toast.success("Compose started successfully");
+										toast.success(t("Compose started successfully"));
 										refetch();
 									})
 									.catch(() => {
-										toast.error("Error starting compose");
+										toast.error(t("Error starting compose"));
 									});
 							}}
 						>
@@ -158,13 +163,15 @@ export const ComposeActions = ({ composeId }: Props) => {
 									<TooltipTrigger asChild>
 										<div className="flex items-center">
 											<CheckCircle2 className="size-4 mr-1" />
-											Start
+											{t("Start")}
 										</div>
 									</TooltipTrigger>
 									<TooltipPrimitive.Portal>
 										<TooltipContent sideOffset={5} className="z-60">
 											<p>
-												Start the compose (requires a previous successful build)
+												{t(
+													"Start the compose (requires a previous successful build)",
+												)}
 											</p>
 										</TooltipContent>
 									</TooltipPrimitive.Portal>
@@ -173,18 +180,18 @@ export const ComposeActions = ({ composeId }: Props) => {
 						</DialogAction>
 					) : (
 						<DialogAction
-							title="Stop Compose"
-							description="Are you sure you want to stop this compose?"
+							title={t("Stop Compose")}
+							description={t("Are you sure you want to stop this compose?")}
 							onClick={async () => {
 								await stop({
 									composeId: composeId,
 								})
 									.then(() => {
-										toast.success("Compose stopped successfully");
+										toast.success(t("Compose stopped successfully"));
 										refetch();
 									})
 									.catch(() => {
-										toast.error("Error stopping compose");
+										toast.error(t("Error stopping compose"));
 									});
 							}}
 						>
@@ -197,12 +204,12 @@ export const ComposeActions = ({ composeId }: Props) => {
 									<TooltipTrigger asChild>
 										<div className="flex items-center">
 											<Ban className="size-4 mr-1" />
-											Stop
+											{t("Stop")}
 										</div>
 									</TooltipTrigger>
 									<TooltipPrimitive.Portal>
 										<TooltipContent sideOffset={5} className="z-60">
-											<p>Stop the currently running compose</p>
+											<p>{t("Stop the currently running compose")}</p>
 										</TooltipContent>
 									</TooltipPrimitive.Portal>
 								</Tooltip>
@@ -221,14 +228,14 @@ export const ComposeActions = ({ composeId }: Props) => {
 					className="flex items-center gap-1.5 focus-visible:ring-2 focus-visible:ring-offset-2"
 				>
 					<Terminal className="size-4 mr-1" />
-					Open Terminal
+					{t("Open Terminal")}
 				</Button>
 			</DockerTerminalModal>
 			{canUpdateService && (
 				<div className="flex flex-row items-center gap-2 rounded-md px-4 py-2 border">
-					<span className="text-sm font-medium">Autodeploy</span>
+					<span className="text-sm font-medium">{t("Autodeploy")}</span>
 					<Switch
-						aria-label="Toggle autodeploy"
+						aria-label={t("Toggle autodeploy")}
 						checked={data?.autoDeploy || false}
 						onCheckedChange={async (enabled) => {
 							await update({
@@ -236,11 +243,11 @@ export const ComposeActions = ({ composeId }: Props) => {
 								autoDeploy: enabled,
 							})
 								.then(async () => {
-									toast.success("Auto Deploy Updated");
+									toast.success(t("Auto Deploy Updated"));
 									await refetch();
 								})
 								.catch(() => {
-									toast.error("Error updating Auto Deploy");
+									toast.error(t("Error updating Auto Deploy"));
 								});
 						}}
 						className="flex flex-row gap-2 items-center data-[state=checked]:bg-primary"

@@ -43,6 +43,7 @@ import {
 	TableHeader,
 	TableRow,
 } from "~/components/ui/table";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 type DiskUsageItem =
@@ -56,10 +57,34 @@ interface Props {
 }
 
 const STAT_CARDS: { type: string; title: string; icon: LucideIcon }[] = [
-	{ type: "Images", title: "Images", icon: Layers },
-	{ type: "Containers", title: "Containers", icon: Boxes },
-	{ type: "Local Volumes", title: "Volumes", icon: HardDrive },
-	{ type: "Build Cache", title: "Build Cache", icon: Database },
+	{
+		type: "Images",
+		get title() {
+			return t("Images");
+		},
+		icon: Layers,
+	},
+	{
+		type: "Containers",
+		get title() {
+			return t("Containers");
+		},
+		icon: Boxes,
+	},
+	{
+		type: "Local Volumes",
+		get title() {
+			return t("Volumes");
+		},
+		icon: HardDrive,
+	},
+	{
+		type: "Build Cache",
+		get title() {
+			return t("Build Cache");
+		},
+		icon: Database,
+	},
 ];
 
 const SortableHeader = ({
@@ -106,9 +131,15 @@ const StatCard = ({
 			<>
 				<div className="mt-2 text-2xl font-semibold">{item?.size ?? "-"}</div>
 				<div className="mt-1 flex flex-wrap gap-x-3 text-xs text-muted-foreground">
-					<span>{item?.totalCount ?? 0} total</span>
-					<span>{item?.active ?? 0} active</span>
-					<span>{item?.reclaimable ?? "-"} reclaimable</span>
+					<span>
+						{item?.totalCount ?? 0} {t("total")}
+					</span>
+					<span>
+						{item?.active ?? 0} {t("active")}
+					</span>
+					<span>
+						{item?.reclaimable ?? "-"} {t("reclaimable")}
+					</span>
 				</div>
 			</>
 		)}
@@ -163,14 +194,15 @@ export const ShowDiskUsage = ({ serverId }: Props) => {
 	const handlePrune = async () => {
 		try {
 			await pruneBuildCache({ serverId });
-			toast.success("Build cache pruned");
+			toast.success(t("Build cache pruned"));
 			await Promise.all([
 				utils.dockerDiskUsage.getBuildCache.invalidate(),
 				utils.dockerDiskUsage.getDiskUsage.invalidate(),
 			]);
 		} catch (error) {
-			toast.error("Error pruning build cache", {
-				description: error instanceof Error ? error.message : "Unknown error",
+			toast.error(t("Error pruning build cache"), {
+				description:
+					error instanceof Error ? t(error.message) : t("Unknown error"),
 			});
 		}
 	};
@@ -180,7 +212,7 @@ export const ShowDiskUsage = ({ serverId }: Props) => {
 			{
 				accessorKey: "id",
 				header: ({ column }) => (
-					<SortableHeader column={column} title="Cache ID" />
+					<SortableHeader column={column} title={t("Cache ID")} />
 				),
 				cell: ({ row }) => (
 					<span className="font-mono text-xs text-muted-foreground">
@@ -190,12 +222,14 @@ export const ShowDiskUsage = ({ serverId }: Props) => {
 			},
 			{
 				accessorKey: "type",
-				header: ({ column }) => <SortableHeader column={column} title="Type" />,
+				header: ({ column }) => (
+					<SortableHeader column={column} title={t("Type")} />
+				),
 				cell: ({ row }) => <Badge variant="outline">{row.original.type}</Badge>,
 			},
 			{
 				accessorKey: "description",
-				header: "Description",
+				header: t("Description"),
 				enableSorting: false,
 				cell: ({ row }) => (
 					<div
@@ -209,7 +243,9 @@ export const ShowDiskUsage = ({ serverId }: Props) => {
 			{
 				id: "Size",
 				accessorFn: (entry) => entry.sizeBytes,
-				header: ({ column }) => <SortableHeader column={column} title="Size" />,
+				header: ({ column }) => (
+					<SortableHeader column={column} title={t("Size")} />
+				),
 				cell: ({ row }) => (
 					<span className="text-muted-foreground">{row.original.size}</span>
 				),
@@ -217,7 +253,7 @@ export const ShowDiskUsage = ({ serverId }: Props) => {
 			{
 				id: "created",
 				accessorKey: "createdSince",
-				header: "Created",
+				header: t("Created"),
 				enableSorting: false,
 				cell: ({ row }) => (
 					<span className="text-xs text-muted-foreground whitespace-nowrap">
@@ -228,7 +264,7 @@ export const ShowDiskUsage = ({ serverId }: Props) => {
 			{
 				id: "lastUsed",
 				accessorKey: "lastUsedSince",
-				header: "Last Used",
+				header: t("Last Used"),
 				enableSorting: false,
 				cell: ({ row }) => (
 					<span className="text-xs text-muted-foreground whitespace-nowrap">
@@ -239,7 +275,7 @@ export const ShowDiskUsage = ({ serverId }: Props) => {
 			{
 				accessorKey: "usageCount",
 				header: ({ column }) => (
-					<SortableHeader column={column} title="Usage" />
+					<SortableHeader column={column} title={t("Usage")} />
 				),
 				cell: ({ row }) => (
 					<span className="text-muted-foreground">
@@ -250,11 +286,13 @@ export const ShowDiskUsage = ({ serverId }: Props) => {
 			{
 				id: "flags",
 				enableSorting: false,
-				header: "Flags",
+				header: t("Flags"),
 				cell: ({ row }) => (
 					<div className="flex gap-1">
-						{row.original.inUse && <Badge variant="blue">In use</Badge>}
-						{row.original.shared && <Badge variant="outline">Shared</Badge>}
+						{row.original.inUse && <Badge variant="blue">{t("In use")}</Badge>}
+						{row.original.shared && (
+							<Badge variant="outline">{t("Shared")}</Badge>
+						)}
 					</div>
 				),
 			},
@@ -296,22 +334,25 @@ export const ShowDiskUsage = ({ serverId }: Props) => {
 						<div className="flex flex-wrap items-center justify-between gap-2">
 							<div>
 								<CardTitle className="text-xl flex flex-row gap-2">
-									Build Cache
+									{t("Build Cache")}
 								</CardTitle>
 								<CardDescription>
-									Cache layers kept by the Docker builder on the selected
-									server.
+									{t(
+										"Cache layers kept by the Docker builder on the selected server.",
+									)}
 								</CardDescription>
 							</div>
 							<DialogAction
-								title="Prune build cache"
-								description="This will remove all build cache entries that are not currently in use. This action cannot be undone."
+								title={t("Prune build cache")}
+								description={t(
+									"This will remove all build cache entries that are not currently in use. This action cannot be undone.",
+								)}
 								onClick={handlePrune}
 								disabled={isPruning}
 							>
 								<Button variant="outline" size="sm" disabled={isPruning}>
 									<Trash2 className="size-4 mr-1" />
-									Prune build cache
+									{t("Prune build cache")}
 								</Button>
 							</DialogAction>
 						</div>
@@ -319,7 +360,7 @@ export const ShowDiskUsage = ({ serverId }: Props) => {
 					<CardContent className="space-y-4 py-8 border-t px-3 sm:px-6">
 						{isLoadingBuildCache ? (
 							<div className="flex flex-row gap-2 items-center justify-center text-sm text-muted-foreground min-h-[45vh]">
-								<span>Loading...</span>
+								<span>{t("Loading...")}</span>
 								<Loader2 className="animate-spin size-4" />
 							</div>
 						) : !buildCache?.length ? (
@@ -328,10 +369,13 @@ export const ShowDiskUsage = ({ serverId }: Props) => {
 									<Database className="size-10 text-muted-foreground" />
 								</div>
 								<div className="space-y-1 text-center">
-									<p className="text-sm font-medium">No build cache found</p>
+									<p className="text-sm font-medium">
+										{t("No build cache found")}
+									</p>
 									<p className="max-w-sm text-sm text-muted-foreground">
-										Layers cached by "docker build" on this server will appear
-										here.
+										{t(
+											'Layers cached by "docker build" on this server will appear here.',
+										)}
 									</p>
 								</div>
 							</div>
@@ -339,7 +383,7 @@ export const ShowDiskUsage = ({ serverId }: Props) => {
 							<>
 								<div className="flex flex-wrap items-center gap-2">
 									<Input
-										placeholder="Search by id, type or description..."
+										placeholder={t("Search by id, type or description...")}
 										value={globalFilter}
 										onChange={(e) => setGlobalFilter(e.target.value)}
 										className="max-w-xs"
@@ -383,7 +427,7 @@ export const ShowDiskUsage = ({ serverId }: Props) => {
 														colSpan={columns.length}
 														className="h-24 text-center text-muted-foreground"
 													>
-														No build cache entries match your filters.
+														{t("No build cache entries match your filters.")}
 													</TableCell>
 												</TableRow>
 											)}
@@ -393,8 +437,8 @@ export const ShowDiskUsage = ({ serverId }: Props) => {
 								{table.getPageCount() > 1 && (
 									<div className="flex items-center justify-end gap-4">
 										<span className="text-sm text-muted-foreground">
-											Page {table.getState().pagination.pageIndex + 1} of{" "}
-											{table.getPageCount()}
+											{t("Page")} {table.getState().pagination.pageIndex + 1}{" "}
+											{t("of")} {table.getPageCount()}
 										</span>
 										<div className="flex gap-2">
 											<Button
@@ -403,7 +447,7 @@ export const ShowDiskUsage = ({ serverId }: Props) => {
 												onClick={() => table.previousPage()}
 												disabled={!table.getCanPreviousPage()}
 											>
-												Previous
+												{t("Previous")}
 											</Button>
 											<Button
 												variant="outline"
@@ -411,7 +455,7 @@ export const ShowDiskUsage = ({ serverId }: Props) => {
 												onClick={() => table.nextPage()}
 												disabled={!table.getCanNextPage()}
 											>
-												Next
+												{t("Next")}
 											</Button>
 										</div>
 									</div>

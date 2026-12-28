@@ -3,6 +3,7 @@ import { format } from "date-fns";
 import { ArrowUpDown } from "lucide-react";
 import { Badge } from "~/components/ui/badge";
 import { Button } from "~/components/ui/button";
+import { t } from "~/lib/i18n";
 import type { LogEntry } from "./show-requests";
 
 export const getStatusColor = (status: number) => {
@@ -46,7 +47,7 @@ export const columns: ColumnDef<LogEntry>[] = [
 	{
 		accessorKey: "level",
 		header: () => {
-			return <Button variant="ghost">Level</Button>;
+			return <Button variant="ghost">{t("Level")}</Button>;
 		},
 		cell: ({ row }) => {
 			return <div>{row.original.level}</div>;
@@ -60,7 +61,7 @@ export const columns: ColumnDef<LogEntry>[] = [
 					variant="ghost"
 					onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
 				>
-					Message
+					{t("Message")}
 					<ArrowUpDown className="ml-2 h-4 w-4" />
 				</Button>
 			);
@@ -80,13 +81,15 @@ export const columns: ColumnDef<LogEntry>[] = [
 						<Badge
 							variant={getStatusColor(log.OriginStatus || log.DownstreamStatus)}
 						>
-							Status:{" "}
+							{t("Status:")}{" "}
 							{formatStatusLabel(log.OriginStatus || log.DownstreamStatus)}
 						</Badge>
 						<Badge variant={"secondary"}>
-							Exec Time: {formatDuration(log.Duration)}
+							{t("Exec Time:")} {formatDuration(log.Duration)}
 						</Badge>
-						<Badge variant={"secondary"}>IP: {log.ClientAddr}</Badge>
+						<Badge variant={"secondary"}>
+							{t("IP:")} {log.ClientAddr}
+						</Badge>
 					</div>
 				</div>
 			);
@@ -100,7 +103,7 @@ export const columns: ColumnDef<LogEntry>[] = [
 					variant="ghost"
 					onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
 				>
-					Time
+					{t("Time")}
 					<ArrowUpDown className="ml-2 h-4 w-4" />
 				</Button>
 			);

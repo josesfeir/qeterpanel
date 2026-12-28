@@ -13,6 +13,7 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from "~/components/ui/dialog";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 interface Props {
@@ -47,27 +48,29 @@ export const EditPatchDialog = ({
 		updatePatch
 			.mutateAsync({ patchId, content })
 			.then(() => {
-				toast.success("Patch saved");
+				toast.success(t("Patch saved"));
 				utils.patch.byEntityId.invalidate({ id: entityId, type });
 				onSuccess?.();
 			})
 			.catch((err) => {
-				toast.error(err.message);
+				toast.error(t(err.message));
 			});
 	};
 
 	return (
 		<Dialog>
 			<DialogTrigger asChild>
-				<Button variant="ghost" size="icon" title="Edit patch">
+				<Button variant="ghost" size="icon" title={t("Edit patch")}>
 					<Pencil className="h-4 w-4" />
 				</Button>
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-4xl max-h-[85vh] flex flex-col p-0">
 				<DialogHeader className="px-6 pt-6 pb-4">
-					<DialogTitle>Edit Patch</DialogTitle>
+					<DialogTitle>{t("Edit Patch")}</DialogTitle>
 					<DialogDescription>
-						{patch ? `Editing: ${patch.filePath}` : "Loading patch..."}
+						{patch
+							? t("Editing: {filePath}", { filePath: patch.filePath })
+							: t("Loading patch...")}
 					</DialogDescription>
 				</DialogHeader>
 				{isPatchLoading ? (
@@ -87,13 +90,13 @@ export const EditPatchDialog = ({
 				)}
 				<DialogFooter className="px-6 ">
 					<DialogClose asChild>
-						<Button variant="outline">Cancel</Button>
+						<Button variant="outline">{t("Cancel")}</Button>
 					</DialogClose>
 					<Button onClick={handleSave} isLoading={updatePatch.isPending}>
 						{updatePatch.isPending && (
 							<Loader2 className="mr-2 h-4 w-4 animate-spin" />
 						)}
-						Save
+						{t("Save")}
 					</Button>
 				</DialogFooter>
 			</DialogContent>

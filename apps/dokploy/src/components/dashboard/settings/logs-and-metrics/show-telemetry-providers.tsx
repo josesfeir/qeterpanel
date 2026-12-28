@@ -11,6 +11,7 @@ import {
 	CardHeader,
 	CardTitle,
 } from "~/components/ui/card";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { HandleTelemetryProvider } from "./handle-telemetry-provider";
 
@@ -53,13 +54,13 @@ const TelemetryProviderRow = ({
 						<span className="text-sm font-medium flex items-center gap-2">
 							{index + 1}. {provider.name}
 							<Badge variant={provider.enabled ? "green" : "secondary"}>
-								{provider.enabled ? "Enabled" : "Disabled"}
+								{provider.enabled ? t("Enabled") : t("Disabled")}
 							</Badge>
 							{provider.signals.includes("logs") && (
-								<Badge variant="blue">Logs</Badge>
+								<Badge variant="blue">{t("Logs")}</Badge>
 							)}
 							{provider.signals.includes("metrics") && (
-								<Badge variant="orange">Metrics</Badge>
+								<Badge variant="orange">{t("Metrics")}</Badge>
 							)}
 						</span>
 						<div className="text-xs text-muted-foreground">{typeLabel}</div>
@@ -75,8 +76,10 @@ const TelemetryProviderRow = ({
 
 					{canDelete && (
 						<DialogAction
-							title="Delete provider"
-							description="Are you sure you want to delete this provider? Every agent shipping to it is re-applied without it, and removed if nothing is left."
+							title={t("Delete provider")}
+							description={t(
+								"Are you sure you want to delete this provider? Every agent shipping to it is re-applied without it, and removed if nothing is left.",
+							)}
 							type="destructive"
 							onClick={async () => {
 								await mutateAsync({
@@ -84,18 +87,20 @@ const TelemetryProviderRow = ({
 								})
 									.then((result) => {
 										if (result.warning) {
-											toast.warning("Provider deleted", {
+											toast.warning(t("Provider deleted"), {
 												description: result.warning,
 											});
 										} else {
 											toast.success(
-												"Provider deleted — the agents that used it were re-applied",
+												t(
+													"Provider deleted — the agents that used it were re-applied",
+												),
 											);
 										}
 										onDeleted();
 									})
 									.catch(() => {
-										toast.error("Error deleting provider");
+										toast.error(t("Error deleting provider"));
 									});
 							}}
 						>
@@ -131,16 +136,19 @@ export const ShowTelemetryProviders = () => {
 				<div className="rounded-md bg-card  ">
 					<CardHeader className="">
 						<CardTitle className="text-xl flex flex-row gap-2">
-							Logs & Metrics
+							{t("Logs & Metrics")}
 						</CardTitle>
 						<CardDescription>
-							{`Ship container logs and host/container metrics to an external provider${providerListLabel}. Add one here, choose what it sends, then deploy the Vector agent on the servers below.`}
+							{t(
+								"Ship container logs and host/container metrics to an external provider{providerListLabel}. Add one here, choose what it sends, then deploy the Vector agent on the servers below.",
+								{ providerListLabel },
+							)}
 						</CardDescription>
 					</CardHeader>
 					<CardContent className="px-3 sm:px-6 space-y-2 py-8 border-t">
 						{isPending ? (
 							<div className="flex flex-row gap-2 items-center justify-center text-sm text-muted-foreground min-h-[25vh]">
-								<span>Loading...</span>
+								<span>{t("Loading...")}</span>
 								<Loader2 className="animate-spin size-4" />
 							</div>
 						) : (
@@ -149,7 +157,7 @@ export const ShowTelemetryProviders = () => {
 									<div className="flex flex-col items-center gap-3  min-h-[25vh] justify-center">
 										<ScrollText className="size-8 self-center text-muted-foreground" />
 										<span className="text-base text-muted-foreground text-center">
-											You don't have any provider configured
+											{t("You don't have any provider configured")}
 										</span>
 										{permissions?.telemetryProvider.create && (
 											<HandleTelemetryProvider />

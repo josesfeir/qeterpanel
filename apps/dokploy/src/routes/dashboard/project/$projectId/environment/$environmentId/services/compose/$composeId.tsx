@@ -50,7 +50,7 @@ import {
 } from "~/components/ui/tooltip";
 import { UseKeyboardNav } from "~/hooks/use-keyboard-nav";
 import { pageTitle } from "~/lib/head";
-import { useT } from "~/lib/i18n";
+import { t, useT } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 export const Route = createFileRoute(
@@ -75,7 +75,10 @@ export const Route = createFileRoute(
 	head: ({ matches, loaderData }) =>
 		pageTitle(
 			matches,
-			`Compose: ${loaderData?.name} - ${loaderData?.projectName}`,
+			t("Compose: {name} - {projectName}", {
+				name: loaderData?.name,
+				projectName: loaderData?.projectName,
+			}),
 		),
 	component: Service,
 });
@@ -142,7 +145,7 @@ function Service() {
 												const ip = data?.server?.ipAddress || serverIp;
 												if (ip) {
 													copy(ip);
-													toast.success("IP Address Copied!");
+													toast.success(t("IP Address Copied!"));
 												}
 											}}
 											variant={
@@ -154,7 +157,7 @@ function Service() {
 											}
 										>
 											<span className="truncate">
-												{data?.server?.name || "QeterPanel Server"}
+												{data?.server?.name || t("QeterPanel Server")}
 											</span>
 										</Badge>
 										{data?.server?.serverStatus === "inactive" && (
@@ -205,13 +208,14 @@ function Service() {
 									<div className="max-w-3xl mx-auto flex flex-col items-center justify-center self-center gap-3">
 										<ServerOff className="size-10 text-muted-foreground self-center" />
 										<span className="text-center text-base text-muted-foreground">
-											This service is hosted on the server {data.server.name},
-											but this server has been disabled because your current
-											plan doesn't include enough servers. Please purchase more
-											servers to regain access to this application.
+											{t("This service is hosted on the server")}{" "}
+											{data.server.name}
+											{t(
+												", but this server has been disabled because your current plan doesn't include enough servers. Please purchase more servers to regain access to this application.",
+											)}
 										</span>
 										<span className="text-center text-base text-muted-foreground">
-											Go to{" "}
+											{t("Go to")}{" "}
 											<Link
 												to="/dashboard/settings/billing"
 												className="text-primary"

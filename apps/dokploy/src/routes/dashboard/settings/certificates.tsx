@@ -1,6 +1,7 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { ShowCertificates } from "~/components/dashboard/settings/certificates/show-certificates";
 import { pageTitle } from "~/lib/head";
+import { t } from "~/lib/i18n";
 
 export const Route = createFileRoute("/dashboard/settings/certificates")({
 	beforeLoad: async ({ context }) => {
@@ -12,7 +13,7 @@ export const Route = createFileRoute("/dashboard/settings/certificates")({
 	loader: async ({ context }) => {
 		await context.trpc.settings.isCloud.prefetch();
 	},
-	head: ({ matches }) => pageTitle(matches, "Certificates"),
+	head: ({ matches }) => pageTitle(matches, t("Certificates")),
 	component: Page,
 });
 

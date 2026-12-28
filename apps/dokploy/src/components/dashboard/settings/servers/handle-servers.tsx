@@ -39,6 +39,7 @@ import {
 import { Switch } from "~/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/components/ui/tabs";
 import { Textarea } from "~/components/ui/textarea";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { ConnectServer, useConnectServer } from "./connect-server";
 import { SetupServer } from "./setup-server";
@@ -136,12 +137,14 @@ export const HandleServers = ({ serverId, children }: Props) => {
 			.then(async (_data) => {
 				await utils.server.all.invalidate();
 				refetchServer();
-				toast.success(serverId ? "Server Updated" : "Server Created");
+				toast.success(serverId ? t("Server Updated") : t("Server Created"));
 				setIsOpen(false);
 			})
 			.catch(() => {
 				toast.error(
-					serverId ? "Error updating a server" : "Error creating a server",
+					serverId
+						? t("Error updating a server")
+						: t("Error creating a server"),
 				);
 			});
 	};
@@ -150,13 +153,13 @@ export const HandleServers = ({ serverId, children }: Props) => {
 		<>
 			{!canCreateMoreServers && (
 				<AlertBlock type="warning" className="mt-4">
-					You cannot create more servers,{" "}
+					{t("You cannot create more servers,")}{" "}
 					<Link to="/dashboard/settings/billing" className="text-primary">
-						Please upgrade your plan
+						{t("Please upgrade your plan")}
 					</Link>
 				</AlertBlock>
 			)}
-			{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
+			{isError && <AlertBlock type="error">{t(error?.message)}</AlertBlock>}
 			<Form {...form}>
 				<form
 					id="hook-form-add-server"
@@ -169,9 +172,9 @@ export const HandleServers = ({ serverId, children }: Props) => {
 							name="name"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Name</FormLabel>
+									<FormLabel>{t("Name")}</FormLabel>
 									<FormControl>
-										<Input placeholder="Hostinger Server" {...field} />
+										<Input placeholder={t("Hostinger Server")} {...field} />
 									</FormControl>
 
 									<FormMessage />
@@ -184,10 +187,10 @@ export const HandleServers = ({ serverId, children }: Props) => {
 						name="description"
 						render={({ field }) => (
 							<FormItem>
-								<FormLabel>Description</FormLabel>
+								<FormLabel>{t("Description")}</FormLabel>
 								<FormControl>
 									<Textarea
-										placeholder="This server is for databases..."
+										placeholder={t("This server is for databases...")}
 										className="resize-none"
 										{...field}
 									/>
@@ -204,36 +207,39 @@ export const HandleServers = ({ serverId, children }: Props) => {
 							const serverTypeValue = form.watch("serverType");
 							return (
 								<FormItem>
-									<FormLabel>Server Type</FormLabel>
+									<FormLabel>{t("Server Type")}</FormLabel>
 									<Select
 										onValueChange={field.onChange}
 										defaultValue={field.value}
 									>
 										<SelectTrigger>
-											<SelectValue placeholder="Select a server type" />
+											<SelectValue placeholder={t("Select a server type")} />
 										</SelectTrigger>
 										<SelectContent>
 											<SelectGroup>
-												<SelectItem value="deploy">Deploy Server</SelectItem>
-												<SelectItem value="build">Build Server</SelectItem>
-												<SelectLabel>Server Type</SelectLabel>
+												<SelectItem value="deploy">
+													{t("Deploy Server")}
+												</SelectItem>
+												<SelectItem value="build">
+													{t("Build Server")}
+												</SelectItem>
+												<SelectLabel>{t("Server Type")}</SelectLabel>
 											</SelectGroup>
 										</SelectContent>
 									</Select>
 									<FormMessage />
 									{serverTypeValue === "deploy" && (
 										<AlertBlock type="info" className="mt-2">
-											Deploy servers are used to run your applications,
-											databases, and services. They handle the deployment and
-											execution of your projects.
+											{t(
+												"Deploy servers are used to run your applications, databases, and services. They handle the deployment and execution of your projects.",
+											)}
 										</AlertBlock>
 									)}
 									{serverTypeValue === "build" && (
 										<AlertBlock type="info" className="mt-2">
-											Build servers are dedicated to building your applications.
-											They handle the compilation and build process, offloading
-											this work from your deployment servers. Build servers
-											won't appear in deployment options.
+											{t(
+												"Build servers are dedicated to building your applications. They handle the compilation and build process, offloading this work from your deployment servers. Build servers won't appear in deployment options.",
+											)}
 										</AlertBlock>
 									)}
 								</FormItem>
@@ -242,14 +248,15 @@ export const HandleServers = ({ serverId, children }: Props) => {
 					/>
 					{isCloudServer && (
 						<AlertBlock type="info">
-							This is a Cloud Server, so its IP, port, username and SSH key are
-							managed by QeterPanel Cloud.{" "}
+							{t(
+								"This is a Cloud Server, so its IP, port, username and SSH key are managed by QeterPanel Cloud.",
+							)}{" "}
 							{auth?.role === "owner" && (
 								<Link
 									to="/dashboard/settings/cloud-servers"
 									className="underline"
 								>
-									Manage it in Billing → Cloud Servers
+									{t("Manage it in Billing → Cloud Servers")}
 								</Link>
 							)}
 						</AlertBlock>
@@ -259,14 +266,14 @@ export const HandleServers = ({ serverId, children }: Props) => {
 						name="sshKeyId"
 						render={({ field }) => (
 							<FormItem>
-								<FormLabel>Select a SSH Key</FormLabel>
+								<FormLabel>{t("Select a SSH Key")}</FormLabel>
 								<Select
 									onValueChange={field.onChange}
 									defaultValue={field.value}
 									disabled={isCloudServer}
 								>
 									<SelectTrigger>
-										<SelectValue placeholder="Select a SSH Key" />
+										<SelectValue placeholder={t("Select a SSH Key")} />
 									</SelectTrigger>
 									<SelectContent>
 										<SelectGroup>
@@ -278,7 +285,10 @@ export const HandleServers = ({ serverId, children }: Props) => {
 													{sshKey.name}
 												</SelectItem>
 											))}
-											<SelectLabel>Registries ({sshKeys?.length})</SelectLabel>
+											<SelectLabel>
+												{t("Registries (")}
+												{sshKeys?.length})
+											</SelectLabel>
 										</SelectGroup>
 									</SelectContent>
 								</Select>
@@ -292,7 +302,7 @@ export const HandleServers = ({ serverId, children }: Props) => {
 							name="ipAddress"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>IP Address</FormLabel>
+									<FormLabel>{t("IP Address")}</FormLabel>
 									<FormControl>
 										<Input
 											placeholder="192.168.1.100"
@@ -310,7 +320,7 @@ export const HandleServers = ({ serverId, children }: Props) => {
 							name="port"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Port</FormLabel>
+									<FormLabel>{t("Port")}</FormLabel>
 									<FormControl>
 										<Input
 											placeholder="22"
@@ -341,7 +351,7 @@ export const HandleServers = ({ serverId, children }: Props) => {
 						name="username"
 						render={({ field }) => (
 							<FormItem>
-								<FormLabel>Username</FormLabel>
+								<FormLabel>{t("Username")}</FormLabel>
 								<FormControl>
 									<Input
 										placeholder="root"
@@ -350,8 +360,9 @@ export const HandleServers = ({ serverId, children }: Props) => {
 									/>
 								</FormControl>
 								<FormDescription>
-									Use &quot;root&quot; or a non-root user with passwordless sudo
-									access.
+									{t(
+										'Use "root" or a non-root user with passwordless sudo access.',
+									)}
 								</FormDescription>
 								<FormMessage />
 							</FormItem>
@@ -363,10 +374,11 @@ export const HandleServers = ({ serverId, children }: Props) => {
 						render={({ field }) => (
 							<FormItem className="flex flex-row items-center justify-between rounded-lg border p-3">
 								<div className="space-y-0.5">
-									<FormLabel>Enable Docker Cleanup</FormLabel>
+									<FormLabel>{t("Enable Docker Cleanup")}</FormLabel>
 									<FormDescription>
-										Automatically prune unused Docker images daily. Keeps disk
-										usage in check on this remote server.
+										{t(
+											"Automatically prune unused Docker images daily. Keeps disk usage in check on this remote server.",
+										)}
 									</FormDescription>
 								</div>
 								<FormControl>
@@ -387,7 +399,7 @@ export const HandleServers = ({ serverId, children }: Props) => {
 						form="hook-form-add-server"
 						type="submit"
 					>
-						{serverId ? "Update" : "Create"}
+						{serverId ? t("Update") : t("Create")}
 					</Button>
 				</DialogFooter>
 			</Form>
@@ -407,14 +419,14 @@ export const HandleServers = ({ serverId, children }: Props) => {
 								e.preventDefault();
 							}}
 						>
-							Edit Server
+							{t("Edit Server")}
 						</DropdownMenuItem>
 					</DialogTrigger>
 				) : (
 					<DialogTrigger asChild>
 						<Button className="cursor-pointer space-x-3">
 							<PlusIcon className="h-4 w-4" />
-							Create Server
+							{t("Create Server")}
 						</Button>
 					</DialogTrigger>
 				)}
@@ -423,18 +435,20 @@ export const HandleServers = ({ serverId, children }: Props) => {
 					onCloseAutoFocus={(e) => e.preventDefault()}
 				>
 					<DialogHeader>
-						<DialogTitle>{serverId ? "Edit" : "Create"} Server</DialogTitle>
+						<DialogTitle>
+							{serverId ? t("Edit") : t("Create")} {t("Server")}
+						</DialogTitle>
 						<DialogDescription>
-							{serverId ? "Edit" : "Create"} a server to deploy your
-							applications remotely.
+							{serverId ? t("Edit") : t("Create")}{" "}
+							{t("a server to deploy your applications remotely.")}
 						</DialogDescription>
 					</DialogHeader>
 					{!isCloudServer && (
 						<div>
 							<p className="text-primary text-sm font-medium">
-								You may need to purchase or rent a Virtual Private Server (VPS)
-								to proceed. We recommend using one of these heavily tested
-								providers:
+								{t(
+									"You may need to purchase or rent a Virtual Private Server (VPS) to proceed. We recommend using one of these heavily tested providers:",
+								)}
 							</p>
 							<ul className="list-inside list-disc pl-4 text-sm text-muted-foreground mt-4">
 								<li>
@@ -442,7 +456,7 @@ export const HandleServers = ({ serverId, children }: Props) => {
 										href="https://www.hostinger.com/vps-hosting?REFERRALCODE=1SIUMAURICI97"
 										className="text-link underline"
 									>
-										Hostinger - Get 20% Discount
+										{t("Hostinger - Get 20% Discount")}
 									</a>
 								</li>
 								<li>
@@ -450,7 +464,7 @@ export const HandleServers = ({ serverId, children }: Props) => {
 										href=" https://app.americancloud.com/register?ref=dokploy"
 										className="text-link underline"
 									>
-										American Cloud - Get $20 Credits
+										{t("American Cloud - Get $20 Credits")}
 									</a>
 								</li>
 								<li>
@@ -458,7 +472,7 @@ export const HandleServers = ({ serverId, children }: Props) => {
 										href="https://m.do.co/c/db24efd43f35"
 										className="text-link underline"
 									>
-										DigitalOcean - Get $200 Credits
+										{t("DigitalOcean - Get $200 Credits")}
 									</a>
 								</li>
 								<li>
@@ -466,7 +480,7 @@ export const HandleServers = ({ serverId, children }: Props) => {
 										href="https://hetzner.cloud/?ref=vou4fhxJ1W2D"
 										className="text-link underline"
 									>
-										Hetzner - Get €20 Credits
+										{t("Hetzner - Get €20 Credits")}
 									</a>
 								</li>
 								<li>
@@ -474,7 +488,7 @@ export const HandleServers = ({ serverId, children }: Props) => {
 										href="https://www.vultr.com/?ref=9679828"
 										className="text-link underline"
 									>
-										Vultr
+										{t("Vultr")}
 									</a>
 								</li>
 								<li>
@@ -482,13 +496,14 @@ export const HandleServers = ({ serverId, children }: Props) => {
 										href="https://www.linode.com/es/pricing/#compute-shared"
 										className="text-link underline"
 									>
-										Linode
+										{t("Linode")}
 									</a>
 								</li>
 							</ul>
 							<AlertBlock className="mt-4 px-4">
-								You are free to use whatever provider, but we recommend to use
-								one of the above, to avoid issues.
+								{t(
+									"You are free to use whatever provider, but we recommend to use one of the above, to avoid issues.",
+								)}
 							</AlertBlock>
 						</div>
 					)}
@@ -497,8 +512,8 @@ export const HandleServers = ({ serverId, children }: Props) => {
 					) : (
 						<Tabs defaultValue="command">
 							<TabsList className="grid w-full grid-cols-2">
-								<TabsTrigger value="command">Run a command</TabsTrigger>
-								<TabsTrigger value="manual">Manual (SSH)</TabsTrigger>
+								<TabsTrigger value="command">{t("Run a command")}</TabsTrigger>
+								<TabsTrigger value="manual">{t("Manual (SSH)")}</TabsTrigger>
 							</TabsList>
 							<TabsContent
 								value="command"

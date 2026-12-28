@@ -5,6 +5,7 @@ import { ShowInvitations } from "~/components/dashboard/settings/users/show-invi
 import { ShowUsers } from "~/components/dashboard/settings/users/show-users";
 import { ManageCustomRoles } from "~/components/proprietary/roles/manage-custom-roles";
 import { pageTitle } from "~/lib/head";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 export const Route = createFileRoute("/dashboard/settings/users")({
@@ -22,7 +23,7 @@ export const Route = createFileRoute("/dashboard/settings/users")({
 			context.trpc.settings.isCloud.prefetch(),
 		]);
 	},
-	head: ({ matches }) => pageTitle(matches, "Users"),
+	head: ({ matches }) => pageTitle(matches, t("Users")),
 	component: Page,
 });
 

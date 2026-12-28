@@ -14,6 +14,7 @@ import {
 	PopoverTrigger,
 } from "~/components/ui/popover";
 import { Separator } from "~/components/ui/separator";
+import { t } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
 
 interface StatusLogsFilterProps {
@@ -40,7 +41,7 @@ export function StatusLogsFilter({
 		if (allSelected) {
 			return (
 				<Badge variant="blank" className="rounded-sm px-1 font-normal">
-					All
+					{t("All")}
 				</Badge>
 			);
 		}
@@ -111,7 +112,7 @@ export function StatusLogsFilter({
 								>
 									<CheckIcon className={cn("h-4 w-4")} />
 								</div>
-								<Badge variant="blank">All</Badge>
+								<Badge variant="blank">{t("All")}</Badge>
 							</CommandItem>
 							{options.map((option) => {
 								const isSelected = selectedValues.has(option.value);

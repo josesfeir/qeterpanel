@@ -16,6 +16,7 @@ import {
 	FormMessage,
 } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import type { ServiceType } from "../../application/advanced/show-resources";
 
@@ -139,11 +140,11 @@ export const ShowCustomCommand = ({ id, type }: Props) => {
 			args: formData?.args?.map((arg) => arg.value).filter(Boolean),
 		})
 			.then(async () => {
-				toast.success("Custom Command Updated");
+				toast.success(t("Custom Command Updated"));
 				await refetch();
 			})
 			.catch(() => {
-				toast.error("Error updating the custom command");
+				toast.error(t("Error updating the custom command"));
 			});
 	};
 	return (
@@ -151,7 +152,7 @@ export const ShowCustomCommand = ({ id, type }: Props) => {
 			<div className="flex w-full flex-col gap-5 ">
 				<Card className="bg-background">
 					<CardHeader>
-						<CardTitle className="text-xl">Advanced Settings</CardTitle>
+						<CardTitle className="text-xl">{t("Advanced Settings")}</CardTitle>
 					</CardHeader>
 					<CardContent className="flex flex-col gap-4">
 						<Form {...form}>
@@ -165,7 +166,7 @@ export const ShowCustomCommand = ({ id, type }: Props) => {
 										name="dockerImage"
 										render={({ field }) => (
 											<FormItem>
-												<FormLabel>Docker Image</FormLabel>
+												<FormLabel>{t("Docker Image")}</FormLabel>
 												<FormControl>
 													<Input placeholder="postgres:18" {...field} />
 												</FormControl>
@@ -176,14 +177,13 @@ export const ShowCustomCommand = ({ id, type }: Props) => {
 									/>
 									{mountPathWarning && (
 										<AlertBlock type="warning">
-											This image expects its data directory under{" "}
-											<code>{mountPathWarning.expectedPath}</code>, but the
-											volume of this database is mounted at{" "}
-											<code>{mountPathWarning.currentPath}</code>. Changing the
-											image does not migrate existing data — Postgres may
-											crash-loop or start with an empty database. Adjust the
-											volume mount path in the Volumes section or keep a
-											compatible image before saving.
+											{t("This image expects its data directory under")}{" "}
+											<code>{mountPathWarning.expectedPath}</code>
+											{t(", but the volume of this database is mounted at")}{" "}
+											<code>{mountPathWarning.currentPath}</code>
+											{t(
+												". Changing the image does not migrate existing data — Postgres may crash-loop or start with an empty database. Adjust the volume mount path in the Volumes section or keep a compatible image before saving.",
+											)}
 										</AlertBlock>
 									)}
 								</div>
@@ -192,13 +192,15 @@ export const ShowCustomCommand = ({ id, type }: Props) => {
 									name="command"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Command</FormLabel>
+											<FormLabel>{t("Command")}</FormLabel>
 											<FormControl>
 												<Input
 													placeholder={
 														type === "libsql"
-															? "sqld --db-path iku.db --http-listen-addr 0.0.0.0:8080 --grpc-listen-addr 0.0.0.0:5001 --admin-listen-addr 0.0.0.0:5000"
-															: "Custom command"
+															? t(
+																	"sqld --db-path iku.db --http-listen-addr 0.0.0.0:8080 --grpc-listen-addr 0.0.0.0:5001 --admin-listen-addr 0.0.0.0:5000",
+																)
+															: t("Custom command")
 													}
 													{...field}
 												/>
@@ -211,7 +213,7 @@ export const ShowCustomCommand = ({ id, type }: Props) => {
 
 								<div className="space-y-2">
 									<div className="flex items-center justify-between">
-										<FormLabel>Arguments (Args)</FormLabel>
+										<FormLabel>{t("Arguments (Args)")}</FormLabel>
 										<Button
 											type="button"
 											variant="outline"
@@ -219,13 +221,15 @@ export const ShowCustomCommand = ({ id, type }: Props) => {
 											onClick={() => append({ value: "" })}
 										>
 											<Plus className="h-4 w-4 mr-1" />
-											Add Argument
+											{t("Add Argument")}
 										</Button>
 									</div>
 
 									{fields.length === 0 && (
 										<p className="text-sm text-muted-foreground">
-											No arguments added yet. Click "Add Argument" to add one.
+											{t(
+												'No arguments added yet. Click "Add Argument" to add one.',
+											)}
 										</p>
 									)}
 
@@ -242,7 +246,7 @@ export const ShowCustomCommand = ({ id, type }: Props) => {
 																placeholder={
 																	index === 0
 																		? "-c"
-																		: "redis-server --port 6379"
+																		: t("redis-server --port 6379")
 																}
 																{...field}
 															/>
@@ -265,7 +269,7 @@ export const ShowCustomCommand = ({ id, type }: Props) => {
 
 								<div className="flex w-full justify-end">
 									<Button isLoading={form.formState.isSubmitting} type="submit">
-										Save
+										{t("Save")}
 									</Button>
 								</div>
 							</form>

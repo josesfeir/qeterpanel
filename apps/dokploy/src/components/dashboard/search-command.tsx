@@ -23,6 +23,7 @@ import {
 	CommandList,
 	CommandSeparator,
 } from "~/components/ui/command";
+import { t } from "~/lib/i18n";
 import { SIGN_IN_REQUIREMENT_PATH } from "~/lib/sign-in-requirement";
 import { api } from "~/utils/api";
 import { StatusTooltip } from "../shared/status-tooltip";
@@ -81,15 +82,15 @@ export const SearchCommand = () => {
 		<div>
 			<CommandDialog open={open} onOpenChange={setOpen}>
 				<CommandInput
-					placeholder={"Search projects or settings"}
+					placeholder={t("Search projects or settings")}
 					value={search}
 					onValueChange={setSearch}
 				/>
 				<CommandList>
 					<CommandEmpty>
-						No projects added yet. Click on Create project.
+						{t("No projects added yet. Click on Create project.")}
 					</CommandEmpty>
-					<CommandGroup heading={"Projects"}>
+					<CommandGroup heading={t("Projects")}>
 						<>
 							{data?.map((project) => {
 								// Find default environment from accessible environments, or fall back to first accessible environment
@@ -122,7 +123,7 @@ export const SearchCommand = () => {
 						</>
 					</CommandGroup>
 					<CommandSeparator />
-					<CommandGroup heading={"Services"}>
+					<CommandGroup heading={t("Services")}>
 						<>
 							{data?.map((project) => {
 								const applications: SearchServices[] =
@@ -172,14 +173,14 @@ export const SearchCommand = () => {
 						</>
 					</CommandGroup>
 					<CommandSeparator />
-					<CommandGroup heading={"Application"} hidden={true}>
+					<CommandGroup heading={t("Application")} hidden={true}>
 						<CommandItem
 							onSelect={() => {
 								navigate({ to: "/dashboard/home" });
 								setOpen(false);
 							}}
 						>
-							Projects
+							{t("Projects")}
 						</CommandItem>
 						<CommandItem
 							onSelect={() => {
@@ -190,7 +191,7 @@ export const SearchCommand = () => {
 								setOpen(false);
 							}}
 						>
-							Deployments
+							{t("Deployments")}
 						</CommandItem>
 						{!isCloud && (
 							<>
@@ -201,7 +202,7 @@ export const SearchCommand = () => {
 											setOpen(false);
 										}}
 									>
-										Monitoring
+										{t("Monitoring")}
 									</CommandItem>
 								)}
 								<CommandItem
@@ -226,7 +227,7 @@ export const SearchCommand = () => {
 										setOpen(false);
 									}}
 								>
-									Requests
+									{t("Requests")}
 								</CommandItem>
 							</>
 						)}
@@ -236,7 +237,7 @@ export const SearchCommand = () => {
 								setOpen(false);
 							}}
 						>
-							Settings
+							{t("Settings")}
 						</CommandItem>
 					</CommandGroup>
 				</CommandList>

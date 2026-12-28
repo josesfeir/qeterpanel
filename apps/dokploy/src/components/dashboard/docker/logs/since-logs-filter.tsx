@@ -14,33 +14,46 @@ import {
 } from "~/components/ui/popover";
 import { Separator } from "~/components/ui/separator";
 import { Switch } from "~/components/ui/switch";
+import { t } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
 
 export type TimeFilter = "all" | "1h" | "6h" | "24h" | "168h" | "720h";
 
 const timeRanges: Array<{ label: string; value: TimeFilter }> = [
 	{
-		label: "All time",
+		get label() {
+			return t("All time");
+		},
 		value: "all",
 	},
 	{
-		label: "Last hour",
+		get label() {
+			return t("Last hour");
+		},
 		value: "1h",
 	},
 	{
-		label: "Last 6 hours",
+		get label() {
+			return t("Last 6 hours");
+		},
 		value: "6h",
 	},
 	{
-		label: "Last 24 hours",
+		get label() {
+			return t("Last 24 hours");
+		},
 		value: "24h",
 	},
 	{
-		label: "Last 7 days",
+		get label() {
+			return t("Last 7 days");
+		},
 		value: "168h",
 	},
 	{
-		label: "Last 30 days",
+		get label() {
+			return t("Last 30 days");
+		},
 		value: "720h",
 	},
 ] as const;
@@ -58,11 +71,11 @@ export function SinceLogsFilter({
 	onValueChange,
 	showTimestamp,
 	onTimestampChange,
-	title = "Time range",
+	title = t("Time range"),
 }: SinceLogsFilterProps) {
 	const selectedLabel =
 		timeRanges.find((range) => range.value === value)?.label ??
-		"Select time range";
+		t("Select time range");
 
 	return (
 		<Popover>
@@ -115,7 +128,7 @@ export function SinceLogsFilter({
 				</Command>
 				<Separator className="my-2" />
 				<div className="p-2 flex items-center justify-between">
-					<span className="text-sm">Show timestamps</span>
+					<span className="text-sm">{t("Show timestamps")}</span>
 					<Switch checked={showTimestamp} onCheckedChange={onTimestampChange} />
 				</div>
 			</PopoverContent>

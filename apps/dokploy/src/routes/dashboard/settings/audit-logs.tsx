@@ -1,6 +1,7 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { ShowAuditLogs } from "~/components/proprietary/audit-logs/show-audit-logs";
 import { pageTitle } from "~/lib/head";
+import { t } from "~/lib/i18n";
 
 export const Route = createFileRoute("/dashboard/settings/audit-logs")({
 	beforeLoad: async ({ context }) => {
@@ -11,7 +12,7 @@ export const Route = createFileRoute("/dashboard/settings/audit-logs")({
 			throw redirect({ to: "/dashboard/settings/profile" });
 		}
 	},
-	head: ({ matches }) => pageTitle(matches, "Audit Logs"),
+	head: ({ matches }) => pageTitle(matches, t("Audit Logs")),
 	component: Page,
 });
 

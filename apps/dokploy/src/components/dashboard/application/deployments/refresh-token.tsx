@@ -11,6 +11,7 @@ import {
 	AlertDialogTitle,
 	AlertDialogTrigger,
 } from "~/components/ui/alert-dialog";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 interface Props {
@@ -30,14 +31,15 @@ export const RefreshToken = ({ id, type }: Props) => {
 			</AlertDialogTrigger>
 			<AlertDialogContent>
 				<AlertDialogHeader>
-					<AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+					<AlertDialogTitle>{t("Are you absolutely sure?")}</AlertDialogTitle>
 					<AlertDialogDescription>
-						This action cannot be undone. This will change the refresh token and
-						other tokens will be invalidated.
+						{t(
+							"This action cannot be undone. This will change the refresh token and other tokens will be invalidated.",
+						)}
 					</AlertDialogDescription>
 				</AlertDialogHeader>
 				<AlertDialogFooter>
-					<AlertDialogCancel>Cancel</AlertDialogCancel>
+					<AlertDialogCancel>{t("Cancel")}</AlertDialogCancel>
 					<AlertDialogAction
 						onClick={async () => {
 							await mutateAsync({
@@ -54,14 +56,14 @@ export const RefreshToken = ({ id, type }: Props) => {
 											composeId: id,
 										});
 									}
-									toast.success("Refresh updated");
+									toast.success(t("Refresh updated"));
 								})
 								.catch(() => {
-									toast.error("Error updating the refresh token");
+									toast.error(t("Error updating the refresh token"));
 								});
 						}}
 					>
-						Confirm
+						{t("Confirm")}
 					</AlertDialogAction>
 				</AlertDialogFooter>
 			</AlertDialogContent>

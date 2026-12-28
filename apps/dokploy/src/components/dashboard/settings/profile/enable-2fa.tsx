@@ -38,6 +38,7 @@ import {
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
 import { authClient } from "~/lib/auth-client";
+import { getLanguage, t } from "~/lib/i18n";
 import { withSensitiveVerification } from "~/lib/sensitive-action";
 import { api } from "~/utils/api";
 
@@ -67,17 +68,18 @@ export const USERNAME_PLACEHOLDER = "%username%";
 export const DATE_PLACEHOLDER = "%date%";
 export const BACKUP_CODES_PLACEHOLDER = "%backupCodes%";
 
-export const backupCodeTemplate = `QeterPanel - BACKUP VERIFICATION CODES
+export const backupCodeTemplate =
+	() => `QeterPanel - ${t("BACKUP VERIFICATION CODES")}
 
-Points to note
+${t("Points to note")}
 --------------
-# Each code can be used only once.
-# Do not share these codes with anyone.
+# ${t("Each code can be used only once.")}
+# ${t("Do not share these codes with anyone.")}
 
-Generated codes
+${t("Generated codes")}
 ---------------
-Username: ${USERNAME_PLACEHOLDER}
-Generated on: ${DATE_PLACEHOLDER}
+${t("Username")}: ${USERNAME_PLACEHOLDER}
+${t("Generated on")}: ${DATE_PLACEHOLDER}
 
 
 ${BACKUP_CODES_PLACEHOLDER}
@@ -102,7 +104,7 @@ export const Enable2FA = ({ onEnabled }: { onEnabled?: () => void } = {}) => {
 
 			if (result.error) {
 				if (result.error.code === "INVALID_CODE") {
-					toast.error("Invalid verification code");
+					toast.error(t("Invalid verification code"));
 					return;
 				}
 
@@ -110,10 +112,10 @@ export const Enable2FA = ({ onEnabled }: { onEnabled?: () => void } = {}) => {
 			}
 
 			if (!result.data) {
-				throw new Error("No response received from server");
+				throw new Error(t("No response received from server"));
 			}
 
-			toast.success("2FA configured successfully");
+			toast.success(t("2FA configured successfully"));
 			utils.user.get.invalidate();
 			setIsDialogOpen(false);
 			onEnabled?.();
@@ -121,13 +123,14 @@ export const Enable2FA = ({ onEnabled }: { onEnabled?: () => void } = {}) => {
 			if (error instanceof Error) {
 				const errorMessage =
 					error.message === "Failed to fetch"
-						? "Connection error. Please check your internet connection."
+						? t("Connection error. Please check your internet connection.")
 						: error.message;
 
 				toast.error(errorMessage);
 			} else {
-				toast.error("Error verifying 2FA code", {
-					description: error instanceof Error ? error.message : "Unknown error",
+				toast.error(t("Error verifying 2FA code"), {
+					description:
+						error instanceof Error ? t(error.message) : t("Unknown error"),
 				});
 			}
 		}
@@ -177,7 +180,7 @@ export const Enable2FA = ({ onEnabled }: { onEnabled?: () => void } = {}) => {
 			);
 
 			if (!enableData) {
-				throw new Error(error?.message || "Error enabling 2FA");
+				throw new Error(error?.message || t("Error enabling 2FA"));
 			}
 
 			if (enableData.backupCodes) {
@@ -194,17 +197,17 @@ export const Enable2FA = ({ onEnabled }: { onEnabled?: () => void } = {}) => {
 				});
 
 				setStep("verify");
-				toast.success("Scan the QR code with your authenticator app");
+				toast.success(t("Scan the QR code with your authenticator app"));
 			} else {
-				throw new Error("No TOTP URI received from server");
+				throw new Error(t("No TOTP URI received from server"));
 			}
 		} catch (error) {
 			toast.error(
-				error instanceof Error ? error.message : "Error setting up 2FA",
+				error instanceof Error ? t(error.message) : t("Error setting up 2FA"),
 			);
 			passwordForm.setError("password", {
 				message:
-					error instanceof Error ? error.message : "Error setting up 2FA",
+					error instanceof Error ? error.message : t("Error setting up 2FA"),
 			});
 		} finally {
 			setIsPasswordLoading(false);
@@ -213,7 +216,7 @@ export const Enable2FA = ({ onEnabled }: { onEnabled?: () => void } = {}) => {
 
 	const handleDownloadBackupCodes = () => {
 		if (!backupCodes || backupCodes.length === 0) {
-			toast.error("No backup codes to download.");
+			toast.error(t("No backup codes to download."));
 			return;
 		}
 
@@ -227,9 +230,9 @@ export const Enable2FA = ({ onEnabled }: { onEnabled?: () => void } = {}) => {
 		const day = String(date.getDate()).padStart(2, "0");
 		const filename = `dokploy-2fa-backup-codes-${year}${month}${day}.txt`;
 
-		const backupCodesText = backupCodeTemplate
+		const backupCodesText = backupCodeTemplate()
 			.replace(USERNAME_PLACEHOLDER, currentUser?.user?.email || "unknown")
-			.replace(DATE_PLACEHOLDER, date.toLocaleString())
+			.replace(DATE_PLACEHOLDER, date.toLocaleString(getLanguage()))
 			.replace(BACKUP_CODES_PLACEHOLDER, backupCodesFormatted);
 
 		const blob = new Blob([backupCodesText], { type: "text/plain" });
@@ -250,13 +253,13 @@ export const Enable2FA = ({ onEnabled }: { onEnabled?: () => void } = {}) => {
 			.map((code, index) => ` ${index + 1}. ${code}`)
 			.join("\n");
 
-		const backupCodesText = backupCodeTemplate
+		const backupCodesText = backupCodeTemplate()
 			.replace(USERNAME_PLACEHOLDER, currentUser?.user?.email || "unknown")
-			.replace(DATE_PLACEHOLDER, date.toLocaleString())
+			.replace(DATE_PLACEHOLDER, date.toLocaleString(getLanguage()))
 			.replace(BACKUP_CODES_PLACEHOLDER, backupCodesFormatted);
 
 		copy(backupCodesText);
-		toast.success("Backup codes copied to clipboard");
+		toast.success(t("Backup codes copied to clipboard"));
 	};
 
 	return (
@@ -264,16 +267,16 @@ export const Enable2FA = ({ onEnabled }: { onEnabled?: () => void } = {}) => {
 			<DialogTrigger asChild>
 				<Button variant="ghost">
 					<Fingerprint className="size-4 text-muted-foreground" />
-					Enable 2FA
+					{t("Enable 2FA")}
 				</Button>
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-xl">
 				<DialogHeader>
-					<DialogTitle>2FA Setup</DialogTitle>
+					<DialogTitle>{t("2FA Setup")}</DialogTitle>
 					<DialogDescription>
 						{step === "password"
-							? "Enter your password to begin 2FA setup"
-							: "Scan the QR code and verify with your authenticator app"}
+							? t("Enter your password to begin 2FA setup")
+							: t("Scan the QR code and verify with your authenticator app")}
 					</DialogDescription>
 				</DialogHeader>
 
@@ -289,16 +292,16 @@ export const Enable2FA = ({ onEnabled }: { onEnabled?: () => void } = {}) => {
 								name="password"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Password</FormLabel>
+										<FormLabel>{t("Password")}</FormLabel>
 										<FormControl>
 											<Input
 												type="password"
-												placeholder="Enter your password"
+												placeholder={t("Enter your password")}
 												{...field}
 											/>
 										</FormControl>
 										<FormDescription>
-											Enter your password to enable 2FA
+											{t("Enter your password to enable 2FA")}
 										</FormDescription>
 										<FormMessage />
 									</FormItem>
@@ -309,17 +312,18 @@ export const Enable2FA = ({ onEnabled }: { onEnabled?: () => void } = {}) => {
 								name="issuer"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Issuer</FormLabel>
+										<FormLabel>{t("Issuer")}</FormLabel>
 										<FormControl>
 											<Input
 												type="text"
-												placeholder="Enter your issuer"
+												placeholder={t("Enter your issuer")}
 												{...field}
 											/>
 										</FormControl>
 										<FormDescription>
-											Use a custom issuer to identify the service you're
-											authenticating with.
+											{t(
+												"Use a custom issuer to identify the service you're authenticating with.",
+											)}
 										</FormDescription>
 										<FormMessage />
 									</FormItem>
@@ -330,7 +334,7 @@ export const Enable2FA = ({ onEnabled }: { onEnabled?: () => void } = {}) => {
 								className="w-full"
 								isLoading={isPasswordLoading}
 							>
-								Continue
+								{t("Continue")}
 							</Button>
 						</form>
 					</Form>
@@ -344,17 +348,17 @@ export const Enable2FA = ({ onEnabled }: { onEnabled?: () => void } = {}) => {
 										<div className="flex flex-col items-center gap-4 p-6 border rounded-lg">
 											<QrCode className="size-5 text-muted-foreground" />
 											<span className="text-sm font-medium">
-												Scan this QR code with your authenticator app
+												{t("Scan this QR code with your authenticator app")}
 											</span>
 											{/** biome-ignore lint/performance/noImgElement: This is a valid use case for an img element */}
 											<img
 												src={data.qrCodeUrl}
-												alt="2FA QR Code"
+												alt={t("2FA QR Code")}
 												className="rounded-lg w-48 h-48"
 											/>
 											<div className="flex flex-col gap-2 text-center">
 												<span className="text-sm text-muted-foreground">
-													Can't scan the QR code?
+													{t("Can't scan the QR code?")}
 												</span>
 												<span className="text-xs font-mono bg-muted p-2 rounded">
 													{data.secret}
@@ -365,7 +369,7 @@ export const Enable2FA = ({ onEnabled }: { onEnabled?: () => void } = {}) => {
 										{backupCodes && backupCodes.length > 0 && (
 											<div className="w-full space-y-3 border rounded-lg p-4">
 												<div className="flex items-center justify-between">
-													<h4 className="font-medium">Backup Codes</h4>
+													<h4 className="font-medium">{t("Backup Codes")}</h4>
 													<div className="flex items-center gap-2">
 														<TooltipProvider>
 															<Tooltip delayDuration={0}>
@@ -380,7 +384,7 @@ export const Enable2FA = ({ onEnabled }: { onEnabled?: () => void } = {}) => {
 																	</Button>
 																</TooltipTrigger>
 																<TooltipContent>
-																	<p>Copy</p>
+																	<p>{t("Copy")}</p>
 																</TooltipContent>
 															</Tooltip>
 														</TooltipProvider>
@@ -398,7 +402,7 @@ export const Enable2FA = ({ onEnabled }: { onEnabled?: () => void } = {}) => {
 																	</Button>
 																</TooltipTrigger>
 																<TooltipContent>
-																	<p>Download</p>
+																	<p>{t("Download")}</p>
 																</TooltipContent>
 															</Tooltip>
 														</TooltipProvider>
@@ -415,9 +419,9 @@ export const Enable2FA = ({ onEnabled }: { onEnabled?: () => void } = {}) => {
 													))}
 												</div>
 												<p className="text-sm text-muted-foreground">
-													Save these backup codes in a secure place. You can use
-													them to access your account if you lose access to your
-													authenticator device.
+													{t(
+														"Save these backup codes in a secure place. You can use them to access your account if you lose access to your authenticator device.",
+													)}
 												</p>
 											</div>
 										)}
@@ -430,7 +434,7 @@ export const Enable2FA = ({ onEnabled }: { onEnabled?: () => void } = {}) => {
 							</div>
 
 							<div className="flex flex-col gap-2">
-								<FormLabel>Verification Code</FormLabel>
+								<FormLabel>{t("Verification Code")}</FormLabel>
 								<InputOTP
 									maxLength={6}
 									value={otpValue}
@@ -450,7 +454,7 @@ export const Enable2FA = ({ onEnabled }: { onEnabled?: () => void } = {}) => {
 									</InputOTPGroup>
 								</InputOTP>
 								<FormDescription>
-									Enter the 6-digit code from your authenticator app
+									{t("Enter the 6-digit code from your authenticator app")}
 								</FormDescription>
 							</div>
 
@@ -460,7 +464,7 @@ export const Enable2FA = ({ onEnabled }: { onEnabled?: () => void } = {}) => {
 								isLoading={isPasswordLoading}
 								disabled={otpValue.length !== 6}
 							>
-								Enable 2FA
+								{t("Enable 2FA")}
 							</Button>
 						</form>
 					</Form>

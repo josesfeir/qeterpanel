@@ -54,6 +54,7 @@ import {
 	TableHeader,
 	TableRow,
 } from "~/components/ui/table";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 type ImageBase =
@@ -123,22 +124,27 @@ const ShowImageConfig = ({
 	return (
 		<Dialog open={open} onOpenChange={setOpen}>
 			<DialogTrigger asChild>
-				<Button variant="ghost" size="icon-sm" aria-label="View image config">
+				<Button
+					variant="ghost"
+					size="icon-sm"
+					aria-label={t("View image config")}
+				>
 					<Eye className="size-4" />
 				</Button>
 			</DialogTrigger>
 			<DialogContent className="w-full md:w-[70vw] min-w-[70vw]">
 				<DialogHeader>
-					<DialogTitle>Image Config</DialogTitle>
+					<DialogTitle>{t("Image Config")}</DialogTitle>
 					<DialogDescription>
-						docker image inspect output for "{imageRef}"
+						{t('docker image inspect output for "')}
+						{imageRef}"
 					</DialogDescription>
 				</DialogHeader>
 				{error ? (
-					<AlertBlock type="error">{error.message}</AlertBlock>
+					<AlertBlock type="error">{t(error.message)}</AlertBlock>
 				) : isLoading ? (
 					<div className="flex flex-row gap-2 items-center justify-center py-10 text-sm text-muted-foreground">
-						<span>Loading...</span>
+						<span>{t("Loading...")}</span>
 						<Loader2 className="animate-spin size-4" />
 					</div>
 				) : (
@@ -213,15 +219,16 @@ export const ShowImages = ({ serverId }: Props) => {
 				force,
 				serverId,
 			});
-			toast.success("Image deleted");
+			toast.success(t("Image deleted"));
 			setForcePrompt(null);
 			await utils.dockerImage.getImages.invalidate();
 		} catch (error) {
-			const message = error instanceof Error ? error.message : "Unknown error";
+			const message =
+				error instanceof Error ? error.message : t("Unknown error");
 			if (!force && FORCE_HINT_REGEX.test(message)) {
 				setForcePrompt({ image, message });
 			} else {
-				toast.error("Error deleting image", { description: message });
+				toast.error(t("Error deleting image"), { description: message });
 			}
 		}
 	};
@@ -231,7 +238,7 @@ export const ShowImages = ({ serverId }: Props) => {
 			{
 				accessorKey: "Repository",
 				header: ({ column }) => (
-					<SortableHeader column={column} title="Repository" />
+					<SortableHeader column={column} title={t("Repository")} />
 				),
 				cell: ({ row }) => (
 					<div
@@ -244,13 +251,15 @@ export const ShowImages = ({ serverId }: Props) => {
 			},
 			{
 				accessorKey: "Tag",
-				header: ({ column }) => <SortableHeader column={column} title="Tag" />,
+				header: ({ column }) => (
+					<SortableHeader column={column} title={t("Tag")} />
+				),
 				cell: ({ row }) => <Badge variant="outline">{row.original.Tag}</Badge>,
 			},
 			{
 				accessorKey: "ID",
 				header: ({ column }) => (
-					<SortableHeader column={column} title="Image ID" />
+					<SortableHeader column={column} title={t("Image ID")} />
 				),
 				cell: ({ row }) => (
 					<span className="font-mono text-xs text-muted-foreground">
@@ -261,7 +270,9 @@ export const ShowImages = ({ serverId }: Props) => {
 			{
 				id: "Size",
 				accessorFn: (image) => parseSize(image.Size),
-				header: ({ column }) => <SortableHeader column={column} title="Size" />,
+				header: ({ column }) => (
+					<SortableHeader column={column} title={t("Size")} />
+				),
 				cell: ({ row }) => (
 					<span className="text-muted-foreground">{row.original.Size}</span>
 				),
@@ -270,7 +281,7 @@ export const ShowImages = ({ serverId }: Props) => {
 				id: "Created",
 				accessorFn: (image) => new Date(image.CreatedAt).getTime() || 0,
 				header: ({ column }) => (
-					<SortableHeader column={column} title="Created" />
+					<SortableHeader column={column} title={t("Created")} />
 				),
 				cell: ({ row }) => (
 					<span className="text-muted-foreground whitespace-nowrap">
@@ -281,7 +292,7 @@ export const ShowImages = ({ serverId }: Props) => {
 			{
 				id: "actions",
 				enableSorting: false,
-				header: () => <div className="text-right">Actions</div>,
+				header: () => <div className="text-right">{t("Actions")}</div>,
 				cell: ({ row }) => (
 					<div className="flex items-center justify-end gap-3">
 						<ShowImageConfig
@@ -289,11 +300,18 @@ export const ShowImages = ({ serverId }: Props) => {
 							serverId={serverId}
 						/>
 						<DialogAction
-							title="Delete image"
-							description={`The image "${getReference(row.original)}" will be removed from Docker. This action cannot be undone.`}
+							title={t("Delete image")}
+							description={t(
+								'The image "{value}" will be removed from Docker. This action cannot be undone.',
+								{ value: getReference(row.original) },
+							)}
 							onClick={() => handleDelete(row.original)}
 						>
-							<Button variant="ghost" size="icon-sm" aria-label="Delete image">
+							<Button
+								variant="ghost"
+								size="icon-sm"
+								aria-label={t("Delete image")}
+							>
 								<Trash2 className="size-4 text-destructive" />
 							</Button>
 						</DialogAction>
@@ -325,17 +343,17 @@ export const ShowImages = ({ serverId }: Props) => {
 				<div className="rounded-md bg-card  ">
 					<CardHeader className="">
 						<CardTitle className="text-xl flex flex-row gap-2">
-							Images
+							{t("Images")}
 						</CardTitle>
 						<CardDescription>
-							Manage the Docker images of the selected server.
+							{t("Manage the Docker images of the selected server.")}
 						</CardDescription>
 					</CardHeader>
 
 					<CardContent className="space-y-4 py-8 border-t px-3 sm:px-6">
 						{isLoading ? (
 							<div className="flex flex-row gap-2 items-center justify-center text-sm text-muted-foreground min-h-[45vh]">
-								<span>Loading...</span>
+								<span>{t("Loading...")}</span>
 								<Loader2 className="animate-spin size-4" />
 							</div>
 						) : !images?.length ? (
@@ -344,10 +362,11 @@ export const ShowImages = ({ serverId }: Props) => {
 									<Layers className="size-10 text-muted-foreground" />
 								</div>
 								<div className="space-y-1 text-center">
-									<p className="text-sm font-medium">No images found</p>
+									<p className="text-sm font-medium">{t("No images found")}</p>
 									<p className="max-w-sm text-sm text-muted-foreground">
-										Docker images pulled or built on this server will appear
-										here.
+										{t(
+											"Docker images pulled or built on this server will appear here.",
+										)}
 									</p>
 								</div>
 							</div>
@@ -355,7 +374,7 @@ export const ShowImages = ({ serverId }: Props) => {
 							<>
 								<div className="flex flex-wrap items-center gap-2">
 									<Input
-										placeholder="Search by repository, tag or id..."
+										placeholder={t("Search by repository, tag or id...")}
 										value={globalFilter}
 										onChange={(e) => setGlobalFilter(e.target.value)}
 										className="max-w-xs"
@@ -399,7 +418,7 @@ export const ShowImages = ({ serverId }: Props) => {
 														colSpan={columns.length}
 														className="h-24 text-center text-muted-foreground"
 													>
-														No images match your filters.
+														{t("No images match your filters.")}
 													</TableCell>
 												</TableRow>
 											)}
@@ -409,8 +428,8 @@ export const ShowImages = ({ serverId }: Props) => {
 								{table.getPageCount() > 1 && (
 									<div className="flex items-center justify-end gap-4">
 										<span className="text-sm text-muted-foreground">
-											Page {table.getState().pagination.pageIndex + 1} of{" "}
-											{table.getPageCount()}
+											{t("Page")} {table.getState().pagination.pageIndex + 1}{" "}
+											{t("of")} {table.getPageCount()}
 										</span>
 										<div className="flex gap-2">
 											<Button
@@ -419,7 +438,7 @@ export const ShowImages = ({ serverId }: Props) => {
 												onClick={() => table.previousPage()}
 												disabled={!table.getCanPreviousPage()}
 											>
-												Previous
+												{t("Previous")}
 											</Button>
 											<Button
 												variant="outline"
@@ -427,7 +446,7 @@ export const ShowImages = ({ serverId }: Props) => {
 												onClick={() => table.nextPage()}
 												disabled={!table.getCanNextPage()}
 											>
-												Next
+												{t("Next")}
 											</Button>
 										</div>
 									</div>
@@ -443,15 +462,17 @@ export const ShowImages = ({ serverId }: Props) => {
 			>
 				<AlertDialogContent>
 					<AlertDialogHeader>
-						<AlertDialogTitle>Image is in use</AlertDialogTitle>
+						<AlertDialogTitle>{t("Image is in use")}</AlertDialogTitle>
 						<AlertDialogDescription>
-							{forcePrompt?.message} Do you want to force the deletion? This may
-							affect containers still using this image.
+							{forcePrompt?.message}{" "}
+							{t(
+								"Do you want to force the deletion? This may affect containers still using this image.",
+							)}
 						</AlertDialogDescription>
 					</AlertDialogHeader>
 					<AlertDialogFooter>
 						<AlertDialogCancel onClick={() => setForcePrompt(null)}>
-							Cancel
+							{t("Cancel")}
 						</AlertDialogCancel>
 						<AlertDialogAction
 							variant="destructive"
@@ -459,7 +480,7 @@ export const ShowImages = ({ serverId }: Props) => {
 								forcePrompt && handleDelete(forcePrompt.image, true)
 							}
 						>
-							Force delete
+							{t("Force delete")}
 						</AlertDialogAction>
 					</AlertDialogFooter>
 				</AlertDialogContent>

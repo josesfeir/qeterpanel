@@ -9,6 +9,7 @@ import {
 	CardHeader,
 	CardTitle,
 } from "~/components/ui/card";
+import { getLanguage, t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { HandleDestinations } from "./handle-destinations";
 
@@ -23,17 +24,18 @@ export const ShowDestinations = () => {
 				<div className="rounded-md bg-card  ">
 					<CardHeader className="">
 						<CardTitle className="text-xl flex flex-row gap-2">
-							S3 Destinations
+							{t("S3 Destinations")}
 						</CardTitle>
 						<CardDescription>
-							Add your providers like AWS S3, Cloudflare R2, Wasabi,
-							DigitalOcean Spaces etc.
+							{t(
+								"Add your providers like AWS S3, Cloudflare R2, Wasabi, DigitalOcean Spaces etc.",
+							)}
 						</CardDescription>
 					</CardHeader>
 					<CardContent className="px-3 sm:px-6 space-y-2 py-8 border-t">
 						{isPending ? (
 							<div className="flex flex-row gap-2 items-center justify-center text-sm text-muted-foreground min-h-[25vh]">
-								<span>Loading...</span>
+								<span>{t("Loading...")}</span>
 								<Loader2 className="animate-spin size-4" />
 							</div>
 						) : (
@@ -42,8 +44,9 @@ export const ShowDestinations = () => {
 									<div className="flex flex-col items-center gap-3  min-h-[25vh] justify-center">
 										<FolderUp className="size-8 self-center text-muted-foreground" />
 										<span className="text-base text-muted-foreground">
-											To create a backup it is required to set at least 1
-											provider.
+											{t(
+												"To create a backup it is required to set at least 1 provider.",
+											)}
 										</span>
 										{permissions?.destination.create && <HandleDestinations />}
 									</div>
@@ -62,15 +65,15 @@ export const ShowDestinations = () => {
 																{destination.encryptionEnabled && (
 																	<Lock
 																		className="size-3.5 text-muted-foreground"
-																		aria-label="Encrypted"
+																		aria-label={t("Encrypted")}
 																	/>
 																)}
 															</span>
 															<span className="text-xs text-muted-foreground">
-																Created at:{" "}
+																{t("Created at:")}{" "}
 																{new Date(
 																	destination.createdAt,
-																).toLocaleDateString()}
+																).toLocaleDateString(getLanguage())}
 															</span>
 														</div>
 														<div className="flex flex-row gap-1">
@@ -79,11 +82,15 @@ export const ShowDestinations = () => {
 															/>
 															{permissions?.destination.delete && (
 																<DialogAction
-																	title="Delete Destination"
+																	title={t("Delete Destination")}
 																	description={
 																		destination.encryptionKey === null
-																			? "Are you sure you want to delete this destination?"
-																			: "This destination has an encryption key. Deleting it removes the only copy of the key stored in QeterPanel, and encrypted backups cannot be restored without it. Make sure the key is stored elsewhere."
+																			? t(
+																					"Are you sure you want to delete this destination?",
+																				)
+																			: t(
+																					"This destination has an encryption key. Deleting it removes the only copy of the key stored in QeterPanel, and encrypted backups cannot be restored without it. Make sure the key is stored elsewhere.",
+																				)
 																	}
 																	type="destructive"
 																	onClick={async () => {
@@ -92,13 +99,13 @@ export const ShowDestinations = () => {
 																		})
 																			.then(() => {
 																				toast.success(
-																					"Destination deleted successfully",
+																					t("Destination deleted successfully"),
 																				);
 																				refetch();
 																			})
 																			.catch(() => {
 																				toast.error(
-																					"Error deleting destination",
+																					t("Error deleting destination"),
 																				);
 																			});
 																	}}

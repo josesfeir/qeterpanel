@@ -25,6 +25,7 @@ import {
 	CardHeader,
 	CardTitle,
 } from "~/components/ui/card";
+import { t } from "~/lib/i18n";
 import { api, type RouterOutputs } from "~/utils/api";
 import { ShowRollbackSettings } from "../rollbacks/show-rollback-settings";
 import { CancelQueues } from "./cancel-queues";
@@ -153,10 +154,8 @@ export const ShowDeployments = ({
 		<Card className="bg-background border-0">
 			<CardHeader className="flex flex-row items-center justify-between flex-wrap gap-2">
 				<div className="flex flex-col gap-2">
-					<CardTitle className="text-xl">Deployments</CardTitle>
-					<CardDescription>
-						See the last 10 deployments for this {type}
-					</CardDescription>
+					<CardTitle className="text-xl">{t("Deployments")}</CardTitle>
+					<CardDescription>{t("See the last 10 deployments")}</CardDescription>
 				</div>
 				<div className="flex flex-row items-center flex-wrap gap-2">
 					{(type === "application" || type === "compose") && (
@@ -171,7 +170,7 @@ export const ShowDeployments = ({
 					{type === "application" && (
 						<ShowRollbackSettings applicationId={id}>
 							<Button variant="outline">
-								Configure Rollbacks <Settings className="size-4" />
+								{t("Configure Rollbacks")} <Settings className="size-4" />
 							</Button>
 						</ShowRollbackSettings>
 					)}
@@ -186,11 +185,12 @@ export const ShowDeployments = ({
 						<div className="flex flex-col gap-3">
 							<div>
 								<div className="font-medium text-sm mb-1">
-									Build appears to be stuck
+									{t("Build appears to be stuck")}
 								</div>
 								<p className="text-sm">
-									Hey! Looks like the build has been running for more than 10
-									minutes. Would you like to cancel this deployment?
+									{t(
+										"Hey! Looks like the build has been running for more than 10 minutes. Would you like to cancel this deployment?",
+									)}
 								</p>
 							</div>
 							<Button
@@ -211,17 +211,17 @@ export const ShowDeployments = ({
 												composeId: id,
 											});
 										}
-										toast.success("Deployment cancellation requested");
+										toast.success(t("Deployment cancellation requested"));
 									} catch (error) {
 										toast.error(
 											error instanceof Error
-												? error.message
-												: "Failed to cancel deployment",
+												? t(error.message)
+												: t("Failed to cancel deployment"),
 										);
 									}
 								}}
 							>
-								Cancel Deployment
+								{t("Cancel Deployment")}
 							</Button>
 						</div>
 					</AlertBlock>
@@ -229,27 +229,28 @@ export const ShowDeployments = ({
 				{refreshToken && (
 					<div className="flex flex-col gap-2 text-sm">
 						<span>
-							If you want to re-deploy this application use this URL in the
-							config of your git provider or docker
+							{t(
+								"If you want to re-deploy this application use this URL in the config of your git provider or docker",
+							)}
 						</span>
 						<div className="flex flex-row items-center gap-2 flex-wrap">
-							<span>Webhook URL: </span>
+							<span>{t("Webhook URL:")} </span>
 							<div className="flex flex-row items-center gap-2">
 								<Badge
 									tabIndex={0}
-									aria-label="Copy webhook URL to clipboard"
+									aria-label={t("Copy webhook URL to clipboard")}
 									className="p-2 rounded-md ml-1 mr-1 hover:border-primary hover:text-primary-foreground hover:bg-primary hover:cursor-pointer whitespace-normal break-all"
 									variant="outline"
 									onKeyDown={(event) => {
 										if (event.key === "Enter" || event.key === " ") {
 											event.preventDefault();
 											copy(webhookUrl);
-											toast.success("Copied to clipboard.");
+											toast.success(t("Copied to clipboard."));
 										}
 									}}
 									onClick={() => {
 										copy(webhookUrl);
-										toast.success("Copied to clipboard.");
+										toast.success(t("Copied to clipboard."));
 									}}
 								>
 									{webhookUrl}
@@ -267,14 +268,14 @@ export const ShowDeployments = ({
 					<div className="flex w-full flex-row items-center justify-center gap-3 pt-10 min-h-[25vh]">
 						<Loader2 className="size-6 text-muted-foreground animate-spin" />
 						<span className="text-base text-muted-foreground">
-							Loading deployments...
+							{t("Loading deployments...")}
 						</span>
 					</div>
 				) : deployments?.length === 0 ? (
 					<div className="flex w-full flex-col items-center justify-center gap-3 pt-10 min-h-[25vh]">
 						<SquareStackIcon className="size-8 text-muted-foreground" />
 						<span className="text-base text-muted-foreground">
-							No deployments found
+							{t("No deployments found")}
 						</span>
 					</div>
 				) : (
@@ -323,19 +324,19 @@ export const ShowDeployments = ({
 													className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors w-fit mt-1 cursor-pointer"
 													aria-label={
 														isExpanded
-															? "Collapse commit message"
-															: "Expand commit message"
+															? t("Collapse commit message")
+															: t("Expand commit message")
 													}
 												>
 													{isExpanded ? (
 														<>
 															<ChevronUp className="size-3" />
-															Show less
+															{t("Show less")}
 														</>
 													) : (
 														<>
 															<ChevronDown className="size-3" />
-															Show more
+															{t("Show more")}
 														</>
 													)}
 												</button>
@@ -371,18 +372,20 @@ export const ShowDeployments = ({
 										<div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center sm:justify-end">
 											{deployment.pid && deployment.status === "running" && (
 												<DialogAction
-													title="Kill Process"
-													description="Are you sure you want to kill the process?"
+													title={t("Kill Process")}
+													description={t(
+														"Are you sure you want to kill the process?",
+													)}
 													type="default"
 													onClick={async () => {
 														await killProcess({
 															deploymentId: deployment.deploymentId,
 														})
 															.then(() => {
-																toast.success("Process killed successfully");
+																toast.success(t("Process killed successfully"));
 															})
 															.catch(() => {
-																toast.error("Error killing process");
+																toast.error(t("Error killing process"));
 															});
 													}}
 												>
@@ -392,7 +395,7 @@ export const ShowDeployments = ({
 														isLoading={isKillingProcess}
 														className="w-full sm:w-auto"
 													>
-														Kill Process
+														{t("Kill Process")}
 													</Button>
 												</DialogAction>
 											)}
@@ -402,13 +405,15 @@ export const ShowDeployments = ({
 												}}
 												className="w-full sm:w-auto"
 											>
-												View
+												{t("View")}
 											</Button>
 
 											{canDelete && (
 												<DialogAction
-													title="Delete Deployment"
-													description="Are you sure you want to delete this deployment? This action cannot be undone."
+													title={t("Delete Deployment")}
+													description={t(
+														"Are you sure you want to delete this deployment? This action cannot be undone.",
+													)}
 													type="default"
 													onClick={async () => {
 														setRemovingDeploymentIds((deploymentIds) => {
@@ -420,9 +425,11 @@ export const ShowDeployments = ({
 															await removeDeployment({
 																deploymentId: deployment.deploymentId,
 															});
-															toast.success("Deployment deleted successfully");
+															toast.success(
+																t("Deployment deleted successfully"),
+															);
 														} catch (error) {
-															toast.error("Error deleting deployment");
+															toast.error(t("Error deleting deployment"));
 														} finally {
 															setRemovingDeploymentIds((deploymentIds) => {
 																const nextDeploymentIds = new Set(
@@ -443,7 +450,7 @@ export const ShowDeployments = ({
 															deployment.deploymentId,
 														)}
 													>
-														Delete
+														{t("Delete")}
 														<Trash2 className="size-4" />
 													</Button>
 												</DialogAction>
@@ -453,17 +460,18 @@ export const ShowDeployments = ({
 												deployment.status === "done" &&
 												type === "application" && (
 													<DialogAction
-														title="Rollback to this deployment"
+														title={t("Rollback to this deployment")}
 														description={
 															<div className="flex flex-col gap-3">
 																<p>
-																	Are you sure you want to rollback to this
-																	deployment?
+																	{t(
+																		"Are you sure you want to rollback to this deployment?",
+																	)}
 																</p>
 																<AlertBlock type="info" className="text-sm">
-																	Please wait a few seconds while the image is
-																	pulled from the registry. Your application
-																	should be running shortly.
+																	{t(
+																		"Please wait a few seconds while the image is pulled from the registry. Your application should be running shortly.",
+																	)}
 																</AlertBlock>
 															</div>
 														}
@@ -474,11 +482,11 @@ export const ShowDeployments = ({
 															})
 																.then(() => {
 																	toast.success(
-																		"Rollback initiated successfully",
+																		t("Rollback initiated successfully"),
 																	);
 																})
 																.catch(() => {
-																	toast.error("Error initiating rollback");
+																	toast.error(t("Error initiating rollback"));
 																});
 														}}
 													>
@@ -489,7 +497,7 @@ export const ShowDeployments = ({
 															className="w-full sm:w-auto"
 														>
 															<RefreshCcw className="size-4 text-primary group-hover:text-destructive" />
-															Rollback
+															{t("Rollback")}
 														</Button>
 													</DialogAction>
 												)}

@@ -10,14 +10,40 @@ import {
 	PopoverTrigger,
 } from "~/components/ui/popover";
 import { Separator } from "~/components/ui/separator";
+import { t } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
 
 const lineCountOptions = [
-	{ label: "100 lines", value: 100 },
-	{ label: "300 lines", value: 300 },
-	{ label: "500 lines", value: 500 },
-	{ label: "1000 lines", value: 1000 },
-	{ label: "5000 lines", value: 5000 },
+	{
+		get label() {
+			return t("100 lines");
+		},
+		value: 100,
+	},
+	{
+		get label() {
+			return t("300 lines");
+		},
+		value: 300,
+	},
+	{
+		get label() {
+			return t("500 lines");
+		},
+		value: 500,
+	},
+	{
+		get label() {
+			return t("1000 lines");
+		},
+		value: 1000,
+	},
+	{
+		get label() {
+			return t("5000 lines");
+		},
+		value: 5000,
+	},
 ] as const;
 
 interface LineCountFilterProps {
@@ -29,7 +55,7 @@ interface LineCountFilterProps {
 export function LineCountFilter({
 	value,
 	onValueChange,
-	title = "Limit to",
+	title = t("Limit to"),
 }: LineCountFilterProps) {
 	const [open, setOpen] = React.useState(false);
 	const [inputValue, setInputValue] = React.useState("");
@@ -92,7 +118,7 @@ export function LineCountFilter({
 
 	const displayValue = isPresetValue
 		? lineCountOptions.find((option) => option.value === value)?.label
-		: `${value} lines`;
+		: t("{count} lines", { count: value });
 
 	return (
 		<Popover open={open} onOpenChange={setOpen}>
@@ -116,7 +142,7 @@ export function LineCountFilter({
 					<div className="flex items-center border-b px-3">
 						<Hash className="mr-2 h-4 w-4 shrink-0 opacity-50" />
 						<CommandPrimitive.Input
-							placeholder="Number of lines"
+							placeholder={t("Number of lines")}
 							value={inputValue}
 							onValueChange={handleInputChange}
 							className="flex h-9 w-full rounded-md bg-transparent py-3 text-sm outline-hidden placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"

@@ -8,6 +8,7 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from "~/components/ui/dialog";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { type ApplicationList, columns } from "./columns";
 import { DataTable } from "./data-table";
@@ -44,7 +45,7 @@ export const ShowNodeApplications = ({ serverId }: Props) => {
 	if (!NodeApps || !NodeAppDetails) {
 		return (
 			<span className="text-sm w-full flex text-center justify-center items-center">
-				No data found
+				{t("No data found")}
 			</span>
 		);
 	}
@@ -84,14 +85,14 @@ export const ShowNodeApplications = ({ serverId }: Props) => {
 			<DialogTrigger asChild>
 				<Button variant="outline" size="sm">
 					<Layers className="h-4 w-4 mr-2" />
-					Services
+					{t("Services")}
 				</Button>
 			</DialogTrigger>
 			<DialogContent className={"sm:max-w-10xl"}>
 				<DialogHeader>
-					<DialogTitle>Node Applications</DialogTitle>
+					<DialogTitle>{t("Node Applications")}</DialogTitle>
 					<DialogDescription>
-						See in detail the applications running on this node
+						{t("See in detail the applications running on this node")}
 					</DialogDescription>
 				</DialogHeader>
 				<div className="max-h-[80vh]">

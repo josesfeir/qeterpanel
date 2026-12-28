@@ -8,6 +8,7 @@ import {
 	DialogTrigger,
 } from "~/components/ui/dialog";
 import { Input } from "~/components/ui/input";
+import { t } from "~/lib/i18n";
 
 const SEARCHABLE_FROM = 10;
 const VISIBLE_ROWS = 7;
@@ -43,7 +44,7 @@ export const ViewAllDialog = ({ items, title, noun, triggerLabel }: Props) => {
 					type="button"
 					className="font-medium text-foreground underline underline-offset-4 hover:text-primary"
 				>
-					{triggerLabel ?? `View all ${noun.other}`}
+					{triggerLabel ?? t("View all {other}", { other: noun.other })}
 				</button>
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-md">
@@ -59,7 +60,7 @@ export const ViewAllDialog = ({ items, title, noun, triggerLabel }: Props) => {
 					<Input
 						value={search}
 						onChange={(event) => setSearch(event.target.value)}
-						placeholder={`Search ${noun.other}`}
+						placeholder={t("Search {other}", { other: noun.other })}
 					/>
 				)}
 				<ul
@@ -77,7 +78,8 @@ export const ViewAllDialog = ({ items, title, noun, triggerLabel }: Props) => {
 					))}
 					{filtered.length === 0 && (
 						<li className="h-9 truncate px-3 text-sm leading-9 text-muted-foreground">
-							No {noun.other} match "{search.trim()}"
+							{t("No")} {noun.other} {t('match "')}
+							{search.trim()}"
 						</li>
 					)}
 				</ul>

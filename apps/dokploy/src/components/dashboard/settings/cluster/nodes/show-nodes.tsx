@@ -33,6 +33,7 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { AddNode } from "./add-node";
 import { ShowNodeData } from "./show-node-data";
@@ -58,9 +59,11 @@ export const ShowNodes = ({ serverId }: Props) => {
 					<CardHeader className="flex flex-row gap-2 justify-between w-full items-center flex-wrap">
 						<div className="flex flex-col gap-2">
 							<CardTitle className="text-xl flex flex-row gap-2">
-								Cluster
+								{t("Cluster")}
 							</CardTitle>
-							<CardDescription>Add nodes to your cluster</CardDescription>
+							<CardDescription>
+								{t("Add nodes to your cluster")}
+							</CardDescription>
 						</div>
 						{haveAtLeastOneRegistry && permissions?.server.create && (
 							<div className="flex flex-row gap-2">
@@ -77,20 +80,30 @@ export const ShowNodes = ({ serverId }: Props) => {
 							<div className="grid md:grid-cols-1 gap-4">
 								<Table>
 									<TableCaption>
-										A list of your managers / workers.
+										{t("A list of your managers / workers.")}
 									</TableCaption>
 									<TableHeader>
 										<TableRow>
-											<TableHead className="text-left">Hostname</TableHead>
-											<TableHead className="text-right">Status</TableHead>
-											<TableHead className="text-right">Role</TableHead>
-											<TableHead className="text-right">Availability</TableHead>
-											<TableHead className="text-right">
-												Engine Version
+											<TableHead className="text-left">
+												{t("Hostname")}
 											</TableHead>
-											<TableHead className="text-right">Created</TableHead>
+											<TableHead className="text-right">
+												{t("Status")}
+											</TableHead>
+											<TableHead className="text-right">{t("Role")}</TableHead>
+											<TableHead className="text-right">
+												{t("Availability")}
+											</TableHead>
+											<TableHead className="text-right">
+												{t("Engine Version")}
+											</TableHead>
+											<TableHead className="text-right">
+												{t("Created")}
+											</TableHead>
 
-											<TableHead className="text-right">Actions</TableHead>
+											<TableHead className="text-right">
+												{t("Actions")}
+											</TableHead>
 										</TableRow>
 									</TableHeader>
 									<TableBody>
@@ -124,25 +137,31 @@ export const ShowNodes = ({ serverId }: Props) => {
 															date={node.CreatedAt}
 															className="text-sm"
 														>
-															Created{" "}
+															{t("Created")}{" "}
 														</DateTooltip>
 													</TableCell>
 													<TableCell className="text-right flex justify-end">
 														<DropdownMenu>
 															<DropdownMenuTrigger asChild>
 																<Button variant="ghost" className="h-8 w-8 p-0">
-																	<span className="sr-only">Open menu</span>
+																	<span className="sr-only">
+																		{t("Open menu")}
+																	</span>
 																	<MoreHorizontal className="h-4 w-4" />
 																</Button>
 															</DropdownMenuTrigger>
 															<DropdownMenuContent align="end">
-																<DropdownMenuLabel>Actions</DropdownMenuLabel>
+																<DropdownMenuLabel>
+																	{t("Actions")}
+																</DropdownMenuLabel>
 																<ShowNodeData data={node} />
 																{!node?.ManagerStatus?.Leader &&
 																	permissions?.server.delete && (
 																		<DialogAction
-																			title="Delete Node"
-																			description="Are you sure you want to delete this node from the cluster?"
+																			title={t("Delete Node")}
+																			description={t(
+																				"Are you sure you want to delete this node from the cluster?",
+																			)}
 																			type="destructive"
 																			onClick={async () => {
 																				await deleteNode({
@@ -152,18 +171,20 @@ export const ShowNodes = ({ serverId }: Props) => {
 																					.then(() => {
 																						refetch();
 																						toast.success(
-																							"Node deleted successfully",
+																							t("Node deleted successfully"),
 																						);
 																					})
 																					.catch(() => {
-																						toast.error("Error deleting node");
+																						toast.error(
+																							t("Error deleting node"),
+																						);
 																					});
 																			}}
 																		>
 																			<DropdownMenuItem
 																				onSelect={(e) => e.preventDefault()}
 																			>
-																				Delete
+																				{t("Delete")}
 																			</DropdownMenuItem>
 																		</DialogAction>
 																	)}
@@ -181,8 +202,9 @@ export const ShowNodes = ({ serverId }: Props) => {
 								<LockIcon className="size-8 text-muted-foreground" />
 								<div className="flex flex-row gap-2">
 									<span className="text-base text-muted-foreground ">
-										To add nodes to your cluster, you need to configure at least
-										one registry.
+										{t(
+											"To add nodes to your cluster, you need to configure at least one registry.",
+										)}
 									</span>
 									<TooltipProvider delayDuration={0}>
 										<Tooltip>
@@ -190,7 +212,7 @@ export const ShowNodes = ({ serverId }: Props) => {
 												<HelpCircle className="size-5 text-muted-foreground " />
 											</TooltipTrigger>
 											<TooltipContent>
-												Nodes need a registry to pull images from.
+												{t("Nodes need a registry to pull images from.")}
 											</TooltipContent>
 										</Tooltip>
 									</TooltipProvider>
@@ -198,8 +220,10 @@ export const ShowNodes = ({ serverId }: Props) => {
 
 								<ul className="list-disc list-inside text-sm text-muted-foreground border p-4 rounded-lg flex flex-col gap-1.5 mt-2.5">
 									<li>
-										<strong>Docker Registry:</strong> Use custom registries like
-										Docker Hub, DigitalOcean Registry, etc.
+										<strong>{t("Docker Registry:")}</strong>{" "}
+										{t(
+											"Use custom registries like Docker Hub, DigitalOcean Registry, etc.",
+										)}
 									</li>
 								</ul>
 							</div>

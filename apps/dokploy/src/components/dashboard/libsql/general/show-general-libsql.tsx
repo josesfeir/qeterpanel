@@ -12,6 +12,7 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { type LogLine, parseLogs } from "../../docker/logs/utils";
 import { DockerTerminalModal } from "../../settings/web-server/docker-terminal-modal";
@@ -69,13 +70,13 @@ export const ShowGeneralLibsql = ({ libsqlId }: Props) => {
 			<div className="flex w-full flex-col gap-5 ">
 				<Card className="bg-background">
 					<CardHeader>
-						<CardTitle className="text-xl">Deploy Settings</CardTitle>
+						<CardTitle className="text-xl">{t("Deploy Settings")}</CardTitle>
 					</CardHeader>
 					<CardContent className="flex flex-row gap-4 flex-wrap">
 						<TooltipProvider delayDuration={0}>
 							<DialogAction
-								title="Deploy Libsql"
-								description="Are you sure you want to deploy this Libsql?"
+								title={t("Deploy Libsql")}
+								description={t("Are you sure you want to deploy this Libsql?")}
 								type="default"
 								onClick={async () => {
 									setIsDeploying(true);
@@ -92,12 +93,12 @@ export const ShowGeneralLibsql = ({ libsqlId }: Props) => {
 										<TooltipTrigger asChild>
 											<div className="flex items-center">
 												<Rocket className="size-4 mr-1" />
-												Deploy
+												{t("Deploy")}
 											</div>
 										</TooltipTrigger>
 										<TooltipPrimitive.Portal>
 											<TooltipContent sideOffset={5} className="z-60">
-												<p>Downloads and sets up the Libsql database</p>
+												<p>{t("Downloads and sets up the Libsql database")}</p>
 											</TooltipContent>
 										</TooltipPrimitive.Portal>
 									</Tooltip>
@@ -106,8 +107,8 @@ export const ShowGeneralLibsql = ({ libsqlId }: Props) => {
 						</TooltipProvider>
 						<TooltipProvider delayDuration={0}>
 							<DialogAction
-								title="Reload Libsql"
-								description="Are you sure you want to reload this libsql?"
+								title={t("Reload Libsql")}
+								description={t("Are you sure you want to reload this libsql?")}
 								type="default"
 								onClick={async () => {
 									await reload({
@@ -115,11 +116,11 @@ export const ShowGeneralLibsql = ({ libsqlId }: Props) => {
 										appName: data?.appName || "",
 									})
 										.then(() => {
-											toast.success("Libsql reloaded successfully");
+											toast.success(t("Libsql reloaded successfully"));
 											refetch();
 										})
 										.catch(() => {
-											toast.error("Error reloading Libsql");
+											toast.error(t("Error reloading Libsql"));
 										});
 								}}
 							>
@@ -132,12 +133,14 @@ export const ShowGeneralLibsql = ({ libsqlId }: Props) => {
 										<TooltipTrigger asChild>
 											<div className="flex items-center">
 												<RefreshCcw className="size-4 mr-1" />
-												Reload
+												{t("Reload")}
 											</div>
 										</TooltipTrigger>
 										<TooltipPrimitive.Portal>
 											<TooltipContent sideOffset={5} className="z-60">
-												<p>Restart the Libsql service without rebuilding</p>
+												<p>
+													{t("Restart the Libsql service without rebuilding")}
+												</p>
 											</TooltipContent>
 										</TooltipPrimitive.Portal>
 									</Tooltip>
@@ -147,19 +150,19 @@ export const ShowGeneralLibsql = ({ libsqlId }: Props) => {
 						{data?.applicationStatus === "idle" ? (
 							<TooltipProvider delayDuration={0}>
 								<DialogAction
-									title="Start Libsql"
-									description="Are you sure you want to start this Libsql?"
+									title={t("Start Libsql")}
+									description={t("Are you sure you want to start this Libsql?")}
 									type="default"
 									onClick={async () => {
 										await start({
 											libsqlId: libsqlId,
 										})
 											.then(() => {
-												toast.success("Libsql started successfully");
+												toast.success(t("Libsql started successfully"));
 												refetch();
 											})
 											.catch(() => {
-												toast.error("Error starting Libsql");
+												toast.error(t("Error starting Libsql"));
 											});
 									}}
 								>
@@ -172,14 +175,15 @@ export const ShowGeneralLibsql = ({ libsqlId }: Props) => {
 											<TooltipTrigger asChild>
 												<div className="flex items-center">
 													<CheckCircle2 className="size-4 mr-1" />
-													Start
+													{t("Start")}
 												</div>
 											</TooltipTrigger>
 											<TooltipPrimitive.Portal>
 												<TooltipContent sideOffset={5} className="z-60">
 													<p>
-														Start the Libsql database (requires a previous
-														successful setup)
+														{t(
+															"Start the Libsql database (requires a previous successful setup)",
+														)}
 													</p>
 												</TooltipContent>
 											</TooltipPrimitive.Portal>
@@ -190,18 +194,18 @@ export const ShowGeneralLibsql = ({ libsqlId }: Props) => {
 						) : (
 							<TooltipProvider delayDuration={0}>
 								<DialogAction
-									title="Stop Libsql"
-									description="Are you sure you want to stop this Libsql?"
+									title={t("Stop Libsql")}
+									description={t("Are you sure you want to stop this Libsql?")}
 									onClick={async () => {
 										await stop({
 											libsqlId: libsqlId,
 										})
 											.then(() => {
-												toast.success("Libsql stopped successfully");
+												toast.success(t("Libsql stopped successfully"));
 												refetch();
 											})
 											.catch(() => {
-												toast.error("Error stopping Libsql");
+												toast.error(t("Error stopping Libsql"));
 											});
 									}}
 								>
@@ -214,12 +218,14 @@ export const ShowGeneralLibsql = ({ libsqlId }: Props) => {
 											<TooltipTrigger asChild>
 												<div className="flex items-center">
 													<Ban className="size-4 mr-1" />
-													Stop
+													{t("Stop")}
 												</div>
 											</TooltipTrigger>
 											<TooltipPrimitive.Portal>
 												<TooltipContent sideOffset={5} className="z-60">
-													<p>Stop the currently running Libsql database</p>
+													<p>
+														{t("Stop the currently running Libsql database")}
+													</p>
 												</TooltipContent>
 											</TooltipPrimitive.Portal>
 										</Tooltip>
@@ -240,12 +246,12 @@ export const ShowGeneralLibsql = ({ libsqlId }: Props) => {
 									<TooltipTrigger asChild>
 										<div className="flex items-center">
 											<Terminal className="size-4 mr-1" />
-											Open Terminal
+											{t("Open Terminal")}
 										</div>
 									</TooltipTrigger>
 									<TooltipPrimitive.Portal>
 										<TooltipContent sideOffset={5} className="z-60">
-											<p>Open a terminal to the Libsql container</p>
+											<p>{t("Open a terminal to the Libsql container")}</p>
 										</TooltipContent>
 									</TooltipPrimitive.Portal>
 								</Tooltip>

@@ -14,6 +14,7 @@ import {
 	FormMessage,
 } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const PreferenceSchema = z.object({
@@ -134,10 +135,10 @@ export const PlacementForm = ({ id, type }: PlacementFormProps) => {
 					: null,
 			});
 
-			toast.success("Placement updated successfully");
+			toast.success(t("Placement updated successfully"));
 			refetch();
 		} catch {
-			toast.error("Error updating placement");
+			toast.error(t("Error updating placement"));
 		} finally {
 			setIsLoading(false);
 		}
@@ -206,9 +207,9 @@ export const PlacementForm = ({ id, type }: PlacementFormProps) => {
 		<Form {...form}>
 			<form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
 				<div>
-					<FormLabel>Constraints</FormLabel>
+					<FormLabel>{t("Constraints")}</FormLabel>
 					<FormDescription>
-						Placement constraints (e.g., "node.role==manager")
+						{t('Placement constraints (e.g., "node.role==manager")')}
 					</FormDescription>
 					<div className="space-y-2 mt-2">
 						{constraints.map((constraint: string, index: number) => (
@@ -224,7 +225,7 @@ export const PlacementForm = ({ id, type }: PlacementFormProps) => {
 									size="sm"
 									onClick={() => removeConstraint(index)}
 								>
-									Remove
+									{t("Remove")}
 								</Button>
 							</div>
 						))}
@@ -234,16 +235,17 @@ export const PlacementForm = ({ id, type }: PlacementFormProps) => {
 							size="sm"
 							onClick={addConstraint}
 						>
-							Add Constraint
+							{t("Add Constraint")}
 						</Button>
 					</div>
 				</div>
 
 				<div>
-					<FormLabel>Preferences</FormLabel>
+					<FormLabel>{t("Preferences")}</FormLabel>
 					<FormDescription>
-						Spread preferences for task distribution (e.g.,
-						"node.labels.region")
+						{t(
+							'Spread preferences for task distribution (e.g., "node.labels.region")',
+						)}
 					</FormDescription>
 					<div className="space-y-2 mt-2">
 						{preferences.map((pref: any, index: number) => (
@@ -259,7 +261,7 @@ export const PlacementForm = ({ id, type }: PlacementFormProps) => {
 									size="sm"
 									onClick={() => removePreference(index)}
 								>
-									Remove
+									{t("Remove")}
 								</Button>
 							</div>
 						))}
@@ -269,7 +271,7 @@ export const PlacementForm = ({ id, type }: PlacementFormProps) => {
 							size="sm"
 							onClick={addPreference}
 						>
-							Add Preference
+							{t("Add Preference")}
 						</Button>
 					</div>
 				</div>
@@ -279,9 +281,9 @@ export const PlacementForm = ({ id, type }: PlacementFormProps) => {
 					name="MaxReplicas"
 					render={({ field }) => (
 						<FormItem>
-							<FormLabel>Max Replicas</FormLabel>
+							<FormLabel>{t("Max Replicas")}</FormLabel>
 							<FormDescription>
-								Maximum number of replicas per node
+								{t("Maximum number of replicas per node")}
 							</FormDescription>
 							<FormControl>
 								<Input type="number" placeholder="10" {...field} />
@@ -292,9 +294,9 @@ export const PlacementForm = ({ id, type }: PlacementFormProps) => {
 				/>
 
 				<div>
-					<FormLabel>Platforms</FormLabel>
+					<FormLabel>{t("Platforms")}</FormLabel>
 					<FormDescription>
-						Target platforms for task scheduling
+						{t("Target platforms for task scheduling")}
 					</FormDescription>
 					<div className="space-y-2 mt-2">
 						{platforms.map((platform: any, index: number) => (
@@ -317,7 +319,7 @@ export const PlacementForm = ({ id, type }: PlacementFormProps) => {
 									size="sm"
 									onClick={() => removePlatform(index)}
 								>
-									Remove
+									{t("Remove")}
 								</Button>
 							</div>
 						))}
@@ -327,7 +329,7 @@ export const PlacementForm = ({ id, type }: PlacementFormProps) => {
 							size="sm"
 							onClick={addPlatform}
 						>
-							Add Platform
+							{t("Add Platform")}
 						</Button>
 					</div>
 				</div>
@@ -345,10 +347,10 @@ export const PlacementForm = ({ id, type }: PlacementFormProps) => {
 							});
 						}}
 					>
-						Clear
+						{t("Clear")}
 					</Button>
 					<Button type="submit" isLoading={isLoading}>
-						Save Placement
+						{t("Save Placement")}
 					</Button>
 				</div>
 			</form>

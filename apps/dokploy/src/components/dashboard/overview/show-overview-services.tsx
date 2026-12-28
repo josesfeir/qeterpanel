@@ -46,18 +46,23 @@ import {
 	TableRow,
 } from "~/components/ui/table";
 import { useSortPreference } from "~/hooks/use-sort-preference";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const PAGE_SIZE_OPTIONS = [25, 50, 100, 200];
 
 const TYPE_LABELS = {
-	application: "Application",
+	get application() {
+		return t("Application");
+	},
 	postgres: "PostgreSQL",
 	mariadb: "MariaDB",
 	mongo: "MongoDB",
 	mysql: "MySQL",
 	redis: "Redis",
-	compose: "Compose",
+	get compose() {
+		return t("Compose");
+	},
 	libsql: "Libsql",
 } satisfies Record<OverviewServiceType, string>;
 
@@ -65,21 +70,69 @@ const STATUS_OPTIONS = ["running", "idle", "done", "error"];
 
 // "done" is the steady live state (green); "running" only holds mid-deploy (yellow) — relabeled to match what users expect.
 const STATUS_LABELS: Record<string, string> = {
-	running: "Deploying",
-	idle: "Idle",
-	done: "Running",
-	error: "Error",
+	get running() {
+		return t("Deploying");
+	},
+	get idle() {
+		return t("Idle");
+	},
+	get done() {
+		return t("Running");
+	},
+	get error() {
+		return t("Error");
+	},
 };
 
 const SORT_OPTIONS: { value: OverviewSortBy; label: string }[] = [
-	{ value: "lastDeploy-desc", label: "Recently deployed" },
-	{ value: "lastDeploy-asc", label: "Oldest deployed" },
-	{ value: "createdAt-desc", label: "Newest first" },
-	{ value: "createdAt-asc", label: "Oldest first" },
-	{ value: "name-asc", label: "Name (A-Z)" },
-	{ value: "name-desc", label: "Name (Z-A)" },
-	{ value: "type-asc", label: "Type (A-Z)" },
-	{ value: "type-desc", label: "Type (Z-A)" },
+	{
+		value: "lastDeploy-desc",
+		get label() {
+			return t("Recently deployed");
+		},
+	},
+	{
+		value: "lastDeploy-asc",
+		get label() {
+			return t("Oldest deployed");
+		},
+	},
+	{
+		value: "createdAt-desc",
+		get label() {
+			return t("Newest first");
+		},
+	},
+	{
+		value: "createdAt-asc",
+		get label() {
+			return t("Oldest first");
+		},
+	},
+	{
+		value: "name-asc",
+		get label() {
+			return t("Name (A-Z)");
+		},
+	},
+	{
+		value: "name-desc",
+		get label() {
+			return t("Name (Z-A)");
+		},
+	},
+	{
+		value: "type-asc",
+		get label() {
+			return t("Type (A-Z)");
+		},
+	},
+	{
+		value: "type-desc",
+		get label() {
+			return t("Type (Z-A)");
+		},
+	},
 ];
 
 const SORT_VALUES = SORT_OPTIONS.map((opt) => opt.value);
@@ -168,27 +221,32 @@ export const ShowOverviewServices = () => {
 		const idKey = idKeyByType[service.type];
 		if (!actions || !idKey) return;
 
+		const { name } = service;
 		const labels =
 			action === "deploy"
 				? {
-						loading: "Deploying",
-						success: "queued for deployment",
-						error: "deploying",
+						loading: t("Deploying {name}...", { name }),
+						success: t("{name} queued for deployment successfully", { name }),
+						error: t("Error deploying {name}", { name }),
 					}
-				: { loading: "Stopping", success: "stopped", error: "stopping" };
+				: {
+						loading: t("Stopping {name}...", { name }),
+						success: t("{name} stopped successfully", { name }),
+						error: t("Error stopping {name}", { name }),
+					};
 
 		toast.promise(
 			(async () => {
 				await actions[action].mutateAsync({ [idKey]: service.id });
 			})(),
 			{
-				loading: `${labels.loading} ${service.name}...`,
+				loading: labels.loading,
 				success: () => {
 					utils.overview.services.invalidate();
-					return `${service.name} ${labels.success} successfully`;
+					return labels.success;
 				},
 				error: (error) =>
-					`Error ${labels.error} ${service.name}: ${error instanceof Error ? error.message : "Unknown error"}`,
+					`${labels.error}: ${error instanceof Error ? t(error.message) : t("Unknown error")}`,
 			},
 		);
 	};
@@ -276,7 +334,7 @@ export const ShowOverviewServices = () => {
 					className="-mx-6 -mt-6 flex flex-wrap items-center gap-3 justify-between rounded-t-md p-6"
 				>
 					<h3 className="text-lg font-medium">
-						Services{" "}
+						{t("Services")}{" "}
 						<span className="text-sm font-normal text-muted-foreground">
 							({filteredServices.length})
 						</span>
@@ -284,7 +342,7 @@ export const ShowOverviewServices = () => {
 					<div className="flex flex-wrap items-center gap-2">
 						<div className="relative">
 							<Input
-								placeholder="Filter services..."
+								placeholder={t("Filter services...")}
 								value={searchQuery}
 								onChange={(e) => setSearchQuery(e.target.value)}
 								className="pr-9 w-[200px]"
@@ -296,10 +354,10 @@ export const ShowOverviewServices = () => {
 							onValueChange={setSelectedProjectId}
 						>
 							<SelectTrigger className="w-[160px]">
-								<SelectValue placeholder="Project" />
+								<SelectValue placeholder={t("Project")} />
 							</SelectTrigger>
 							<SelectContent>
-								<SelectItem value="all">All projects</SelectItem>
+								<SelectItem value="all">{t("All projects")}</SelectItem>
 								{allProjects?.map((project) => (
 									<SelectItem key={project.projectId} value={project.projectId}>
 										{project.name}
@@ -309,10 +367,10 @@ export const ShowOverviewServices = () => {
 						</Select>
 						<Select value={selectedType} onValueChange={setSelectedType}>
 							<SelectTrigger className="w-[150px]">
-								<SelectValue placeholder="Type" />
+								<SelectValue placeholder={t("Type")} />
 							</SelectTrigger>
 							<SelectContent>
-								<SelectItem value="all">All types</SelectItem>
+								<SelectItem value="all">{t("All types")}</SelectItem>
 								{Object.entries(TYPE_LABELS).map(([value, label]) => (
 									<SelectItem key={value} value={value}>
 										{label}
@@ -322,10 +380,10 @@ export const ShowOverviewServices = () => {
 						</Select>
 						<Select value={selectedStatus} onValueChange={setSelectedStatus}>
 							<SelectTrigger className="w-[130px]">
-								<SelectValue placeholder="Status" />
+								<SelectValue placeholder={t("Status")} />
 							</SelectTrigger>
 							<SelectContent>
-								<SelectItem value="all">All statuses</SelectItem>
+								<SelectItem value="all">{t("All statuses")}</SelectItem>
 								{STATUS_OPTIONS.map((status) => (
 									<SelectItem key={status} value={status}>
 										{STATUS_LABELS[status] ?? status}
@@ -339,13 +397,13 @@ export const ShowOverviewServices = () => {
 								onValueChange={setSelectedServerId}
 							>
 								<SelectTrigger className="w-[170px]">
-									<SelectValue placeholder="Server" />
+									<SelectValue placeholder={t("Server")} />
 								</SelectTrigger>
 								<SelectContent>
-									<SelectItem value="all">All servers</SelectItem>
+									<SelectItem value="all">{t("All servers")}</SelectItem>
 									{hasServicesWithoutServer && (
 										<SelectItem value="dokploy-server">
-											QeterPanel server
+											{t("QeterPanel server")}
 										</SelectItem>
 									)}
 									{availableServers.map((s) => (
@@ -361,7 +419,7 @@ export const ShowOverviewServices = () => {
 							onValueChange={(v) => setSort(v as OverviewSortBy)}
 						>
 							<SelectTrigger className="w-[190px]">
-								<SelectValue placeholder="Sort by..." />
+								<SelectValue placeholder={t("Sort by...")} />
 							</SelectTrigger>
 							<SelectContent>
 								{SORT_OPTIONS.map((opt) => (
@@ -377,13 +435,13 @@ export const ShowOverviewServices = () => {
 				{isLoading && (
 					<div className="flex items-center justify-center gap-2 py-16 text-muted-foreground">
 						<Loader2 className="size-4 animate-spin" />
-						Loading services...
+						{t("Loading services...")}
 					</div>
 				)}
 
 				{!isLoading && filteredServices.length === 0 && (
 					<div className="flex flex-col items-center justify-center gap-2 py-16 text-muted-foreground">
-						<span>No services match the current filters.</span>
+						<span>{t("No services match the current filters.")}</span>
 					</div>
 				)}
 
@@ -392,13 +450,13 @@ export const ShowOverviewServices = () => {
 						<Table>
 							<TableHeader>
 								<TableRow>
-									<TableHead>Service</TableHead>
-									<TableHead>Type</TableHead>
-									<TableHead>Status</TableHead>
-									<TableHead>Server</TableHead>
-									<TableHead>Created</TableHead>
-									<TableHead>Last Deploy</TableHead>
-									<TableHead className="text-right">Actions</TableHead>
+									<TableHead>{t("Service")}</TableHead>
+									<TableHead>{t("Type")}</TableHead>
+									<TableHead>{t("Status")}</TableHead>
+									<TableHead>{t("Server")}</TableHead>
+									<TableHead>{t("Created")}</TableHead>
+									<TableHead>{t("Last Deploy")}</TableHead>
+									<TableHead className="text-right">{t("Actions")}</TableHead>
 								</TableRow>
 							</TableHeader>
 							<TableBody>
@@ -431,7 +489,7 @@ export const ShowOverviewServices = () => {
 												<div className="flex items-center gap-1.5 text-muted-foreground">
 													<ServerIcon className="size-3.5" />
 													<span className="truncate">
-														{service.serverName ?? "QeterPanel server"}
+														{service.serverName ?? t("QeterPanel server")}
 													</span>
 												</div>
 											</TableCell>
@@ -450,7 +508,9 @@ export const ShowOverviewServices = () => {
 													<DropdownMenu>
 														<DropdownMenuTrigger asChild>
 															<Button variant="ghost" className="h-8 w-8 p-0">
-																<span className="sr-only">Open menu</span>
+																<span className="sr-only">
+																	{t("Open menu")}
+																</span>
 																<MoreHorizontal className="h-4 w-4" />
 															</Button>
 														</DropdownMenuTrigger>
@@ -459,8 +519,11 @@ export const ShowOverviewServices = () => {
 																{service.name}
 															</DropdownMenuLabel>
 															<DialogAction
-																title="Deploy Service"
-																description={`Are you sure you want to deploy "${service.name}"?`}
+																title={t("Deploy Service")}
+																description={t(
+																	'Are you sure you want to deploy "{name}"?',
+																	{ name: service.name },
+																)}
 																type="default"
 																onClick={() => handleAction(service, "deploy")}
 															>
@@ -469,12 +532,15 @@ export const ShowOverviewServices = () => {
 																	onSelect={(e) => e.preventDefault()}
 																>
 																	<RefreshCw className="size-4" />
-																	Deploy
+																	{t("Deploy")}
 																</DropdownMenuItem>
 															</DialogAction>
 															<DialogAction
-																title="Stop Service"
-																description={`Are you sure you want to stop "${service.name}"?`}
+																title={t("Stop Service")}
+																description={t(
+																	'Are you sure you want to stop "{name}"?',
+																	{ name: service.name },
+																)}
 																onClick={() => handleAction(service, "stop")}
 															>
 																<DropdownMenuItem
@@ -482,7 +548,7 @@ export const ShowOverviewServices = () => {
 																	onSelect={(e) => e.preventDefault()}
 																>
 																	<Ban className="size-4" />
-																	Stop
+																	{t("Stop")}
 																</DropdownMenuItem>
 															</DialogAction>
 														</DropdownMenuContent>
@@ -498,11 +564,14 @@ export const ShowOverviewServices = () => {
 						<div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
 							<span>
 								{filteredServices.length}{" "}
-								{filteredServices.length === 1 ? "service" : "services"} total
+								{filteredServices.length === 1 ? t("service") : t("services")}{" "}
+								{t("total")}
 							</span>
 							<div className="flex flex-wrap items-center gap-3">
 								<div className="flex items-center gap-2">
-									<span className="whitespace-nowrap">Rows per page</span>
+									<span className="whitespace-nowrap">
+										{t("Rows per page")}
+									</span>
 									<Select
 										value={String(pageSize)}
 										onValueChange={(value) => {
@@ -523,7 +592,7 @@ export const ShowOverviewServices = () => {
 									</Select>
 								</div>
 								<span className="whitespace-nowrap">
-									Page {currentPageIndex + 1} of {pageCount}
+									{t("Page")} {currentPageIndex + 1} {t("of")} {pageCount}
 								</span>
 								<div className="flex gap-2">
 									<Button
@@ -532,7 +601,7 @@ export const ShowOverviewServices = () => {
 										onClick={() => setPageIndex(currentPageIndex - 1)}
 										disabled={currentPageIndex === 0}
 									>
-										Previous
+										{t("Previous")}
 									</Button>
 									<Button
 										variant="outline"
@@ -540,7 +609,7 @@ export const ShowOverviewServices = () => {
 										onClick={() => setPageIndex(currentPageIndex + 1)}
 										disabled={currentPageIndex + 1 >= pageCount}
 									>
-										Next
+										{t("Next")}
 									</Button>
 								</div>
 							</div>

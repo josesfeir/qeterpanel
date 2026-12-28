@@ -19,6 +19,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "~/components/ui/select";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 interface ModeFormProps {
@@ -107,7 +108,7 @@ export const ModeForm = ({ id, type }: ModeFormProps) => {
 					libsqlId: id || "",
 					modeSwarm: null,
 				});
-				toast.success("Mode updated successfully");
+				toast.success(t("Mode updated successfully"));
 				refetch();
 				setIsLoading(false);
 				return;
@@ -136,10 +137,10 @@ export const ModeForm = ({ id, type }: ModeFormProps) => {
 				modeSwarm: modeData,
 			});
 
-			toast.success("Mode updated successfully");
+			toast.success(t("Mode updated successfully"));
 			refetch();
 		} catch {
-			toast.error("Error updating mode");
+			toast.error(t("Error updating mode"));
 		} finally {
 			setIsLoading(false);
 		}
@@ -153,19 +154,19 @@ export const ModeForm = ({ id, type }: ModeFormProps) => {
 					name="type"
 					render={({ field }) => (
 						<FormItem>
-							<FormLabel>Mode Type</FormLabel>
+							<FormLabel>{t("Mode Type")}</FormLabel>
 							<FormDescription>
-								Choose between replicated or global service mode
+								{t("Choose between replicated or global service mode")}
 							</FormDescription>
 							<Select onValueChange={field.onChange} value={field.value}>
 								<FormControl>
 									<SelectTrigger>
-										<SelectValue placeholder="Select mode type" />
+										<SelectValue placeholder={t("Select mode type")} />
 									</SelectTrigger>
 								</FormControl>
 								<SelectContent>
-									<SelectItem value="Replicated">Replicated</SelectItem>
-									<SelectItem value="Global">Global</SelectItem>
+									<SelectItem value="Replicated">{t("Replicated")}</SelectItem>
+									<SelectItem value="Global">{t("Global")}</SelectItem>
 								</SelectContent>
 							</Select>
 							<FormMessage />
@@ -179,8 +180,10 @@ export const ModeForm = ({ id, type }: ModeFormProps) => {
 						name="Replicas"
 						render={({ field }) => (
 							<FormItem>
-								<FormLabel>Replicas</FormLabel>
-								<FormDescription>Number of replicas to run</FormDescription>
+								<FormLabel>{t("Replicas")}</FormLabel>
+								<FormDescription>
+									{t("Number of replicas to run")}
+								</FormDescription>
 								<FormControl>
 									<Input type="number" placeholder="1" {...field} />
 								</FormControl>
@@ -201,10 +204,10 @@ export const ModeForm = ({ id, type }: ModeFormProps) => {
 							});
 						}}
 					>
-						Clear
+						{t("Clear")}
 					</Button>
 					<Button type="submit" isLoading={isLoading}>
-						Save Mode
+						{t("Save Mode")}
 					</Button>
 				</div>
 			</form>

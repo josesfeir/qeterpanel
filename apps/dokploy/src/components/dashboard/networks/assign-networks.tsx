@@ -26,7 +26,8 @@ import {
 	PopoverTrigger,
 } from "~/components/ui/popover";
 import { Switch } from "~/components/ui/switch";
-import { cn } from "~/lib/utils";
+import { t } from "~/lib/i18n";
+import { cn, pluralize } from "~/lib/utils";
 import { api } from "~/utils/api";
 
 type ServiceType =
@@ -99,11 +100,12 @@ export const AssignNetworks = ({ id, type }: Props) => {
 				networkIds: selected,
 				detachDokployNetwork: detached,
 			});
-			toast.success("Networks updated. Redeploy the service to apply them.");
+			toast.success(t("Networks updated. Redeploy the service to apply them."));
 			await refetch();
 		} catch (error) {
-			toast.error("Error updating networks", {
-				description: error instanceof Error ? error.message : "Unknown error",
+			toast.error(t("Error updating networks"), {
+				description:
+					error instanceof Error ? t(error.message) : t("Unknown error"),
 			});
 		}
 	};
@@ -112,10 +114,11 @@ export const AssignNetworks = ({ id, type }: Props) => {
 		<Card className="bg-background">
 			<CardHeader className="flex flex-row items-center justify-between flex-wrap gap-2">
 				<div className="flex flex-col gap-1">
-					<CardTitle className="text-xl">Networks</CardTitle>
+					<CardTitle className="text-xl">{t("Networks")}</CardTitle>
 					<CardDescription>
-						Attach additional Docker networks to this service so it can reach
-						services on those networks. Takes effect on the next deploy.
+						{t(
+							"Attach additional Docker networks to this service so it can reach services on those networks. Takes effect on the next deploy.",
+						)}
 					</CardDescription>
 				</div>
 			</CardHeader>
@@ -124,13 +127,14 @@ export const AssignNetworks = ({ id, type }: Props) => {
 					<div className="space-y-1 pr-1">
 						<div className="flex items-center gap-2">
 							<span className="text-sm font-medium">
-								Detach from dokploy-network
+								{t("Detach from dokploy-network")}
 							</span>
 							<Badge variant="secondary">dokploy-network</Badge>
 						</div>
 						<p className="text-sm text-muted-foreground">
-							By default the service joins the shared dokploy-network. Detach it
-							to keep it reachable only through the networks you attach below.
+							{t(
+								"By default the service joins the shared dokploy-network. Detach it to keep it reachable only through the networks you attach below.",
+							)}
 						</p>
 					</div>
 					<Switch checked={detached} onCheckedChange={setDetached} />
@@ -138,16 +142,17 @@ export const AssignNetworks = ({ id, type }: Props) => {
 
 				{detached && hasDomains && (
 					<AlertBlock type="warning">
-						Warning: this service has domains. Detaching it from dokploy-network
-						will break Traefik routing, and its domains will stop working.
+						{t(
+							"Warning: this service has domains. Detaching it from dokploy-network will break Traefik routing, and its domains will stop working.",
+						)}
 					</AlertBlock>
 				)}
 
 				{detached && !hasDomains && selected.length === 0 && (
 					<AlertBlock type="warning">
-						This service is detached from dokploy-network but has no other
-						network attached. It would be unreachable, so dokploy-network will
-						be kept until you attach a network below.
+						{t(
+							"This service is detached from dokploy-network but has no other network attached. It would be unreachable, so dokploy-network will be kept until you attach a network below.",
+						)}
 					</AlertBlock>
 				)}
 
@@ -160,10 +165,8 @@ export const AssignNetworks = ({ id, type }: Props) => {
 						>
 							<span className="text-muted-foreground">
 								{selectedNetworks.length > 0
-									? `${selectedNetworks.length} network${
-											selectedNetworks.length > 1 ? "s" : ""
-										} selected`
-									: "Select networks..."}
+									? pluralize(selectedNetworks.length, "selected network")
+									: t("Select networks...")}
 							</span>
 							<ChevronsUpDown className="ml-2 size-4 shrink-0 opacity-50" />
 						</Button>
@@ -173,16 +176,19 @@ export const AssignNetworks = ({ id, type }: Props) => {
 						align="start"
 					>
 						<Command>
-							<CommandInput placeholder="Search networks..." className="h-9" />
+							<CommandInput
+								placeholder={t("Search networks...")}
+								className="h-9"
+							/>
 							<CommandList className="max-h-60">
 								{availableNetworks.length === 0 ? (
 									<div className="py-6 text-center text-sm text-muted-foreground">
-										No overlay networks on this server.
+										{t("No overlay networks on this server.")}
 									</div>
 								) : (
 									<>
 										<CommandEmpty className="py-6 text-center text-sm text-muted-foreground">
-											No networks found.
+											{t("No networks found.")}
 										</CommandEmpty>
 										<CommandGroup>
 											{availableNetworks.map((n) => {
@@ -235,7 +241,9 @@ export const AssignNetworks = ({ id, type }: Props) => {
 									className="ml-0.5 rounded-full outline-hidden hover:opacity-70"
 								>
 									<X className="size-3" />
-									<span className="sr-only">Remove {n.name}</span>
+									<span className="sr-only">
+										{t("Remove")} {n.name}
+									</span>
 								</button>
 							</Badge>
 						))}
@@ -244,7 +252,7 @@ export const AssignNetworks = ({ id, type }: Props) => {
 
 				<div className="flex justify-end">
 					<Button disabled={!isDirty} isLoading={isUpdating} onClick={onSave}>
-						Save
+						{t("Save")}
 					</Button>
 				</div>
 			</CardContent>

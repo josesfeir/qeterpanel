@@ -27,6 +27,7 @@ import {
 	FormMessage,
 } from "~/components/ui/form";
 import { Switch } from "~/components/ui/switch";
+import { t } from "~/lib/i18n";
 import { api, type RouterOutputs } from "~/utils/api";
 
 /** Shape returned by project.allForPermissions (admin only). Used for the permissions UI. */
@@ -300,12 +301,12 @@ export const AddUserPermissions = ({ userId, role }: Props) => {
 			canCreateEnvironments: data.canCreateEnvironments,
 		})
 			.then(async () => {
-				toast.success("Permissions updated");
+				toast.success(t("Permissions updated"));
 				refetch();
 				setIsOpen(false);
 			})
 			.catch(() => {
-				toast.error("Error updating the permissions");
+				toast.error(t("Error updating the permissions"));
 			});
 	};
 	return (
@@ -315,15 +316,17 @@ export const AddUserPermissions = ({ userId, role }: Props) => {
 					className="w-full cursor-pointer"
 					onSelect={(e) => e.preventDefault()}
 				>
-					Add Permissions
+					{t("Add Permissions")}
 				</DropdownMenuItem>
 			</DialogTrigger>
 			<DialogContent className="max-h-[85vh]  sm:max-w-4xl">
 				<DialogHeader>
-					<DialogTitle>Permissions</DialogTitle>
-					<DialogDescription>Add or remove permissions</DialogDescription>
+					<DialogTitle>{t("Permissions")}</DialogTitle>
+					<DialogDescription>
+						{t("Add or remove permissions")}
+					</DialogDescription>
 				</DialogHeader>
-				{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
+				{isError && <AlertBlock type="error">{t(error?.message)}</AlertBlock>}
 
 				<Form {...form}>
 					<form
@@ -333,9 +336,9 @@ export const AddUserPermissions = ({ userId, role }: Props) => {
 					>
 						{isCustomRole && (
 							<div className="md:col-span-2 rounded-lg border p-3 bg-muted/50 text-sm text-muted-foreground">
-								This user has a custom role assigned. Capabilities are defined
-								by the role. You can still manage which projects, environments,
-								and services they can access below.
+								{t(
+									"This user has a custom role assigned. Capabilities are defined by the role. You can still manage which projects, environments, and services they can access below.",
+								)}
 							</div>
 						)}
 						{!isCustomRole && (
@@ -346,9 +349,9 @@ export const AddUserPermissions = ({ userId, role }: Props) => {
 									render={({ field }) => (
 										<FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-xs">
 											<div className="space-y-0.5">
-												<FormLabel>Create Projects</FormLabel>
+												<FormLabel>{t("Create Projects")}</FormLabel>
 												<FormDescription>
-													Allow the user to create projects
+													{t("Allow the user to create projects")}
 												</FormDescription>
 											</div>
 											<FormControl>
@@ -366,9 +369,9 @@ export const AddUserPermissions = ({ userId, role }: Props) => {
 									render={({ field }) => (
 										<FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-xs">
 											<div className="space-y-0.5">
-												<FormLabel>Delete Projects</FormLabel>
+												<FormLabel>{t("Delete Projects")}</FormLabel>
 												<FormDescription>
-													Allow the user to delete projects
+													{t("Allow the user to delete projects")}
 												</FormDescription>
 											</div>
 											<FormControl>
@@ -386,9 +389,9 @@ export const AddUserPermissions = ({ userId, role }: Props) => {
 									render={({ field }) => (
 										<FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-xs">
 											<div className="space-y-0.5">
-												<FormLabel>Create Services</FormLabel>
+												<FormLabel>{t("Create Services")}</FormLabel>
 												<FormDescription>
-													Allow the user to create services
+													{t("Allow the user to create services")}
 												</FormDescription>
 											</div>
 											<FormControl>
@@ -406,9 +409,9 @@ export const AddUserPermissions = ({ userId, role }: Props) => {
 									render={({ field }) => (
 										<FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-xs">
 											<div className="space-y-0.5">
-												<FormLabel>Delete Services</FormLabel>
+												<FormLabel>{t("Delete Services")}</FormLabel>
 												<FormDescription>
-													Allow the user to delete services
+													{t("Allow the user to delete services")}
 												</FormDescription>
 											</div>
 											<FormControl>
@@ -426,9 +429,9 @@ export const AddUserPermissions = ({ userId, role }: Props) => {
 									render={({ field }) => (
 										<FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-xs">
 											<div className="space-y-0.5">
-												<FormLabel>Create Environments</FormLabel>
+												<FormLabel>{t("Create Environments")}</FormLabel>
 												<FormDescription>
-													Allow the user to create environments
+													{t("Allow the user to create environments")}
 												</FormDescription>
 											</div>
 											<FormControl>
@@ -446,9 +449,9 @@ export const AddUserPermissions = ({ userId, role }: Props) => {
 									render={({ field }) => (
 										<FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-xs">
 											<div className="space-y-0.5">
-												<FormLabel>Delete Environments</FormLabel>
+												<FormLabel>{t("Delete Environments")}</FormLabel>
 												<FormDescription>
-													Allow the user to delete environments
+													{t("Allow the user to delete environments")}
 												</FormDescription>
 											</div>
 											<FormControl>
@@ -466,9 +469,11 @@ export const AddUserPermissions = ({ userId, role }: Props) => {
 									render={({ field }) => (
 										<FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-xs">
 											<div className="space-y-0.5">
-												<FormLabel>Access to Traefik Files</FormLabel>
+												<FormLabel>{t("Access to Traefik Files")}</FormLabel>
 												<FormDescription>
-													Allow the user to access to the Traefik Tab Files
+													{t(
+														"Allow the user to access to the Traefik Tab Files",
+													)}
 												</FormDescription>
 											</div>
 											<FormControl>
@@ -486,9 +491,9 @@ export const AddUserPermissions = ({ userId, role }: Props) => {
 									render={({ field }) => (
 										<FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-xs">
 											<div className="space-y-0.5">
-												<FormLabel>Access to Docker</FormLabel>
+												<FormLabel>{t("Access to Docker")}</FormLabel>
 												<FormDescription>
-													Allow the user to access to the Docker Tab
+													{t("Allow the user to access to the Docker Tab")}
 												</FormDescription>
 											</div>
 											<FormControl>
@@ -506,9 +511,9 @@ export const AddUserPermissions = ({ userId, role }: Props) => {
 									render={({ field }) => (
 										<FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-xs">
 											<div className="space-y-0.5">
-												<FormLabel>Access to API/CLI</FormLabel>
+												<FormLabel>{t("Access to API/CLI")}</FormLabel>
 												<FormDescription>
-													Allow the user to access to the API/CLI
+													{t("Allow the user to access to the API/CLI")}
 												</FormDescription>
 											</div>
 											<FormControl>
@@ -526,9 +531,11 @@ export const AddUserPermissions = ({ userId, role }: Props) => {
 									render={({ field }) => (
 										<FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-xs">
 											<div className="space-y-0.5">
-												<FormLabel>Access to SSH Keys</FormLabel>
+												<FormLabel>{t("Access to SSH Keys")}</FormLabel>
 												<FormDescription>
-													Allow to users to access to the SSH Keys section
+													{t(
+														"Allow to users to access to the SSH Keys section",
+													)}
 												</FormDescription>
 											</div>
 											<FormControl>
@@ -546,9 +553,11 @@ export const AddUserPermissions = ({ userId, role }: Props) => {
 									render={({ field }) => (
 										<FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-xs">
 											<div className="space-y-0.5">
-												<FormLabel>Access to Git Providers</FormLabel>
+												<FormLabel>{t("Access to Git Providers")}</FormLabel>
 												<FormDescription>
-													Allow to users to access to the Git Providers section
+													{t(
+														"Allow to users to access to the Git Providers section",
+													)}
 												</FormDescription>
 											</div>
 											<FormControl>
@@ -568,14 +577,14 @@ export const AddUserPermissions = ({ userId, role }: Props) => {
 							render={() => (
 								<FormItem className="md:col-span-2">
 									<div className="mb-4">
-										<FormLabel className="text-base">Projects</FormLabel>
+										<FormLabel className="text-base">{t("Projects")}</FormLabel>
 										<FormDescription>
-											Select the Projects that the user can access
+											{t("Select the Projects that the user can access")}
 										</FormDescription>
 									</div>
 									{projects?.length === 0 && (
 										<p className="text-sm text-muted-foreground">
-											No projects found
+											{t("No projects found")}
 										</p>
 									)}
 									<div className="grid md:grid-cols-1 gap-4">
@@ -669,7 +678,7 @@ export const AddUserPermissions = ({ userId, role }: Props) => {
 																<div className="ml-6 w-full space-y-3">
 																	{project.environments.length === 0 && (
 																		<p className="text-sm text-muted-foreground">
-																			No environments found
+																			{t("No environments found")}
 																		</p>
 																	)}
 																	{project.environments.map(
@@ -762,7 +771,8 @@ export const AddUserPermissions = ({ userId, role }: Props) => {
 																										{environment.name}
 																									</FormLabel>
 																									<span className="text-xs text-muted-foreground">
-																										({services.length} services)
+																										({services.length}{" "}
+																										{t("services)")}
 																									</span>
 																								</div>
 																							</FormItem>
@@ -773,7 +783,7 @@ export const AddUserPermissions = ({ userId, role }: Props) => {
 																					<div className="ml-4 space-y-2">
 																						{services.length === 0 && (
 																							<p className="text-xs text-muted-foreground">
-																								No services found
+																								{t("No services found")}
 																							</p>
 																						)}
 																						{services.map(
@@ -908,14 +918,16 @@ export const AddUserPermissions = ({ userId, role }: Props) => {
 								render={() => (
 									<FormItem className="md:col-span-2">
 										<div className="mb-4">
-											<FormLabel className="text-base">Git Providers</FormLabel>
+											<FormLabel className="text-base">
+												{t("Git Providers")}
+											</FormLabel>
 											<FormDescription>
-												Select the Git Providers that the user can access
+												{t("Select the Git Providers that the user can access")}
 											</FormDescription>
 										</div>
 										{gitProviders?.length === 0 && (
 											<p className="text-sm text-muted-foreground">
-												No git providers found
+												{t("No git providers found")}
 											</p>
 										)}
 										<div className="grid md:grid-cols-1 gap-2">
@@ -968,8 +980,10 @@ export const AddUserPermissions = ({ userId, role }: Props) => {
 							<div className="md:col-span-2">
 								<EnterpriseFeatureLocked
 									compact
-									title="Git Provider Assignment"
-									description="Assign specific Git Providers to users with an Enterprise license."
+									title={t("Git Provider Assignment")}
+									description={t(
+										"Assign specific Git Providers to users with an Enterprise license.",
+									)}
 								/>
 							</div>
 						)}
@@ -980,14 +994,16 @@ export const AddUserPermissions = ({ userId, role }: Props) => {
 								render={() => (
 									<FormItem className="md:col-span-2">
 										<div className="mb-4">
-											<FormLabel className="text-base">Servers</FormLabel>
+											<FormLabel className="text-base">
+												{t("Servers")}
+											</FormLabel>
 											<FormDescription>
-												Select the Servers that the user can access
+												{t("Select the Servers that the user can access")}
 											</FormDescription>
 										</div>
 										{servers?.length === 0 && (
 											<p className="text-sm text-muted-foreground">
-												No servers found
+												{t("No servers found")}
 											</p>
 										)}
 										<div className="grid md:grid-cols-1 gap-2">
@@ -1041,8 +1057,10 @@ export const AddUserPermissions = ({ userId, role }: Props) => {
 							<div className="md:col-span-2">
 								<EnterpriseFeatureLocked
 									compact
-									title="Server Assignment"
-									description="Assign specific Servers to users with an Enterprise license."
+									title={t("Server Assignment")}
+									description={t(
+										"Assign specific Servers to users with an Enterprise license.",
+									)}
 								/>
 							</div>
 						)}
@@ -1052,7 +1070,7 @@ export const AddUserPermissions = ({ userId, role }: Props) => {
 								form="hook-form-add-permissions"
 								type="submit"
 							>
-								Update
+								{t("Update")}
 							</Button>
 						</DialogFooter>
 					</form>

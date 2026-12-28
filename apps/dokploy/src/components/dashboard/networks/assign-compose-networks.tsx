@@ -29,7 +29,8 @@ import {
 	PopoverTrigger,
 } from "~/components/ui/popover";
 import { Switch } from "~/components/ui/switch";
-import { cn } from "~/lib/utils";
+import { t } from "~/lib/i18n";
+import { cn, pluralize } from "~/lib/utils";
 import { api } from "~/utils/api";
 
 interface Props {
@@ -126,11 +127,12 @@ export const AssignComposeNetworks = ({ composeId }: Props) => {
 				composeId,
 				serviceNetworks,
 			});
-			toast.success("Networks updated. Redeploy the compose to apply them.");
+			toast.success(t("Networks updated. Redeploy the compose to apply them."));
 			await utils.compose.one.invalidate({ composeId });
 		} catch (error) {
-			toast.error("Error updating networks", {
-				description: error instanceof Error ? error.message : "Unknown error",
+			toast.error(t("Error updating networks"), {
+				description:
+					error instanceof Error ? t(error.message) : t("Unknown error"),
 			});
 		}
 	};
@@ -139,10 +141,11 @@ export const AssignComposeNetworks = ({ composeId }: Props) => {
 		<Card className="bg-background">
 			<CardHeader className="flex flex-row items-start justify-between flex-wrap gap-2">
 				<div className="flex flex-col gap-1">
-					<CardTitle className="text-xl">Networks</CardTitle>
+					<CardTitle className="text-xl">{t("Networks")}</CardTitle>
 					<CardDescription>
-						Attach Docker networks per service and detach it from
-						dokploy-network. Takes effect on the next deploy.
+						{t(
+							"Attach Docker networks per service and detach it from dokploy-network. Takes effect on the next deploy.",
+						)}
 					</CardDescription>
 				</div>
 				<Button
@@ -152,16 +155,16 @@ export const AssignComposeNetworks = ({ composeId }: Props) => {
 					onClick={onRetry}
 				>
 					<RefreshCw className="size-4" />
-					Refresh
+					{t("Refresh")}
 				</Button>
 			</CardHeader>
 			<CardContent className="flex flex-col gap-4">
 				{servicesError ? (
 					<div className="flex flex-col gap-3">
 						<AlertBlock type="error">
-							Could not load the compose services. If this compose was just
-							created from a template, it hasn't been cloned yet — click Reload
-							to clone the repository and read its services.
+							{t(
+								"Could not load the compose services. If this compose was just created from a template, it hasn't been cloned yet — click Reload to clone the repository and read its services.",
+							)}
 						</AlertBlock>
 						<div className="flex justify-end">
 							<Button
@@ -171,18 +174,18 @@ export const AssignComposeNetworks = ({ composeId }: Props) => {
 								onClick={onRetry}
 							>
 								<RefreshCw className="size-4" />
-								Reload services
+								{t("Reload services")}
 							</Button>
 						</div>
 					</div>
 				) : isLoadingServices ? (
 					<div className="flex flex-row gap-2 items-center justify-center py-10 text-sm text-muted-foreground">
-						<span>Loading services...</span>
+						<span>{t("Loading services...")}</span>
 						<Loader2 className="animate-spin size-4" />
 					</div>
 				) : !services?.length ? (
 					<span className="py-6 text-center text-sm text-muted-foreground">
-						No services found in this compose.
+						{t("No services found in this compose.")}
 					</span>
 				) : (
 					<Form {...form}>
@@ -206,7 +209,7 @@ export const AssignComposeNetworks = ({ composeId }: Props) => {
 									disabled={!form.formState.isDirty}
 									isLoading={isPending}
 								>
-									Save
+									{t("Save")}
 								</Button>
 							</div>
 						</form>
@@ -252,7 +255,7 @@ const ServiceRow = ({
 						<span className="text-sm font-medium">{service}</span>
 						<div className="flex items-center gap-2">
 							<span className="text-xs text-muted-foreground">
-								Detach dokploy-network
+								{t("Detach dokploy-network")}
 							</span>
 							<FormControl>
 								<Switch
@@ -273,11 +276,13 @@ const ServiceRow = ({
 					render={({ field }) => (
 						<FormItem className="flex items-center justify-between gap-3 space-y-0">
 							<span className="text-sm">
-								Attach to dokploy-network without a domain
+								{t("Attach to dokploy-network without a domain")}
 							</span>
 							<FormControl>
 								<Switch
-									aria-label={`Attach ${service} to dokploy-network`}
+									aria-label={t("Attach {service} to dokploy-network", {
+										service,
+									})}
 									checked={field.value}
 									disabled={detached}
 									onCheckedChange={field.onChange}
@@ -314,10 +319,8 @@ const ServiceRow = ({
 									>
 										<span className="text-muted-foreground">
 											{selectedNetworks.length > 0
-												? `${selectedNetworks.length} network${
-														selectedNetworks.length > 1 ? "s" : ""
-													} selected`
-												: "Select networks..."}
+												? pluralize(selectedNetworks.length, "selected network")
+												: t("Select networks...")}
 										</span>
 										<ChevronsUpDown className="ml-2 size-4 shrink-0 opacity-50" />
 									</Button>
@@ -328,13 +331,13 @@ const ServiceRow = ({
 								>
 									<Command>
 										<CommandInput
-											placeholder="Search networks..."
+											placeholder={t("Search networks...")}
 											className="h-9"
 										/>
 										<CommandList className="max-h-60">
 											{availableNetworks.length === 0 ? (
 												<div className="py-6 text-center text-sm text-muted-foreground">
-													No networks available on this server.
+													{t("No networks available on this server.")}
 												</div>
 											) : (
 												<CommandGroup>

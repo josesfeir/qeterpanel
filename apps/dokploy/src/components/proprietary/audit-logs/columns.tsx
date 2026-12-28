@@ -26,84 +26,139 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from "~/components/ui/dialog";
+import { t } from "~/lib/i18n";
 
 const ACTION_CONFIG: Record<
 	string,
 	{ label: string; icon: React.ElementType; className: string }
 > = {
 	create: {
-		label: "Created",
+		get label() {
+			return t("Created");
+		},
 		icon: PlusCircle,
 		className:
 			"bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
 	},
 	update: {
-		label: "Updated",
+		get label() {
+			return t("Updated");
+		},
 		icon: RefreshCw,
 		className:
 			"bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20",
 	},
 	delete: {
-		label: "Deleted",
+		get label() {
+			return t("Deleted");
+		},
 		icon: Trash2,
 		className: "bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20",
 	},
 	deploy: {
-		label: "Deployed",
+		get label() {
+			return t("Deployed");
+		},
 		icon: Upload,
 		className:
 			"bg-violet-500/10 text-violet-600 dark:text-violet-400 border-violet-500/20",
 	},
 	cancel: {
-		label: "Cancelled",
+		get label() {
+			return t("Cancelled");
+		},
 		icon: XCircle,
 		className:
 			"bg-orange-500/10 text-orange-600 dark:text-orange-400 border-orange-500/20",
 	},
 	redeploy: {
-		label: "Redeployed",
+		get label() {
+			return t("Redeployed");
+		},
 		icon: RotateCcw,
 		className:
 			"bg-violet-500/10 text-violet-600 dark:text-violet-400 border-violet-500/20",
 	},
 	login: {
-		label: "Login",
+		get label() {
+			return t("Login");
+		},
 		icon: LogIn,
 		className:
 			"bg-teal-500/10 text-teal-600 dark:text-teal-400 border-teal-500/20",
 	},
 	logout: {
-		label: "Logout",
+		get label() {
+			return t("Logout");
+		},
 		icon: LogOut,
 		className:
 			"bg-slate-500/10 text-slate-600 dark:text-slate-400 border-slate-500/20",
 	},
 	download: {
-		label: "Downloaded",
+		get label() {
+			return t("Downloaded");
+		},
 		icon: Download,
 		className: "bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/20",
 	},
 };
 
 const RESOURCE_LABELS: Record<string, string> = {
-	project: "Project",
-	service: "Service",
-	environment: "Environment",
-	deployment: "Deployment",
-	user: "User",
-	customRole: "Custom Role",
-	domain: "Domain",
-	certificate: "Certificate",
-	registry: "Registry",
-	server: "Server",
-	sshKey: "SSH Key",
-	gitProvider: "Git Provider",
-	notification: "Notification",
-	settings: "Settings",
-	session: "Session",
-	network: "Network",
-	telemetryProvider: "Logs & Metrics",
-	sandbox: "Sandbox",
+	get project() {
+		return t("Project");
+	},
+	get service() {
+		return t("Service");
+	},
+	get environment() {
+		return t("Environment");
+	},
+	get deployment() {
+		return t("Deployment");
+	},
+	get user() {
+		return t("User");
+	},
+	get customRole() {
+		return t("Custom Role");
+	},
+	get domain() {
+		return t("Domain");
+	},
+	get certificate() {
+		return t("Certificate");
+	},
+	get registry() {
+		return t("Registry");
+	},
+	get server() {
+		return t("Server");
+	},
+	get sshKey() {
+		return t("SSH Key");
+	},
+	get gitProvider() {
+		return t("Git Provider");
+	},
+	get notification() {
+		return t("Notification");
+	},
+	get settings() {
+		return t("Settings");
+	},
+	get session() {
+		return t("Session");
+	},
+	get network() {
+		return t("Network");
+	},
+	get telemetryProvider() {
+		return t("Logs & Metrics");
+	},
+	get sandbox() {
+		return t("Sandbox");
+	},
 };
 
 function MetadataCell({ metadata }: { metadata: string | null }) {
@@ -123,12 +178,12 @@ function MetadataCell({ metadata }: { metadata: string | null }) {
 			<DialogTrigger asChild>
 				<Button variant="ghost" size="sm" className="h-7 gap-1.5 text-xs">
 					<FileJson className="h-3.5 w-3.5" />
-					View
+					{t("View")}
 				</Button>
 			</DialogTrigger>
 			<DialogContent className="max-w-lg">
 				<DialogHeader>
-					<DialogTitle>Metadata</DialogTitle>
+					<DialogTitle>{t("Metadata")}</DialogTitle>
 				</DialogHeader>
 				<CodeEditor
 					value={formatted}
@@ -150,7 +205,7 @@ export const columns: ColumnDef<AuditLog>[] = [
 				variant="ghost"
 				onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
 			>
-				Date
+				{t("Date")}
 				<ArrowUpDown className="ml-2 h-4 w-4" />
 			</Button>
 		),
@@ -167,7 +222,7 @@ export const columns: ColumnDef<AuditLog>[] = [
 				variant="ghost"
 				onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
 			>
-				User
+				{t("User")}
 				<ArrowUpDown className="ml-2 h-4 w-4" />
 			</Button>
 		),
@@ -182,7 +237,7 @@ export const columns: ColumnDef<AuditLog>[] = [
 				variant="ghost"
 				onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
 			>
-				Action
+				{t("Action")}
 				<ArrowUpDown className="ml-2 h-4 w-4" />
 			</Button>
 		),
@@ -205,7 +260,9 @@ export const columns: ColumnDef<AuditLog>[] = [
 	},
 	{
 		accessorKey: "resourceType",
-		header: "Resource",
+		get header() {
+			return t("Resource");
+		},
 		cell: ({ row }) => (
 			<span className="text-sm text-muted-foreground">
 				{RESOURCE_LABELS[row.getValue("resourceType") as string] ??
@@ -215,7 +272,9 @@ export const columns: ColumnDef<AuditLog>[] = [
 	},
 	{
 		accessorKey: "resourceName",
-		header: "Name",
+		get header() {
+			return t("Name");
+		},
 		cell: ({ row }) => (
 			<span className="text-sm font-medium">
 				{(row.getValue("resourceName") as string) ?? "—"}
@@ -224,7 +283,9 @@ export const columns: ColumnDef<AuditLog>[] = [
 	},
 	{
 		accessorKey: "userRole",
-		header: "Role",
+		get header() {
+			return t("Role");
+		},
 		cell: ({ row }) => (
 			<span className="text-sm text-muted-foreground capitalize">
 				{row.getValue("userRole")}
@@ -233,7 +294,9 @@ export const columns: ColumnDef<AuditLog>[] = [
 	},
 	{
 		accessorKey: "metadata",
-		header: "Metadata",
+		get header() {
+			return t("Metadata");
+		},
 		cell: ({ row }) => <MetadataCell metadata={row.getValue("metadata")} />,
 	},
 ];

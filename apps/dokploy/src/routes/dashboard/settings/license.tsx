@@ -2,6 +2,7 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 import { LicenseKeySettings } from "~/components/proprietary/license-keys/license-key";
 import { Card } from "~/components/ui/card";
 import { pageTitle } from "~/lib/head";
+import { t } from "~/lib/i18n";
 
 export const Route = createFileRoute("/dashboard/settings/license")({
 	beforeLoad: async ({ context }) => {
@@ -10,7 +11,7 @@ export const Route = createFileRoute("/dashboard/settings/license")({
 			throw redirect({ to: "/dashboard/settings/profile" });
 		}
 	},
-	head: ({ matches }) => pageTitle(matches, "License"),
+	head: ({ matches }) => pageTitle(matches, t("License")),
 	component: Page,
 });
 

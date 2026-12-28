@@ -7,6 +7,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "~/components/ui/select";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { CPUChart } from "./cpu-chart";
 import { DiskChart } from "./disk-chart";
@@ -28,7 +29,9 @@ const DATA_POINTS_OPTIONS = {
 	"1200": "1200 points",
 	"1600": "1600 points",
 	"2000": "2000 points",
-	all: "All points",
+	get all() {
+		return t("All points");
+	},
 } as const;
 
 interface SystemMetrics {
@@ -136,14 +139,18 @@ export const ShowPaidMonitoring = ({
 			<div className="flex min-h-[55vh] w-full items-center justify-center p-4">
 				<div className="max-w-xl text-center">
 					<p className="mb-2 text-base font-medium leading-none text-muted-foreground">
-						Error fetching metrics{" "}
+						{t("Error fetching metrics")}{" "}
 					</p>
 					<p className="whitespace-pre-line text-sm text-destructive">
 						{queryError instanceof Error
-							? queryError.message
-							: "Failed to fetch metrics, Please check your monitoring Instance is Configured correctly."}
+							? t(queryError.message)
+							: t(
+									"Failed to fetch metrics, Please check your monitoring Instance is Configured correctly.",
+								)}
 					</p>
-					<p className="text-sm text-muted-foreground">URL: {BASE_URL}</p>
+					<p className="text-sm text-muted-foreground">
+						{t("URL:")} {BASE_URL}
+					</p>
 				</div>
 			</div>
 		);
@@ -152,10 +159,14 @@ export const ShowPaidMonitoring = ({
 	return (
 		<div className="space-y-4 pt-5 pb-10 w-full md:px-4">
 			<div className="flex items-center justify-between flex-wrap	 gap-2">
-				<h2 className="text-2xl font-bold tracking-tight">System Monitoring</h2>
+				<h2 className="text-2xl font-bold tracking-tight">
+					{t("System Monitoring")}
+				</h2>
 				<div className="flex items-center gap-4 flex-wrap">
 					<div>
-						<span className="text-sm text-muted-foreground">Data points:</span>
+						<span className="text-sm text-muted-foreground">
+							{t("Data points:")}
+						</span>
 						<Select
 							value={dataPoints}
 							onValueChange={(value: keyof typeof DATA_POINTS_OPTIONS) =>
@@ -163,7 +174,7 @@ export const ShowPaidMonitoring = ({
 							}
 						>
 							<SelectTrigger className="w-[180px]">
-								<SelectValue placeholder="Select points" />
+								<SelectValue placeholder={t("Select points")} />
 							</SelectTrigger>
 							<SelectContent>
 								{Object.entries(DATA_POINTS_OPTIONS).map(([value, label]) => (
@@ -177,7 +188,7 @@ export const ShowPaidMonitoring = ({
 
 					<div>
 						<span className="text-sm text-muted-foreground">
-							Refresh interval:
+							{t("Refresh interval:")}
 						</span>
 						<Select
 							value={refreshInterval}
@@ -186,7 +197,7 @@ export const ShowPaidMonitoring = ({
 							}
 						>
 							<SelectTrigger className="w-[180px]">
-								<SelectValue placeholder="Select interval" />
+								<SelectValue placeholder={t("Select interval")} />
 							</SelectTrigger>
 							<SelectContent>
 								{Object.entries(REFRESH_INTERVALS).map(([value, label]) => (
@@ -205,7 +216,7 @@ export const ShowPaidMonitoring = ({
 				<div className="rounded-lg border text-card-foreground shadow-xs p-6">
 					<div className="flex items-center gap-2">
 						<Clock className="h-4 w-4 text-muted-foreground" />
-						<h3 className="text-sm font-medium">Uptime</h3>
+						<h3 className="text-sm font-medium">{t("Uptime")}</h3>
 					</div>
 					<p className="mt-2 text-2xl font-bold">
 						{formatUptime(metrics.uptime || 0)}
@@ -215,7 +226,7 @@ export const ShowPaidMonitoring = ({
 				<div className="rounded-lg border text-card-foreground shadow-xs p-6">
 					<div className="flex items-center gap-2">
 						<Cpu className="h-4 w-4 text-muted-foreground" />
-						<h3 className="text-sm font-medium">CPU Usage</h3>
+						<h3 className="text-sm font-medium">{t("CPU Usage")}</h3>
 					</div>
 					<p className="mt-2 text-2xl font-bold">{metrics.cpu}%</p>
 				</div>
@@ -223,17 +234,17 @@ export const ShowPaidMonitoring = ({
 				<div className="rounded-lg border text-card-foreground bg-transparent shadow-xs p-6">
 					<div className="flex items-center gap-2">
 						<MemoryStick className="h-4 w-4 text-muted-foreground" />
-						<h3 className="text-sm font-medium">Memory Usage</h3>
+						<h3 className="text-sm font-medium">{t("Memory Usage")}</h3>
 					</div>
 					<p className="mt-2 text-2xl font-bold">
-						{metrics.memUsedGB} GB / {metrics.memTotal} GB
+						{metrics.memUsedGB} {t("GB /")} {metrics.memTotal} {t("GB")}
 					</p>
 				</div>
 
 				<div className="rounded-lg border text-card-foreground shadow-xs p-6">
 					<div className="flex items-center gap-2">
 						<HardDrive className="h-4 w-4 text-muted-foreground" />
-						<h3 className="text-sm font-medium">Disk Usage</h3>
+						<h3 className="text-sm font-medium">{t("Disk Usage")}</h3>
 					</div>
 					<p className="mt-2 text-2xl font-bold">{metrics.diskUsed}%</p>
 				</div>
@@ -241,23 +252,24 @@ export const ShowPaidMonitoring = ({
 
 			{/* System Information */}
 			<div className="rounded-lg border text-card-foreground shadow-xs p-6">
-				<h3 className="text-lg font-medium mb-4">System Information</h3>
+				<h3 className="text-lg font-medium mb-4">{t("System Information")}</h3>
 				<div className="grid gap-4 md:grid-cols-2">
 					<div>
 						<h4 className="text-sm font-medium text-muted-foreground">CPU</h4>
 						<p className="mt-1">{metrics.cpuModel}</p>
 						<p className="text-sm text-muted-foreground mt-1">
-							{metrics.cpuPhysicalCores} Physical Cores ({metrics.cpuCores}{" "}
-							Threads) @ {metrics.cpuSpeed}GHz
+							{metrics.cpuPhysicalCores} {t("Physical Cores (")}
+							{metrics.cpuCores} {t("Threads) @")} {metrics.cpuSpeed}
+							{t("GHz")}
 						</p>
 					</div>
 					<div>
 						<h4 className="text-sm font-medium text-muted-foreground">
-							Operating System
+							{t("Operating System")}
 						</h4>
 						<p className="mt-1">{metrics.distro}</p>
 						<p className="text-sm text-muted-foreground mt-1">
-							Kernel: {metrics.kernel} ({metrics.arch})
+							{t("Kernel:")} {metrics.kernel} ({metrics.arch})
 						</p>
 					</div>
 				</div>

@@ -24,6 +24,7 @@ import {
 	FormMessage,
 } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const AddSecuritychema = z.object({
@@ -81,7 +82,9 @@ export const HandleSecurity = ({
 			securityId: securityId || "",
 		})
 			.then(async () => {
-				toast.success(securityId ? "Security Updated" : "Security Created");
+				toast.success(
+					securityId ? t("Security Updated") : t("Security Created"),
+				);
 				await utils.application.one.invalidate({
 					applicationId,
 				});
@@ -94,8 +97,8 @@ export const HandleSecurity = ({
 			.catch(() => {
 				toast.error(
 					securityId
-						? "Error updating the security"
-						: "Error creating security",
+						? t("Error updating the security")
+						: t("Error creating security"),
 				);
 			});
 	};
@@ -117,12 +120,13 @@ export const HandleSecurity = ({
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-lg">
 				<DialogHeader>
-					<DialogTitle>Security</DialogTitle>
+					<DialogTitle>{t("Security")}</DialogTitle>
 					<DialogDescription>
-						{securityId ? "Update" : "Add"} security to your application
+						{securityId ? t("Update") : t("Add")}{" "}
+						{t("security to your application")}
 					</DialogDescription>
 				</DialogHeader>
-				{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
+				{isError && <AlertBlock type="error">{t(error?.message)}</AlertBlock>}
 
 				<Form {...form}>
 					<form
@@ -136,7 +140,7 @@ export const HandleSecurity = ({
 								name="username"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Username</FormLabel>
+										<FormLabel>{t("Username")}</FormLabel>
 										<FormControl>
 											<Input placeholder="test1" {...field} />
 										</FormControl>
@@ -150,7 +154,7 @@ export const HandleSecurity = ({
 								name="password"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Password</FormLabel>
+										<FormLabel>{t("Password")}</FormLabel>
 										<FormControl>
 											<Input placeholder="test" type="password" {...field} />
 										</FormControl>
@@ -168,7 +172,7 @@ export const HandleSecurity = ({
 							form="hook-form-add-security"
 							type="submit"
 						>
-							{securityId ? "Update" : "Create"}
+							{securityId ? t("Update") : t("Create")}
 						</Button>
 					</DialogFooter>
 				</Form>

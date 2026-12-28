@@ -7,6 +7,7 @@ import {
 	DialogTrigger,
 } from "~/components/ui/dialog";
 import { DropdownMenuItem } from "~/components/ui/dropdown-menu";
+import { t } from "~/lib/i18n";
 import { GPUSupport } from "./gpu-support";
 
 export const GPUSupportModal = () => {
@@ -19,13 +20,13 @@ export const GPUSupportModal = () => {
 					className="w-full cursor-pointer"
 					onSelect={(e) => e.preventDefault()}
 				>
-					<span>GPU Setup</span>
+					<span>{t("GPU Setup")}</span>
 				</DropdownMenuItem>
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-4xl">
 				<DialogHeader>
 					<DialogTitle className="flex items-center gap-2">
-						QeterPanel Server GPU Setup
+						{t("QeterPanel Server GPU Setup")}
 					</DialogTitle>
 				</DialogHeader>
 

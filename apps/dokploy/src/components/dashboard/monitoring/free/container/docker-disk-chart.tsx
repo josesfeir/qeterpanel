@@ -6,6 +6,7 @@ import {
 	ChartTooltip,
 	ChartTooltipContent,
 } from "~/components/ui/chart";
+import { t } from "~/lib/i18n";
 import type { DockerStatsJSON } from "./show-free-container-monitoring";
 
 interface Props {
@@ -15,7 +16,9 @@ interface Props {
 
 const chartConfig = {
 	usedGb: {
-		label: "Used (GB)",
+		get label() {
+			return t("Used (GB)");
+		},
 		color: "hsl(var(--chart-3))",
 	},
 } satisfies ChartConfig;
@@ -64,7 +67,7 @@ export const DockerDiskChart = ({ accumulativeData, diskTotal }: Props) => {
 								return time ? format(new Date(time), "PPpp") : "";
 							}}
 							formatter={(value) => {
-								return [`${value} GB`, "Used"];
+								return [`${value} GB`, t("Used")];
 							}}
 						/>
 					}

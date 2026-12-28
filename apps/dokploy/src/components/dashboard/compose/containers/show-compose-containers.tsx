@@ -38,6 +38,7 @@ import {
 	TableHeader,
 	TableRow,
 } from "~/components/ui/table";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const DockerLogsId = lazy(() =>
@@ -75,10 +76,11 @@ export const ShowComposeContainers = ({
 		<Card className="bg-background">
 			<CardHeader className="flex flex-row items-center justify-between">
 				<div>
-					<CardTitle className="text-xl">Containers</CardTitle>
+					<CardTitle className="text-xl">{t("Containers")}</CardTitle>
 					<CardDescription>
-						Inspect each container in this compose and run basic lifecycle
-						actions.
+						{t(
+							"Inspect each container in this compose and run basic lifecycle actions.",
+						)}
 					</CardDescription>
 				</div>
 				<Button
@@ -98,7 +100,9 @@ export const ShowComposeContainers = ({
 				) : !data || data.length === 0 ? (
 					<div className="flex items-center justify-center h-[20vh]">
 						<span className="text-muted-foreground">
-							No containers found. Deploy the compose to see containers here.
+							{t(
+								"No containers found. Deploy the compose to see containers here.",
+							)}
 						</span>
 					</div>
 				) : (
@@ -106,11 +110,11 @@ export const ShowComposeContainers = ({
 						<Table>
 							<TableHeader>
 								<TableRow>
-									<TableHead>Name</TableHead>
-									<TableHead>State</TableHead>
-									<TableHead>Status</TableHead>
-									{appType === "stack" && <TableHead>Node</TableHead>}
-									<TableHead>Container ID</TableHead>
+									<TableHead>{t("Name")}</TableHead>
+									<TableHead>{t("State")}</TableHead>
+									<TableHead>{t("Status")}</TableHead>
+									{appType === "stack" && <TableHead>{t("Node")}</TableHead>}
+									<TableHead>{t("Container ID")}</TableHead>
 									<TableHead className="text-right" />
 								</TableRow>
 							</TableHeader>
@@ -164,20 +168,39 @@ const ContainerRow = ({
 	const killMutation = api.docker.killContainer.useMutation();
 
 	const handleAction = async (
-		action: string,
+		action: "restart" | "start" | "stop" | "kill",
 		mutationFn: typeof restartMutation,
 	) => {
+		const messages = {
+			restart: {
+				success: t("Container restarted successfully"),
+				error: t("Failed to restart container"),
+			},
+			start: {
+				success: t("Container started successfully"),
+				error: t("Failed to start container"),
+			},
+			stop: {
+				success: t("Container stopped successfully"),
+				error: t("Failed to stop container"),
+			},
+			kill: {
+				success: t("Container killed successfully"),
+				error: t("Failed to kill container"),
+			},
+		}[action];
+
 		setActionLoading(action);
 		try {
 			await mutationFn.mutateAsync({
 				containerId: container.containerId,
 				serverId,
 			});
-			toast.success(`Container ${action} successfully`);
+			toast.success(messages.success);
 			onActionComplete();
 		} catch (error) {
 			toast.error(
-				`Failed to ${action} container: ${error instanceof Error ? error.message : "Unknown error"}`,
+				`${messages.error}: ${error instanceof Error ? t(error.message) : t("Unknown error")}`,
 			);
 		} finally {
 			setActionLoading(null);
@@ -225,13 +248,13 @@ const ContainerRow = ({
 								</Button>
 							</DropdownMenuTrigger>
 							<DropdownMenuContent align="end">
-								<DropdownMenuLabel>Actions</DropdownMenuLabel>
+								<DropdownMenuLabel>{t("Actions")}</DropdownMenuLabel>
 								<DialogTrigger asChild>
 									<DropdownMenuItem
 										className="cursor-pointer"
 										onSelect={(e) => e.preventDefault()}
 									>
-										View Logs
+										{t("View Logs")}
 									</DropdownMenuItem>
 								</DialogTrigger>
 								<ShowContainerConfig
@@ -251,7 +274,7 @@ const ContainerRow = ({
 									serverId={serverId || ""}
 									serviceId={serviceId}
 								>
-									Terminal
+									{t("Terminal")}
 								</DockerTerminalModal>
 								<DropdownMenuSeparator />
 								<DropdownMenuItem
@@ -259,35 +282,37 @@ const ContainerRow = ({
 									disabled={actionLoading !== null}
 									onClick={() => handleAction("restart", restartMutation)}
 								>
-									Restart
+									{t("Restart")}
 								</DropdownMenuItem>
 								<DropdownMenuItem
 									className="cursor-pointer"
 									disabled={actionLoading !== null}
 									onClick={() => handleAction("start", startMutation)}
 								>
-									Start
+									{t("Start")}
 								</DropdownMenuItem>
 								<DropdownMenuItem
 									className="cursor-pointer"
 									disabled={actionLoading !== null}
 									onClick={() => handleAction("stop", stopMutation)}
 								>
-									Stop
+									{t("Stop")}
 								</DropdownMenuItem>
 								<DropdownMenuItem
 									className="cursor-pointer text-destructive focus:text-destructive"
 									disabled={actionLoading !== null}
 									onClick={() => handleAction("kill", killMutation)}
 								>
-									Kill
+									{t("Kill")}
 								</DropdownMenuItem>
 							</DropdownMenuContent>
 						</DropdownMenu>
 						<DialogContent className="sm:max-w-7xl">
 							<DialogHeader>
-								<DialogTitle>View Logs</DialogTitle>
-								<DialogDescription>Logs for {container.name}</DialogDescription>
+								<DialogTitle>{t("View Logs")}</DialogTitle>
+								<DialogDescription>
+									{t("Logs for")} {container.name}
+								</DialogDescription>
 							</DialogHeader>
 							<div className="flex flex-col gap-4 pt-2.5">
 								<Suspense>

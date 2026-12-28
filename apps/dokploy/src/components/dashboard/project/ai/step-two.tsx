@@ -15,6 +15,7 @@ import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "~/components/ui/radio-group";
 import { ScrollArea } from "~/components/ui/scroll-area";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import type { TemplateInfo } from "./template-generator";
 
@@ -47,8 +48,8 @@ export const StepTwo = ({ templateInfo, setTemplateInfo }: StepProps) => {
 				});
 			})
 			.catch((error) => {
-				toast.error("Error generating suggestions", {
-					description: error.message,
+				toast.error(t("Error generating suggestions"), {
+					description: t(error.message),
 				});
 			});
 	}, [templateInfo.userInput]);
@@ -177,9 +178,9 @@ export const StepTwo = ({ templateInfo, setTemplateInfo }: StepProps) => {
 		return (
 			<div className="flex flex-col items-center justify-center h-full space-y-4">
 				<Bot className="w-16 h-16 text-primary animate-pulse" />
-				<h2 className="text-2xl font-semibold animate-pulse">Error</h2>
+				<h2 className="text-2xl font-semibold animate-pulse">{t("Error")}</h2>
 				<AlertBlock type="error">
-					{error?.message || "Error generating suggestions"}
+					{t(error?.message) || t("Error generating suggestions")}
 				</AlertBlock>
 			</div>
 		);
@@ -189,10 +190,10 @@ export const StepTwo = ({ templateInfo, setTemplateInfo }: StepProps) => {
 			<div className="flex flex-col items-center justify-center h-full space-y-4">
 				<Bot className="w-16 h-16 text-primary animate-pulse" />
 				<h2 className="text-2xl font-semibold animate-pulse">
-					AI is processing your request
+					{t("AI is processing your request")}
 				</h2>
 				<p className="text-muted-foreground">
-					Generating template suggestions based on your input...
+					{t("Generating template suggestions based on your input...")}
 				</p>
 				<pre className="whitespace-normal">{templateInfo.userInput}</pre>
 			</div>
@@ -203,10 +204,14 @@ export const StepTwo = ({ templateInfo, setTemplateInfo }: StepProps) => {
 		<div className="flex flex-col h-full gap-6">
 			<div className="grow overflow-auto pb-8">
 				<div className="space-y-6">
-					<h2 className="text-lg font-semibold">Step 2: Choose a Variant</h2>
+					<h2 className="text-lg font-semibold">
+						{t("Step 2: Choose a Variant")}
+					</h2>
 					{!selectedVariant && (
 						<div className="space-y-4">
-							<div>Based on your input, we suggest the following variants:</div>
+							<div>
+								{t("Based on your input, we suggest the following variants:")}
+							</div>
 							<RadioGroup
 								// value={selectedVariant?.}
 								onValueChange={(value) => {
@@ -252,7 +257,7 @@ export const StepTwo = ({ templateInfo, setTemplateInfo }: StepProps) => {
 							<ScrollArea>
 								<Accordion type="single" collapsible className="w-full">
 									<AccordionItem value="description">
-										<AccordionTrigger>Description</AccordionTrigger>
+										<AccordionTrigger>{t("Description")}</AccordionTrigger>
 										<AccordionContent>
 											<ScrollArea className="w-full rounded-md border p-4">
 												<ReactMarkdown className="text-muted-foreground text-sm">
@@ -262,7 +267,7 @@ export const StepTwo = ({ templateInfo, setTemplateInfo }: StepProps) => {
 										</AccordionContent>
 									</AccordionItem>
 									<AccordionItem value="docker-compose">
-										<AccordionTrigger>Docker Compose</AccordionTrigger>
+										<AccordionTrigger>{t("Docker Compose")}</AccordionTrigger>
 										<AccordionContent>
 											<CodeEditor
 												value={selectedVariant?.dockerCompose}
@@ -282,7 +287,9 @@ export const StepTwo = ({ templateInfo, setTemplateInfo }: StepProps) => {
 										</AccordionContent>
 									</AccordionItem>
 									<AccordionItem value="env-variables">
-										<AccordionTrigger>Environment Variables</AccordionTrigger>
+										<AccordionTrigger>
+											{t("Environment Variables")}
+										</AccordionTrigger>
 										<AccordionContent>
 											<ScrollArea className="w-full rounded-md border">
 												<div className="p-4 space-y-4">
@@ -300,7 +307,7 @@ export const StepTwo = ({ templateInfo, setTemplateInfo }: StepProps) => {
 																		e.target.value,
 																	)
 																}
-																placeholder="Variable Name"
+																placeholder={t("Variable Name")}
 																className="flex-1"
 															/>
 															<div className="relative">
@@ -314,7 +321,7 @@ export const StepTwo = ({ templateInfo, setTemplateInfo }: StepProps) => {
 																			e.target.value,
 																		)
 																	}
-																	placeholder="Variable Value"
+																	placeholder={t("Variable Value")}
 																/>
 															</div>
 															<Button
@@ -335,14 +342,14 @@ export const StepTwo = ({ templateInfo, setTemplateInfo }: StepProps) => {
 														onClick={addEnvVariable}
 													>
 														<PlusCircle className="h-4 w-4 mr-2" />
-														Add Variable
+														{t("Add Variable")}
 													</Button>
 												</div>
 											</ScrollArea>
 										</AccordionContent>
 									</AccordionItem>
 									<AccordionItem value="domains">
-										<AccordionTrigger>Domains</AccordionTrigger>
+										<AccordionTrigger>{t("Domains")}</AccordionTrigger>
 										<AccordionContent>
 											<ScrollArea className="w-full rounded-md border">
 												<div className="p-4 space-y-4">
@@ -360,7 +367,7 @@ export const StepTwo = ({ templateInfo, setTemplateInfo }: StepProps) => {
 																		e.target.value,
 																	)
 																}
-																placeholder="Domain Host"
+																placeholder={t("Domain Host")}
 																className="flex-1"
 															/>
 															<Input
@@ -373,7 +380,7 @@ export const StepTwo = ({ templateInfo, setTemplateInfo }: StepProps) => {
 																		Number.parseInt(e.target.value),
 																	)
 																}
-																placeholder="Port"
+																placeholder={t("Port")}
 																className="w-24"
 															/>
 															<Input
@@ -385,7 +392,7 @@ export const StepTwo = ({ templateInfo, setTemplateInfo }: StepProps) => {
 																		e.target.value,
 																	)
 																}
-																placeholder="Service Name"
+																placeholder={t("Service Name")}
 																className="flex-1"
 															/>
 															<Button
@@ -406,14 +413,16 @@ export const StepTwo = ({ templateInfo, setTemplateInfo }: StepProps) => {
 														onClick={addDomain}
 													>
 														<PlusCircle className="h-4 w-4 mr-2" />
-														Add Domain
+														{t("Add Domain")}
 													</Button>
 												</div>
 											</ScrollArea>
 										</AccordionContent>
 									</AccordionItem>
 									<AccordionItem value="mounts">
-										<AccordionTrigger>Configuration Files</AccordionTrigger>
+										<AccordionTrigger>
+											{t("Configuration Files")}
+										</AccordionTrigger>
 										<AccordionContent>
 											<ScrollArea className="w-full rounded-md border">
 												<div className="p-4 space-y-4">
@@ -421,8 +430,9 @@ export const StepTwo = ({ templateInfo, setTemplateInfo }: StepProps) => {
 													selectedVariant?.configFiles?.length > 0 ? (
 														<>
 															<div className="text-sm text-muted-foreground mb-4">
-																This template requires the following
-																configuration files to be mounted:
+																{t(
+																	"This template requires the following configuration files to be mounted:",
+																)}
 															</div>
 															{selectedVariant?.configFiles?.map(
 																(config, index) => (
@@ -436,7 +446,7 @@ export const StepTwo = ({ templateInfo, setTemplateInfo }: StepProps) => {
 																					{config.filePath}
 																				</Label>
 																				<p className="text-xs text-muted-foreground">
-																					Will be mounted as: ../files
+																					{t("Will be mounted as: ../files")}
 																					{config.filePath}
 																				</p>
 																			</div>
@@ -472,12 +482,14 @@ export const StepTwo = ({ templateInfo, setTemplateInfo }: StepProps) => {
 													) : (
 														<div className="text-center text-muted-foreground py-8">
 															<p>
-																This template doesn't require any configuration
-																files.
+																{t(
+																	"This template doesn't require any configuration files.",
+																)}
 															</p>
 															<p className="text-sm mt-2">
-																All necessary configurations are handled through
-																environment variables.
+																{t(
+																	"All necessary configurations are handled through environment variables.",
+																)}
 															</p>
 														</div>
 													)}
@@ -501,7 +513,7 @@ export const StepTwo = ({ templateInfo, setTemplateInfo }: StepProps) => {
 							}}
 							variant="outline"
 						>
-							Change Variant
+							{t("Change Variant")}
 						</Button>
 					)}
 				</div>

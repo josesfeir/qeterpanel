@@ -15,6 +15,7 @@ import {
 	FormMessage,
 } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const optionalNumber = z
@@ -117,11 +118,13 @@ export const HealthCheckForm = ({ id, type }: HealthCheckFormProps) => {
 				healthCheckSwarm: normalizedHealthCheck ?? null,
 			});
 
-			toast.success("Health check updated successfully");
+			toast.success(t("Health check updated successfully"));
 			refetch();
 		} catch (error) {
 			toast.error(
-				error instanceof Error ? error.message : "Error updating health check",
+				error instanceof Error
+					? t(error.message)
+					: t("Error updating health check"),
 			);
 		} finally {
 			setIsLoading(false);
@@ -149,11 +152,11 @@ export const HealthCheckForm = ({ id, type }: HealthCheckFormProps) => {
 		<Form {...form}>
 			<form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
 				<div>
-					<FormLabel>Test Commands</FormLabel>
+					<FormLabel>{t("Test Commands")}</FormLabel>
 					<FormDescription>
-						Add one array item per field, paste a JSON array into one field, or
-						enter a single shell command. Example: ["CMD-SHELL", "curl -f
-						http://localhost:3000/health"]
+						{t(
+							'Add one array item per field, paste a JSON array into one field, or enter a single shell command. Example: ["CMD-SHELL", "curl -f http://localhost:3000/health"]',
+						)}
 					</FormDescription>
 					<div className="space-y-2 mt-2">
 						{testCommands.map((cmd: string, index: number) => (
@@ -163,8 +166,8 @@ export const HealthCheckForm = ({ id, type }: HealthCheckFormProps) => {
 									onChange={(e) => updateTestCommand(index, e.target.value)}
 									placeholder={
 										index === 0
-											? "CMD-SHELL"
-											: "curl -f http://localhost:3000/health"
+											? t("CMD-SHELL")
+											: t("curl -f http://localhost:3000/health")
 									}
 								/>
 								<Button
@@ -173,7 +176,7 @@ export const HealthCheckForm = ({ id, type }: HealthCheckFormProps) => {
 									size="sm"
 									onClick={() => removeTestCommand(index)}
 								>
-									Remove
+									{t("Remove")}
 								</Button>
 							</div>
 						))}
@@ -183,7 +186,7 @@ export const HealthCheckForm = ({ id, type }: HealthCheckFormProps) => {
 							size="sm"
 							onClick={addTestCommand}
 						>
-							Add Command
+							{t("Add Command")}
 						</Button>
 					</div>
 				</div>
@@ -193,9 +196,11 @@ export const HealthCheckForm = ({ id, type }: HealthCheckFormProps) => {
 					name="Interval"
 					render={({ field }) => (
 						<FormItem>
-							<FormLabel>Interval (nanoseconds)</FormLabel>
+							<FormLabel>{t("Interval (nanoseconds)")}</FormLabel>
 							<FormDescription>
-								Time between health checks (e.g., 10000000000 for 10 seconds)
+								{t(
+									"Time between health checks (e.g., 10000000000 for 10 seconds)",
+								)}
 							</FormDescription>
 							<FormControl>
 								<Input
@@ -215,9 +220,9 @@ export const HealthCheckForm = ({ id, type }: HealthCheckFormProps) => {
 					name="Timeout"
 					render={({ field }) => (
 						<FormItem>
-							<FormLabel>Timeout (nanoseconds)</FormLabel>
+							<FormLabel>{t("Timeout (nanoseconds)")}</FormLabel>
 							<FormDescription>
-								Maximum time to wait for health check response
+								{t("Maximum time to wait for health check response")}
 							</FormDescription>
 							<FormControl>
 								<Input
@@ -237,9 +242,9 @@ export const HealthCheckForm = ({ id, type }: HealthCheckFormProps) => {
 					name="StartPeriod"
 					render={({ field }) => (
 						<FormItem>
-							<FormLabel>Start Period (nanoseconds)</FormLabel>
+							<FormLabel>{t("Start Period (nanoseconds)")}</FormLabel>
 							<FormDescription>
-								Initial grace period before health checks begin
+								{t("Initial grace period before health checks begin")}
 							</FormDescription>
 							<FormControl>
 								<Input
@@ -259,10 +264,11 @@ export const HealthCheckForm = ({ id, type }: HealthCheckFormProps) => {
 					name="Retries"
 					render={({ field }) => (
 						<FormItem>
-							<FormLabel>Retries</FormLabel>
+							<FormLabel>{t("Retries")}</FormLabel>
 							<FormDescription>
-								Number of consecutive failures needed to consider container
-								unhealthy
+								{t(
+									"Number of consecutive failures needed to consider container unhealthy",
+								)}
 							</FormDescription>
 							<FormControl>
 								<Input
@@ -291,10 +297,10 @@ export const HealthCheckForm = ({ id, type }: HealthCheckFormProps) => {
 							});
 						}}
 					>
-						Clear
+						{t("Clear")}
 					</Button>
 					<Button type="submit" isLoading={isLoading}>
-						Save Health Check
+						{t("Save Health Check")}
 					</Button>
 				</div>
 			</form>

@@ -5,6 +5,7 @@ import { TransferOwnership } from "~/components/dashboard/settings/ownership/tra
 import { DeleteAccount } from "~/components/dashboard/settings/profile/delete-account";
 import { ProfileForm } from "~/components/dashboard/settings/profile/profile-form";
 import { pageTitle } from "~/lib/head";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 export const Route = createFileRoute("/dashboard/settings/profile")({
@@ -14,7 +15,7 @@ export const Route = createFileRoute("/dashboard/settings/profile")({
 			context.trpc.user.get.prefetch(),
 		]);
 	},
-	head: ({ matches }) => pageTitle(matches, "Profile"),
+	head: ({ matches }) => pageTitle(matches, t("Profile")),
 	component: Page,
 });
 

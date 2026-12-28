@@ -24,6 +24,7 @@ import {
 	FormMessage,
 } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const Schema = z.object({
@@ -79,11 +80,11 @@ export const EditGithubProvider = ({ githubId }: Props) => {
 		})
 			.then(async () => {
 				await utils.gitProvider.getAll.invalidate();
-				toast.success("Github updated successfully");
+				toast.success(t("Github updated successfully"));
 				setIsOpen(false);
 			})
 			.catch(() => {
-				toast.error("Error updating Github");
+				toast.error(t("Error updating Github"));
 			});
 	};
 
@@ -97,11 +98,11 @@ export const EditGithubProvider = ({ githubId }: Props) => {
 			<DialogContent className="sm:max-w-2xl ">
 				<DialogHeader>
 					<DialogTitle className="flex items-center gap-2">
-						Update Github <GithubIcon className="size-5" />
+						{t("Update Github")} <GithubIcon className="size-5" />
 					</DialogTitle>
 				</DialogHeader>
 
-				{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
+				{isError && <AlertBlock type="error">{t(error?.message)}</AlertBlock>}
 				<Form {...form}>
 					<form
 						id="hook-form-add-github"
@@ -115,10 +116,10 @@ export const EditGithubProvider = ({ githubId }: Props) => {
 									name="name"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Name</FormLabel>
+											<FormLabel>{t("Name")}</FormLabel>
 											<FormControl>
 												<Input
-													placeholder="Random Name eg(my-personal-account)"
+													placeholder={t("Random Name eg(my-personal-account)")}
 													{...field}
 												/>
 											</FormControl>
@@ -131,10 +132,10 @@ export const EditGithubProvider = ({ githubId }: Props) => {
 									name="appName"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>App Name</FormLabel>
+											<FormLabel>{t("App Name")}</FormLabel>
 											<FormControl>
 												<Input
-													placeholder="pp Name eg(my-personal)"
+													placeholder={t("pp Name eg(my-personal)")}
 													{...field}
 												/>
 											</FormControl>
@@ -144,11 +145,12 @@ export const EditGithubProvider = ({ githubId }: Props) => {
 								/>
 
 								<div className="flex flex-col gap-2">
-									<span className="text-sm font-medium">GitHub URL</span>
+									<span className="text-sm font-medium">{t("GitHub URL")}</span>
 									<Input value={github?.githubUrl ?? ""} readOnly />
 									<span className="text-muted-foreground text-xs">
-										Set when the app was created and not editable, the app
-										credentials belong to this instance.
+										{t(
+											"Set when the app was created and not editable, the app credentials belong to this instance.",
+										)}
 									</span>
 								</div>
 
@@ -162,17 +164,19 @@ export const EditGithubProvider = ({ githubId }: Props) => {
 												githubId,
 											})
 												.then(async (message) => {
-													toast.info(`Message: ${message}`);
+													toast.info(t("Message: {message}", { message }));
 												})
 												.catch((error) => {
-													toast.error(`Error: ${error.message}`);
+													toast.error(
+														t("Error: {message}", { message: error.message }),
+													);
 												});
 										}}
 									>
-										Test Connection
+										{t("Test Connection")}
 									</Button>
 									<Button type="submit" isLoading={form.formState.isSubmitting}>
-										Update
+										{t("Update")}
 									</Button>
 								</div>
 							</div>

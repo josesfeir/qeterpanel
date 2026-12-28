@@ -1,6 +1,7 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { ShowGitProviders } from "~/components/dashboard/settings/git/show-git-providers";
 import { pageTitle } from "~/lib/head";
+import { t } from "~/lib/i18n";
 
 export const Route = createFileRoute("/dashboard/settings/git-providers")({
 	validateSearch: (
@@ -27,7 +28,7 @@ export const Route = createFileRoute("/dashboard/settings/git-providers")({
 			context.trpc.settings.isCloud.prefetch(),
 		]);
 	},
-	head: ({ matches }) => pageTitle(matches, "Git Providers"),
+	head: ({ matches }) => pageTitle(matches, t("Git Providers")),
 	component: Page,
 });
 

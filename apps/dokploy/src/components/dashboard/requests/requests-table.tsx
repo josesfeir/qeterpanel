@@ -50,6 +50,7 @@ import {
 	TableHeader,
 	TableRow,
 } from "~/components/ui/table";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { columns, getStatusColor } from "./columns";
 import type { LogEntry } from "./show-requests";
@@ -193,7 +194,7 @@ export const RequestsTable = ({ dateRange }: RequestsTableProps) => {
 					<div className="flex flex-col gap-4  w-full overflow-auto">
 						<div className="flex items-center gap-2 max-sm:flex-wrap">
 							<Input
-								placeholder="Filter by hostname..."
+								placeholder={t("Filter by hostname...")}
 								value={search}
 								onChange={(event) => setSearch(event.target.value)}
 								className="md:max-w-sm"
@@ -201,7 +202,7 @@ export const RequestsTable = ({ dateRange }: RequestsTableProps) => {
 							<DataTableFacetedFilter
 								value={statusFilter}
 								setValue={setStatusFilter}
-								title="Status"
+								title={t("Status")}
 								options={priorities}
 							/>
 							<DropdownMenu>
@@ -210,7 +211,7 @@ export const RequestsTable = ({ dateRange }: RequestsTableProps) => {
 										variant="outline"
 										className="sm:ml-auto max-sm:w-full"
 									>
-										Columns <ChevronDown className="ml-2 h-4 w-4" />
+										{t("Columns")} <ChevronDown className="ml-2 h-4 w-4" />
 									</Button>
 								</DropdownMenuTrigger>
 								<DropdownMenuContent align="end">
@@ -284,18 +285,18 @@ export const RequestsTable = ({ dateRange }: RequestsTableProps) => {
 												{isLoading ? (
 													<div className="w-full flex gap-4 items-center justify-center h-[55vh] text-muted-foreground">
 														<Loader2 className="size-4 animate-spin" />
-														<span>Loading requests...</span>
+														<span>{t("Loading requests...")}</span>
 													</div>
 												) : isError ? (
 													<div className="w-full flex items-center justify-center h-[55vh]">
 														<AlertBlock type="error" className="w-full">
-															{error?.message}
+															{t(error?.message)}
 														</AlertBlock>
 													</div>
 												) : (
 													<div className="w-full flex-col gap-2 flex items-center justify-center h-[55vh]">
 														<span className="text-muted-foreground text-lg font-medium">
-															No results.
+															{t("No results.")}
 														</span>
 													</div>
 												)}
@@ -308,17 +309,17 @@ export const RequestsTable = ({ dateRange }: RequestsTableProps) => {
 						<div className="flex items-center justify-end space-x-2 py-4">
 							{statsLogs?.totalCount && (
 								<span className="text-muted-foreground text-sm">
-									Showing{" "}
+									{t("Showing")}{" "}
 									{Math.min(
 										pagination.pageIndex * pagination.pageSize + 1,
 										statsLogs.totalCount,
 									)}{" "}
-									to{" "}
+									{t("to")}{" "}
 									{Math.min(
 										(pagination.pageIndex + 1) * pagination.pageSize,
 										statsLogs.totalCount,
 									)}{" "}
-									of {statsLogs.totalCount} entries
+									{t("of")} {statsLogs.totalCount} {t("entries")}
 								</span>
 							)}
 							<div className="space-x-2 flex flex-wrap">
@@ -328,7 +329,7 @@ export const RequestsTable = ({ dateRange }: RequestsTableProps) => {
 									onClick={() => table.previousPage()}
 									disabled={!table.getCanPreviousPage()}
 								>
-									Previous
+									{t("Previous")}
 								</Button>
 								<Button
 									variant="outline"
@@ -336,7 +337,7 @@ export const RequestsTable = ({ dateRange }: RequestsTableProps) => {
 									onClick={() => table.nextPage()}
 									disabled={!table.getCanNextPage()}
 								>
-									Next
+									{t("Next")}
 								</Button>
 							</div>
 						</div>
@@ -349,9 +350,9 @@ export const RequestsTable = ({ dateRange }: RequestsTableProps) => {
 			>
 				<SheetContent className="w-full sm:max-w-[740px]! flex flex-col">
 					<SheetHeader>
-						<SheetTitle>Request log</SheetTitle>
+						<SheetTitle>{t("Request log")}</SheetTitle>
 						<SheetDescription>
-							Details of the request log entry.
+							{t("Details of the request log entry.")}
 						</SheetDescription>
 					</SheetHeader>
 					<ScrollArea className="grow min-h-0">
@@ -368,7 +369,7 @@ export const RequestsTable = ({ dateRange }: RequestsTableProps) => {
 														<Copy
 															onClick={() => {
 																copy(value);
-																toast.success("Copied to clipboard");
+																toast.success(t("Copied to clipboard"));
 															}}
 															className="h-4 w-4 text-muted-foreground cursor-pointer"
 														/>
@@ -405,7 +406,7 @@ export const RequestsTable = ({ dateRange }: RequestsTableProps) => {
 							}}
 						>
 							<Download className="h-4 w-4" />
-							Download as JSON
+							{t("Download as JSON")}
 						</Button>
 					</SheetFooter>
 				</SheetContent>

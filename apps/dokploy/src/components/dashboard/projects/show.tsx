@@ -196,7 +196,7 @@ export const ShowProjects = () => {
 	return (
 		<>
 			<BreadcrumbSidebar
-				list={[{ name: "Projects", href: "/dashboard/projects" }]}
+				list={[{ name: t("Projects"), href: "/dashboard/projects" }]}
 			/>
 			<div className="w-full">
 				<Card className="h-full rounded-md bg-card ring-1 ring-border">

@@ -96,7 +96,7 @@ export const UpdateWebServer = ({
 		try {
 			const response = await fetch("/api/health");
 			if (!response.ok) {
-				throw new Error("Health check failed");
+				throw new Error(t("Health check failed"));
 			}
 
 			toast.success(
@@ -128,7 +128,7 @@ export const UpdateWebServer = ({
 			const message =
 				error instanceof Error && error.message
 					? error.message
-					: "An error occurred while updating the server, please try again.";
+					: t("An error occurred while updating the server, please try again.");
 			toast.error(message);
 		}
 	};

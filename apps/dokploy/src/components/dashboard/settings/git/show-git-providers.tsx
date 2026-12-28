@@ -31,6 +31,7 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { DEFAULT_GITHUB_URL } from "~/utils/github-utils";
 import { AddBitbucketProvider } from "./bitbucket/add-bitbucket-provider";
@@ -59,16 +60,16 @@ export const ShowGitProviders = () => {
 				<div className="rounded-md bg-card  ">
 					<CardHeader className="">
 						<CardTitle className="text-xl flex flex-row gap-2">
-							Git Providers
+							{t("Git Providers")}
 						</CardTitle>
 						<CardDescription>
-							Connect your Git provider for authentication.
+							{t("Connect your Git provider for authentication.")}
 						</CardDescription>
 					</CardHeader>
 					<CardContent className="px-3 sm:px-6 space-y-2 py-8 border-t">
 						{isPending ? (
 							<div className="flex flex-row gap-2 items-center justify-center text-sm text-muted-foreground min-h-[25vh]">
-								<span>Loading...</span>
+								<span>{t("Loading...")}</span>
 								<Loader2 className="animate-spin size-4" />
 							</div>
 						) : (
@@ -77,7 +78,7 @@ export const ShowGitProviders = () => {
 									<div className="flex flex-col items-center gap-3 min-h-[25vh] justify-center">
 										<GitBranch className="size-8 self-center text-muted-foreground" />
 										<span className="text-base text-muted-foreground text-center">
-											No Git Providers configured
+											{t("No Git Providers configured")}
 										</span>
 										{permissions?.gitProviders.create && (
 											<div>
@@ -96,7 +97,7 @@ export const ShowGitProviders = () => {
 									<div className="flex flex-col gap-4 min-h-[25vh]">
 										<div className="flex flex-col gap-2 rounded-lg ">
 											<span className="text-base font-medium">
-												Available Providers
+												{t("Available Providers")}
 											</span>
 											{permissions?.gitProviders.create && (
 												<div className="flex items-center bg-muted p-1 w-full rounded-lg">
@@ -168,7 +169,7 @@ export const ShowGitProviders = () => {
 																			className="text-xs"
 																		>
 																			<Users className="size-3 mr-1" />
-																			Shared
+																			{t("Shared")}
 																		</Badge>
 																	)}
 																</div>
@@ -197,14 +198,16 @@ export const ShowGitProviders = () => {
 																								.then(() => {
 																									toast.success(
 																										checked
-																											? "Provider shared with organization"
-																											: "Provider unshared",
+																											? t(
+																													"Provider shared with organization",
+																												)
+																											: t("Provider unshared"),
 																									);
 																									refetch();
 																								})
 																								.catch(() => {
 																									toast.error(
-																										"Error updating sharing",
+																										t("Error updating sharing"),
 																									);
 																								});
 																						}}
@@ -212,7 +215,7 @@ export const ShowGitProviders = () => {
 																				</div>
 																			</TooltipTrigger>
 																			<TooltipContent>
-																				Share with entire organization
+																				{t("Share with entire organization")}
 																			</TooltipContent>
 																		</Tooltip>
 																	</TooltipProvider>
@@ -220,7 +223,9 @@ export const ShowGitProviders = () => {
 
 																{isBitbucket &&
 																gitProvider.bitbucket?.isDeprecated ? (
-																	<Badge variant="yellow">Deprecated</Badge>
+																	<Badge variant="yellow">
+																		{t("Deprecated")}
+																	</Badge>
 																) : null}
 
 																{!haveGithubRequirements && isGithub && (
@@ -229,7 +234,7 @@ export const ShowGitProviders = () => {
 																			variant="outline"
 																			className="text-xs"
 																		>
-																			Action Required
+																			{t("Action Required")}
 																		</Badge>
 																		<a
 																			href={`${gitProvider?.github?.githubAppName}/installations/new?state=gh_setup:${gitProvider?.github?.githubId}`}
@@ -263,7 +268,7 @@ export const ShowGitProviders = () => {
 																			variant="outline"
 																			className="text-xs"
 																		>
-																			Action Required
+																			{t("Action Required")}
 																		</Badge>
 																		<a
 																			href={`/api/providers/gitlab/authorize?gitlabId=${gitProvider.gitlab?.gitlabId}`}
@@ -312,11 +317,15 @@ export const ShowGitProviders = () => {
 																		)}
 
 																		<DialogAction
-																			title="Delete Git Provider"
+																			title={t("Delete Git Provider")}
 																			description={
 																				gitProvider.sharedWithOrganization
-																					? "This provider is shared with the organization. Deleting it will remove access for all members. Are you sure?"
-																					: "Are you sure you want to delete this Git Provider?"
+																					? t(
+																							"This provider is shared with the organization. Deleting it will remove access for all members. Are you sure?",
+																						)
+																					: t(
+																							"Are you sure you want to delete this Git Provider?",
+																						)
 																			}
 																			type="destructive"
 																			onClick={async () => {
@@ -326,13 +335,15 @@ export const ShowGitProviders = () => {
 																				})
 																					.then(() => {
 																						toast.success(
-																							"Git Provider deleted successfully",
+																							t(
+																								"Git Provider deleted successfully",
+																							),
 																						);
 																						refetch();
 																					})
 																					.catch(() => {
 																						toast.error(
-																							"Error deleting Git Provider",
+																							t("Error deleting Git Provider"),
 																						);
 																					});
 																			}}

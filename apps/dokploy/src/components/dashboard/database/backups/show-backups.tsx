@@ -24,6 +24,7 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { t } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
 import { api } from "~/utils/api";
 import type { ServiceType } from "../../application/advanced/show-resources";
@@ -98,10 +99,11 @@ export const ShowBackups = ({
 		<Card className="bg-background">
 			<CardHeader className="flex flex-row items-center flex-wrap gap-4 justify-between">
 				<div className="flex flex-col gap-1">
-					<CardTitle className="text-xl">Backups</CardTitle>
+					<CardTitle className="text-xl">{t("Backups")}</CardTitle>
 					<CardDescription>
-						Add backups to your database to save the data to a different
-						provider.
+						{t(
+							"Add backups to your database to save the data to a different provider.",
+						)}
 					</CardDescription>
 				</div>
 
@@ -129,15 +131,16 @@ export const ShowBackups = ({
 					<div className="flex flex-col items-center gap-3 min-h-[35vh] justify-center">
 						<DatabaseBackup className="size-8 text-muted-foreground" />
 						<span className="text-base text-muted-foreground text-center">
-							To create a backup it is required to set at least 1 provider.
-							Please, go to{" "}
+							{t(
+								"To create a backup it is required to set at least 1 provider. Please, go to",
+							)}{" "}
 							<Link
 								to="/dashboard/settings/destinations"
 								className="text-foreground"
 							>
-								S3 Destinations
+								{t("S3 Destinations")}
 							</Link>{" "}
-							to do so.
+							{t("to do so.")}
 						</span>
 					</div>
 				) : (
@@ -146,7 +149,7 @@ export const ShowBackups = ({
 							<div className="flex w-full flex-col items-center justify-center gap-3 pt-10">
 								<DatabaseBackup className="size-8 text-muted-foreground" />
 								<span className="text-base text-muted-foreground">
-									No backups configured
+									{t("No backups configured")}
 								</span>
 								<div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
 									<HandleBackup
@@ -168,8 +171,10 @@ export const ShowBackups = ({
 						) : (
 							<div className="flex flex-col pt-2 gap-4">
 								{backupType === "compose" && (
-									<AlertBlock title="Compose Backups">
-										Make sure the compose is running before creating a backup.
+									<AlertBlock title={t("Compose Backups")}>
+										{t(
+											"Make sure the compose is running before creating a backup.",
+										)}
 									</AlertBlock>
 								)}
 								<div className="flex flex-col gap-6">
@@ -219,7 +224,9 @@ export const ShowBackups = ({
 																		)}
 																	/>
 																	<span className="text-xs text-muted-foreground">
-																		{backup.enabled ? "Active" : "Inactive"}
+																		{backup.enabled
+																			? t("Active")
+																			: t("Inactive")}
 																	</span>
 																</div>
 															</div>
@@ -228,7 +235,7 @@ export const ShowBackups = ({
 														<div className="flex flex-wrap gap-x-8 gap-y-2">
 															<div className="min-w-[200px]">
 																<span className="text-sm font-medium text-muted-foreground">
-																	Destination
+																	{t("Destination")}
 																</span>
 																<p className="font-medium text-sm mt-0.5">
 																	{backup.destination.name}
@@ -237,7 +244,7 @@ export const ShowBackups = ({
 
 															<div className="min-w-[150px]">
 																<span className="text-sm font-medium text-muted-foreground">
-																	Database
+																	{t("Database")}
 																</span>
 																<p className="font-medium text-sm mt-0.5">
 																	{backup.database}
@@ -246,7 +253,7 @@ export const ShowBackups = ({
 
 															<div className="min-w-[120px]">
 																<span className="text-sm font-medium text-muted-foreground">
-																	Schedule
+																	{t("Schedule")}
 																</span>
 																<p className="font-medium text-sm mt-0.5">
 																	{backup.schedule}
@@ -255,7 +262,7 @@ export const ShowBackups = ({
 
 															<div className="min-w-[150px]">
 																<span className="text-sm font-medium text-muted-foreground">
-																	Prefix Storage
+																	{t("Prefix Storage")}
 																</span>
 																<p className="font-medium text-sm mt-0.5">
 																	{backup.prefix}
@@ -265,7 +272,7 @@ export const ShowBackups = ({
 															{backup.customName && (
 																<div className="min-w-[150px]">
 																	<span className="text-sm font-medium text-muted-foreground">
-																		Custom Name
+																		{t("Custom Name")}
 																	</span>
 																	<p className="font-medium text-sm mt-0.5">
 																		{backup.customName}
@@ -275,10 +282,10 @@ export const ShowBackups = ({
 
 															<div className="min-w-[100px]">
 																<span className="text-sm font-medium text-muted-foreground">
-																	Keep Latest
+																	{t("Keep Latest")}
 																</span>
 																<p className="font-medium text-sm mt-0.5">
-																	{backup.keepLatestCount || "All"}
+																	{backup.keepLatestCount || t("All")}
 																</p>
 															</div>
 														</div>
@@ -317,12 +324,14 @@ export const ShowBackups = ({
 																			})
 																				.then(async () => {
 																					toast.success(
-																						"Manual Backup Successful",
+																						t("Manual Backup Successful"),
 																					);
 																				})
 																				.catch(() => {
 																					toast.error(
-																						"Error creating the manual backup",
+																						t(
+																							"Error creating the manual backup",
+																						),
 																					);
 																				});
 																			setActiveManualBackup(undefined);
@@ -332,7 +341,7 @@ export const ShowBackups = ({
 																	</Button>
 																</TooltipTrigger>
 																<TooltipContent>
-																	Run Manual Backup
+																	{t("Run Manual Backup")}
 																</TooltipContent>
 															</Tooltip>
 														</TooltipProvider>
@@ -345,8 +354,10 @@ export const ShowBackups = ({
 															refetch={refetch}
 														/>
 														<DialogAction
-															title="Delete Backup"
-															description="Are you sure you want to delete this backup?"
+															title={t("Delete Backup")}
+															description={t(
+																"Are you sure you want to delete this backup?",
+															)}
 															type="destructive"
 															onClick={async () => {
 																await deleteBackup({
@@ -355,11 +366,11 @@ export const ShowBackups = ({
 																	.then(() => {
 																		refetch();
 																		toast.success(
-																			"Backup deleted successfully",
+																			t("Backup deleted successfully"),
 																		);
 																	})
 																	.catch(() => {
-																		toast.error("Error deleting backup");
+																		toast.error(t("Error deleting backup"));
 																	});
 															}}
 														>

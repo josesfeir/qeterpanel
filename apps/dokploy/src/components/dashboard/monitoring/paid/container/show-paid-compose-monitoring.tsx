@@ -21,6 +21,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "~/components/ui/select";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { ContainerPaidMonitoring } from "./show-paid-container-monitoring";
 
@@ -70,11 +71,13 @@ export const ComposePaidMonitoring = ({
 		<div>
 			<Card className="bg-background border-0">
 				<CardHeader>
-					<CardTitle className="text-xl">Monitoring</CardTitle>
-					<CardDescription>Watch the usage of your compose</CardDescription>
+					<CardTitle className="text-xl">{t("Monitoring")}</CardTitle>
+					<CardDescription>
+						{t("Watch the usage of your compose")}
+					</CardDescription>
 				</CardHeader>
 				<CardContent className="flex flex-col gap-4">
-					<Label>Select a container to watch the monitoring</Label>
+					<Label>{t("Select a container to watch the monitoring")}</Label>
 					<div className="flex flex-row gap-4">
 						<Select
 							onValueChange={(value) => {
@@ -89,11 +92,11 @@ export const ComposePaidMonitoring = ({
 							<SelectTrigger>
 								{isPending ? (
 									<div className="flex flex-row gap-2 items-center justify-center text-sm text-muted-foreground">
-										<span>Loading...</span>
+										<span>{t("Loading...")}</span>
 										<Loader2 className="animate-spin size-4" />
 									</div>
 								) : (
-									<SelectValue placeholder="Select a container" />
+									<SelectValue placeholder={t("Select a container")} />
 								)}
 							</SelectTrigger>
 							<SelectContent>
@@ -109,7 +112,10 @@ export const ComposePaidMonitoring = ({
 											</Badge>
 										</SelectItem>
 									))}
-									<SelectLabel>Containers ({data?.length})</SelectLabel>
+									<SelectLabel>
+										{t("Containers (")}
+										{data?.length})
+									</SelectLabel>
 								</SelectGroup>
 							</SelectContent>
 						</Select>
@@ -117,13 +123,17 @@ export const ComposePaidMonitoring = ({
 							isLoading={isRestarting}
 							onClick={async () => {
 								if (!containerId) return;
-								toast.success(`Restarting container ${containerAppName}`);
+								toast.success(
+									t("Restarting container {containerAppName}", {
+										containerAppName,
+									}),
+								);
 								await restart({ containerId }).then(() => {
-									toast.success("Container restarted");
+									toast.success(t("Container restarted"));
 								});
 							}}
 						>
-							Restart
+							{t("Restart")}
 						</Button>
 					</div>
 					<div className="flex flex-col gap-4">

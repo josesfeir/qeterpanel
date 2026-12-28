@@ -15,6 +15,7 @@ import {
 } from "~/components/ui/dialog";
 import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const CONFIRMATION_WORD = "DELETE";
@@ -40,10 +41,10 @@ export const DeleteAccountByEmail = () => {
 		try {
 			const result = await mutateAsync({ email: email.trim() });
 			setRecord(JSON.stringify(result, null, 2));
-			toast.success(`Account ${result.email} deleted`);
+			toast.success(t("Account {email} deleted", { email: result.email }));
 		} catch (error) {
 			toast.error(
-				error instanceof Error ? error.message : "Error deleting account",
+				error instanceof Error ? t(error.message) : t("Error deleting account"),
 			);
 		}
 	};
@@ -59,23 +60,24 @@ export const DeleteAccountByEmail = () => {
 			<DialogTrigger asChild>
 				<Button variant="destructive" className="gap-2">
 					<Trash2 className="h-4 w-4" />
-					Delete account
+					{t("Delete account")}
 				</Button>
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-lg">
 				<DialogHeader>
-					<DialogTitle>Delete an account by email</DialogTitle>
+					<DialogTitle>{t("Delete an account by email")}</DialogTitle>
 					<DialogDescription>
-						Cancels every Stripe subscription and deletes the user with all the
-						organizations they own. Invoices stay in Stripe for accounting. Use
-						it to fulfil data deletion requests.
+						{t(
+							"Cancels every Stripe subscription and deletes the user with all the organizations they own. Invoices stay in Stripe for accounting. Use it to fulfil data deletion requests.",
+						)}
 					</DialogDescription>
 				</DialogHeader>
 				{record ? (
 					<div className="flex flex-col gap-3">
 						<AlertBlock type="success">
-							Deletion completed. Keep this record as evidence of the request
-							being fulfilled.
+							{t(
+								"Deletion completed. Keep this record as evidence of the request being fulfilled.",
+							)}
 						</AlertBlock>
 						<pre className="text-xs bg-muted rounded-md p-3 overflow-x-auto max-h-64">
 							{record}
@@ -86,17 +88,17 @@ export const DeleteAccountByEmail = () => {
 							className="gap-2 self-end"
 							onClick={() => {
 								copy(record);
-								toast.success("Deletion record copied to clipboard");
+								toast.success(t("Deletion record copied to clipboard"));
 							}}
 						>
 							<Copy className="h-4 w-4" />
-							Copy record
+							{t("Copy record")}
 						</Button>
 					</div>
 				) : (
 					<div className="flex flex-col gap-4">
 						<div className="flex flex-col gap-2">
-							<Label htmlFor="delete-account-email">Account email</Label>
+							<Label htmlFor="delete-account-email">{t("Account email")}</Label>
 							<Input
 								id="delete-account-email"
 								type="email"
@@ -108,8 +110,9 @@ export const DeleteAccountByEmail = () => {
 						</div>
 						<div className="flex flex-col gap-2">
 							<Label htmlFor="delete-account-word">
-								Type <span className="font-mono">{CONFIRMATION_WORD}</span> to
-								confirm
+								{t("Type")}{" "}
+								<span className="font-mono">{CONFIRMATION_WORD}</span>{" "}
+								{t("to confirm")}
 							</Label>
 							<Input
 								id="delete-account-word"
@@ -124,7 +127,7 @@ export const DeleteAccountByEmail = () => {
 				<DialogFooter>
 					{record ? (
 						<Button variant="outline" onClick={() => setOpen(false)}>
-							Close
+							{t("Close")}
 						</Button>
 					) : (
 						<Button
@@ -133,7 +136,7 @@ export const DeleteAccountByEmail = () => {
 							onClick={handleDelete}
 						>
 							{isPending && <Loader2 className="h-4 w-4 animate-spin" />}
-							Delete account
+							{t("Delete account")}
 						</Button>
 					)}
 				</DialogFooter>

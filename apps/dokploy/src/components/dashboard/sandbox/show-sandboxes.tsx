@@ -13,6 +13,7 @@ import {
 	TableHeader,
 	TableRow,
 } from "~/components/ui/table";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { SandboxStatusBadge } from "./sandbox-status-badge";
 
@@ -38,7 +39,7 @@ export const ShowSandboxes = ({ serverId }: Props) => {
 	if (isLoading) {
 		return (
 			<div className="flex min-h-[40vh] items-center justify-center text-sm text-muted-foreground">
-				Loading...
+				{t("Loading...")}
 			</div>
 		);
 	}
@@ -48,8 +49,9 @@ export const ShowSandboxes = ({ serverId }: Props) => {
 			<div className="flex min-h-[40vh] w-full flex-col items-center justify-center gap-2">
 				<Box className="size-8 text-muted-foreground" />
 				<span className="font-medium text-muted-foreground">
-					No sandboxes on this server yet. Create one from the UI or through the
-					API.
+					{t(
+						"No sandboxes on this server yet. Create one from the UI or through the API.",
+					)}
 				</span>
 			</div>
 		);
@@ -60,13 +62,13 @@ export const ShowSandboxes = ({ serverId }: Props) => {
 			<Table>
 				<TableHeader>
 					<TableRow>
-						<TableHead>Name</TableHead>
-						<TableHead>Image</TableHead>
-						<TableHead>Status</TableHead>
-						<TableHead>CPU / RAM</TableHead>
-						<TableHead>Expires</TableHead>
-						<TableHead>Created</TableHead>
-						<TableHead className="text-right">Actions</TableHead>
+						<TableHead>{t("Name")}</TableHead>
+						<TableHead>{t("Image")}</TableHead>
+						<TableHead>{t("Status")}</TableHead>
+						<TableHead>{t("CPU / RAM")}</TableHead>
+						<TableHead>{t("Expires")}</TableHead>
+						<TableHead>{t("Created")}</TableHead>
+						<TableHead className="text-right">{t("Actions")}</TableHead>
 					</TableRow>
 				</TableHeader>
 				<TableBody>
@@ -88,7 +90,7 @@ export const ShowSandboxes = ({ serverId }: Props) => {
 								<SandboxStatusBadge status={sandbox.status} />
 							</TableCell>
 							<TableCell className="text-sm">
-								{sandbox.cpu} vCPU / {sandbox.memoryMb} MB
+								{sandbox.cpu} {t("vCPU /")} {sandbox.memoryMb} {t("MB")}
 							</TableCell>
 							<TableCell className="text-sm text-muted-foreground">
 								{formatExpiresIn(sandbox.expiresAt, sandbox.status)}
@@ -100,16 +102,19 @@ export const ShowSandboxes = ({ serverId }: Props) => {
 								{sandbox.status === "running" &&
 									permissions?.sandbox.create && (
 										<DialogAction
-											title="Kill sandbox"
-											description={`The container for "${sandbox.name}" will be stopped and removed.`}
+											title={t("Kill sandbox")}
+											description={t(
+												'The container for "{name}" will be stopped and removed.',
+												{ name: sandbox.name },
+											)}
 											onClick={async () => {
 												await kill({ sandboxId: sandbox.sandboxId })
 													.then(() => {
-														toast.success("Sandbox killed");
+														toast.success(t("Sandbox killed"));
 														utils.sandbox.list.invalidate();
 													})
 													.catch(() =>
-														toast.error("Error killing the sandbox"),
+														toast.error(t("Error killing the sandbox")),
 													);
 											}}
 										>

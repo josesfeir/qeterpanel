@@ -32,15 +32,36 @@ import {
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
 import { useSortPreference } from "~/hooks/use-sort-preference";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const PAGE_SIZE_OPTIONS = [25, 50, 100, 200];
 
 const SORT_OPTIONS: { value: OverviewDomainSortBy; label: string }[] = [
-	{ value: "createdAt-desc", label: "Newest first" },
-	{ value: "createdAt-asc", label: "Oldest first" },
-	{ value: "port-asc", label: "Port (low-high)" },
-	{ value: "port-desc", label: "Port (high-low)" },
+	{
+		value: "createdAt-desc",
+		get label() {
+			return t("Newest first");
+		},
+	},
+	{
+		value: "createdAt-asc",
+		get label() {
+			return t("Oldest first");
+		},
+	},
+	{
+		value: "port-asc",
+		get label() {
+			return t("Port (low-high)");
+		},
+	},
+	{
+		value: "port-desc",
+		get label() {
+			return t("Port (high-low)");
+		},
+	},
 ];
 
 const SORT_VALUES = SORT_OPTIONS.map((opt) => opt.value);
@@ -73,13 +94,13 @@ export const ShowOverviewDomains = () => {
 			const result = await toggleEnable({ domainId: domain.domainId });
 			utils.overview.domains.invalidate();
 			toast.success(
-				result.enabled ? "Domain enabled" : "Domain disabled",
+				result.enabled ? t("Domain enabled") : t("Domain disabled"),
 				result.requiresRedeploy
-					? { description: COMPOSE_REDEPLOY_TOAST }
+					? { description: t(COMPOSE_REDEPLOY_TOAST) }
 					: undefined,
 			);
 		} catch {
-			toast.error(`Error updating "${domain.host}"`);
+			toast.error(t('Error updating "{host}"', { host: domain.host }));
 		}
 	};
 
@@ -131,7 +152,7 @@ export const ShowOverviewDomains = () => {
 					className="-mx-6 -mt-6 flex flex-wrap items-center gap-3 justify-between rounded-t-md p-6"
 				>
 					<h3 className="text-lg font-medium">
-						Domains{" "}
+						{t("Domains")}{" "}
 						<span className="text-sm font-normal text-muted-foreground">
 							({filteredDomains.length})
 						</span>
@@ -142,10 +163,10 @@ export const ShowOverviewDomains = () => {
 							onValueChange={setSelectedProjectId}
 						>
 							<SelectTrigger className="w-[160px]">
-								<SelectValue placeholder="Project" />
+								<SelectValue placeholder={t("Project")} />
 							</SelectTrigger>
 							<SelectContent>
-								<SelectItem value="all">All projects</SelectItem>
+								<SelectItem value="all">{t("All projects")}</SelectItem>
 								{allProjects?.map((project) => (
 									<SelectItem key={project.projectId} value={project.projectId}>
 										{project.name}
@@ -155,31 +176,31 @@ export const ShowOverviewDomains = () => {
 						</Select>
 						<Select value={selectedStatus} onValueChange={setSelectedStatus}>
 							<SelectTrigger className="w-[130px]">
-								<SelectValue placeholder="Status" />
+								<SelectValue placeholder={t("Status")} />
 							</SelectTrigger>
 							<SelectContent>
-								<SelectItem value="all">All statuses</SelectItem>
-								<SelectItem value="enabled">Enabled</SelectItem>
-								<SelectItem value="disabled">Disabled</SelectItem>
+								<SelectItem value="all">{t("All statuses")}</SelectItem>
+								<SelectItem value="enabled">{t("Enabled")}</SelectItem>
+								<SelectItem value="disabled">{t("Disabled")}</SelectItem>
 							</SelectContent>
 						</Select>
 						<Select value={selectedSsl} onValueChange={setSelectedSsl}>
 							<SelectTrigger className="w-[130px]">
-								<SelectValue placeholder="SSL" />
+								<SelectValue placeholder={t("SSL")} />
 							</SelectTrigger>
 							<SelectContent>
-								<SelectItem value="all">HTTP & HTTPS</SelectItem>
-								<SelectItem value="https">HTTPS only</SelectItem>
-								<SelectItem value="http">HTTP only</SelectItem>
+								<SelectItem value="all">{t("HTTP & HTTPS")}</SelectItem>
+								<SelectItem value="https">{t("HTTPS only")}</SelectItem>
+								<SelectItem value="http">{t("HTTP only")}</SelectItem>
 							</SelectContent>
 						</Select>
 						{availablePorts.length > 0 && (
 							<Select value={selectedPort} onValueChange={setSelectedPort}>
 								<SelectTrigger className="w-[120px]">
-									<SelectValue placeholder="Port" />
+									<SelectValue placeholder={t("Port")} />
 								</SelectTrigger>
 								<SelectContent>
-									<SelectItem value="all">All ports</SelectItem>
+									<SelectItem value="all">{t("All ports")}</SelectItem>
 									{availablePorts.map((port) => (
 										<SelectItem key={port} value={String(port)}>
 											{port}
@@ -193,7 +214,7 @@ export const ShowOverviewDomains = () => {
 							onValueChange={(v) => setSort(v as OverviewDomainSortBy)}
 						>
 							<SelectTrigger className="w-[170px]">
-								<SelectValue placeholder="Sort by..." />
+								<SelectValue placeholder={t("Sort by...")} />
 							</SelectTrigger>
 							<SelectContent>
 								{SORT_OPTIONS.map((opt) => (
@@ -209,13 +230,13 @@ export const ShowOverviewDomains = () => {
 				{isLoading && (
 					<div className="flex items-center justify-center gap-2 py-16 text-muted-foreground">
 						<Loader2 className="size-4 animate-spin" />
-						Loading domains...
+						{t("Loading domains...")}
 					</div>
 				)}
 
 				{!isLoading && filteredDomains.length === 0 && (
 					<div className="flex flex-col items-center justify-center gap-2 py-16 text-muted-foreground">
-						<span>No domains match the current filters.</span>
+						<span>{t("No domains match the current filters.")}</span>
 					</div>
 				)}
 
@@ -224,15 +245,15 @@ export const ShowOverviewDomains = () => {
 						<Table>
 							<TableHeader>
 								<TableRow>
-									<TableHead>Service</TableHead>
-									<TableHead>Host</TableHead>
-									<TableHead>Path</TableHead>
-									<TableHead>Port</TableHead>
-									<TableHead>Entrypoint</TableHead>
-									<TableHead>Protocol</TableHead>
-									<TableHead>Certificate</TableHead>
-									<TableHead>Created</TableHead>
-									<TableHead className="text-right">Status</TableHead>
+									<TableHead>{t("Service")}</TableHead>
+									<TableHead>{t("Host")}</TableHead>
+									<TableHead>{t("Path")}</TableHead>
+									<TableHead>{t("Port")}</TableHead>
+									<TableHead>{t("Entrypoint")}</TableHead>
+									<TableHead>{t("Protocol")}</TableHead>
+									<TableHead>{t("Certificate")}</TableHead>
+									<TableHead>{t("Created")}</TableHead>
+									<TableHead className="text-right">{t("Status")}</TableHead>
 								</TableRow>
 							</TableHeader>
 							<TableBody>
@@ -309,8 +330,12 @@ export const ShowOverviewDomains = () => {
 															<TooltipContent>
 																<p>
 																	{domain.enabled
-																		? "Domain is active. Toggle to disable routing without deleting it."
-																		: "Domain is disabled and not routed. Toggle to enable it again."}
+																		? t(
+																				"Domain is active. Toggle to disable routing without deleting it.",
+																			)
+																		: t(
+																				"Domain is disabled and not routed. Toggle to enable it again.",
+																			)}
 																</p>
 															</TooltipContent>
 														</Tooltip>
@@ -319,7 +344,7 @@ export const ShowOverviewDomains = () => {
 													<Badge
 														variant={domain.enabled ? "outline" : "secondary"}
 													>
-														{domain.enabled ? "Enabled" : "Disabled"}
+														{domain.enabled ? t("Enabled") : t("Disabled")}
 													</Badge>
 												)}
 											</TableCell>
@@ -332,11 +357,14 @@ export const ShowOverviewDomains = () => {
 						<div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
 							<span>
 								{filteredDomains.length}{" "}
-								{filteredDomains.length === 1 ? "domain" : "domains"} total
+								{filteredDomains.length === 1 ? t("domain") : t("domains")}{" "}
+								{t("total")}
 							</span>
 							<div className="flex flex-wrap items-center gap-3">
 								<div className="flex items-center gap-2">
-									<span className="whitespace-nowrap">Rows per page</span>
+									<span className="whitespace-nowrap">
+										{t("Rows per page")}
+									</span>
 									<Select
 										value={String(pageSize)}
 										onValueChange={(value) => {
@@ -357,7 +385,7 @@ export const ShowOverviewDomains = () => {
 									</Select>
 								</div>
 								<span className="whitespace-nowrap">
-									Page {currentPageIndex + 1} of {pageCount}
+									{t("Page")} {currentPageIndex + 1} {t("of")} {pageCount}
 								</span>
 								<div className="flex gap-2">
 									<Button
@@ -366,7 +394,7 @@ export const ShowOverviewDomains = () => {
 										onClick={() => setPageIndex(currentPageIndex - 1)}
 										disabled={currentPageIndex === 0}
 									>
-										Previous
+										{t("Previous")}
 									</Button>
 									<Button
 										variant="outline"
@@ -374,7 +402,7 @@ export const ShowOverviewDomains = () => {
 										onClick={() => setPageIndex(currentPageIndex + 1)}
 										disabled={currentPageIndex + 1 >= pageCount}
 									>
-										Next
+										{t("Next")}
 									</Button>
 								</div>
 							</div>

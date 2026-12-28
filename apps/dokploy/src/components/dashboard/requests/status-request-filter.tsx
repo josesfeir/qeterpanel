@@ -16,6 +16,7 @@ import {
 	PopoverTrigger,
 } from "~/components/ui/popover";
 import { Separator } from "~/components/ui/separator";
+import { t } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
 
 interface DataTableFacetedFilterProps {
@@ -58,7 +59,7 @@ export function DataTableFacetedFilter({
 										variant="secondary"
 										className="rounded-sm px-1 font-normal"
 									>
-										{selectedValues.size} selected
+										{selectedValues.size} {t("selected")}
 									</Badge>
 								) : (
 									options
@@ -82,7 +83,7 @@ export function DataTableFacetedFilter({
 				<Command>
 					<CommandInput placeholder={title} />
 					<CommandList>
-						<CommandEmpty>No results found.</CommandEmpty>
+						<CommandEmpty>{t("No results found.")}</CommandEmpty>
 						<CommandGroup>
 							{options.map((option) => {
 								const isSelected = selectedValues.has(option.value);
@@ -125,7 +126,7 @@ export function DataTableFacetedFilter({
 										onSelect={() => setValue?.([])}
 										className="justify-center text-center"
 									>
-										Clear filters
+										{t("Clear filters")}
 									</CommandItem>
 								</CommandGroup>
 							</>

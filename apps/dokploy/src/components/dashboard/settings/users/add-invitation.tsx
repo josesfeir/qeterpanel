@@ -36,6 +36,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "~/components/ui/select";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const addInvitation = z
@@ -161,7 +162,7 @@ export const AddInvitation = () => {
 					password: data.password!,
 					role: data.role,
 				});
-				toast.success("User created with initial credentials");
+				toast.success(t("User created with initial credentials"));
 				setOpen(false);
 			} else {
 				const result = await inviteMember({
@@ -175,20 +176,20 @@ export const AddInvitation = () => {
 						notificationId: data.notificationId || "",
 					})
 						.then(() => {
-							toast.success("Invitation created and email sent");
+							toast.success(t("Invitation created and email sent"));
 						})
 						.catch((error: any) => {
-							toast.error(error.message);
+							toast.error(t(error.message));
 						});
 				} else {
-					toast.success("Invitation created");
+					toast.success(t("Invitation created"));
 				}
 
 				setOpen(false);
 			}
 		} catch (error) {
 			const message =
-				error instanceof Error ? error.message : "Failed to create user";
+				error instanceof Error ? error.message : t("Failed to create user");
 			setError(message);
 			toast.error(message);
 		} finally {
@@ -203,16 +204,16 @@ export const AddInvitation = () => {
 		<Dialog open={open} onOpenChange={setOpen}>
 			<DialogTrigger className="" asChild>
 				<Button>
-					<PlusIcon className="h-4 w-4" /> Add Invitation
+					<PlusIcon className="h-4 w-4" /> {t("Add Invitation")}
 				</Button>
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-2xl">
 				<DialogHeader>
-					<DialogTitle>Add Invitation</DialogTitle>
+					<DialogTitle>{t("Add Invitation")}</DialogTitle>
 					<DialogDescription>
 						{mode === "credentials"
-							? "Create a user with initial credentials"
-							: "Invite a new user"}
+							? t("Create a user with initial credentials")
+							: t("Invite a new user")}
 					</DialogDescription>
 				</DialogHeader>
 				{error && <AlertBlock type="error">{error}</AlertBlock>}
@@ -230,28 +231,31 @@ export const AddInvitation = () => {
 								render={({ field }) => {
 									return (
 										<FormItem>
-											<FormLabel>Invite Method</FormLabel>
+											<FormLabel>{t("Invite Method")}</FormLabel>
 											<Select
 												onValueChange={field.onChange}
 												value={field.value}
 											>
 												<FormControl>
 													<SelectTrigger>
-														<SelectValue placeholder="Select invite method" />
+														<SelectValue
+															placeholder={t("Select invite method")}
+														/>
 													</SelectTrigger>
 												</FormControl>
 												<SelectContent>
 													<SelectItem value="invitation">
-														Invitation Link
+														{t("Invitation Link")}
 													</SelectItem>
 													<SelectItem value="credentials">
-														Initial Credentials
+														{t("Initial Credentials")}
 													</SelectItem>
 												</SelectContent>
 											</Select>
 											<FormDescription>
-												Choose between invitation link flow or direct
-												credentials provisioning
+												{t(
+													"Choose between invitation link flow or direct credentials provisioning",
+												)}
 											</FormDescription>
 											<FormMessage />
 										</FormItem>
@@ -266,12 +270,12 @@ export const AddInvitation = () => {
 							render={({ field }) => {
 								return (
 									<FormItem>
-										<FormLabel>Email</FormLabel>
+										<FormLabel>{t("Email")}</FormLabel>
 										<FormControl>
 											<Input placeholder={"you@example.com"} {...field} />
 										</FormControl>
 										<FormDescription>
-											This will be the email of the new user
+											{t("This will be the email of the new user")}
 										</FormDescription>
 										<FormMessage />
 									</FormItem>
@@ -285,16 +289,16 @@ export const AddInvitation = () => {
 							render={({ field }) => {
 								return (
 									<FormItem>
-										<FormLabel>Role</FormLabel>
+										<FormLabel>{t("Role")}</FormLabel>
 										<Select onValueChange={field.onChange} value={field.value}>
 											<FormControl>
 												<SelectTrigger>
-													<SelectValue placeholder="Select a role" />
+													<SelectValue placeholder={t("Select a role")} />
 												</SelectTrigger>
 											</FormControl>
 											<SelectContent>
-												<SelectItem value="member">Member</SelectItem>
-												<SelectItem value="admin">Admin</SelectItem>
+												<SelectItem value="member">{t("Member")}</SelectItem>
+												<SelectItem value="admin">{t("Admin")}</SelectItem>
 												{customRoles?.map((role) => (
 													<SelectItem key={role.role} value={role.role}>
 														{role.role}
@@ -303,7 +307,7 @@ export const AddInvitation = () => {
 											</SelectContent>
 										</Select>
 										<FormDescription>
-											Select the role for the new user
+											{t("Select the role for the new user")}
 										</FormDescription>
 										<FormMessage />
 									</FormItem>
@@ -318,14 +322,16 @@ export const AddInvitation = () => {
 								render={({ field }) => {
 									return (
 										<FormItem>
-											<FormLabel>Email Provider</FormLabel>
+											<FormLabel>{t("Email Provider")}</FormLabel>
 											<Select
 												onValueChange={field.onChange}
 												value={field.value}
 											>
 												<FormControl>
 													<SelectTrigger>
-														<SelectValue placeholder="Select an email provider" />
+														<SelectValue
+															placeholder={t("Select an email provider")}
+														/>
 													</SelectTrigger>
 												</FormControl>
 												<SelectContent>
@@ -338,12 +344,12 @@ export const AddInvitation = () => {
 														</SelectItem>
 													))}
 													<SelectItem value="none" disabled>
-														None
+														{t("None")}
 													</SelectItem>
 												</SelectContent>
 											</Select>
 											<FormDescription>
-												Select the email provider to send the invitation
+												{t("Select the email provider to send the invitation")}
 											</FormDescription>
 											<FormMessage />
 										</FormItem>
@@ -360,16 +366,18 @@ export const AddInvitation = () => {
 									render={({ field }) => {
 										return (
 											<FormItem>
-												<FormLabel>Password</FormLabel>
+												<FormLabel>{t("Password")}</FormLabel>
 												<FormControl>
 													<Input
 														type="password"
-														placeholder="Enter initial password"
+														placeholder={t("Enter initial password")}
 														{...field}
 													/>
 												</FormControl>
 												<FormDescription>
-													The user can sign in with this password immediately
+													{t(
+														"The user can sign in with this password immediately",
+													)}
 												</FormDescription>
 												<FormMessage />
 											</FormItem>
@@ -383,11 +391,11 @@ export const AddInvitation = () => {
 									render={({ field }) => {
 										return (
 											<FormItem>
-												<FormLabel>Confirm Password</FormLabel>
+												<FormLabel>{t("Confirm Password")}</FormLabel>
 												<FormControl>
 													<Input
 														type="password"
-														placeholder="Confirm initial password"
+														placeholder={t("Confirm initial password")}
 														{...field}
 													/>
 												</FormControl>
@@ -405,7 +413,7 @@ export const AddInvitation = () => {
 								form="hook-form-add-invitation"
 								type="submit"
 							>
-								Create
+								{t("Create")}
 							</Button>
 						</DialogFooter>
 					</form>

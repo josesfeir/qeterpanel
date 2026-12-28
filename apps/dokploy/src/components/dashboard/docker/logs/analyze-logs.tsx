@@ -26,6 +26,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "~/components/ui/select";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import type { LogLine } from "./utils";
 
@@ -46,8 +47,8 @@ export function AnalyzeLogs({ logs, context }: Props) {
 	});
 	const { mutate, isPending, data, reset } = api.ai.analyzeLogs.useMutation({
 		onError: (error) => {
-			toast.error("Analysis failed", {
-				description: error.message,
+			toast.error(t("Analysis failed"), {
+				description: t(error.message),
 			});
 		},
 	});
@@ -91,10 +92,10 @@ export function AnalyzeLogs({ logs, context }: Props) {
 					size="sm"
 					className="h-9"
 					disabled={logs.length === 0}
-					title="Analyze logs with AI"
+					title={t("Analyze logs with AI")}
 				>
 					<Bot className="mr-2 size-4" />
-					AI
+					{t("AI")}
 				</Button>
 			</PopoverTrigger>
 			<PopoverContent
@@ -104,7 +105,7 @@ export function AnalyzeLogs({ logs, context }: Props) {
 				<div className="flex items-center justify-between border-b px-4 py-3">
 					<div className="flex items-center gap-2">
 						<Bot className="h-4 w-4" />
-						<span className="text-sm font-medium">Log Analysis</span>
+						<span className="text-sm font-medium">{t("Log Analysis")}</span>
 					</div>
 					<Button
 						variant="ghost"
@@ -120,13 +121,14 @@ export function AnalyzeLogs({ logs, context }: Props) {
 						providers && providers.length === 0 ? (
 							<div className="flex flex-col items-center gap-3 py-2 text-center">
 								<p className="text-sm text-muted-foreground">
-									No AI providers configured. Set up a provider to start
-									analyzing logs.
+									{t(
+										"No AI providers configured. Set up a provider to start analyzing logs.",
+									)}
 								</p>
 								<Button size="sm" variant="outline" asChild>
 									<Link to="/dashboard/settings/ai">
 										<Settings className="mr-2 h-3.5 w-3.5" />
-										Configure AI Provider
+										{t("Configure AI Provider")}
 									</Link>
 								</Button>
 							</div>
@@ -134,7 +136,7 @@ export function AnalyzeLogs({ logs, context }: Props) {
 							<>
 								<Select value={aiId} onValueChange={setAiId}>
 									<SelectTrigger className="h-9 text-sm">
-										<SelectValue placeholder="Select AI provider..." />
+										<SelectValue placeholder={t("Select AI provider...")} />
 									</SelectTrigger>
 									<SelectContent>
 										{providers?.map((p) => (
@@ -153,16 +155,16 @@ export function AnalyzeLogs({ logs, context }: Props) {
 									{isPending ? (
 										<>
 											<Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />
-											Analyzing...
+											{t("Analyzing...")}
 										</>
 									) : (
 										<>
 											<Bot className="mr-2 h-3.5 w-3.5" />
-											Analyze{" "}
+											{t("Analyze")}{" "}
 											{logs.length > MAX_LOG_LINES
-												? `last ${MAX_LOG_LINES}`
+												? t("last {MAX_LOG_LINES}", { MAX_LOG_LINES })
 												: logs.length}{" "}
-											lines
+											{t("lines")}
 										</>
 									)}
 								</Button>
@@ -191,13 +193,13 @@ export function AnalyzeLogs({ logs, context }: Props) {
 									) : (
 										<RotateCcw className="mr-2 h-3.5 w-3.5" />
 									)}
-									Re-analyze
+									{t("Re-analyze")}
 								</Button>
 								<Button
 									size="sm"
 									variant="outline"
 									onClick={handleCopy}
-									title="Copy analysis to clipboard"
+									title={t("Copy analysis to clipboard")}
 								>
 									{copied ? (
 										<Check className="h-3.5 w-3.5" />
@@ -212,7 +214,7 @@ export function AnalyzeLogs({ logs, context }: Props) {
 										reset();
 										setAiId("");
 									}}
-									title="Change provider"
+									title={t("Change provider")}
 								>
 									<X className="h-3.5 w-3.5" />
 								</Button>

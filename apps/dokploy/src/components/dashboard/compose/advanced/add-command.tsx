@@ -23,6 +23,7 @@ import {
 } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
 import { Switch } from "~/components/ui/switch";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 interface Props {
@@ -80,14 +81,14 @@ export const AddCommandCompose = ({ composeId }: Props) => {
 			pullImages: formData.pullImages,
 		})
 			.then(async () => {
-				toast.success("Command Updated");
+				toast.success(t("Command Updated"));
 				refetch();
 				await utils.compose.one.invalidate({
 					composeId,
 				});
 			})
 			.catch(() => {
-				toast.error("Error updating the command");
+				toast.error(t("Error updating the command"));
 			});
 	};
 
@@ -95,9 +96,9 @@ export const AddCommandCompose = ({ composeId }: Props) => {
 		<Card className="bg-background">
 			<CardHeader className="flex flex-row justify-between">
 				<div>
-					<CardTitle className="text-xl">Run Command</CardTitle>
+					<CardTitle className="text-xl">{t("Run Command")}</CardTitle>
 					<CardDescription>
-						Override a custom command to the compose file
+						{t("Override a custom command to the compose file")}
 					</CardDescription>
 				</div>
 			</CardHeader>
@@ -108,9 +109,9 @@ export const AddCommandCompose = ({ composeId }: Props) => {
 						className="grid w-full gap-4"
 					>
 						<AlertBlock type="warning">
-							Modifying the default command may affect deployment stability,
-							impacting logs and monitoring. Proceed carefully and test
-							thoroughly. By default, the command starts with{" "}
+							{t(
+								"Modifying the default command may affect deployment stability, impacting logs and monitoring. Proceed carefully and test thoroughly. By default, the command starts with",
+							)}{" "}
 							<strong>docker</strong>.
 						</AlertBlock>
 						<div className="flex flex-col gap-4">
@@ -121,11 +122,14 @@ export const AddCommandCompose = ({ composeId }: Props) => {
 									render={({ field }) => (
 										<FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-xs">
 											<div className="space-y-0.5">
-												<FormLabel>Pull latest images on deploy</FormLabel>
+												<FormLabel>
+													{t("Pull latest images on deploy")}
+												</FormLabel>
 												<FormDescription>
-													Adds <strong>--pull always</strong> to the default
-													command so every deploy fetches the newest image for
-													each tag. Has no effect when a custom command is set.
+													{t("Adds")} <strong>--pull always</strong>{" "}
+													{t(
+														"to the default command so every deploy fetches the newest image for each tag. Has no effect when a custom command is set.",
+													)}
 												</FormDescription>
 											</div>
 											<FormControl>
@@ -143,13 +147,14 @@ export const AddCommandCompose = ({ composeId }: Props) => {
 								name="command"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Command</FormLabel>
+										<FormLabel>{t("Command")}</FormLabel>
 										<FormControl>
-											<Input placeholder="Custom command" {...field} />
+											<Input placeholder={t("Custom command")} {...field} />
 										</FormControl>
 
 										<FormDescription>
-											Default Command ({defaultCommand})
+											{t("Default Command (")}
+											{defaultCommand})
 										</FormDescription>
 										<FormMessage />
 									</FormItem>
@@ -158,7 +163,7 @@ export const AddCommandCompose = ({ composeId }: Props) => {
 						</div>
 						<div className="flex justify-end">
 							<Button isLoading={isPending} type="submit" className="w-fit">
-								Save
+								{t("Save")}
 							</Button>
 						</div>
 					</form>

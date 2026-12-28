@@ -260,7 +260,7 @@ export const UpdateServer = ({
 									className="text-foreground underline"
 									rel="noopener"
 								>
-									release notes
+									{t("release notes")}
 								</a>{" "}
 								{t("for any breaking changes before updating.")}
 							</div>

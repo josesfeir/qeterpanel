@@ -340,7 +340,7 @@ export const AddDatabase = ({ environmentId, projectName }: Props) => {
 		if (promise) {
 			await promise
 				.then(async () => {
-					toast.success("Database Created");
+					toast.success(t("Database Created"));
 					form.reset({
 						type: "postgres",
 						dockerImage: "",
@@ -358,7 +358,7 @@ export const AddDatabase = ({ environmentId, projectName }: Props) => {
 					});
 				})
 				.catch(() => {
-					toast.error("Error creating a database");
+					toast.error(t("Error creating a database"));
 				});
 		}
 	};
@@ -430,7 +430,7 @@ export const AddDatabase = ({ environmentId, projectName }: Props) => {
 										<div className="flex flex-row gap-4 rounded-lg bg-destructive/15 p-2 dark:bg-destructive/15">
 											<AlertTriangle className="text-destructive dark:text-destructive" />
 											<span className="text-sm text-destructive dark:text-destructive">
-												{activeMutation[field.value].error?.message}
+												{t(activeMutation[field.value].error?.message)}
 											</span>
 										</div>
 									)}
@@ -484,7 +484,7 @@ export const AddDatabase = ({ environmentId, projectName }: Props) => {
 															placeholder={
 																showLocalOption
 																	? "QeterPanel"
-																	: "Select a Server"
+																	: t("Select a Server")
 															}
 														/>
 													</SelectTrigger>
@@ -509,7 +509,7 @@ export const AddDatabase = ({ environmentId, projectName }: Props) => {
 																</SelectItem>
 															))}
 															<SelectLabel>
-																Servers (
+																{t("Servers (")}
 																{servers?.length + (showLocalOption ? 1 : 0)})
 															</SelectLabel>
 														</SelectGroup>
@@ -689,7 +689,9 @@ export const AddDatabase = ({ environmentId, projectName }: Props) => {
 												<FormLabel>{t("Database User")}</FormLabel>
 												<FormControl>
 													<Input
-														placeholder={`Default ${databasesUserDefaultPlaceholder[type]}`}
+														placeholder={t("Default {type}", {
+															type: databasesUserDefaultPlaceholder[type],
+														})}
 														autoComplete="off"
 														{...field}
 													/>
@@ -753,7 +755,9 @@ export const AddDatabase = ({ environmentId, projectName }: Props) => {
 												<FormLabel>{t("Docker image")}</FormLabel>
 												<FormControl>
 													<Input
-														placeholder={`Default ${dockerImageDefaultPlaceholder[type]}`}
+														placeholder={t("Default {type}", {
+															type: dockerImageDefaultPlaceholder[type],
+														})}
 														{...field}
 													/>
 												</FormControl>

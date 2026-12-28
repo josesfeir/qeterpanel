@@ -43,39 +43,160 @@ import {
 	TableHeader,
 	TableRow,
 } from "~/components/ui/table";
+import { t } from "~/lib/i18n";
 import {
 	type AuditLogQueryFilters,
 	ExportAuditLogs,
 } from "./export-audit-logs";
 
 const ACTION_OPTIONS = [
-	{ value: "create", label: "Created" },
-	{ value: "update", label: "Updated" },
-	{ value: "delete", label: "Deleted" },
-	{ value: "deploy", label: "Deployed" },
-	{ value: "cancel", label: "Cancelled" },
-	{ value: "redeploy", label: "Redeployed" },
-	{ value: "login", label: "Login" },
-	{ value: "logout", label: "Logout" },
-	{ value: "download", label: "Downloaded" },
+	{
+		value: "create",
+		get label() {
+			return t("Created");
+		},
+	},
+	{
+		value: "update",
+		get label() {
+			return t("Updated");
+		},
+	},
+	{
+		value: "delete",
+		get label() {
+			return t("Deleted");
+		},
+	},
+	{
+		value: "deploy",
+		get label() {
+			return t("Deployed");
+		},
+	},
+	{
+		value: "cancel",
+		get label() {
+			return t("Cancelled");
+		},
+	},
+	{
+		value: "redeploy",
+		get label() {
+			return t("Redeployed");
+		},
+	},
+	{
+		value: "login",
+		get label() {
+			return t("Login");
+		},
+	},
+	{
+		value: "logout",
+		get label() {
+			return t("Logout");
+		},
+	},
+	{
+		value: "download",
+		get label() {
+			return t("Downloaded");
+		},
+	},
 ];
 
 const RESOURCE_OPTIONS = [
-	{ value: "project", label: "Projects" },
-	{ value: "service", label: "Applications / Services" },
-	{ value: "environment", label: "Environments" },
-	{ value: "deployment", label: "Deployments" },
-	{ value: "user", label: "Users" },
-	{ value: "customRole", label: "Custom Roles" },
-	{ value: "domain", label: "Domains" },
-	{ value: "certificate", label: "Certificates" },
-	{ value: "registry", label: "Registries" },
-	{ value: "server", label: "Remote Servers" },
-	{ value: "sshKey", label: "SSH Keys" },
-	{ value: "gitProvider", label: "Git Providers" },
-	{ value: "notification", label: "Notifications" },
-	{ value: "settings", label: "Settings" },
-	{ value: "session", label: "Sessions (Login/Logout)" },
+	{
+		value: "project",
+		get label() {
+			return t("Projects");
+		},
+	},
+	{
+		value: "service",
+		get label() {
+			return t("Applications / Services");
+		},
+	},
+	{
+		value: "environment",
+		get label() {
+			return t("Environments");
+		},
+	},
+	{
+		value: "deployment",
+		get label() {
+			return t("Deployments");
+		},
+	},
+	{
+		value: "user",
+		get label() {
+			return t("Users");
+		},
+	},
+	{
+		value: "customRole",
+		get label() {
+			return t("Custom Roles");
+		},
+	},
+	{
+		value: "domain",
+		get label() {
+			return t("Domains");
+		},
+	},
+	{
+		value: "certificate",
+		get label() {
+			return t("Certificates");
+		},
+	},
+	{
+		value: "registry",
+		get label() {
+			return t("Registries");
+		},
+	},
+	{
+		value: "server",
+		get label() {
+			return t("Remote Servers");
+		},
+	},
+	{
+		value: "sshKey",
+		get label() {
+			return t("SSH Keys");
+		},
+	},
+	{
+		value: "gitProvider",
+		get label() {
+			return t("Git Providers");
+		},
+	},
+	{
+		value: "notification",
+		get label() {
+			return t("Notifications");
+		},
+	},
+	{
+		value: "settings",
+		get label() {
+			return t("Settings");
+		},
+	},
+	{
+		value: "session",
+		get label() {
+			return t("Sessions (Login/Logout)");
+		},
+	},
 ];
 
 const PAGE_SIZE_OPTIONS = [25, 50, 100, 200];
@@ -181,13 +302,13 @@ export function DataTable({
 		<div className="flex flex-col gap-4 w-full">
 			<div className="flex items-center gap-2 flex-wrap">
 				<Input
-					placeholder="Filter by user..."
+					placeholder={t("Filter by user...")}
 					value={filters.userEmail}
 					onChange={(e) => onFilterChange("userEmail", e.target.value)}
 					className="max-w-xs"
 				/>
 				<Input
-					placeholder="Filter by name..."
+					placeholder={t("Filter by name...")}
 					value={filters.resourceName}
 					onChange={(e) => onFilterChange("resourceName", e.target.value)}
 					className="max-w-xs"
@@ -202,10 +323,10 @@ export function DataTable({
 					}
 				>
 					<SelectTrigger className="w-[160px]">
-						<SelectValue placeholder="All actions" />
+						<SelectValue placeholder={t("All actions")} />
 					</SelectTrigger>
 					<SelectContent>
-						<SelectItem value="__all__">All actions</SelectItem>
+						<SelectItem value="__all__">{t("All actions")}</SelectItem>
 						{ACTION_OPTIONS.map((opt) => (
 							<SelectItem key={opt.value} value={opt.value}>
 								{opt.label}
@@ -223,10 +344,10 @@ export function DataTable({
 					}
 				>
 					<SelectTrigger className="w-[200px]">
-						<SelectValue placeholder="All resources" />
+						<SelectValue placeholder={t("All resources")} />
 					</SelectTrigger>
 					<SelectContent>
-						<SelectItem value="__all__">All resources</SelectItem>
+						<SelectItem value="__all__">{t("All resources")}</SelectItem>
 						{RESOURCE_OPTIONS.map((opt) => (
 							<SelectItem key={opt.value} value={opt.value}>
 								{opt.label}
@@ -249,7 +370,7 @@ export function DataTable({
 									format(filters.dateRange.from, "MMM d, yyyy")
 								)
 							) : (
-								<span className="text-muted-foreground">Date range</span>
+								<span className="text-muted-foreground">{t("Date range")}</span>
 							)}
 						</Button>
 					</PopoverTrigger>
@@ -282,7 +403,7 @@ export function DataTable({
 						className="text-muted-foreground"
 					>
 						<X className="h-4 w-4 mr-1" />
-						Clear
+						{t("Clear")}
 					</Button>
 				)}
 				<div className="ml-auto flex items-center gap-2">
@@ -294,7 +415,7 @@ export function DataTable({
 					<DropdownMenu>
 						<DropdownMenuTrigger asChild>
 							<Button variant="outline">
-								Columns <ChevronDown className="ml-2 h-4 w-4" />
+								{t("Columns")} <ChevronDown className="ml-2 h-4 w-4" />
 							</Button>
 						</DropdownMenuTrigger>
 						<DropdownMenuContent align="end">
@@ -341,7 +462,7 @@ export function DataTable({
 									colSpan={columns.length}
 									className="h-24 text-center text-muted-foreground"
 								>
-									Loading...
+									{t("Loading...")}
 								</TableCell>
 							</TableRow>
 						) : table.getRowModel().rows.length ? (
@@ -363,7 +484,7 @@ export function DataTable({
 									colSpan={columns.length}
 									className="h-24 text-center text-muted-foreground"
 								>
-									No audit logs found.
+									{t("No audit logs found.")}
 								</TableCell>
 							</TableRow>
 						)}
@@ -373,11 +494,13 @@ export function DataTable({
 
 			<div className="flex items-center justify-between text-sm text-muted-foreground">
 				<span>
-					{total} {total === 1 ? "entry" : "entries"} total
+					{total} {total === 1 ? t("entry") : t("entries")} {t("total")}
 				</span>
 				<div className="flex items-center gap-3">
 					<div className="flex items-center gap-2">
-						<span className="text-sm whitespace-nowrap">Rows per page</span>
+						<span className="text-sm whitespace-nowrap">
+							{t("Rows per page")}
+						</span>
 						<Select
 							value={String(pageSize)}
 							onValueChange={(value) => onPageSizeChange(Number(value))}
@@ -395,7 +518,7 @@ export function DataTable({
 						</Select>
 					</div>
 					<span className="whitespace-nowrap">
-						Page {pageIndex + 1} of {Math.max(1, pageCount)}
+						{t("Page")} {pageIndex + 1} {t("of")} {Math.max(1, pageCount)}
 					</span>
 					<div className="flex gap-2">
 						<Button
@@ -404,7 +527,7 @@ export function DataTable({
 							onClick={() => onPageChange(pageIndex - 1)}
 							disabled={pageIndex === 0}
 						>
-							Previous
+							{t("Previous")}
 						</Button>
 						<Button
 							variant="outline"
@@ -412,7 +535,7 @@ export function DataTable({
 							onClick={() => onPageChange(pageIndex + 1)}
 							disabled={pageIndex + 1 >= pageCount}
 						>
-							Next
+							{t("Next")}
 						</Button>
 					</div>
 				</div>

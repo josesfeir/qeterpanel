@@ -12,6 +12,7 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { type LogLine, parseLogs } from "../../docker/logs/utils";
 import { DockerTerminalModal } from "../../settings/web-server/docker-terminal-modal";
@@ -71,14 +72,16 @@ export const ShowGeneralMariadb = ({ mariadbId }: Props) => {
 			<div className="flex w-full flex-col gap-5 ">
 				<Card className="bg-background">
 					<CardHeader>
-						<CardTitle className="text-xl">Deploy Settings</CardTitle>
+						<CardTitle className="text-xl">{t("Deploy Settings")}</CardTitle>
 					</CardHeader>
 					<CardContent className="flex flex-row gap-4 flex-wrap">
 						{canDeploy && (
 							<TooltipProvider delayDuration={0}>
 								<DialogAction
-									title="Deploy Mariadb"
-									description="Are you sure you want to deploy this mariadb?"
+									title={t("Deploy Mariadb")}
+									description={t(
+										"Are you sure you want to deploy this mariadb?",
+									)}
 									type="default"
 									onClick={async () => {
 										setIsDeploying(true);
@@ -95,12 +98,14 @@ export const ShowGeneralMariadb = ({ mariadbId }: Props) => {
 											<TooltipTrigger asChild>
 												<div className="flex items-center">
 													<Rocket className="size-4 mr-1" />
-													Deploy
+													{t("Deploy")}
 												</div>
 											</TooltipTrigger>
 											<TooltipPrimitive.Portal>
 												<TooltipContent sideOffset={5} className="z-60">
-													<p>Downloads and sets up the MariaDB database</p>
+													<p>
+														{t("Downloads and sets up the MariaDB database")}
+													</p>
 												</TooltipContent>
 											</TooltipPrimitive.Portal>
 										</Tooltip>
@@ -111,8 +116,10 @@ export const ShowGeneralMariadb = ({ mariadbId }: Props) => {
 						{canDeploy && (
 							<TooltipProvider delayDuration={0}>
 								<DialogAction
-									title="Reload Mariadb"
-									description="Are you sure you want to reload this mariadb?"
+									title={t("Reload Mariadb")}
+									description={t(
+										"Are you sure you want to reload this mariadb?",
+									)}
 									type="default"
 									onClick={async () => {
 										await reload({
@@ -120,11 +127,11 @@ export const ShowGeneralMariadb = ({ mariadbId }: Props) => {
 											appName: data?.appName || "",
 										})
 											.then(() => {
-												toast.success("Mariadb reloaded successfully");
+												toast.success(t("Mariadb reloaded successfully"));
 												refetch();
 											})
 											.catch(() => {
-												toast.error("Error reloading Mariadb");
+												toast.error(t("Error reloading Mariadb"));
 											});
 									}}
 								>
@@ -137,12 +144,16 @@ export const ShowGeneralMariadb = ({ mariadbId }: Props) => {
 											<TooltipTrigger asChild>
 												<div className="flex items-center">
 													<RefreshCcw className="size-4 mr-1" />
-													Reload
+													{t("Reload")}
 												</div>
 											</TooltipTrigger>
 											<TooltipPrimitive.Portal>
 												<TooltipContent sideOffset={5} className="z-60">
-													<p>Restart the MariaDB service without rebuilding</p>
+													<p>
+														{t(
+															"Restart the MariaDB service without rebuilding",
+														)}
+													</p>
 												</TooltipContent>
 											</TooltipPrimitive.Portal>
 										</Tooltip>
@@ -154,19 +165,21 @@ export const ShowGeneralMariadb = ({ mariadbId }: Props) => {
 							(data?.applicationStatus === "idle" ? (
 								<TooltipProvider delayDuration={0}>
 									<DialogAction
-										title="Start Mariadb"
-										description="Are you sure you want to start this mariadb?"
+										title={t("Start Mariadb")}
+										description={t(
+											"Are you sure you want to start this mariadb?",
+										)}
 										type="default"
 										onClick={async () => {
 											await start({
 												mariadbId: mariadbId,
 											})
 												.then(() => {
-													toast.success("Mariadb started successfully");
+													toast.success(t("Mariadb started successfully"));
 													refetch();
 												})
 												.catch(() => {
-													toast.error("Error starting Mariadb");
+													toast.error(t("Error starting Mariadb"));
 												});
 										}}
 									>
@@ -179,14 +192,15 @@ export const ShowGeneralMariadb = ({ mariadbId }: Props) => {
 												<TooltipTrigger asChild>
 													<div className="flex items-center">
 														<CheckCircle2 className="size-4 mr-1" />
-														Start
+														{t("Start")}
 													</div>
 												</TooltipTrigger>
 												<TooltipPrimitive.Portal>
 													<TooltipContent sideOffset={5} className="z-60">
 														<p>
-															Start the MariaDB database (requires a previous
-															successful setup)
+															{t(
+																"Start the MariaDB database (requires a previous successful setup)",
+															)}
 														</p>
 													</TooltipContent>
 												</TooltipPrimitive.Portal>
@@ -197,18 +211,20 @@ export const ShowGeneralMariadb = ({ mariadbId }: Props) => {
 							) : (
 								<TooltipProvider delayDuration={0}>
 									<DialogAction
-										title="Stop Mariadb"
-										description="Are you sure you want to stop this mariadb?"
+										title={t("Stop Mariadb")}
+										description={t(
+											"Are you sure you want to stop this mariadb?",
+										)}
 										onClick={async () => {
 											await stop({
 												mariadbId: mariadbId,
 											})
 												.then(() => {
-													toast.success("Mariadb stopped successfully");
+													toast.success(t("Mariadb stopped successfully"));
 													refetch();
 												})
 												.catch(() => {
-													toast.error("Error stopping Mariadb");
+													toast.error(t("Error stopping Mariadb"));
 												});
 										}}
 									>
@@ -221,12 +237,14 @@ export const ShowGeneralMariadb = ({ mariadbId }: Props) => {
 												<TooltipTrigger asChild>
 													<div className="flex items-center">
 														<Ban className="size-4 mr-1" />
-														Stop
+														{t("Stop")}
 													</div>
 												</TooltipTrigger>
 												<TooltipPrimitive.Portal>
 													<TooltipContent sideOffset={5} className="z-60">
-														<p>Stop the currently running MariaDB database</p>
+														<p>
+															{t("Stop the currently running MariaDB database")}
+														</p>
 													</TooltipContent>
 												</TooltipPrimitive.Portal>
 											</Tooltip>
@@ -247,12 +265,12 @@ export const ShowGeneralMariadb = ({ mariadbId }: Props) => {
 									<TooltipTrigger asChild>
 										<div className="flex items-center">
 											<Terminal className="size-4 mr-1" />
-											Open Terminal
+											{t("Open Terminal")}
 										</div>
 									</TooltipTrigger>
 									<TooltipPrimitive.Portal>
 										<TooltipContent sideOffset={5} className="z-60">
-											<p>Open a terminal to the MariaDB container</p>
+											<p>{t("Open a terminal to the MariaDB container")}</p>
 										</TooltipContent>
 									</TooltipPrimitive.Portal>
 								</Tooltip>

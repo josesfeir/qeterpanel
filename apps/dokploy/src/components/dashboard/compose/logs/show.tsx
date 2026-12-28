@@ -20,6 +20,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "~/components/ui/select";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 export const DockerLogs = lazy(() =>
 	import("~/components/dashboard/docker/logs/docker-logs-id").then((e) => ({
@@ -62,23 +63,23 @@ export const ShowDockerLogsCompose = ({
 	return (
 		<Card className="bg-background">
 			<CardHeader>
-				<CardTitle className="text-xl">Logs</CardTitle>
+				<CardTitle className="text-xl">{t("Logs")}</CardTitle>
 				<CardDescription>
-					Watch the logs of the application in real time
+					{t("Watch the logs of the application in real time")}
 				</CardDescription>
 			</CardHeader>
 
 			<CardContent className="flex flex-col gap-4">
-				<Label>Select a container to view logs</Label>
+				<Label>{t("Select a container to view logs")}</Label>
 				<Select onValueChange={setContainerId} value={containerId}>
 					<SelectTrigger>
 						{isPending ? (
 							<div className="flex flex-row gap-2 items-center justify-center text-sm text-muted-foreground">
-								<span>Loading...</span>
+								<span>{t("Loading...")}</span>
 								<Loader2 className="animate-spin size-4" />
 							</div>
 						) : (
-							<SelectValue placeholder="Select a container" />
+							<SelectValue placeholder={t("Select a container")} />
 						)}
 					</SelectTrigger>
 					<SelectContent>
@@ -95,7 +96,10 @@ export const ShowDockerLogsCompose = ({
 									{container.status ? ` ${container.status}` : ""}
 								</SelectItem>
 							))}
-							<SelectLabel>Containers ({data?.length})</SelectLabel>
+							<SelectLabel>
+								{t("Containers (")}
+								{data?.length})
+							</SelectLabel>
 						</SelectGroup>
 					</SelectContent>
 				</Select>

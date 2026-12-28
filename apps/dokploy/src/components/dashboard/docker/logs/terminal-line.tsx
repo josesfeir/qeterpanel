@@ -7,6 +7,7 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { getLanguage, t } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
 import { getLogType, type LogLine } from "./utils";
 
@@ -23,7 +24,7 @@ export function TerminalLine({ log, noTimestamp, searchTerm }: LogLineProps) {
 	const { type, variant, color } = getLogType(message);
 
 	const formattedTime = timestamp
-		? timestamp.toLocaleString([], {
+		? timestamp.toLocaleString(getLanguage(), {
 				month: "2-digit",
 				day: "2-digit",
 				hour: "2-digit",
@@ -31,7 +32,7 @@ export function TerminalLine({ log, noTimestamp, searchTerm }: LogLineProps) {
 				year: "2-digit",
 				second: "2-digit",
 			})
-		: "--- No time found ---";
+		: t("--- No time found ---");
 
 	const highlightMessage = (text: string, term: string) => {
 		if (!term) {

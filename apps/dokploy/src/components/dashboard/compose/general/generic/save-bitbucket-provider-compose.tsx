@@ -45,6 +45,7 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { t } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
 import { api } from "~/utils/api";
 
@@ -161,11 +162,11 @@ export const SaveBitbucketProviderCompose = ({ composeId }: Props) => {
 			enableSubmodules: data.enableSubmodules,
 		})
 			.then(async () => {
-				toast.success("Service Provider Saved");
+				toast.success(t("Service Provider Saved"));
 				await refetch();
 			})
 			.catch(() => {
-				toast.error("Error saving the Bitbucket provider");
+				toast.error(t("Error saving the Bitbucket provider"));
 			});
 	};
 
@@ -177,7 +178,9 @@ export const SaveBitbucketProviderCompose = ({ composeId }: Props) => {
 					className="grid w-full gap-4 py-3"
 				>
 					{error && (
-						<AlertBlock type="error">Repositories: {error.message}</AlertBlock>
+						<AlertBlock type="error">
+							{t("Repositories:")} {t(error.message)}
+						</AlertBlock>
 					)}
 					<div className="grid md:grid-cols-2 gap-4">
 						<FormField
@@ -185,7 +188,7 @@ export const SaveBitbucketProviderCompose = ({ composeId }: Props) => {
 							name="bitbucketId"
 							render={({ field }) => (
 								<FormItem className="md:col-span-2 flex flex-col">
-									<FormLabel>Bitbucket Account</FormLabel>
+									<FormLabel>{t("Bitbucket Account")}</FormLabel>
 									<Select
 										onValueChange={(value) => {
 											if (!value) {
@@ -203,7 +206,9 @@ export const SaveBitbucketProviderCompose = ({ composeId }: Props) => {
 									>
 										<FormControl>
 											<SelectTrigger>
-												<SelectValue placeholder="Select a Bitbucket Account" />
+												<SelectValue
+													placeholder={t("Select a Bitbucket Account")}
+												/>
 											</SelectTrigger>
 										</FormControl>
 										<SelectContent>
@@ -228,7 +233,7 @@ export const SaveBitbucketProviderCompose = ({ composeId }: Props) => {
 							render={({ field }) => (
 								<FormItem className="md:col-span-2 flex flex-col">
 									<div className="flex items-center justify-between">
-										<FormLabel>Repository</FormLabel>
+										<FormLabel>{t("Repository")}</FormLabel>
 										{field.value.owner && field.value.repo && (
 											<a
 												href={`https://bitbucket.org/${field.value.owner}/${field.value.slug || field.value.repo}`}
@@ -237,7 +242,7 @@ export const SaveBitbucketProviderCompose = ({ composeId }: Props) => {
 												className="flex items-center gap-1 text-sm text-muted-foreground hover:text-primary"
 											>
 												<BitbucketIcon className="h-4 w-4" />
-												<span>View Repository</span>
+												<span>{t("View Repository")}</span>
 											</a>
 										)}
 									</div>
@@ -252,14 +257,14 @@ export const SaveBitbucketProviderCompose = ({ composeId }: Props) => {
 													)}
 												>
 													{!field.value.owner
-														? "Select repository"
+														? t("Select repository")
 														: isLoadingRepositories
-															? "Loading...."
+															? t("Loading....")
 															: (repositories?.find(
 																	(repo) =>
 																		repo.name === field.value.repo &&
 																		repo.owner.username === field.value.owner,
-																)?.name ?? "Select repository")}
+																)?.name ?? t("Select repository"))}
 
 													<ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
 												</Button>
@@ -271,19 +276,21 @@ export const SaveBitbucketProviderCompose = ({ composeId }: Props) => {
 										>
 											<Command>
 												<CommandInput
-													placeholder="Search repository..."
+													placeholder={t("Search repository...")}
 													className="h-9"
 												/>
 												{!bitbucketId ? (
 													<span className="py-6 text-center text-sm text-muted-foreground">
-														Select a Bitbucket account first
+														{t("Select a Bitbucket account first")}
 													</span>
 												) : isLoadingRepositories ? (
 													<span className="py-6 text-center text-sm">
-														Loading Repositories....
+														{t("Loading Repositories....")}
 													</span>
 												) : null}
-												<CommandEmpty>No repositories found.</CommandEmpty>
+												<CommandEmpty>
+													{t("No repositories found.")}
+												</CommandEmpty>
 												<CommandList className="max-h-96">
 													<CommandGroup>
 														{repositories?.map((repo) => (
@@ -323,7 +330,7 @@ export const SaveBitbucketProviderCompose = ({ composeId }: Props) => {
 									</Popover>
 									{form.formState.errors.repository && (
 										<p className={cn("text-sm font-medium text-destructive")}>
-											Repository is required
+											{t("Repository is required")}
 										</p>
 									)}
 								</FormItem>
@@ -334,7 +341,7 @@ export const SaveBitbucketProviderCompose = ({ composeId }: Props) => {
 							name="branch"
 							render={({ field }) => (
 								<FormItem className="block w-full">
-									<FormLabel>Branch</FormLabel>
+									<FormLabel>{t("Branch")}</FormLabel>
 									<Popover>
 										<PopoverTrigger asChild>
 											<FormControl>
@@ -346,12 +353,12 @@ export const SaveBitbucketProviderCompose = ({ composeId }: Props) => {
 													)}
 												>
 													{status === "pending" && fetchStatus === "fetching"
-														? "Loading...."
+														? t("Loading....")
 														: field.value
 															? branches?.find(
 																	(branch) => branch.name === field.value,
 																)?.name
-															: "Select branch"}
+															: t("Select branch")}
 													<ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
 												</Button>
 											</FormControl>
@@ -362,21 +369,21 @@ export const SaveBitbucketProviderCompose = ({ composeId }: Props) => {
 										>
 											<Command>
 												<CommandInput
-													placeholder="Search branch..."
+													placeholder={t("Search branch...")}
 													className="h-9"
 												/>
 												{status === "pending" && fetchStatus === "fetching" && (
 													<span className="py-6 text-center text-sm text-muted-foreground">
-														Loading Branches....
+														{t("Loading Branches....")}
 													</span>
 												)}
 												{!repository?.owner && (
 													<span className="py-6 text-center text-sm text-muted-foreground">
-														Select a repository
+														{t("Select a repository")}
 													</span>
 												)}
 												<CommandList className="max-h-96">
-													<CommandEmpty>No branch found.</CommandEmpty>
+													<CommandEmpty>{t("No branch found.")}</CommandEmpty>
 
 													<CommandGroup>
 														{branches?.map((branch) => (
@@ -413,7 +420,7 @@ export const SaveBitbucketProviderCompose = ({ composeId }: Props) => {
 							name="composePath"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Compose Path</FormLabel>
+									<FormLabel>{t("Compose Path")}</FormLabel>
 									<FormControl>
 										<Input placeholder="docker-compose.yml" {...field} />
 									</FormControl>
@@ -428,7 +435,7 @@ export const SaveBitbucketProviderCompose = ({ composeId }: Props) => {
 							render={({ field }) => (
 								<FormItem className="md:col-span-2">
 									<div className="flex items-center gap-2">
-										<FormLabel>Watch Paths</FormLabel>
+										<FormLabel>{t("Watch Paths")}</FormLabel>
 										<TooltipProvider>
 											<Tooltip>
 												<TooltipTrigger type="button">
@@ -438,8 +445,9 @@ export const SaveBitbucketProviderCompose = ({ composeId }: Props) => {
 												</TooltipTrigger>
 												<TooltipContent>
 													<p>
-														Add paths to watch for changes. When files in these
-														paths change, a new deployment will be triggered.
+														{t(
+															"Add paths to watch for changes. When files in these paths change, a new deployment will be triggered.",
+														)}
 													</p>
 												</TooltipContent>
 											</Tooltip>
@@ -451,7 +459,7 @@ export const SaveBitbucketProviderCompose = ({ composeId }: Props) => {
 												{path}
 												<button
 													type="button"
-													aria-label="Remove watch path"
+													aria-label={t("Remove watch path")}
 													className="inline-flex items-center focus-visible:ring-2"
 													onClick={() => {
 														const newPaths = [...(field.value || [])];
@@ -467,7 +475,10 @@ export const SaveBitbucketProviderCompose = ({ composeId }: Props) => {
 									<FormControl>
 										<div className="flex gap-2">
 											<Input
-												placeholder="Enter a path to watch (e.g., src/**, dist/*.js)"
+												data-add-item
+												placeholder={t(
+													"Enter a path to watch (e.g., src/**, dist/*.js)",
+												)}
 												onKeyDown={(e) => {
 													if (e.key === "Enter") {
 														e.preventDefault();
@@ -486,7 +497,7 @@ export const SaveBitbucketProviderCompose = ({ composeId }: Props) => {
 												variant="secondary"
 												onClick={() => {
 													const input = document.querySelector(
-														'input[placeholder="Enter a path to watch (e.g., src/**, dist/*.js)"]',
+														"input[data-add-item]",
 													) as HTMLInputElement;
 													const value = input.value.trim();
 													if (value) {
@@ -496,7 +507,7 @@ export const SaveBitbucketProviderCompose = ({ composeId }: Props) => {
 													}
 												}}
 											>
-												Add
+												{t("Add")}
 											</Button>
 										</div>
 									</FormControl>
@@ -515,7 +526,7 @@ export const SaveBitbucketProviderCompose = ({ composeId }: Props) => {
 											onCheckedChange={field.onChange}
 										/>
 									</FormControl>
-									<FormLabel>Enable Submodules</FormLabel>
+									<FormLabel>{t("Enable Submodules")}</FormLabel>
 								</FormItem>
 							)}
 						/>
@@ -526,7 +537,7 @@ export const SaveBitbucketProviderCompose = ({ composeId }: Props) => {
 							type="submit"
 							className="w-fit"
 						>
-							Save
+							{t("Save")}
 						</Button>
 					</div>
 				</form>

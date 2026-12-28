@@ -52,6 +52,7 @@ import {
 	SelectValue,
 } from "~/components/ui/select";
 import { Switch } from "~/components/ui/switch";
+import { t } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
 import { api } from "~/utils/api";
 
@@ -163,12 +164,13 @@ export const HandleAi = ({ aiId }: Props) => {
 			});
 
 			utils.ai.getAll.invalidate();
-			toast.success("AI settings saved successfully");
+			toast.success(t("AI settings saved successfully"));
 			refetch();
 			setOpen(false);
 		} catch (error) {
-			toast.error("Failed to save AI settings", {
-				description: error instanceof Error ? error.message : "Unknown error",
+			toast.error(t("Failed to save AI settings"), {
+				description:
+					error instanceof Error ? t(error.message) : t("Unknown error"),
 			});
 		}
 	};
@@ -196,24 +198,24 @@ export const HandleAi = ({ aiId }: Props) => {
 				) : (
 					<Button className="cursor-pointer space-x-3">
 						<PlusIcon className="h-4 w-4" />
-						Add AI
+						{t("Add AI")}
 					</Button>
 				)}
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-lg">
 				<DialogHeader>
-					<DialogTitle>{aiId ? "Edit AI" : "Add AI"}</DialogTitle>
+					<DialogTitle>{aiId ? t("Edit AI") : t("Add AI")}</DialogTitle>
 					<DialogDescription>
-						Configure your AI provider settings
+						{t("Configure your AI provider settings")}
 					</DialogDescription>
 				</DialogHeader>
 				<Form {...form}>
 					{modelsError && (
-						<AlertBlock type="error">{modelsError.message}</AlertBlock>
+						<AlertBlock type="error">{t(modelsError.message)}</AlertBlock>
 					)}
 					<form onSubmit={form.handleSubmit(onSubmit)} className="space-y-2">
 						<div className="space-y-1">
-							<FormLabel>Provider</FormLabel>
+							<FormLabel>{t("Provider")}</FormLabel>
 							<Select
 								onValueChange={(value) => {
 									const provider = providerOptions.find(
@@ -227,7 +229,7 @@ export const HandleAi = ({ aiId }: Props) => {
 								}}
 							>
 								<SelectTrigger>
-									<SelectValue placeholder="Select a provider preset..." />
+									<SelectValue placeholder={t("Select a provider preset...")} />
 								</SelectTrigger>
 								<SelectContent>
 									{providerOptions.map((provider) => (
@@ -242,8 +244,12 @@ export const HandleAi = ({ aiId }: Props) => {
 							</Select>
 							<p className="text-[0.8rem] text-muted-foreground">
 								{hasCustomProviders
-									? "Select one of the providers defined by your organization"
-									: "Quick-fill provider name and URL, or configure manually below"}
+									? t(
+											"Select one of the providers defined by your organization",
+										)
+									: t(
+											"Quick-fill provider name and URL, or configure manually below",
+										)}
 							</p>
 						</div>
 
@@ -252,12 +258,12 @@ export const HandleAi = ({ aiId }: Props) => {
 							name="name"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Name</FormLabel>
+									<FormLabel>{t("Name")}</FormLabel>
 									<FormControl>
-										<Input placeholder="My OpenAI Config" {...field} />
+										<Input placeholder={t("My OpenAI Config")} {...field} />
 									</FormControl>
 									<FormDescription>
-										A name to identify this configuration
+										{t("A name to identify this configuration")}
 									</FormDescription>
 									<FormMessage />
 								</FormItem>
@@ -269,7 +275,7 @@ export const HandleAi = ({ aiId }: Props) => {
 							name="apiUrl"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>API URL</FormLabel>
+									<FormLabel>{t("API URL")}</FormLabel>
 									<FormControl>
 										<Input
 											placeholder="https://api.openai.com/v1"
@@ -286,8 +292,10 @@ export const HandleAi = ({ aiId }: Props) => {
 									</FormControl>
 									<FormDescription>
 										{hasCustomProviders
-											? "The API URL is defined by your organization's providers"
-											: "The base URL for your AI provider's API"}
+											? t(
+													"The API URL is defined by your organization's providers",
+												)
+											: t("The base URL for your AI provider's API")}
 									</FormDescription>
 									<FormMessage />
 								</FormItem>
@@ -300,7 +308,7 @@ export const HandleAi = ({ aiId }: Props) => {
 								name="apiKey"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>API Key</FormLabel>
+										<FormLabel>{t("API Key")}</FormLabel>
 										<FormControl>
 											<Input
 												type="password"
@@ -317,7 +325,7 @@ export const HandleAi = ({ aiId }: Props) => {
 											/>
 										</FormControl>
 										<FormDescription>
-											Your API key for authentication
+											{t("Your API key for authentication")}
 										</FormDescription>
 										<FormMessage />
 									</FormItem>
@@ -327,7 +335,7 @@ export const HandleAi = ({ aiId }: Props) => {
 
 						{isLoadingServerModels && (
 							<span className="text-sm text-muted-foreground">
-								Loading models...
+								{t("Loading models...")}
 							</span>
 						)}
 
@@ -351,7 +359,7 @@ export const HandleAi = ({ aiId }: Props) => {
 
 								return (
 									<FormItem>
-										<FormLabel>Model</FormLabel>
+										<FormLabel>{t("Model")}</FormLabel>
 										<div className="flex gap-2">
 											<div className="flex-1">
 												{hasModels ? (
@@ -370,7 +378,7 @@ export const HandleAi = ({ aiId }: Props) => {
 																>
 																	{field.value
 																		? (selectedModel?.id ?? field.value)
-																		: "Select a model"}
+																		: t("Select a model")}
 																	<ChevronDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
 																</Button>
 															</FormControl>
@@ -381,7 +389,9 @@ export const HandleAi = ({ aiId }: Props) => {
 														>
 															<Command>
 																<CommandInput
-																	placeholder="Search or type a custom model..."
+																	placeholder={t(
+																		"Search or type a custom model...",
+																	)}
 																	value={modelSearch}
 																	onValueChange={setModelSearch}
 																/>
@@ -397,10 +407,11 @@ export const HandleAi = ({ aiId }: Props) => {
 																					setModelSearch("");
 																				}}
 																			>
-																				Use custom model: "{modelSearch}"
+																				{t('Use custom model: "')}
+																				{modelSearch}"
 																			</button>
 																		) : (
-																			"No models found."
+																			t("No models found.")
 																		)}
 																	</CommandEmpty>
 																	{displayModels.map((model) => {
@@ -436,8 +447,8 @@ export const HandleAi = ({ aiId }: Props) => {
 														<Input
 															placeholder={
 																isLoadingServerModels
-																	? "Loading models..."
-																	: "Enter model name (e.g. gpt-4o)"
+																	? t("Loading models...")
+																	: t("Enter model name (e.g. gpt-4o)")
 															}
 															disabled={isLoadingServerModels}
 															{...field}
@@ -447,7 +458,9 @@ export const HandleAi = ({ aiId }: Props) => {
 											</div>
 										</div>
 										<FormDescription>
-											Select a model from the list or type a custom model name
+											{t(
+												"Select a model from the list or type a custom model name",
+											)}
 										</FormDescription>
 										<FormMessage />
 									</FormItem>
@@ -462,10 +475,10 @@ export const HandleAi = ({ aiId }: Props) => {
 								<FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
 									<div className="space-y-0.5">
 										<FormLabel className="text-base">
-											Enable AI Features
+											{t("Enable AI Features")}
 										</FormLabel>
 										<FormDescription>
-											Turn on/off AI functionality
+											{t("Turn on/off AI functionality")}
 										</FormDescription>
 									</div>
 									<FormControl>
@@ -486,7 +499,7 @@ export const HandleAi = ({ aiId }: Props) => {
 								aiId={aiId}
 							/>
 							<Button type="submit" isLoading={isPending}>
-								{aiId ? "Update" : "Create"}
+								{aiId ? t("Update") : t("Create")}
 							</Button>
 						</div>
 					</form>
@@ -509,11 +522,11 @@ function TestConnectionButton({
 }) {
 	const { mutate, isPending } = api.ai.testConnection.useMutation({
 		onSuccess: () => {
-			toast.success("Connection successful");
+			toast.success(t("Connection successful"));
 		},
 		onError: (error) => {
-			toast.error("Connection failed", {
-				description: error.message,
+			toast.error(t("Connection failed"), {
+				description: t(error.message),
 			});
 		},
 	});
@@ -534,7 +547,7 @@ function TestConnectionButton({
 			) : (
 				<Plug className="mr-2 h-4 w-4" />
 			)}
-			Test Connection
+			{t("Test Connection")}
 		</Button>
 	);
 }

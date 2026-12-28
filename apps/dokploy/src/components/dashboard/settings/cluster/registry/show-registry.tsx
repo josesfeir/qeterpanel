@@ -9,6 +9,7 @@ import {
 	CardHeader,
 	CardTitle,
 } from "~/components/ui/card";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { HandleRegistry } from "./handle-registry";
 
@@ -24,16 +25,16 @@ export const ShowRegistry = () => {
 				<div className="rounded-md bg-card  ">
 					<CardHeader className="">
 						<CardTitle className="text-xl flex flex-row gap-2">
-							Docker Registry
+							{t("Docker Registry")}
 						</CardTitle>
 						<CardDescription>
-							Manage your Docker Registry configurations
+							{t("Manage your Docker Registry configurations")}
 						</CardDescription>
 					</CardHeader>
 					<CardContent className="px-3 sm:px-6 space-y-2 py-8 border-t">
 						{isPending ? (
 							<div className="flex flex-row gap-2 items-center justify-center text-sm text-muted-foreground min-h-[25vh]">
-								<span>Loading...</span>
+								<span>{t("Loading...")}</span>
 								<Loader2 className="animate-spin size-4" />
 							</div>
 						) : (
@@ -42,7 +43,7 @@ export const ShowRegistry = () => {
 									<div className="flex flex-col items-center gap-3  min-h-[25vh] justify-center">
 										<Package className="size-8 self-center text-muted-foreground" />
 										<span className="text-base text-muted-foreground text-center">
-											You don't have any registry configurations
+											{t("You don't have any registry configurations")}
 										</span>
 										{permissions?.registry.create && <HandleRegistry />}
 									</div>
@@ -75,8 +76,10 @@ export const ShowRegistry = () => {
 
 															{permissions?.registry.delete && (
 																<DialogAction
-																	title="Delete Registry"
-																	description="Are you sure you want to delete this registry configuration?"
+																	title={t("Delete Registry")}
+																	description={t(
+																		"Are you sure you want to delete this registry configuration?",
+																	)}
 																	type="destructive"
 																	onClick={async () => {
 																		await mutateAsync({
@@ -84,13 +87,17 @@ export const ShowRegistry = () => {
 																		})
 																			.then(() => {
 																				toast.success(
-																					"Registry configuration deleted successfully",
+																					t(
+																						"Registry configuration deleted successfully",
+																					),
 																				);
 																				refetch();
 																			})
 																			.catch(() => {
 																				toast.error(
-																					"Error deleting registry configuration",
+																					t(
+																						"Error deleting registry configuration",
+																					),
 																				);
 																			});
 																	}}

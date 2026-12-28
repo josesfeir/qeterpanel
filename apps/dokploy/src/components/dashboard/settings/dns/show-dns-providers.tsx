@@ -17,6 +17,7 @@ import {
 	TooltipContent,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { HandleDnsProvider } from "./handle-dns-provider";
 
@@ -44,11 +45,12 @@ export const ShowDnsProviders = () => {
 					>
 						<CardHeader className="flex-1 p-0">
 							<CardTitle className="text-xl flex flex-row gap-2">
-								DNS Providers
+								{t("DNS Providers")}
 							</CardTitle>
 							<CardDescription>
-								Connect a DNS provider so QeterPanel can create the A/CNAME
-								record for a domain instead of you setting it up by hand.
+								{t(
+									"Connect a DNS provider so QeterPanel can create the A/CNAME record for a domain instead of you setting it up by hand.",
+								)}
 							</CardDescription>
 						</CardHeader>
 						{permissions?.dnsProvider.create && <HandleDnsProvider />}
@@ -57,18 +59,19 @@ export const ShowDnsProviders = () => {
 					<CardContent className="px-3 sm:px-6 flex min-h-[60vh] flex-col gap-4 border-t py-8">
 						{isPending ? (
 							<div className="flex flex-1 flex-row items-center justify-center gap-2 text-sm text-muted-foreground">
-								<span>Loading...</span>
+								<span>{t("Loading...")}</span>
 								<Loader2 className="animate-spin size-4" />
 							</div>
 						) : data?.length === 0 ? (
 							<div className="flex min-h-[50vh] flex-col items-center justify-center gap-3">
 								<Globe className="size-8 text-muted-foreground" />
 								<span className="font-medium text-muted-foreground">
-									No DNS providers connected
+									{t("No DNS providers connected")}
 								</span>
 								<span className="max-w-sm text-center text-sm text-muted-foreground">
-									Add Cloudflare or Route53 credentials to manage domain records
-									without leaving QeterPanel.
+									{t(
+										"Add Cloudflare or Route53 credentials to manage domain records without leaving QeterPanel.",
+									)}
 								</span>
 							</div>
 						) : (
@@ -83,7 +86,9 @@ export const ShowDnsProviders = () => {
 											<Link
 												to="/dashboard/settings/dns/$dnsProviderId"
 												params={{ dnsProviderId: provider.dnsProviderId }}
-												aria-label={`View domains for ${provider.name}`}
+												aria-label={t("View domains for {name}", {
+													name: provider.name,
+												})}
 												className="absolute inset-0 rounded-lg outline-none"
 											/>
 											<ProviderIcon className="size-7 shrink-0" />
@@ -113,11 +118,13 @@ export const ShowDnsProviders = () => {
 																}}
 															>
 																<EyeIcon className="size-4" />
-																<span className="sr-only">View domains</span>
+																<span className="sr-only">
+																	{t("View domains")}
+																</span>
 															</Link>
 														</Button>
 													</TooltipTrigger>
-													<TooltipContent>View domains</TooltipContent>
+													<TooltipContent>{t("View domains")}</TooltipContent>
 												</Tooltip>
 
 												{permissions?.dnsProvider.update && (
@@ -128,8 +135,10 @@ export const ShowDnsProviders = () => {
 												{permissions?.dnsProvider.delete && (
 													<Tooltip>
 														<DialogAction
-															title="Delete DNS Provider"
-															description="Domains that rely on this provider to manage their records will need to be updated manually. Are you sure?"
+															title={t("Delete DNS Provider")}
+															description={t(
+																"Domains that rely on this provider to manage their records will need to be updated manually. Are you sure?",
+															)}
 															type="destructive"
 															onClick={async () => {
 																setRemovingId(provider.dnsProviderId);
@@ -137,12 +146,12 @@ export const ShowDnsProviders = () => {
 																	dnsProviderId: provider.dnsProviderId,
 																})
 																	.then(() => {
-																		toast.success("DNS provider deleted");
+																		toast.success(t("DNS provider deleted"));
 																		refetch();
 																	})
 																	.catch(() => {
 																		toast.error(
-																			"Error deleting the DNS provider",
+																			t("Error deleting the DNS provider"),
 																		);
 																	})
 																	.finally(() => setRemovingId(null));
@@ -159,12 +168,14 @@ export const ShowDnsProviders = () => {
 																>
 																	<Trash2 className="size-4" />
 																	<span className="sr-only">
-																		Delete provider
+																		{t("Delete provider")}
 																	</span>
 																</Button>
 															</TooltipTrigger>
 														</DialogAction>
-														<TooltipContent>Delete provider</TooltipContent>
+														<TooltipContent>
+															{t("Delete provider")}
+														</TooltipContent>
 													</Tooltip>
 												)}
 											</div>

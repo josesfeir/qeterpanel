@@ -107,7 +107,7 @@ export const AddApplication = ({ environmentId, projectName }: Props) => {
 			environmentId,
 		})
 			.then(async () => {
-				toast.success("Service Created");
+				toast.success(t("Service Created"));
 				form.reset();
 				setVisible(false);
 				await utils.environment.one.invalidate({
@@ -115,7 +115,7 @@ export const AddApplication = ({ environmentId, projectName }: Props) => {
 				});
 			})
 			.catch(() => {
-				toast.error("Error creating the service");
+				toast.error(t("Error creating the service"));
 			});
 	};
 
@@ -137,7 +137,7 @@ export const AddApplication = ({ environmentId, projectName }: Props) => {
 						{t("Assign a name and description to your application")}
 					</DialogDescription>
 				</DialogHeader>
-				{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
+				{isError && <AlertBlock type="error">{t(error?.message)}</AlertBlock>}
 				<Form {...form}>
 					<form
 						id="hook-form"
@@ -176,8 +176,8 @@ export const AddApplication = ({ environmentId, projectName }: Props) => {
 											<Tooltip>
 												<TooltipTrigger asChild>
 													<FormLabel className="break-all w-fit flex flex-row gap-1 items-center">
-														Select a Server{" "}
-														{showLocalOption ? "(Optional)" : ""}
+														{t("Select a Server")}{" "}
+														{showLocalOption ? t("(Optional)") : ""}
 														<HelpCircle className="size-4 text-muted-foreground" />
 													</FormLabel>
 												</TooltipTrigger>
@@ -204,7 +204,9 @@ export const AddApplication = ({ environmentId, projectName }: Props) => {
 											<SelectTrigger>
 												<SelectValue
 													placeholder={
-														showLocalOption ? "QeterPanel" : "Select a Server"
+														showLocalOption
+															? "QeterPanel"
+															: t("Select a Server")
 													}
 												/>
 											</SelectTrigger>
@@ -234,7 +236,7 @@ export const AddApplication = ({ environmentId, projectName }: Props) => {
 														</SelectItem>
 													))}
 													<SelectLabel>
-														Servers (
+														{t("Servers (")}
 														{servers?.length + (showLocalOption ? 1 : 0)})
 													</SelectLabel>
 												</SelectGroup>

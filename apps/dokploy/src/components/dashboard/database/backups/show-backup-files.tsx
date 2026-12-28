@@ -32,6 +32,7 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { getLanguage, t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { formatBytes } from "./restore-backup";
 
@@ -54,7 +55,7 @@ export const ShowBackupFiles = ({ backupId }: Props) => {
 
 	const download = api.backup.getDownloadUrl.useMutation({
 		onSuccess: ({ url }) => window.location.assign(url),
-		onError: (error) => toast.error(error.message),
+		onError: (error) => toast.error(t(error.message)),
 	});
 
 	return (
@@ -68,19 +69,19 @@ export const ShowBackupFiles = ({ backupId }: Props) => {
 							</Button>
 						</DialogTrigger>
 					</TooltipTrigger>
-					<TooltipContent>Backup Files</TooltipContent>
+					<TooltipContent>{t("Backup Files")}</TooltipContent>
 				</Tooltip>
 			</TooltipProvider>
 
 			<DialogContent className="sm:max-w-3xl">
 				<DialogHeader>
-					<DialogTitle>Backup Files</DialogTitle>
+					<DialogTitle>{t("Backup Files")}</DialogTitle>
 					<DialogDescription>
-						Files stored in the destination for this backup.
+						{t("Files stored in the destination for this backup.")}
 					</DialogDescription>
 				</DialogHeader>
 
-				{isError && <AlertBlock type="error">{error.message}</AlertBlock>}
+				{isError && <AlertBlock type="error">{t(error.message)}</AlertBlock>}
 
 				{isLoading && (
 					<div className="flex items-center justify-center py-16">
@@ -92,7 +93,7 @@ export const ShowBackupFiles = ({ backupId }: Props) => {
 					<div className="flex flex-col items-center justify-center gap-3 py-16">
 						<DatabaseBackup className="size-8 text-muted-foreground" />
 						<span className="text-base text-muted-foreground">
-							No backup files found yet
+							{t("No backup files found yet")}
 						</span>
 					</div>
 				)}
@@ -102,9 +103,9 @@ export const ShowBackupFiles = ({ backupId }: Props) => {
 						<Table>
 							<TableHeader>
 								<TableRow>
-									<TableHead>File</TableHead>
-									<TableHead>Date</TableHead>
-									<TableHead>Size</TableHead>
+									<TableHead>{t("File")}</TableHead>
+									<TableHead>{t("Date")}</TableHead>
+									<TableHead>{t("Size")}</TableHead>
 									<TableHead className="w-16" />
 								</TableRow>
 							</TableHeader>
@@ -119,8 +120,9 @@ export const ShowBackupFiles = ({ backupId }: Props) => {
 															<Lock className="mr-1.5 inline size-3.5 align-[-2px] text-muted-foreground" />
 														</TooltipTrigger>
 														<TooltipContent>
-															Encrypted. Restoring it from QeterPanel decrypts
-															it.
+															{t(
+																"Encrypted. Restoring it from QeterPanel decrypts it.",
+															)}
 														</TooltipContent>
 													</Tooltip>
 												</TooltipProvider>
@@ -129,7 +131,7 @@ export const ShowBackupFiles = ({ backupId }: Props) => {
 										</TableCell>
 										<TableCell className="whitespace-nowrap text-sm text-muted-foreground">
 											{file.ModTime
-												? new Date(file.ModTime).toLocaleString()
+												? new Date(file.ModTime).toLocaleString(getLanguage())
 												: "—"}
 										</TableCell>
 										<TableCell className="whitespace-nowrap text-sm text-muted-foreground">

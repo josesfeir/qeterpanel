@@ -4,6 +4,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "~/components/ui/button";
 import { authClient } from "~/lib/auth-client";
+import { t } from "~/lib/i18n";
 
 export function SignInWithGoogle() {
 	const [isLoading, setIsLoading] = useState(false);
@@ -18,12 +19,12 @@ export function SignInWithGoogle() {
 				errorCallbackURL: "/",
 			});
 			if (error) {
-				toast.error(error.message);
+				toast.error(t(error.message));
 				return;
 			}
 		} catch (err) {
-			toast.error("An error occurred while signing in with Google", {
-				description: err instanceof Error ? err.message : "Unknown error",
+			toast.error(t("An error occurred while signing in with Google"), {
+				description: err instanceof Error ? t(err.message) : t("Unknown error"),
 			});
 		} finally {
 			setIsLoading(false);
@@ -56,7 +57,7 @@ export function SignInWithGoogle() {
 					d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
 				/>
 			</svg>
-			Sign in with Google
+			{t("Sign in with Google")}
 		</Button>
 	);
 }

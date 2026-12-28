@@ -30,6 +30,7 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { ShowModalLogs } from "../../settings/web-server/show-modal-logs";
 import { ShowDeploymentsModal } from "../deployments/show-deployments-modal";
@@ -67,10 +68,10 @@ export const ShowPreviewDeployments = ({ applicationId }: Props) => {
 		})
 			.then(() => {
 				refetchPreviewDeployments();
-				toast.success("Preview deployment deleted");
+				toast.success(t("Preview deployment deleted"));
 			})
 			.catch((error) => {
-				toast.error(error.message);
+				toast.error(t(error.message));
 			});
 	};
 
@@ -78,8 +79,10 @@ export const ShowPreviewDeployments = ({ applicationId }: Props) => {
 		<Card className="bg-background">
 			<CardHeader className="flex flex-row items-center justify-between flex-wrap gap-2">
 				<div className="flex flex-col gap-2">
-					<CardTitle className="text-xl">Preview Deployments</CardTitle>
-					<CardDescription>See all the preview deployments</CardDescription>
+					<CardTitle className="text-xl">{t("Preview Deployments")}</CardTitle>
+					<CardDescription>
+						{t("See all the preview deployments")}
+					</CardDescription>
 				</div>
 				{data?.isPreviewDeploymentsActive && (
 					<ShowPreviewSettings applicationId={applicationId} />
@@ -90,23 +93,23 @@ export const ShowPreviewDeployments = ({ applicationId }: Props) => {
 					<>
 						<div className="flex flex-col gap-2 text-sm">
 							<span>
-								Preview deployments are a way to test your application before it
-								is deployed to production. It will create a new deployment for
-								each pull request you create.
+								{t(
+									"Preview deployments are a way to test your application before it is deployed to production. It will create a new deployment for each pull request you create.",
+								)}
 							</span>
 						</div>
 						{isLoadingPreviewDeployments ? (
 							<div className="flex w-full flex-row items-center justify-center gap-3 min-h-[35vh]">
 								<Loader2 className="size-5 text-muted-foreground animate-spin" />
 								<span className="text-base text-muted-foreground">
-									Loading preview deployments...
+									{t("Loading preview deployments...")}
 								</span>
 							</div>
 						) : !previewDeployments?.length ? (
 							<div className="flex w-full flex-col items-center justify-center gap-3 min-h-[35vh]">
 								<SquareStackIcon className="size-8 text-muted-foreground" />
 								<span className="text-base text-muted-foreground">
-									No preview deployments found
+									{t("No preview deployments found")}
 								</span>
 							</div>
 						) : (
@@ -174,7 +177,7 @@ export const ShowPreviewDeployments = ({ applicationId }: Props) => {
 															}
 														>
 															<GithubIcon className="size-4" />
-															Pull Request
+															{t("Pull Request")}
 														</Button>
 														<ShowModalLogs
 															appName={deployment.appName}
@@ -186,7 +189,7 @@ export const ShowPreviewDeployments = ({ applicationId }: Props) => {
 																className="gap-2"
 															>
 																<FileText className="size-4" />
-																Logs
+																{t("Logs")}
 															</Button>
 														</ShowModalLogs>
 
@@ -201,13 +204,15 @@ export const ShowPreviewDeployments = ({ applicationId }: Props) => {
 																className="gap-2"
 															>
 																<SquareStackIcon className="size-4" />
-																Deployments
+																{t("Deployments")}
 															</Button>
 														</ShowDeploymentsModal>
 
 														<DialogAction
-															title="Rebuild Preview Deployment"
-															description="Are you sure you want to rebuild this preview deployment?"
+															title={t("Rebuild Preview Deployment")}
+															description={t(
+																"Are you sure you want to rebuild this preview deployment?",
+															)}
 															type="default"
 															onClick={async () => {
 																await redeployPreviewDeployment({
@@ -216,13 +221,13 @@ export const ShowPreviewDeployments = ({ applicationId }: Props) => {
 																})
 																	.then(() => {
 																		toast.success(
-																			"Preview deployment rebuild started",
+																			t("Preview deployment rebuild started"),
 																		);
 																		refetchPreviewDeployments();
 																	})
 																	.catch(() => {
 																		toast.error(
-																			"Error rebuilding preview deployment",
+																			t("Error rebuilding preview deployment"),
 																		);
 																	});
 															}}
@@ -238,7 +243,7 @@ export const ShowPreviewDeployments = ({ applicationId }: Props) => {
 																		<TooltipTrigger asChild>
 																			<div className="flex items-center gap-2">
 																				<Hammer className="size-4" />
-																				Rebuild
+																				{t("Rebuild")}
 																			</div>
 																		</TooltipTrigger>
 																		<TooltipPrimitive.Portal>
@@ -247,8 +252,9 @@ export const ShowPreviewDeployments = ({ applicationId }: Props) => {
 																				className="z-60"
 																			>
 																				<p>
-																					Rebuild the preview deployment without
-																					downloading new code
+																					{t(
+																						"Rebuild the preview deployment without downloading new code",
+																					)}
 																				</p>
 																			</TooltipContent>
 																		</TooltipPrimitive.Portal>
@@ -270,8 +276,10 @@ export const ShowPreviewDeployments = ({ applicationId }: Props) => {
 															</Button>
 														</AddPreviewDomain>
 														<DialogAction
-															title="Delete Preview"
-															description="Are you sure you want to delete this preview?"
+															title={t("Delete Preview")}
+															description={t(
+																"Are you sure you want to delete this preview?",
+															)}
 															onClick={() =>
 																handleDeletePreviewDeployment(
 																	deployment.previewDeploymentId,
@@ -300,8 +308,9 @@ export const ShowPreviewDeployments = ({ applicationId }: Props) => {
 					<div className="flex w-full flex-col items-center justify-center gap-3 pt-10">
 						<SquareStackIcon className="size-8 text-muted-foreground" />
 						<span className="text-base text-muted-foreground">
-							Preview deployments are disabled for this application, please
-							enable it
+							{t(
+								"Preview deployments are disabled for this application, please enable it",
+							)}
 						</span>
 						<ShowPreviewSettings applicationId={applicationId} />
 					</div>

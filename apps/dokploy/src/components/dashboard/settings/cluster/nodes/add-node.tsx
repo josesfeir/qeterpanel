@@ -10,6 +10,7 @@ import {
 	DialogTrigger,
 } from "~/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/components/ui/tabs";
+import { t } from "~/lib/i18n";
 import { AddManager } from "./manager/add-manager";
 import { AddWorker } from "./workers/add-worker";
 
@@ -23,22 +24,23 @@ export const AddNode = ({ serverId }: Props) => {
 			<DialogTrigger asChild>
 				<Button className="w-full cursor-pointer space-x-3">
 					<PlusIcon className="h-4 w-4" />
-					Add Node
+					{t("Add Node")}
 				</Button>
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-4xl">
 				<DialogHeader>
-					<DialogTitle>Add Node</DialogTitle>
+					<DialogTitle>{t("Add Node")}</DialogTitle>
 					<DialogDescription className="flex flex-col gap-2">
-						Follow the steps to add a new node to your cluster, before you start
-						using this feature, you need to understand how docker swarm works.{" "}
+						{t(
+							"Follow the steps to add a new node to your cluster, before you start using this feature, you need to understand how docker swarm works.",
+						)}{" "}
 						<a
 							href="https://docs.docker.com/engine/swarm/"
 							target="_blank"
 							className="text-primary flex flex-row gap-2 items-center"
 							rel="noopener"
 						>
-							Docker Swarm
+							{t("Docker Swarm")}
 							<ExternalLink className="h-4 w-4" />
 						</a>
 						<a
@@ -47,20 +49,21 @@ export const AddNode = ({ serverId }: Props) => {
 							className="text-primary flex flex-row gap-2 items-center"
 							rel="noopener"
 						>
-							Architecture
+							{t("Architecture")}
 							<ExternalLink className="h-4 w-4" />
 						</a>
 						<AlertBlock type="warning">
-							Make sure you use the same architecture as the node you are
-							adding.
+							{t(
+								"Make sure you use the same architecture as the node you are adding.",
+							)}
 						</AlertBlock>
 					</DialogDescription>
 				</DialogHeader>
 				<div className="flex flex-col gap-2">
 					<Tabs defaultValue="worker">
 						<TabsList>
-							<TabsTrigger value="worker">Worker</TabsTrigger>
-							<TabsTrigger value="manager">Manager</TabsTrigger>
+							<TabsTrigger value="worker">{t("Worker")}</TabsTrigger>
+							<TabsTrigger value="manager">{t("Manager")}</TabsTrigger>
 						</TabsList>
 						<TabsContent value="worker" className="pt-4 overflow-hidden">
 							<AddWorker serverId={serverId} />

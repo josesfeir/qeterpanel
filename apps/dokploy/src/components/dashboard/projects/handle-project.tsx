@@ -124,12 +124,12 @@ export const HandleProject = ({ projectId }: Props) => {
 							tagIds: selectedTagIds,
 						});
 					} catch (error) {
-						toast.error("Failed to assign tags to project");
+						toast.error(t("Failed to assign tags to project"));
 					}
 				}
 
 				await utils.project.all.invalidate();
-				toast.success(projectId ? "Project Updated" : "Project Created");
+				toast.success(projectId ? t("Project Updated") : t("Project Created"));
 				setIsOpen(false);
 				if (!projectId) {
 					const environmentIdToUse =
@@ -152,7 +152,9 @@ export const HandleProject = ({ projectId }: Props) => {
 			})
 			.catch(() => {
 				toast.error(
-					projectId ? "Error updating a project" : "Error creating a project",
+					projectId
+						? t("Error updating a project")
+						: t("Error creating a project"),
 				);
 			});
 	};
@@ -177,12 +179,14 @@ export const HandleProject = ({ projectId }: Props) => {
 			</DialogTrigger>
 			<DialogContent className="sm:m:max-w-lg ">
 				<DialogHeader>
-					<DialogTitle>{projectId ? "Update" : "Add a"} project</DialogTitle>
+					<DialogTitle>
+						{projectId ? t("Update") : t("Add a")} {t("project")}
+					</DialogTitle>
 					<DialogDescription>
 						{t("The home of something big!")}
 					</DialogDescription>
 				</DialogHeader>
-				{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
+				{isError && <AlertBlock type="error">{t(error?.message)}</AlertBlock>}
 				<Form {...form}>
 					<form
 						id="hook-form-add-project"
@@ -249,7 +253,7 @@ export const HandleProject = ({ projectId }: Props) => {
 							form="hook-form-add-project"
 							type="submit"
 						>
-							{projectId ? "Update" : "Create"}
+							{projectId ? t("Update") : t("Create")}
 						</Button>
 					</DialogFooter>
 				</Form>

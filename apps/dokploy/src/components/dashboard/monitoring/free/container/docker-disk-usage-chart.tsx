@@ -10,6 +10,7 @@ import {
 	ChartTooltip,
 	ChartTooltipContent,
 } from "~/components/ui/chart";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const TYPE_TO_KEY: Record<string, string> = {
@@ -21,22 +22,32 @@ const TYPE_TO_KEY: Record<string, string> = {
 
 const chartConfig = {
 	value: {
-		label: "Size",
+		get label() {
+			return t("Size");
+		},
 	},
 	images: {
-		label: "Images",
+		get label() {
+			return t("Images");
+		},
 		color: "hsl(var(--chart-1))",
 	},
 	containers: {
-		label: "Containers",
+		get label() {
+			return t("Containers");
+		},
 		color: "hsl(var(--chart-2))",
 	},
 	volumes: {
-		label: "Volumes",
+		get label() {
+			return t("Volumes");
+		},
 		color: "hsl(var(--chart-3))",
 	},
 	buildCache: {
-		label: "Build Cache",
+		get label() {
+			return t("Build Cache");
+		},
 		color: "hsl(var(--chart-4))",
 	},
 } satisfies ChartConfig;
@@ -87,7 +98,7 @@ export const DockerDiskUsageChart = () => {
 	if (chartData.length === 0) {
 		return (
 			<p className="text-xs text-muted-foreground mt-4">
-				No Docker disk usage data available.
+				{t("No Docker disk usage data available.")}
 			</p>
 		);
 	}
@@ -96,7 +107,7 @@ export const DockerDiskUsageChart = () => {
 		<div className="flex flex-col gap-2 w-full">
 			<div className="flex items-center justify-between">
 				<span className="text-sm text-muted-foreground">
-					Total: {formatSize(totalBytes)}
+					{t("Total:")} {formatSize(totalBytes)}
 				</span>
 				<Button
 					variant="ghost"
@@ -123,7 +134,15 @@ export const DockerDiskUsageChart = () => {
 									const item = chartData.find((d) => d.name === name);
 									if (!item) return [formatSize(value as number), name];
 									return [
-										`${item.size} — ${item.active} active / ${item.totalCount} total — Reclaimable: ${item.reclaimable}`,
+										t(
+											"{size} — {active} active / {total} total — Reclaimable: {reclaimable}",
+											{
+												size: item.size,
+												active: item.active,
+												total: item.totalCount,
+												reclaimable: item.reclaimable,
+											},
+										),
 										chartConfig[name as keyof typeof chartConfig]?.label ??
 											name,
 									];
@@ -166,7 +185,7 @@ export const DockerDiskUsageChart = () => {
 												y={(viewBox.cy || 0) + 14}
 												className="fill-muted-foreground text-xs"
 											>
-												Docker Usage
+												{t("Docker Usage")}
 											</tspan>
 										</text>
 									);

@@ -15,6 +15,7 @@ import {
 import { Label } from "~/components/ui/label";
 import { Switch } from "~/components/ui/switch";
 import { Textarea } from "~/components/ui/textarea";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 type Allowlist = {
@@ -58,12 +59,12 @@ const SsoAllowlistForm = ({
 			});
 			await utils.application.one.invalidate({ applicationId });
 			await utils.application.readTraefikConfig.invalidate({ applicationId });
-			toast.success("Access restrictions updated");
+			toast.success(t("Access restrictions updated"));
 		} catch (error) {
 			toast.error(
 				error instanceof Error
-					? error.message
-					: "Error updating access restrictions",
+					? t(error.message)
+					: t("Error updating access restrictions"),
 			);
 		}
 	};
@@ -71,45 +72,48 @@ const SsoAllowlistForm = ({
 	return (
 		<div className="flex flex-col gap-4 rounded-lg border p-4">
 			<div className="flex flex-col">
-				<span className="text-sm font-medium">Access restrictions</span>
+				<span className="text-sm font-medium">{t("Access restrictions")}</span>
 				<span className="text-xs text-muted-foreground">
-					Applies to every SSO-protected domain of this application and its
-					preview deployments. Leave all empty to allow any authenticated user.
-					If more than one list is set, users must match all of them.
+					{t(
+						"Applies to every SSO-protected domain of this application and its preview deployments. Leave all empty to allow any authenticated user. If more than one list is set, users must match all of them.",
+					)}
 				</span>
 			</div>
 
 			<div className="flex flex-col gap-2">
-				<Label htmlFor="sso-allowed-emails">Allowed emails</Label>
+				<Label htmlFor="sso-allowed-emails">{t("Allowed emails")}</Label>
 				<Textarea
 					id="sso-allowed-emails"
-					placeholder={"jane@acme.com\njohn@acme.com"}
+					placeholder={t("jane@acme.com\njohn@acme.com")}
 					value={emails}
 					onChange={(e) => setEmails(e.target.value)}
 				/>
 				<span className="text-xs text-muted-foreground">
-					Must match exactly what your identity provider sends (case-sensitive).
-					Only reliable if your identity provider verifies emails; prefer groups
-					when possible.
+					{t(
+						"Must match exactly what your identity provider sends (case-sensitive). Only reliable if your identity provider verifies emails; prefer groups when possible.",
+					)}
 				</span>
 			</div>
 
 			<div className="flex flex-col gap-2">
-				<Label htmlFor="sso-allowed-groups">Allowed groups</Label>
+				<Label htmlFor="sso-allowed-groups">{t("Allowed groups")}</Label>
 				<Textarea
 					id="sso-allowed-groups"
-					placeholder={"engineering\ndevops"}
+					placeholder={t("engineering\ndevops")}
 					value={groups}
 					onChange={(e) => setGroups(e.target.value)}
 				/>
 				<span className="text-xs text-muted-foreground">
-					Requires your identity provider to send a <code>groups</code> claim
-					(add the <code>groups</code> scope to the SSO provider).
+					{t("Requires your identity provider to send a")} <code>groups</code>{" "}
+					{t("claim (add the")} <code>groups</code>{" "}
+					{t("scope to the SSO provider).")}
 				</span>
 			</div>
 
 			<div className="flex flex-col gap-2">
-				<Label htmlFor="sso-allowed-email-domains">Allowed email domains</Label>
+				<Label htmlFor="sso-allowed-email-domains">
+					{t("Allowed email domains")}
+				</Label>
 				<Textarea
 					id="sso-allowed-email-domains"
 					placeholder={"acme.com"}
@@ -117,14 +121,14 @@ const SsoAllowlistForm = ({
 					onChange={(e) => setEmailDomains(e.target.value)}
 				/>
 				<span className="text-xs text-muted-foreground">
-					<code>acme.com</code> matches only that domain; <code>.acme.com</code>{" "}
-					also matches its subdomains.
+					<code>acme.com</code> {t("matches only that domain;")}{" "}
+					<code>.acme.com</code> {t("also matches its subdomains.")}
 				</span>
 			</div>
 
 			<div className="flex justify-end">
 				<Button onClick={handleSave} isLoading={isPending}>
-					Save
+					{t("Save")}
 				</Button>
 			</div>
 		</div>
@@ -176,17 +180,17 @@ export const HandleForwardAuth = ({ domainId, applicationId }: Props) => {
 		try {
 			if (next) {
 				await enable({ domainId });
-				toast.success("SSO authentication enabled for this domain");
+				toast.success(t("SSO authentication enabled for this domain"));
 			} else {
 				await disable({ domainId });
-				toast.success("SSO authentication disabled for this domain");
+				toast.success(t("SSO authentication disabled for this domain"));
 			}
 			await refresh();
 		} catch (error) {
 			toast.error(
 				error instanceof Error
-					? error.message
-					: "Error updating SSO authentication",
+					? t(error.message)
+					: t("Error updating SSO authentication"),
 			);
 		}
 	};
@@ -198,7 +202,7 @@ export const HandleForwardAuth = ({ domainId, applicationId }: Props) => {
 					variant="ghost"
 					size="icon"
 					className="group hover:bg-ok/10"
-					title="SSO authentication"
+					title={t("SSO authentication")}
 				>
 					<ShieldCheck
 						className={`size-4 ${
@@ -211,29 +215,33 @@ export const HandleForwardAuth = ({ domainId, applicationId }: Props) => {
 			</DialogTrigger>
 			<DialogContent>
 				<DialogHeader>
-					<DialogTitle>SSO Authentication</DialogTitle>
+					<DialogTitle>{t("SSO Authentication")}</DialogTitle>
 					<DialogDescription>
-						Require visitors to authenticate against your identity provider
-						before reaching this application.
+						{t(
+							"Require visitors to authenticate against your identity provider before reaching this application.",
+						)}
 					</DialogDescription>
 				</DialogHeader>
 
 				<AlertBlock type="warning">
 					<div className="flex flex-col gap-1">
-						<span className="font-medium">Requirements</span>
+						<span className="font-medium">{t("Requirements")}</span>
 						<ol className="list-decimal pl-4 text-sm">
 							<li>
-								The authentication proxy container must be deployed and running
-								on this app's server. Configure it under{" "}
+								{t(
+									"The authentication proxy container must be deployed and running on this app's server. Configure it under",
+								)}{" "}
 								<span className="font-medium">
-									Settings → SSO → Application Authentication
+									{t("Settings → SSO → Application Authentication")}
 								</span>
 								.
 							</li>
 							<li>
-								This domain must share the same base domain as the
-								authentication domain (e.g. <code>app.acme.com</code> and{" "}
-								<code>auth.acme.com</code>).
+								{t(
+									"This domain must share the same base domain as the authentication domain (e.g.",
+								)}{" "}
+								<code>app.acme.com</code> {t("and")} <code>auth.acme.com</code>
+								).
 							</li>
 						</ol>
 					</div>
@@ -242,12 +250,12 @@ export const HandleForwardAuth = ({ domainId, applicationId }: Props) => {
 				<div className="flex items-center justify-between rounded-lg border p-4 mt-2">
 					<div className="flex flex-col">
 						<span className="text-sm font-medium">
-							Protect this domain with SSO
+							{t("Protect this domain with SSO")}
 						</span>
 						<span className="text-xs text-muted-foreground">
 							{isEnabled
-								? "Visitors must log in via your identity provider."
-								: "The domain is publicly accessible."}
+								? t("Visitors must log in via your identity provider.")
+								: t("The domain is publicly accessible.")}
 						</span>
 					</div>
 					<Switch
@@ -275,7 +283,7 @@ export const HandleForwardAuth = ({ domainId, applicationId }: Props) => {
 
 				<DialogFooter>
 					<Button variant="outline" onClick={() => setIsOpen(false)}>
-						Close
+						{t("Close")}
 					</Button>
 				</DialogFooter>
 			</DialogContent>

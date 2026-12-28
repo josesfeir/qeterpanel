@@ -13,6 +13,7 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from "~/components/ui/dialog";
+import { t } from "~/lib/i18n";
 import { pluralize } from "~/lib/utils";
 import { api, type RouterOutputs } from "~/utils/api";
 import {
@@ -132,7 +133,9 @@ export const ResourceActions = ({
 			await action();
 			onDone();
 		} catch (error) {
-			toast.error(error instanceof Error ? error.message : "Action failed");
+			toast.error(
+				error instanceof Error ? t(error.message) : t("Action failed"),
+			);
 		} finally {
 			setIsBusy(false);
 		}
@@ -146,7 +149,9 @@ export const ResourceActions = ({
 				environmentIds: selected.environments.map((env) => env.id),
 				services: selected.services.map(({ id, type }) => ({ id, type })),
 			});
-			toast.success(`Reassigned ${pluralize(count, "item")}`);
+			toast.success(
+				t("Reassigned {pluralize}", { pluralize: pluralize(count, "item") }),
+			);
 			setIsReassignOpen(false);
 			setAssignee("");
 			await refresh();
@@ -157,7 +162,9 @@ export const ResourceActions = ({
 	return (
 		<div className="flex flex-wrap items-center gap-2">
 			<span className="text-sm text-muted-foreground">
-				{count > 0 ? `${count} selected` : "Select items to act on them"}
+				{count > 0
+					? t("{count} selected", { count })
+					: t("Select items to act on them")}
 			</span>
 			<div className="ml-auto flex flex-wrap gap-2">
 				<Dialog open={isReassignOpen} onOpenChange={setIsReassignOpen}>
@@ -168,16 +175,17 @@ export const ResourceActions = ({
 							disabled={count === 0 || isBusy}
 						>
 							<UserRoundPen className="size-4" />
-							Reassign
+							{t("Reassign")}
 						</Button>
 					</DialogTrigger>
 					<DialogContent className="sm:max-w-md">
 						<DialogHeader>
-							<DialogTitle>Reassign to a user</DialogTitle>
+							<DialogTitle>{t("Reassign to a user")}</DialogTitle>
 							<DialogDescription>
-								The selected {pluralize(count, "item")} will be assigned to this
-								user, and members also get access to them. Inside a selected
-								project, anything assigned to someone else stays with them.
+								{t("The selected")} {pluralize(count, "item")}{" "}
+								{t(
+									"will be assigned to this user, and members also get access to them. Inside a selected project, anything assigned to someone else stays with them.",
+								)}
 							</DialogDescription>
 						</DialogHeader>
 						<UserPicker
@@ -189,7 +197,7 @@ export const ResourceActions = ({
 								.map(toPickerUser)}
 							value={assignee}
 							onChange={setAssignee}
-							placeholder="Select a user"
+							placeholder={t("Select a user")}
 							className="w-full"
 						/>
 						<DialogFooter>
@@ -198,7 +206,7 @@ export const ResourceActions = ({
 								disabled={!assignee}
 								onClick={onReassign}
 							>
-								Reassign
+								{t("Reassign")}
 							</Button>
 						</DialogFooter>
 					</DialogContent>
@@ -210,7 +218,7 @@ export const ResourceActions = ({
 					onClick={() => run(() => startServices(selected.services))}
 				>
 					<Play className="size-4" />
-					Start
+					{t("Start")}
 				</Button>
 				<Button
 					variant="outline"
@@ -219,11 +227,21 @@ export const ResourceActions = ({
 					onClick={() => run(() => stopServices(selected.services))}
 				>
 					<Ban className="size-4" />
-					Stop
+					{t("Stop")}
 				</Button>
 				<DialogAction
-					title="Delete selected items"
-					description={`This deletes ${pluralize(deletion.services.length, "service")}, ${pluralize(deletion.environments.length, "environment")} and ${pluralize(deletion.projects.length, "project")}, including everything inside the selected projects and environments. This cannot be undone.`}
+					title={t("Delete selected items")}
+					description={t(
+						"This deletes {pluralize}, {pluralize2} and {pluralize22}, including everything inside the selected projects and environments. This cannot be undone.",
+						{
+							pluralize: pluralize(deletion.services.length, "service"),
+							pluralize2: pluralize(
+								deletion.environments.length,
+								"environment",
+							),
+							pluralize22: pluralize(deletion.projects.length, "project"),
+						},
+					)}
 					type="destructive"
 					disabled={isBusy}
 					onClick={() => run(() => deleteResources(deletion))}
@@ -235,7 +253,7 @@ export const ResourceActions = ({
 						disabled={count === 0 || isBusy}
 					>
 						<Trash2 className="size-4" />
-						Delete
+						{t("Delete")}
 					</Button>
 				</DialogAction>
 			</div>

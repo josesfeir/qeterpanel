@@ -29,6 +29,7 @@ import {
 	TableHeader,
 	TableRow,
 } from "~/components/ui/table";
+import { getLanguage, t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const STATUS_VARIANT: Record<string, "default" | "destructive" | "secondary"> =
@@ -114,7 +115,7 @@ export const ShowOverviewBackups = () => {
 					className="-mx-6 -mt-6 flex flex-wrap items-center gap-3 justify-between rounded-t-md p-6"
 				>
 					<h3 className="text-lg font-medium">
-						Backups{" "}
+						{t("Backups")}{" "}
 						{isFetched && (
 							<span className="text-sm font-normal text-muted-foreground">
 								({rows.length})
@@ -126,10 +127,10 @@ export const ShowOverviewBackups = () => {
 							<>
 								<Select value={destinationId} onValueChange={setDestinationId}>
 									<SelectTrigger className="w-[180px]">
-										<SelectValue placeholder="Destination" />
+										<SelectValue placeholder={t("Destination")} />
 									</SelectTrigger>
 									<SelectContent>
-										<SelectItem value="all">All destinations</SelectItem>
+										<SelectItem value="all">{t("All destinations")}</SelectItem>
 										{destinations.map((d) => (
 											<SelectItem key={d.id} value={d.id}>
 												{d.name}
@@ -142,10 +143,10 @@ export const ShowOverviewBackups = () => {
 									onValueChange={setServiceOwnerId}
 								>
 									<SelectTrigger className="w-[180px]">
-										<SelectValue placeholder="Service" />
+										<SelectValue placeholder={t("Service")} />
 									</SelectTrigger>
 									<SelectContent>
-										<SelectItem value="all">All services</SelectItem>
+										<SelectItem value="all">{t("All services")}</SelectItem>
 										{services.map((s) => (
 											<SelectItem key={s.id} value={s.id}>
 												{s.name}
@@ -161,7 +162,9 @@ export const ShowOverviewBackups = () => {
 									}
 								>
 									<ArrowUpDown className="size-4 mr-2" />
-									{sortDirection === "desc" ? "Newest first" : "Oldest first"}
+									{sortDirection === "desc"
+										? t("Newest first")
+										: t("Oldest first")}
 								</Button>
 							</>
 						)}
@@ -171,7 +174,7 @@ export const ShowOverviewBackups = () => {
 							) : (
 								<RefreshCw className="size-4 mr-2" />
 							)}
-							Refresh
+							{t("Refresh")}
 						</Button>
 					</div>
 				</div>
@@ -179,22 +182,22 @@ export const ShowOverviewBackups = () => {
 				{isFetching && !isFetched && (
 					<div className="flex items-center justify-center gap-2 py-16 text-muted-foreground">
 						<Loader2 className="size-4 animate-spin" />
-						Loading backups...
+						{t("Loading backups...")}
 					</div>
 				)}
 
 				{isFetched && isError && (
 					<div className="flex flex-col items-center justify-center gap-2 py-16 text-muted-foreground">
-						<span>Failed to load backups.</span>
+						<span>{t("Failed to load backups.")}</span>
 						<Button variant="outline" size="sm" onClick={() => refetch()}>
-							Retry
+							{t("Retry")}
 						</Button>
 					</div>
 				)}
 
 				{isFetched && !isError && rows.length === 0 && (
 					<div className="flex items-center justify-center py-16 text-muted-foreground">
-						No backups match the current filters.
+						{t("No backups match the current filters.")}
 					</div>
 				)}
 
@@ -202,11 +205,11 @@ export const ShowOverviewBackups = () => {
 					<Table>
 						<TableHeader>
 							<TableRow>
-								<TableHead>Date</TableHead>
-								<TableHead>Service</TableHead>
-								<TableHead>Destination</TableHead>
-								<TableHead>Kind</TableHead>
-								<TableHead>Status</TableHead>
+								<TableHead>{t("Date")}</TableHead>
+								<TableHead>{t("Service")}</TableHead>
+								<TableHead>{t("Destination")}</TableHead>
+								<TableHead>{t("Kind")}</TableHead>
+								<TableHead>{t("Status")}</TableHead>
 							</TableRow>
 						</TableHeader>
 						<TableBody>
@@ -222,7 +225,7 @@ export const ShowOverviewBackups = () => {
 								return (
 									<TableRow key={row.deploymentId}>
 										<TableCell className="whitespace-nowrap text-sm">
-											{new Date(row.createdAt).toLocaleString()}
+											{new Date(row.createdAt).toLocaleString(getLanguage())}
 										</TableCell>
 										<TableCell>
 											<div className="flex items-center gap-2">
@@ -233,7 +236,7 @@ export const ShowOverviewBackups = () => {
 										<TableCell>{row.destinationName}</TableCell>
 										<TableCell>
 											<Badge variant="outline">
-												{row.kind === "backup" ? "Database" : "Volume"}
+												{row.kind === "backup" ? t("Database") : t("Volume")}
 											</Badge>
 										</TableCell>
 										<TableCell>

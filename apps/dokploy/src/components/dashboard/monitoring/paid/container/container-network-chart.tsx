@@ -13,6 +13,7 @@ import {
 	ChartLegendContent,
 	ChartTooltip,
 } from "~/components/ui/chart";
+import { t } from "~/lib/i18n";
 import { formatTimestamp } from "~/lib/utils";
 
 interface ContainerMetric {
@@ -39,11 +40,15 @@ interface FormattedMetric {
 
 const chartConfig = {
 	input: {
-		label: "Input",
+		get label() {
+			return t("Input");
+		},
 		color: "hsl(var(--chart-3))",
 	},
 	output: {
-		label: "Output",
+		get label() {
+			return t("Output");
+		},
 		color: "hsl(var(--chart-4))",
 	},
 } satisfies ChartConfig;
@@ -67,9 +72,9 @@ export const ContainerNetworkChart = ({ data }: Props) => {
 	return (
 		<Card className="bg-transparent">
 			<CardHeader className="border-b py-5">
-				<CardTitle>Network I/O</CardTitle>
+				<CardTitle>{t("Network I/O")}</CardTitle>
 				<CardDescription>
-					Input: {latestData.input}
+					{t("Input:")} {latestData.input}
 					{latestData.inputUnit} / Output: {latestData.output}
 					{latestData.outputUnit}
 				</CardDescription>
@@ -126,7 +131,7 @@ export const ContainerNetworkChart = ({ data }: Props) => {
 											<div className="grid grid-cols-2 gap-2">
 												<div className="flex flex-col">
 													<span className="text-[0.70rem] uppercase text-muted-foreground">
-														Time
+														{t("Time")}
 													</span>
 													<span className="font-bold">
 														{formatTimestamp(label)}
@@ -134,7 +139,7 @@ export const ContainerNetworkChart = ({ data }: Props) => {
 												</div>
 												<div className="flex flex-col">
 													<span className="text-[0.70rem] uppercase text-muted-foreground">
-														Input
+														{t("Input")}
 													</span>
 													<span className="font-bold">
 														{data.input}
@@ -143,7 +148,7 @@ export const ContainerNetworkChart = ({ data }: Props) => {
 												</div>
 												<div className="flex flex-col">
 													<span className="text-[0.70rem] uppercase text-muted-foreground">
-														Output
+														{t("Output")}
 													</span>
 													<span className="font-bold">
 														{data.output}

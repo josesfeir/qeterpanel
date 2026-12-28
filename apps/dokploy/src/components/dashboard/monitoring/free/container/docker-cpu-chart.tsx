@@ -8,6 +8,7 @@ import {
 	ChartTooltip,
 	ChartTooltipContent,
 } from "~/components/ui/chart";
+import { t } from "~/lib/i18n";
 import type { DockerStatsJSON } from "./show-free-container-monitoring";
 
 interface Props {
@@ -16,7 +17,9 @@ interface Props {
 
 const chartConfig = {
 	usage: {
-		label: "CPU Usage",
+		get label() {
+			return t("CPU Usage");
+		},
 		color: "hsl(var(--chart-1))",
 	},
 } satisfies ChartConfig;
@@ -63,7 +66,7 @@ export const DockerCpuChart = ({ accumulativeData }: Props) => {
 								const time = payload?.[0]?.payload?.time;
 								return time ? format(new Date(time), "PPpp") : "";
 							}}
-							formatter={(value) => [`${value}%`, "CPU Usage"]}
+							formatter={(value) => [`${value}%`, t("CPU Usage")]}
 						/>
 					}
 				/>

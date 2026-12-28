@@ -24,6 +24,7 @@ import {
 	FormMessage,
 } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const Schema = z.object({
@@ -101,11 +102,11 @@ export const EditBitbucketProvider = ({ bitbucketId }: Props) => {
 		})
 			.then(async () => {
 				await utils.gitProvider.getAll.invalidate();
-				toast.success("Bitbucket updated successfully");
+				toast.success(t("Bitbucket updated successfully"));
 				setIsOpen(false);
 			})
 			.catch(() => {
-				toast.error("Error updating Bitbucket");
+				toast.error(t("Error updating Bitbucket"));
 			});
 	};
 
@@ -119,11 +120,11 @@ export const EditBitbucketProvider = ({ bitbucketId }: Props) => {
 			<DialogContent className="sm:max-w-2xl ">
 				<DialogHeader>
 					<DialogTitle className="flex items-center gap-2">
-						Update Bitbucket <BitbucketIcon className="size-5" />
+						{t("Update Bitbucket")} <BitbucketIcon className="size-5" />
 					</DialogTitle>
 				</DialogHeader>
 
-				{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
+				{isError && <AlertBlock type="error">{t(error?.message)}</AlertBlock>}
 				<Form {...form}>
 					<form
 						id="hook-form-add-bitbucket"
@@ -133,9 +134,9 @@ export const EditBitbucketProvider = ({ bitbucketId }: Props) => {
 						<CardContent className="p-0">
 							<div className="flex flex-col gap-4">
 								<p className="text-muted-foreground text-sm">
-									Update your Bitbucket authentication. Use API Token for
-									enhanced security (recommended) or App Password for legacy
-									support.
+									{t(
+										"Update your Bitbucket authentication. Use API Token for enhanced security (recommended) or App Password for legacy support.",
+									)}
 								</p>
 
 								<FormField
@@ -143,10 +144,10 @@ export const EditBitbucketProvider = ({ bitbucketId }: Props) => {
 									name="name"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Name</FormLabel>
+											<FormLabel>{t("Name")}</FormLabel>
 											<FormControl>
 												<Input
-													placeholder="Random Name eg(my-personal-account)"
+													placeholder={t("Random Name eg(my-personal-account)")}
 													{...field}
 												/>
 											</FormControl>
@@ -159,10 +160,10 @@ export const EditBitbucketProvider = ({ bitbucketId }: Props) => {
 									name="username"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Bitbucket Username</FormLabel>
+											<FormLabel>{t("Bitbucket Username")}</FormLabel>
 											<FormControl>
 												<Input
-													placeholder="Your Bitbucket username"
+													placeholder={t("Your Bitbucket username")}
 													{...field}
 												/>
 											</FormControl>
@@ -176,11 +177,13 @@ export const EditBitbucketProvider = ({ bitbucketId }: Props) => {
 									name="email"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Email (Required for API Tokens)</FormLabel>
+											<FormLabel>
+												{t("Email (Required for API Tokens)")}
+											</FormLabel>
 											<FormControl>
 												<Input
 													type="email"
-													placeholder="Your Bitbucket email address"
+													placeholder={t("Your Bitbucket email address")}
 													{...field}
 												/>
 											</FormControl>
@@ -194,10 +197,10 @@ export const EditBitbucketProvider = ({ bitbucketId }: Props) => {
 									name="workspaceName"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Workspace Name (Optional)</FormLabel>
+											<FormLabel>{t("Workspace Name (Optional)")}</FormLabel>
 											<FormControl>
 												<Input
-													placeholder="For organization accounts"
+													placeholder={t("For organization accounts")}
 													{...field}
 												/>
 											</FormControl>
@@ -208,18 +211,18 @@ export const EditBitbucketProvider = ({ bitbucketId }: Props) => {
 
 								<div className="flex flex-col gap-2 border-t pt-4">
 									<h3 className="text-sm font-medium mb-2">
-										Authentication (Update to use API Token)
+										{t("Authentication (Update to use API Token)")}
 									</h3>
 									<FormField
 										control={form.control}
 										name="apiToken"
 										render={({ field }) => (
 											<FormItem>
-												<FormLabel>API Token (Recommended)</FormLabel>
+												<FormLabel>{t("API Token (Recommended)")}</FormLabel>
 												<FormControl>
 													<Input
 														type="password"
-														placeholder="Enter your Bitbucket API Token"
+														placeholder={t("Enter your Bitbucket API Token")}
 														{...field}
 													/>
 												</FormControl>
@@ -234,12 +237,14 @@ export const EditBitbucketProvider = ({ bitbucketId }: Props) => {
 										render={({ field }) => (
 											<FormItem>
 												<FormLabel>
-													App Password (Legacy - will be deprecated June 2026)
+													{t(
+														"App Password (Legacy - will be deprecated June 2026)",
+													)}
 												</FormLabel>
 												<FormControl>
 													<Input
 														type="password"
-														placeholder="Enter your Bitbucket App Password"
+														placeholder={t("Enter your Bitbucket App Password")}
 														{...field}
 													/>
 												</FormControl>
@@ -264,17 +269,19 @@ export const EditBitbucketProvider = ({ bitbucketId }: Props) => {
 												appPassword: appPassword,
 											})
 												.then(async (message) => {
-													toast.info(`Message: ${message}`);
+													toast.info(t("Message: {message}", { message }));
 												})
 												.catch((error) => {
-													toast.error(`Error: ${error.message}`);
+													toast.error(
+														t("Error: {message}", { message: error.message }),
+													);
 												});
 										}}
 									>
-										Test Connection
+										{t("Test Connection")}
 									</Button>
 									<Button type="submit" isLoading={form.formState.isSubmitting}>
-										Update
+										{t("Update")}
 									</Button>
 								</div>
 							</div>

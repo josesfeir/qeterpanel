@@ -12,6 +12,7 @@ import SwarmMonitorCard from "~/components/dashboard/swarm/monitoring-card";
 import { ServerFilter } from "~/components/shared/server-filter";
 import { Card } from "~/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/components/ui/tabs";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const DEFAULT_TAB = "containers";
@@ -73,14 +74,16 @@ function Dashboard() {
 			{(serverId) => (
 				<Tabs value={activeTab} onValueChange={setTab}>
 					<TabsList>
-						<TabsTrigger value="containers">Containers</TabsTrigger>
-						<TabsTrigger value="swarm">Swarm</TabsTrigger>
-						<TabsTrigger value="images">Images</TabsTrigger>
-						<TabsTrigger value="volumes">Volumes</TabsTrigger>
-						<TabsTrigger value="networks">Networks</TabsTrigger>
-						<TabsTrigger value="events">Events</TabsTrigger>
-						<TabsTrigger value="disk-usage">Disk Usage</TabsTrigger>
-						{canSeeHealth && <TabsTrigger value="health">Health</TabsTrigger>}
+						<TabsTrigger value="containers">{t("Containers")}</TabsTrigger>
+						<TabsTrigger value="swarm">{t("Swarm")}</TabsTrigger>
+						<TabsTrigger value="images">{t("Images")}</TabsTrigger>
+						<TabsTrigger value="volumes">{t("Volumes")}</TabsTrigger>
+						<TabsTrigger value="networks">{t("Networks")}</TabsTrigger>
+						<TabsTrigger value="events">{t("Events")}</TabsTrigger>
+						<TabsTrigger value="disk-usage">{t("Disk Usage")}</TabsTrigger>
+						{canSeeHealth && (
+							<TabsTrigger value="health">{t("Health")}</TabsTrigger>
+						)}
 					</TabsList>
 					<TabsContent value="containers">
 						<ShowContainers serverId={serverId} />
@@ -88,9 +91,9 @@ function Dashboard() {
 					<TabsContent value="swarm">
 						<Tabs value={activeSwarmTab} onValueChange={setSwarmTab}>
 							<TabsList>
-								<TabsTrigger value="overview">Overview</TabsTrigger>
-								<TabsTrigger value="containers">Containers</TabsTrigger>
-								<TabsTrigger value="nodes">Nodes</TabsTrigger>
+								<TabsTrigger value="overview">{t("Overview")}</TabsTrigger>
+								<TabsTrigger value="containers">{t("Containers")}</TabsTrigger>
+								<TabsTrigger value="nodes">{t("Nodes")}</TabsTrigger>
 							</TabsList>
 							<TabsContent value="overview">
 								<SwarmMonitorCard serverId={serverId} />

@@ -1,12 +1,10 @@
 import { format, formatDistanceToNow } from "date-fns";
-import { es } from "date-fns/locale";
 import {
 	Tooltip,
 	TooltipContent,
 	TooltipProvider,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
-import { useLanguage } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
 
 interface Props {
@@ -16,7 +14,6 @@ interface Props {
 }
 
 export const DateTooltip = ({ date, children, className }: Props) => {
-	const locale = useLanguage() === "es" ? es : undefined;
 	return (
 		<TooltipProvider delayDuration={0}>
 			<Tooltip>
@@ -30,13 +27,10 @@ export const DateTooltip = ({ date, children, className }: Props) => {
 						{children}{" "}
 						{formatDistanceToNow(new Date(date), {
 							addSuffix: true,
-							locale,
 						})}
 					</span>
 				</TooltipTrigger>
-				<TooltipContent>
-					{format(new Date(date), "PPpp", { locale })}
-				</TooltipContent>
+				<TooltipContent>{format(new Date(date), "PPpp")}</TooltipContent>
 			</Tooltip>
 		</TooltipProvider>
 	);

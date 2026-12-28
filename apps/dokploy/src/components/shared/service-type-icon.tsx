@@ -9,6 +9,7 @@ import {
 	PostgresqlIcon,
 	RedisIcon,
 } from "~/components/icons/data-tools-icons";
+import { t } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
 
 /** Every service type with its display label and icon, in the order filters list them. */
@@ -17,13 +18,25 @@ export const SERVICE_TYPE_OPTIONS: {
 	label: string;
 	icon: ComponentType<{ className?: string }>;
 }[] = [
-	{ value: "application", label: "Application", icon: GlobeIcon },
+	{
+		value: "application",
+		get label() {
+			return t("Application");
+		},
+		icon: GlobeIcon,
+	},
 	{ value: "postgres", label: "PostgreSQL", icon: PostgresqlIcon },
 	{ value: "mariadb", label: "MariaDB", icon: MariadbIcon },
 	{ value: "mongo", label: "MongoDB", icon: MongodbIcon },
 	{ value: "mysql", label: "MySQL", icon: MysqlIcon },
 	{ value: "redis", label: "Redis", icon: RedisIcon },
-	{ value: "compose", label: "Compose", icon: CircuitBoard },
+	{
+		value: "compose",
+		get label() {
+			return t("Compose");
+		},
+		icon: CircuitBoard,
+	},
 	{ value: "libsql", label: "Libsql", icon: LibsqlIcon },
 ];
 

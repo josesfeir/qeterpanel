@@ -33,6 +33,7 @@ import {
 	SelectValue,
 } from "~/components/ui/select";
 import { Switch } from "~/components/ui/switch";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const formSchema = z
@@ -103,12 +104,12 @@ export const ShowRollbackSettings = ({ applicationId, children }: Props) => {
 					: data.rollbackRegistryId,
 		})
 			.then(() => {
-				toast.success("Rollback settings updated");
+				toast.success(t("Rollback settings updated"));
 				setIsOpen(false);
 				refetch();
 			})
 			.catch(() => {
-				toast.error("Failed to update rollback settings");
+				toast.error(t("Failed to update rollback settings"));
 			});
 	};
 
@@ -117,14 +118,14 @@ export const ShowRollbackSettings = ({ applicationId, children }: Props) => {
 			<DialogTrigger asChild>{children}</DialogTrigger>
 			<DialogContent>
 				<DialogHeader>
-					<DialogTitle>Rollback Settings</DialogTitle>
+					<DialogTitle>{t("Rollback Settings")}</DialogTitle>
 					<DialogDescription>
-						Configure how rollbacks work for this application
+						{t("Configure how rollbacks work for this application")}
 					</DialogDescription>
 					<AlertBlock>
-						Having rollbacks enabled increases storage usage. Be careful with
-						this option. Note that manually cleaning the cache may delete
-						rollback images, making them unavailable for future rollbacks.
+						{t(
+							"Having rollbacks enabled increases storage usage. Be careful with this option. Note that manually cleaning the cache may delete rollback images, making them unavailable for future rollbacks.",
+						)}
 					</AlertBlock>
 				</DialogHeader>
 
@@ -137,10 +138,10 @@ export const ShowRollbackSettings = ({ applicationId, children }: Props) => {
 								<FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
 									<div className="space-y-0.5">
 										<FormLabel className="text-base">
-											Enable Rollbacks
+											{t("Enable Rollbacks")}
 										</FormLabel>
 										<FormDescription>
-											Allow rolling back to previous deployments
+											{t("Allow rolling back to previous deployments")}
 										</FormDescription>
 									</div>
 									<FormControl>
@@ -159,21 +160,21 @@ export const ShowRollbackSettings = ({ applicationId, children }: Props) => {
 								name="rollbackRegistryId"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Rollback Registry</FormLabel>
+										<FormLabel>{t("Rollback Registry")}</FormLabel>
 										<Select
 											onValueChange={field.onChange}
 											value={field.value || "none"}
 										>
 											<FormControl>
 												<SelectTrigger>
-													<SelectValue placeholder="Select a registry" />
+													<SelectValue placeholder={t("Select a registry")} />
 												</SelectTrigger>
 											</FormControl>
 											<SelectContent>
 												<SelectGroup>
 													<SelectItem value="none">
 														<span className="flex items-center gap-2">
-															<span>None</span>
+															<span>{t("None")}</span>
 														</span>
 													</SelectItem>
 													{registries?.map((registry) => (
@@ -185,25 +186,28 @@ export const ShowRollbackSettings = ({ applicationId, children }: Props) => {
 														</SelectItem>
 													))}
 													<SelectLabel>
-														Registries ({registries?.length || 0})
+														{t("Registries (")}
+														{registries?.length || 0})
 													</SelectLabel>
 												</SelectGroup>
 											</SelectContent>
 										</Select>
 										{!registries || registries.length === 0 ? (
 											<FormDescription className="text-notice-text dark:text-notice-text">
-												No registries available. Please{" "}
+												{t("No registries available. Please")}{" "}
 												<Link
 													to="/dashboard/settings/registry"
 													className="underline font-medium hover:text-notice-text dark:hover:text-notice-text"
 												>
-													configure a registry
+													{t("configure a registry")}
 												</Link>{" "}
-												first to enable rollbacks.
+												{t("first to enable rollbacks.")}
 											</FormDescription>
 										) : (
 											<FormDescription>
-												Select a registry where rollback images will be stored.
+												{t(
+													"Select a registry where rollback images will be stored.",
+												)}
 											</FormDescription>
 										)}
 										<FormMessage />
@@ -213,7 +217,7 @@ export const ShowRollbackSettings = ({ applicationId, children }: Props) => {
 						)}
 
 						<Button type="submit" className="w-full" isLoading={isPending}>
-							Save Settings
+							{t("Save Settings")}
 						</Button>
 					</form>
 				</Form>

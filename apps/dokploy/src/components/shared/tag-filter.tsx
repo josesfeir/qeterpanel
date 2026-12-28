@@ -97,8 +97,8 @@ export function TagFilter({
 								<div className="flex flex-col items-center gap-2 py-1">
 									<span className="text-sm text-muted-foreground">
 										{tags.length === 0
-											? "No tags created yet."
-											: "No tags found."}
+											? t("No tags created yet.")
+											: t("No tags found.")}
 									</span>
 								</div>
 							</CommandEmpty>

@@ -12,6 +12,7 @@ import {
 import { Dropzone } from "~/components/ui/dropzone";
 import { Input } from "~/components/ui/input";
 import { type BundledIcon, bundledIcons } from "~/lib/bundled-icons";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { sanitizeSvg } from "~/utils/sanitize-svg";
 
@@ -73,19 +74,19 @@ export const ShowIconSettings = ({
 		try {
 			const dataUrl = svgToDataUrl(selectedIcon);
 			await updateIcon(dataUrl);
-			toast.success("Icon saved successfully");
+			toast.success(t("Icon saved successfully"));
 			setOpen(false);
 		} catch (_error) {
-			toast.error("Error saving icon");
+			toast.error(t("Error saving icon"));
 		}
 	};
 
 	const handleRemoveIcon = async () => {
 		try {
 			await updateIcon(null);
-			toast.success("Icon removed");
+			toast.success(t("Icon removed"));
 		} catch (_error) {
-			toast.error("Error removing icon");
+			toast.error(t("Error removing icon"));
 		}
 	};
 
@@ -107,12 +108,12 @@ export const ShowIconSettings = ({
 			!allowedTypes.includes(file.type) &&
 			!allowedExtensions.includes(fileExtension || "")
 		) {
-			toast.error("Only JPG, JPEG, PNG, and SVG files are allowed");
+			toast.error(t("Only JPG, JPEG, PNG, and SVG files are allowed"));
 			return;
 		}
 
 		if (file.size > 2 * 1024 * 1024) {
-			toast.error("Image size must be less than 2MB");
+			toast.error(t("Image size must be less than 2MB"));
 			return;
 		}
 
@@ -122,15 +123,15 @@ export const ShowIconSettings = ({
 			const text = await file.text();
 			const sanitizedDataUrl = sanitizeSvg(text);
 			if (!sanitizedDataUrl) {
-				toast.error("Invalid SVG file");
+				toast.error(t("Invalid SVG file"));
 				return;
 			}
 			try {
 				await updateIcon(sanitizedDataUrl);
-				toast.success("Icon saved!");
+				toast.success(t("Icon saved!"));
 				setOpen(false);
 			} catch (_error) {
-				toast.error("Error saving icon");
+				toast.error(t("Error saving icon"));
 			}
 			return;
 		}
@@ -140,10 +141,10 @@ export const ShowIconSettings = ({
 			const result = event.target?.result as string;
 			try {
 				await updateIcon(result);
-				toast.success("Icon saved!");
+				toast.success(t("Icon saved!"));
 				setOpen(false);
 			} catch (_error) {
-				toast.error("Error saving icon");
+				toast.error(t("Error saving icon"));
 			}
 		};
 		reader.readAsDataURL(file);
@@ -160,7 +161,7 @@ export const ShowIconSettings = ({
 						// biome-ignore lint/performance/noImgElement: icon is data URL or base64
 						<img
 							src={icon}
-							alt="Service icon"
+							alt={t("Service icon")}
 							className="h-8 w-8 object-contain"
 						/>
 					) : serviceType === "compose" ? (
@@ -176,7 +177,7 @@ export const ShowIconSettings = ({
 			<DialogContent className="max-w-2xl">
 				<DialogHeader>
 					<DialogTitle className="flex items-center justify-between">
-						Change Icon
+						{t("Change Icon")}
 						{icon && (
 							<Button
 								variant="ghost"
@@ -185,7 +186,7 @@ export const ShowIconSettings = ({
 								className="text-muted-foreground"
 							>
 								<X className="size-4 mr-1" />
-								Remove icon
+								{t("Remove icon")}
 							</Button>
 						)}
 					</DialogTitle>
@@ -195,7 +196,7 @@ export const ShowIconSettings = ({
 					<div className="relative">
 						<Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
 						<Input
-							placeholder="Search icons (e.g. react, vue, docker)..."
+							placeholder={t("Search icons (e.g. react, vue, docker)...")}
 							value={iconSearchQuery}
 							onChange={(e) => setIconSearchQuery(e.target.value)}
 							className="pl-9"
@@ -205,7 +206,7 @@ export const ShowIconSettings = ({
 					<div className="max-h-[300px] overflow-y-auto border rounded-lg p-4">
 						{displayedIcons.length === 0 ? (
 							<div className="text-center py-8 text-sm text-muted-foreground">
-								No icons found
+								{t("No icons found")}
 							</div>
 						) : (
 							<>
@@ -238,7 +239,8 @@ export const ShowIconSettings = ({
 											size="sm"
 											onClick={() => setIconsToShow((prev) => prev + 24)}
 										>
-											Load More ({filteredIcons.length - iconsToShow} remaining)
+											{t("Load More (")}
+											{filteredIcons.length - iconsToShow} {t("remaining)")}
 										</Button>
 									</div>
 								)}
@@ -248,16 +250,16 @@ export const ShowIconSettings = ({
 
 					<div className="relative pt-3 border-t">
 						<p className="text-sm text-muted-foreground text-center mb-3">
-							or upload a custom icon
+							{t("or upload a custom icon")}
 						</p>
 						<Dropzone
-							dropMessage="Drag & drop an icon or click to upload"
+							dropMessage={t("Drag & drop an icon or click to upload")}
 							accept=".jpg,.jpeg,.png,.svg,image/jpeg,image/png,image/svg+xml"
 							onChange={handleFileUpload}
 							classNameWrapper="border-2 border-dashed border-border hover:border-primary bg-muted/30 hover:bg-muted/50 transition-all rounded-lg"
 						/>
 						<div className="mt-2 text-center text-xs text-muted-foreground">
-							Supported formats: JPG, JPEG, PNG, SVG (max 2MB)
+							{t("Supported formats: JPG, JPEG, PNG, SVG (max 2MB)")}
 						</div>
 					</div>
 				</div>

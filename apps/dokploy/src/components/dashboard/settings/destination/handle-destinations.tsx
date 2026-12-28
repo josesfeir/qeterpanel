@@ -39,6 +39,7 @@ import {
 	SelectValue,
 } from "~/components/ui/select";
 import { Switch } from "~/components/ui/switch";
+import { t } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
 import { api } from "~/utils/api";
 import { S3_PROVIDERS } from "./constants";
@@ -149,7 +150,7 @@ export const HandleDestinations = ({ destinationId }: Props) => {
 			data.encryptionKey.length < 16
 		) {
 			form.setError("encryptionKey", {
-				message: "The encryption key must be at least 16 characters",
+				message: t("The encryption key must be at least 16 characters"),
 			});
 			return;
 		}
@@ -170,7 +171,9 @@ export const HandleDestinations = ({ destinationId }: Props) => {
 					: data.encryptionKey,
 		})
 			.then(async () => {
-				toast.success(`Destination ${destinationId ? "Updated" : "Created"}`);
+				toast.success(
+					destinationId ? t("Destination Updated") : t("Destination Created"),
+				);
 				await utils.destination.all.invalidate();
 				if (destinationId) {
 					await utils.destination.one.invalidate({ destinationId });
@@ -179,9 +182,11 @@ export const HandleDestinations = ({ destinationId }: Props) => {
 			})
 			.catch((e) => {
 				toast.error(
-					`Error ${destinationId ? "Updating" : "Creating"} the Destination`,
+					destinationId
+						? t("Error Updating the Destination")
+						: t("Error Creating the Destination"),
 					{
-						description: e.message,
+						description: t(e.message),
 					},
 				);
 			});
@@ -204,14 +209,14 @@ export const HandleDestinations = ({ destinationId }: Props) => {
 				.filter(Boolean)
 				.join("\n");
 
-			toast.error("Please fill all required fields", {
+			toast.error(t("Please fill all required fields"), {
 				description: errorFields,
 			});
 			return;
 		}
 
 		if (isCloud && !serverId) {
-			toast.error("Please select a server");
+			toast.error(t("Please select a server"));
 			return;
 		}
 
@@ -237,11 +242,14 @@ export const HandleDestinations = ({ destinationId }: Props) => {
 				form.getValues("additionalFlags")?.map((f) => f.value) ?? [],
 		})
 			.then(() => {
-				toast.success("Connection Success");
+				toast.success(t("Connection Success"));
 			})
 			.catch((e) => {
-				toast.error("Error connecting to provider", {
-					description: `${e.message}\n\nTry manually: rclone ls ${connectionString}`,
+				toast.error(t("Error connecting to provider"), {
+					description: t(
+						"{message}\n\nTry manually: rclone ls {connectionString}",
+						{ message: e.message, connectionString },
+					),
 				});
 			});
 	};
@@ -260,24 +268,24 @@ export const HandleDestinations = ({ destinationId }: Props) => {
 				) : (
 					<Button className="cursor-pointer space-x-3">
 						<PlusIcon className="h-4 w-4" />
-						Add Destination
+						{t("Add Destination")}
 					</Button>
 				)}
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-2xl">
 				<DialogHeader>
 					<DialogTitle>
-						{destinationId ? "Update" : "Add"} Destination
+						{destinationId ? t("Update") : t("Add")} {t("Destination")}
 					</DialogTitle>
 					<DialogDescription>
-						In this section, you can configure and add new destinations for your
-						backups. Please ensure that you provide the correct information to
-						guarantee secure and efficient storage.
+						{t(
+							"In this section, you can configure and add new destinations for your backups. Please ensure that you provide the correct information to guarantee secure and efficient storage.",
+						)}
 					</DialogDescription>
 				</DialogHeader>
 				{(isError || isErrorConnection) && (
 					<AlertBlock type="error" className="w-full">
-						{connectionError?.message || error?.message}
+						{t(connectionError?.message) || t(error?.message)}
 					</AlertBlock>
 				)}
 
@@ -293,9 +301,9 @@ export const HandleDestinations = ({ destinationId }: Props) => {
 							render={({ field }) => {
 								return (
 									<FormItem>
-										<FormLabel>Name</FormLabel>
+										<FormLabel>{t("Name")}</FormLabel>
 										<FormControl>
-											<Input placeholder={"S3 Bucket"} {...field} />
+											<Input placeholder={t("S3 Bucket")} {...field} />
 										</FormControl>
 										<FormMessage />
 									</FormItem>
@@ -308,7 +316,7 @@ export const HandleDestinations = ({ destinationId }: Props) => {
 							render={({ field }) => {
 								return (
 									<FormItem>
-										<FormLabel>Provider</FormLabel>
+										<FormLabel>{t("Provider")}</FormLabel>
 										<FormControl>
 											<Select
 												onValueChange={field.onChange}
@@ -317,7 +325,9 @@ export const HandleDestinations = ({ destinationId }: Props) => {
 											>
 												<FormControl>
 													<SelectTrigger>
-														<SelectValue placeholder="Select a S3 Provider" />
+														<SelectValue
+															placeholder={t("Select a S3 Provider")}
+														/>
 													</SelectTrigger>
 												</FormControl>
 												<SelectContent>
@@ -344,7 +354,7 @@ export const HandleDestinations = ({ destinationId }: Props) => {
 							render={({ field }) => {
 								return (
 									<FormItem>
-										<FormLabel>Access Key Id</FormLabel>
+										<FormLabel>{t("Access Key Id")}</FormLabel>
 										<FormControl>
 											<Input placeholder={"xcas41dasde"} {...field} />
 										</FormControl>
@@ -359,7 +369,7 @@ export const HandleDestinations = ({ destinationId }: Props) => {
 							render={({ field }) => (
 								<FormItem>
 									<div className="space-y-0.5">
-										<FormLabel>Secret Access Key</FormLabel>
+										<FormLabel>{t("Secret Access Key")}</FormLabel>
 									</div>
 									<FormControl>
 										<Input placeholder={"asd123asdasw"} {...field} />
@@ -374,7 +384,7 @@ export const HandleDestinations = ({ destinationId }: Props) => {
 							render={({ field }) => (
 								<FormItem>
 									<div className="space-y-0.5">
-										<FormLabel>Bucket</FormLabel>
+										<FormLabel>{t("Bucket")}</FormLabel>
 									</div>
 									<FormControl>
 										<Input placeholder={"dokploy-bucket"} {...field} />
@@ -389,7 +399,7 @@ export const HandleDestinations = ({ destinationId }: Props) => {
 							render={({ field }) => (
 								<FormItem>
 									<div className="space-y-0.5">
-										<FormLabel>Region</FormLabel>
+										<FormLabel>{t("Region")}</FormLabel>
 									</div>
 									<FormControl>
 										<Input placeholder={"us-east-1"} {...field} />
@@ -403,7 +413,7 @@ export const HandleDestinations = ({ destinationId }: Props) => {
 							name="endpoint"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Endpoint</FormLabel>
+									<FormLabel>{t("Endpoint")}</FormLabel>
 									<FormControl>
 										<Input
 											placeholder={"https://us.bucket.aws/s3"}
@@ -416,7 +426,7 @@ export const HandleDestinations = ({ destinationId }: Props) => {
 						/>
 						<div className="flex flex-col gap-2">
 							<div className="flex items-center justify-between">
-								<FormLabel>Additional Flags (Optional)</FormLabel>
+								<FormLabel>{t("Additional Flags (Optional)")}</FormLabel>
 								<Button
 									type="button"
 									variant="ghost"
@@ -424,7 +434,7 @@ export const HandleDestinations = ({ destinationId }: Props) => {
 									onClick={() => append({ value: "" })}
 								>
 									<PlusIcon className="size-4" />
-									Add Flag
+									{t("Add Flag")}
 								</Button>
 							</div>
 							{fields.map((field, index) => (
@@ -462,10 +472,11 @@ export const HandleDestinations = ({ destinationId }: Props) => {
 							render={({ field }) => (
 								<FormItem className="flex flex-row items-center justify-between rounded-lg border p-3">
 									<div className="space-y-0.5">
-										<FormLabel>Encrypt backups</FormLabel>
+										<FormLabel>{t("Encrypt backups")}</FormLabel>
 										<FormDescription>
-											Encrypts backups before they are uploaded to this
-											destination.
+											{t(
+												"Encrypts backups before they are uploaded to this destination.",
+											)}
 										</FormDescription>
 									</div>
 									<FormControl>
@@ -484,14 +495,14 @@ export const HandleDestinations = ({ destinationId }: Props) => {
 									name="encryptionKey"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Encryption Key</FormLabel>
+											<FormLabel>{t("Encryption Key")}</FormLabel>
 											<div className="flex items-center gap-2">
 												<FormControl>
 													<Input
 														type="password"
 														enableCopyButton
 														readOnly={hasStoredKey}
-														placeholder="At least 16 characters"
+														placeholder={t("At least 16 characters")}
 														{...field}
 													/>
 												</FormControl>
@@ -511,27 +522,33 @@ export const HandleDestinations = ({ destinationId }: Props) => {
 														}
 													>
 														<KeyRound className="size-4" />
-														Generate
+														{t("Generate")}
 													</Button>
 												)}
 											</div>
 											<FormDescription>
 												{hasStoredKey
-													? "The key cannot be changed once saved. To use a different key, create a new destination."
-													: "Generate a key or paste your own. It cannot be changed once saved."}
+													? t(
+															"The key cannot be changed once saved. To use a different key, create a new destination.",
+														)
+													: t(
+															"Generate a key or paste your own. It cannot be changed once saved.",
+														)}
 											</FormDescription>
 											<FormMessage />
 										</FormItem>
 									)}
 								/>
 								<AlertBlock type="warning">
-									Store this key outside QeterPanel. Without it, encrypted
-									backups cannot be restored.
+									{t(
+										"Store this key outside QeterPanel. Without it, encrypted backups cannot be restored.",
+									)}
 								</AlertBlock>
 								{encryptionEnabled && (
 									<AlertBlock type="info">
-										New backups are encrypted; existing backups stay as they
-										are.
+										{t(
+											"New backups are encrypted; existing backups stay as they are.",
+										)}
 									</AlertBlock>
 								)}
 							</>
@@ -547,26 +564,27 @@ export const HandleDestinations = ({ destinationId }: Props) => {
 						{isCloud ? (
 							<div className="flex flex-col gap-4 border p-2 rounded-lg">
 								<span className="text-sm text-muted-foreground">
-									Select a server to test the destination. If you don't have a
-									server choose the default one.
+									{t(
+										"Select a server to test the destination. If you don't have a server choose the default one.",
+									)}
 								</span>
 								<FormField
 									control={form.control}
 									name="serverId"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Server (Optional)</FormLabel>
+											<FormLabel>{t("Server (Optional)")}</FormLabel>
 											<FormControl>
 												<Select
 													onValueChange={field.onChange}
 													defaultValue={field.value}
 												>
 													<SelectTrigger className="w-full">
-														<SelectValue placeholder="Select a server" />
+														<SelectValue placeholder={t("Select a server")} />
 													</SelectTrigger>
 													<SelectContent>
 														<SelectGroup>
-															<SelectLabel>Servers</SelectLabel>
+															<SelectLabel>{t("Servers")}</SelectLabel>
 															{servers?.map((server) => (
 																<SelectItem
 																	key={server.serverId}
@@ -575,7 +593,9 @@ export const HandleDestinations = ({ destinationId }: Props) => {
 																	{server.name}
 																</SelectItem>
 															))}
-															<SelectItem value={"none"}>None</SelectItem>
+															<SelectItem value={"none"}>
+																{t("None")}
+															</SelectItem>
 														</SelectGroup>
 													</SelectContent>
 												</Select>
@@ -593,7 +613,7 @@ export const HandleDestinations = ({ destinationId }: Props) => {
 										await handleTestConnection(form.getValues("serverId"));
 									}}
 								>
-									Test Connection
+									{t("Test Connection")}
 								</Button>
 							</div>
 						) : (
@@ -605,7 +625,7 @@ export const HandleDestinations = ({ destinationId }: Props) => {
 									await handleTestConnection();
 								}}
 							>
-								Test connection
+								{t("Test connection")}
 							</Button>
 						)}
 
@@ -614,7 +634,7 @@ export const HandleDestinations = ({ destinationId }: Props) => {
 							form="hook-form-destination-add"
 							type="submit"
 						>
-							{destinationId ? "Update" : "Create"}
+							{destinationId ? t("Update") : t("Create")}
 						</Button>
 					</DialogFooter>
 				</Form>

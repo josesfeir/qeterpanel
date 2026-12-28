@@ -14,6 +14,7 @@ import {
 	FormMessage,
 } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { type UploadFile, uploadFileSchema } from "~/utils/schema";
 
@@ -52,11 +53,11 @@ export const SaveDragNDrop = ({ applicationId }: Props) => {
 
 		await mutateAsync(formData)
 			.then(async () => {
-				toast.success("Deployment saved");
+				toast.success(t("Deployment saved"));
 				await refetch();
 			})
 			.catch(() => {
-				toast.error("Error saving the deployment");
+				toast.error(t("Error saving the deployment"));
 			});
 	};
 
@@ -73,9 +74,9 @@ export const SaveDragNDrop = ({ applicationId }: Props) => {
 							name="dropBuildPath"
 							render={({ field }) => (
 								<FormItem className="w-full ">
-									<FormLabel>Build Path</FormLabel>
+									<FormLabel>{t("Build Path")}</FormLabel>
 									<FormControl>
-										<Input {...field} placeholder="Build Path" />
+										<Input {...field} placeholder={t("Build Path")} />
 									</FormControl>
 									<FormMessage />
 								</FormItem>
@@ -86,11 +87,11 @@ export const SaveDragNDrop = ({ applicationId }: Props) => {
 							name="zip"
 							render={({ field }) => (
 								<FormItem className="w-full ">
-									<FormLabel>Zip file</FormLabel>
+									<FormLabel>{t("Zip file")}</FormLabel>
 									<FormControl>
 										<Dropzone
 											{...field}
-											dropMessage="Drop files or click here"
+											dropMessage={t("Drop files or click here")}
 											accept=".zip"
 											onChange={(e) => {
 												if (e instanceof FileList) {
@@ -105,7 +106,7 @@ export const SaveDragNDrop = ({ applicationId }: Props) => {
 									{zip instanceof File && (
 										<div className="flex flex-row gap-4 items-center">
 											<span className="text-sm text-muted-foreground">
-												{zip.name} ({zip.size} bytes)
+												{zip.name} ({zip.size} {t("bytes)")}
 											</span>
 											<Button
 												type="button"
@@ -132,7 +133,7 @@ export const SaveDragNDrop = ({ applicationId }: Props) => {
 						isLoading={isPending}
 						disabled={!zip || isPending}
 					>
-						Deploy{" "}
+						{t("Deploy")}{" "}
 					</Button>
 				</div>
 			</form>

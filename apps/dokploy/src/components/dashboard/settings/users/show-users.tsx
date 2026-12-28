@@ -26,6 +26,8 @@ import {
 	TableHeader,
 	TableRow,
 } from "~/components/ui/table";
+import { t } from "~/lib/i18n";
+import { pluralize } from "~/lib/utils";
 import { api } from "~/utils/api";
 import { AddUserPermissions } from "./add-permissions";
 import { ChangeRole } from "./change-role";
@@ -56,15 +58,17 @@ export const ShowUsers = () => {
 			<Card className="h-full rounded-md bg-card ring-1 ring-border  max-w-5xl mx-auto">
 				<div className="rounded-md bg-card  ">
 					<CardHeader className="">
-						<CardTitle className="text-xl flex flex-row gap-2">Users</CardTitle>
+						<CardTitle className="text-xl flex flex-row gap-2">
+							{t("Users")}
+						</CardTitle>
 						<CardDescription>
-							Add your users to your QeterPanel account.
+							{t("Add your users to your QeterPanel account.")}
 						</CardDescription>
 					</CardHeader>
 					<CardContent className="px-3 sm:px-6 space-y-2 py-8 border-t">
 						{isPending ? (
 							<div className="flex flex-row gap-2 items-center justify-center text-sm text-muted-foreground min-h-[25vh]">
-								<span>Loading...</span>
+								<span>{t("Loading...")}</span>
 								<Loader2 className="animate-spin size-4" />
 							</div>
 						) : (
@@ -73,35 +77,45 @@ export const ShowUsers = () => {
 									<div className="flex flex-col items-center gap-3  min-h-[25vh] justify-center">
 										<Users className="size-8 self-center text-muted-foreground" />
 										<span className="text-base text-muted-foreground">
-											Invite users to your QeterPanel account
+											{t("Invite users to your QeterPanel account")}
 										</span>
 									</div>
 								) : (
 									<div className="flex flex-col gap-4  min-h-[25vh]">
 										{hasCustomRolesWithoutLicense && (
 											<AlertBlock type="warning">
-												You have{" "}
+												{t("You have")}{" "}
 												{membersWithCustomRoles?.length === 1
-													? "1 user"
-													: `${membersWithCustomRoles?.length} users`}{" "}
-												assigned to custom roles. Custom roles will not work
-												without a valid Enterprise license. Please activate your
-												license or change these users to a free role (Admin or
-												Member).
+													? t("1 user")
+													: t("{membersWithCustomRoles} users", {
+															membersWithCustomRoles:
+																membersWithCustomRoles?.length,
+														})}{" "}
+												{t(
+													"assigned to custom roles. Custom roles will not work without a valid Enterprise license. Please activate your license or change these users to a free role (Admin or Member).",
+												)}
 											</AlertBlock>
 										)}
 										<Table>
 											<TableHeader>
 												<TableRow>
-													<TableHead className="w-[100px]">Email</TableHead>
-													<TableHead className="text-center">Role</TableHead>
-													<TableHead className="text-center">Status</TableHead>
+													<TableHead className="w-[100px]">
+														{t("Email")}
+													</TableHead>
+													<TableHead className="text-center">
+														{t("Role")}
+													</TableHead>
+													<TableHead className="text-center">
+														{t("Status")}
+													</TableHead>
 													<TableHead className="text-center">2FA</TableHead>
 
 													<TableHead className="text-center">
-														Created At
+														{t("Created At")}
 													</TableHead>
-													<TableHead className="text-right">Actions</TableHead>
+													<TableHead className="text-right">
+														{t("Actions")}
+													</TableHead>
 												</TableRow>
 											</TableHeader>
 											<TableBody>
@@ -161,7 +175,7 @@ export const ShowUsers = () => {
 																{member.user.email}
 																{member.user.id === session?.user?.id && (
 																	<span className="text-muted-foreground ml-1">
-																		(You)
+																		{t("(You)")}
 																	</span>
 																)}
 															</TableCell>
@@ -177,8 +191,8 @@ export const ShowUsers = () => {
 																	}
 																>
 																	{member.user.banned
-																		? "Deactivated"
-																		: "Active"}
+																		? t("Deactivated")
+																		: t("Active")}
 																</Badge>
 															</TableCell>
 															<TableCell className="text-center">
@@ -207,14 +221,14 @@ export const ShowUsers = () => {
 																				className="h-8 w-8 p-0"
 																			>
 																				<span className="sr-only">
-																					Open menu
+																					{t("Open menu")}
 																				</span>
 																				<MoreHorizontal className="h-4 w-4" />
 																			</Button>
 																		</DropdownMenuTrigger>
 																		<DropdownMenuContent align="end">
 																			<DropdownMenuLabel>
-																				Actions
+																				{t("Actions")}
 																			</DropdownMenuLabel>
 
 																			{canChangeRole && (
@@ -244,7 +258,7 @@ export const ShowUsers = () => {
 																						className="w-full cursor-pointer text-destructive hover:text-destructive!"
 																						onSelect={(e) => e.preventDefault()}
 																					>
-																						Delete User
+																						{t("Delete User")}
 																					</DropdownMenuItem>
 																				</RemoveUserDialog>
 																			)}
@@ -261,7 +275,7 @@ export const ShowUsers = () => {
 																						className="w-full cursor-pointer text-destructive hover:text-destructive!"
 																						onSelect={(e) => e.preventDefault()}
 																					>
-																						Unlink User
+																						{t("Unlink User")}
 																					</DropdownMenuItem>
 																				</RemoveUserDialog>
 																			)}
@@ -274,7 +288,7 @@ export const ShowUsers = () => {
 																		disabled
 																	>
 																		<span className="sr-only">
-																			No actions available
+																			{t("No actions available")}
 																		</span>
 																		<MoreHorizontal className="h-4 w-4 text-muted-foreground" />
 																	</Button>
@@ -312,10 +326,10 @@ const TwoFactorCell = ({
 }) => {
 	const label =
 		compliance && !compliance.hasPasswordAccount
-			? "No password (SSO/social)"
+			? t("No password (SSO/social)")
 			: twoFactorEnabled
-				? "Enabled"
-				: "Disabled";
+				? t("Enabled")
+				: t("Disabled");
 	const compliant =
 		requirement === "two_factor"
 			? compliance?.meetsTwoFactor
@@ -328,9 +342,9 @@ const TwoFactorCell = ({
 			<span>{label}</span>
 			{compliance && !compliant && (
 				<Badge variant="destructive">
-					Not compliant
+					{t("Not compliant")}
 					{compliance.apiKeysCount > 0
-						? ` · ${compliance.apiKeysCount} API key${compliance.apiKeysCount === 1 ? "" : "s"}`
+						? ` · ${pluralize(compliance.apiKeysCount, "API key")}`
 						: ""}
 				</Badge>
 			)}

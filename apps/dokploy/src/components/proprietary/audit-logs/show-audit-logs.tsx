@@ -8,6 +8,7 @@ import {
 	CardHeader,
 	CardTitle,
 } from "~/components/ui/card";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { columns } from "./columns";
 import { type AuditLogFilters, DataTable } from "./data-table";
@@ -94,19 +95,22 @@ export function ShowAuditLogs() {
 			<div className="rounded-xl bg-background shadow-md ">
 				<EnterpriseFeatureGate
 					lockedProps={{
-						title: "Audit Logs",
-						description:
+						title: t("Audit Logs"),
+						description: t(
 							"Get full visibility into every action performed across your organization. Audit logs are available as part of Dokploy Enterprise.",
-						ctaLabel: "Manage License",
+						),
+						ctaLabel: t("Manage License"),
 					}}
 				>
 					<CardHeader>
 						<CardTitle className="text-xl flex flex-row gap-2">
 							<ClipboardList className="h-5 w-5 text-muted-foreground self-center" />
-							Audit Logs
+							{t("Audit Logs")}
 						</CardTitle>
 						<CardDescription>
-							Track all actions performed by members in your organization.
+							{t(
+								"Track all actions performed by members in your organization.",
+							)}
 						</CardDescription>
 					</CardHeader>
 					<CardContent className="px-3 sm:px-6 space-y-2 py-8 border-t">

@@ -3,6 +3,7 @@ import { Dialog as DialogPrimitive } from "radix-ui";
 import type * as React from "react";
 import { Button } from "~/components/ui/button";
 import { wasNestedPopupJustClosed } from "~/components/ui/nested-popup-context";
+import { t } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
 
 function Dialog({
@@ -89,7 +90,7 @@ function DialogContent({
 							size="icon-sm"
 						>
 							<XIcon />
-							<span className="sr-only">Close</span>
+							<span className="sr-only">{t("Close")}</span>
 						</Button>
 					</DialogPrimitive.Close>
 				)}
@@ -128,7 +129,7 @@ function DialogFooter({
 			{children}
 			{showCloseButton && (
 				<DialogPrimitive.Close asChild>
-					<Button variant="outline">Close</Button>
+					<Button variant="outline">{t("Close")}</Button>
 				</DialogPrimitive.Close>
 			)}
 		</div>

@@ -10,6 +10,7 @@ import {
 	CardHeader,
 	CardTitle,
 } from "~/components/ui/card";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { HandleTag } from "./handle-tag";
 
@@ -25,15 +26,17 @@ export const TagManager = () => {
 			<Card className="h-full rounded-md bg-card ring-1 ring-border max-w-5xl mx-auto">
 				<div className="rounded-md bg-card ">
 					<CardHeader>
-						<CardTitle className="text-xl flex flex-row gap-2">Tags</CardTitle>
+						<CardTitle className="text-xl flex flex-row gap-2">
+							{t("Tags")}
+						</CardTitle>
 						<CardDescription>
-							Create and manage tags to organize your projects
+							{t("Create and manage tags to organize your projects")}
 						</CardDescription>
 					</CardHeader>
 					<CardContent className="px-3 sm:px-6 space-y-2 py-8 border-t">
 						{isPending ? (
 							<div className="flex flex-row gap-2 items-center justify-center text-sm text-muted-foreground min-h-[25vh]">
-								<span>Loading...</span>
+								<span>{t("Loading...")}</span>
 								<Loader2 className="animate-spin size-4" />
 							</div>
 						) : (
@@ -42,8 +45,9 @@ export const TagManager = () => {
 									<div className="flex flex-col items-center gap-3 min-h-[25vh] justify-center">
 										<TagIcon className="size-6 text-muted-foreground" />
 										<span className="text-base text-muted-foreground text-center">
-											No tags yet. Create your first tag to start organizing
-											projects.
+											{t(
+												"No tags yet. Create your first tag to start organizing projects.",
+											)}
 										</span>
 										{permissions?.tag.create && <HandleTag />}
 									</div>
@@ -70,8 +74,11 @@ export const TagManager = () => {
 															)}
 															{permissions?.tag.delete && (
 																<DialogAction
-																	title="Delete Tag"
-																	description={`Are you sure you want to delete the tag "${tag.name}"? This will remove the tag from all projects. This action cannot be undone.`}
+																	title={t("Delete Tag")}
+																	description={t(
+																		'Are you sure you want to delete the tag "{name}"? This will remove the tag from all projects. This action cannot be undone.',
+																		{ name: tag.name },
+																	)}
 																	type="destructive"
 																	onClick={async () => {
 																		await deleteTag({
@@ -80,11 +87,11 @@ export const TagManager = () => {
 																			.then(async () => {
 																				await utils.tag.all.invalidate();
 																				toast.success(
-																					"Tag deleted successfully",
+																					t("Tag deleted successfully"),
 																				);
 																			})
 																			.catch(() => {
-																				toast.error("Error deleting tag");
+																				toast.error(t("Error deleting tag"));
 																			});
 																	}}
 																>

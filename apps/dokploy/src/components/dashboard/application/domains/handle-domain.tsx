@@ -45,6 +45,7 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { showCertificateConflictsHint } from "../../settings/servers/actions/fix-certificate-conflicts";
 import { COMPOSE_REDEPLOY_TOAST, ComposeRedeployAlert } from "./redeploy-hint";
@@ -301,12 +302,14 @@ export const AddDomain = ({ id, type, domainId = "", children }: Props) => {
 	}, [certificateType, form]);
 
 	const dictionary = {
-		success: domainId ? "Domain Updated" : "Domain Created",
-		error: domainId ? "Error updating the domain" : "Error creating the domain",
-		submit: domainId ? "Update" : "Create",
+		success: domainId ? t("Domain Updated") : t("Domain Created"),
+		error: domainId
+			? t("Error updating the domain")
+			: t("Error creating the domain"),
+		submit: domainId ? t("Update") : t("Create"),
 		dialogDescription: domainId
-			? "In this section you can edit a domain"
-			: "In this section you can add domains",
+			? t("In this section you can edit a domain")
+			: t("In this section you can add domains"),
 	};
 
 	const onSubmit = async (data: Domain) => {
@@ -325,7 +328,7 @@ export const AddDomain = ({ id, type, domainId = "", children }: Props) => {
 				toast.success(
 					dictionary.success,
 					data.domainType === "compose"
-						? { description: COMPOSE_REDEPLOY_TOAST }
+						? { description: t(COMPOSE_REDEPLOY_TOAST) }
 						: undefined,
 				);
 				showCertificateConflictsHint(result.certificateConflicts);
@@ -360,10 +363,10 @@ export const AddDomain = ({ id, type, domainId = "", children }: Props) => {
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-2xl">
 				<DialogHeader>
-					<DialogTitle>Domain</DialogTitle>
+					<DialogTitle>{t("Domain")}</DialogTitle>
 					<DialogDescription>{dictionary.dialogDescription}</DialogDescription>
 				</DialogHeader>
-				{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
+				{isError && <AlertBlock type="error">{t(error?.message)}</AlertBlock>}
 
 				{type === "compose" && <ComposeRedeployAlert className="mb-4" />}
 
@@ -388,12 +391,14 @@ export const AddDomain = ({ id, type, domainId = "", children }: Props) => {
 												name="serviceName"
 												render={({ field }) => (
 													<FormItem className="w-full">
-														<FormLabel>Service Name</FormLabel>
+														<FormLabel>{t("Service Name")}</FormLabel>
 														<div className="flex gap-2">
 															{isManualInput ? (
 																<FormControl>
 																	<Input
-																		placeholder="Enter service name manually"
+																		placeholder={t(
+																			"Enter service name manually",
+																		)}
 																		{...field}
 																		className="w-full"
 																	/>
@@ -405,7 +410,9 @@ export const AddDomain = ({ id, type, domainId = "", children }: Props) => {
 																>
 																	<FormControl>
 																		<SelectTrigger>
-																			<SelectValue placeholder="Select a service name" />
+																			<SelectValue
+																				placeholder={t("Select a service name")}
+																			/>
 																		</SelectTrigger>
 																	</FormControl>
 
@@ -419,7 +426,7 @@ export const AddDomain = ({ id, type, domainId = "", children }: Props) => {
 																			</SelectItem>
 																		))}
 																		<SelectItem value="none" disabled>
-																			Empty
+																			{t("Empty")}
 																		</SelectItem>
 																	</SelectContent>
 																</Select>
@@ -450,8 +457,9 @@ export const AddDomain = ({ id, type, domainId = "", children }: Props) => {
 																				className="max-w-40"
 																			>
 																				<p>
-																					Fetch: Will clone the repository and
-																					load the services
+																					{t(
+																						"Fetch: Will clone the repository and load the services",
+																					)}
 																				</p>
 																			</TooltipContent>
 																		</Tooltip>
@@ -480,10 +488,9 @@ export const AddDomain = ({ id, type, domainId = "", children }: Props) => {
 																				className="max-w-40"
 																			>
 																				<p>
-																					Cache: If you previously deployed this
-																					compose, it will read the services
-																					from the last deployment/fetch from
-																					the repository
+																					{t(
+																						"Cache: If you previously deployed this compose, it will read the services from the last deployment/fetch from the repository",
+																					)}
 																				</p>
 																			</TooltipContent>
 																		</Tooltip>
@@ -507,7 +514,7 @@ export const AddDomain = ({ id, type, domainId = "", children }: Props) => {
 																				<RefreshCw className="size-4 text-muted-foreground" />
 																			) : (
 																				<span className="text-xs text-muted-foreground">
-																					Manual
+																					{t("Manual")}
 																				</span>
 																			)}
 																		</Button>
@@ -519,8 +526,8 @@ export const AddDomain = ({ id, type, domainId = "", children }: Props) => {
 																	>
 																		<p>
 																			{isManualInput
-																				? "Switch to service selection"
-																				: "Enter service name manually"}
+																				? t("Switch to service selection")
+																				: t("Enter service name manually")}
 																		</p>
 																	</TooltipContent>
 																</Tooltip>
@@ -542,26 +549,29 @@ export const AddDomain = ({ id, type, domainId = "", children }: Props) => {
 											{!canGenerateTraefikMeDomains &&
 												field.value.includes("sslip.io") && (
 													<AlertBlock type="warning">
-														You need to set an IP address in your{" "}
+														{t("You need to set an IP address in your")}{" "}
 														<Link
 															to="/dashboard/settings/server"
 															className="text-primary"
 														>
 															{application?.serverId
-																? "Remote Servers -> Server -> Edit Server -> Update IP Address"
-																: "Web Server -> Server -> Update Server IP"}
+																? t(
+																		"Remote Servers -> Server -> Edit Server -> Update IP Address",
+																	)
+																: t("Web Server -> Server -> Update Server IP")}
 														</Link>{" "}
-														to make your sslip.io domain work.
+														{t("to make your sslip.io domain work.")}
 													</AlertBlock>
 												)}
 											{isTraefikMeDomain && (
 												<AlertBlock type="info">
-													<strong>Note:</strong> sslip.io is a public HTTP
-													service and does not support SSL/HTTPS. HTTPS and
-													certificate options will not have any effect.
+													<strong>{t("Note:")}</strong>{" "}
+													{t(
+														"sslip.io is a public HTTP service and does not support SSL/HTTPS. HTTPS and certificate options will not have any effect.",
+													)}
 												</AlertBlock>
 											)}
-											<FormLabel>Host</FormLabel>
+											<FormLabel>{t("Host")}</FormLabel>
 											<div className="flex gap-2">
 												<FormControl>
 													<Input placeholder="api.example.com" {...field} />
@@ -583,7 +593,7 @@ export const AddDomain = ({ id, type, domainId = "", children }: Props) => {
 																				field.onChange(domain);
 																			})
 																			.catch((err) => {
-																				toast.error(err.message);
+																				toast.error(t(err.message));
 																			});
 																	}}
 																>
@@ -595,7 +605,7 @@ export const AddDomain = ({ id, type, domainId = "", children }: Props) => {
 																sideOffset={5}
 																className="max-w-40"
 															>
-																<p>Generate sslip.io domain</p>
+																<p>{t("Generate sslip.io domain")}</p>
 															</TooltipContent>
 														</Tooltip>
 													</TooltipProvider>
@@ -603,9 +613,10 @@ export const AddDomain = ({ id, type, domainId = "", children }: Props) => {
 											</div>
 											{domainRestriction && (
 												<FormDescription>
-													Allowed: {domainRestriction.patterns.join(", ")}
+													{t("Allowed:")}{" "}
+													{domainRestriction.patterns.join(", ")}
 													{domainRestriction.requireHttps &&
-														" (HTTPS required)"}
+														t(" (HTTPS required)")}
 												</FormDescription>
 											)}
 
@@ -620,7 +631,7 @@ export const AddDomain = ({ id, type, domainId = "", children }: Props) => {
 									render={({ field }) => {
 										return (
 											<FormItem>
-												<FormLabel>Path</FormLabel>
+												<FormLabel>{t("Path")}</FormLabel>
 												<FormControl>
 													<Input placeholder={"/"} {...field} />
 												</FormControl>
@@ -636,10 +647,11 @@ export const AddDomain = ({ id, type, domainId = "", children }: Props) => {
 									render={({ field }) => {
 										return (
 											<FormItem>
-												<FormLabel>Internal Path</FormLabel>
+												<FormLabel>{t("Internal Path")}</FormLabel>
 												<FormDescription>
-													The path where your application expects to receive
-													requests internally (defaults to "/")
+													{t(
+														'The path where your application expects to receive requests internally (defaults to "/")',
+													)}
 												</FormDescription>
 												<FormControl>
 													<Input placeholder={"/"} {...field} />
@@ -656,10 +668,11 @@ export const AddDomain = ({ id, type, domainId = "", children }: Props) => {
 									render={({ field }) => (
 										<FormItem className="flex flex-row items-center justify-between p-3 border rounded-lg shadow-xs">
 											<div className="space-y-0.5">
-												<FormLabel>Strip Path</FormLabel>
+												<FormLabel>{t("Strip Path")}</FormLabel>
 												<FormDescription>
-													Remove the external path from the request before
-													forwarding to the application
+													{t(
+														"Remove the external path from the request before forwarding to the application",
+													)}
 												</FormDescription>
 												<FormMessage />
 											</div>
@@ -679,11 +692,11 @@ export const AddDomain = ({ id, type, domainId = "", children }: Props) => {
 									render={({ field }) => {
 										return (
 											<FormItem>
-												<FormLabel>Container Port</FormLabel>
+												<FormLabel>{t("Container Port")}</FormLabel>
 												<FormDescription>
-													The port where your application is running inside the
-													container (e.g., 3000 for Node.js, 80 for Nginx, 8080
-													for Java)
+													{t(
+														"The port where your application is running inside the container (e.g., 3000 for Node.js, 80 for Nginx, 8080 for Java)",
+													)}
 												</FormDescription>
 												<FormControl>
 													<NumberInput placeholder={"3000"} {...field} />
@@ -700,11 +713,11 @@ export const AddDomain = ({ id, type, domainId = "", children }: Props) => {
 									render={({ field }) => (
 										<FormItem className="flex flex-row items-center justify-between p-3 mt-4 border rounded-lg shadow-xs">
 											<div className="space-y-0.5">
-												<FormLabel>Custom Entrypoint</FormLabel>
+												<FormLabel>{t("Custom Entrypoint")}</FormLabel>
 												<FormDescription>
-													Use custom entrypoint for domain
+													{t("Use custom entrypoint for domain")}
 													<br />
-													"web" and/or "websecure" is used by default.
+													{t('"web" and/or "websecure" is used by default.')}
 												</FormDescription>
 												<FormMessage />
 											</div>
@@ -729,10 +742,10 @@ export const AddDomain = ({ id, type, domainId = "", children }: Props) => {
 										name="customEntrypoint"
 										render={({ field }) => (
 											<FormItem className="w-full">
-												<FormLabel>Entrypoint Name</FormLabel>
+												<FormLabel>{t("Entrypoint Name")}</FormLabel>
 												<FormControl>
 													<Input
-														placeholder="Enter entrypoint name manually"
+														placeholder={t("Enter entrypoint name manually")}
 														{...field}
 														className="w-full"
 													/>
@@ -751,7 +764,7 @@ export const AddDomain = ({ id, type, domainId = "", children }: Props) => {
 											<div className="space-y-0.5">
 												<FormLabel>HTTPS</FormLabel>
 												<FormDescription>
-													Automatically provision SSL Certificate.
+													{t("Automatically provision SSL Certificate.")}
 												</FormDescription>
 												<FormMessage />
 											</div>
@@ -773,7 +786,7 @@ export const AddDomain = ({ id, type, domainId = "", children }: Props) => {
 											render={({ field }) => {
 												return (
 													<FormItem>
-														<FormLabel>Certificate Provider</FormLabel>
+														<FormLabel>{t("Certificate Provider")}</FormLabel>
 														<Select
 															onValueChange={(value) => {
 																field.onChange(value);
@@ -788,51 +801,66 @@ export const AddDomain = ({ id, type, domainId = "", children }: Props) => {
 														>
 															<FormControl>
 																<SelectTrigger>
-																	<SelectValue placeholder="Select a certificate provider" />
+																	<SelectValue
+																		placeholder={t(
+																			"Select a certificate provider",
+																		)}
+																	/>
 																</SelectTrigger>
 															</FormControl>
 															<SelectContent>
-																<SelectItem value={"none"}>None</SelectItem>
+																<SelectItem value={"none"}>
+																	{t("None")}
+																</SelectItem>
 																<SelectItem value={"letsencrypt"}>
 																	Let's Encrypt
 																</SelectItem>
 																<SelectItem value={"custom"}>
-																	Custom Resolver
+																	{t("Custom Resolver")}
 																</SelectItem>
 															</SelectContent>
 														</Select>
 														<FormDescription>
 															{field.value === "none" && (
 																<>
-																	<strong>None</strong> serves TLS using any
-																	certificate you created in the{" "}
+																	<strong>{t("None")}</strong>{" "}
+																	{t(
+																		"serves TLS using any certificate you created in the",
+																	)}{" "}
 																	<Link
 																		to="/dashboard/settings/certificates"
 																		className="text-primary"
 																	>
-																		Certificates
+																		{t("Certificates")}
 																	</Link>{" "}
-																	section whose CN/SAN matches this host —
-																	Traefik selects it automatically via SNI.
+																	{t(
+																		"section whose CN/SAN matches this host — Traefik selects it automatically via SNI.",
+																	)}
 																</>
 															)}
 															{field.value === "letsencrypt" && (
 																<>
-																	<strong>Let's Encrypt</strong> auto-provisions
-																	a certificate automatically for this host.
+																	<strong>Let's Encrypt</strong>{" "}
+																	{t(
+																		"auto-provisions a certificate automatically for this host.",
+																	)}
 																</>
 															)}
 															{field.value === "custom" && (
 																<>
-																	<strong>Custom Resolver</strong> gets a
-																	certificate from a cert resolver you added to
-																	Traefik's static configuration (
-																	<code>traefik.yml</code>). For a certificate
-																	you uploaded, use <strong>None</strong>.
+																	<strong>{t("Custom Resolver")}</strong>{" "}
+																	{t(
+																		"gets a certificate from a cert resolver you added to Traefik's static configuration (",
+																	)}
+																	<code>traefik.yml</code>
+																	{t("). For a certificate you uploaded, use")}{" "}
+																	<strong>{t("None")}</strong>.
 																</>
 															)}
 															{!field.value &&
-																"Select a certificate provider to see how TLS will be served for this host."}
+																t(
+																	"Select a certificate provider to see how TLS will be served for this host.",
+																)}
 														</FormDescription>
 														<FormMessage />
 													</FormItem>
@@ -847,15 +875,17 @@ export const AddDomain = ({ id, type, domainId = "", children }: Props) => {
 												render={({ field }) => {
 													return (
 														<FormItem>
-															<FormLabel>Resolver Name</FormLabel>
+															<FormLabel>{t("Resolver Name")}</FormLabel>
 															<FormDescription>
-																The resolver's name in your Traefik static
-																configuration, e.g. <code>myresolver</code>.
+																{t(
+																	"The resolver's name in your Traefik static configuration, e.g.",
+																)}{" "}
+																<code>myresolver</code>.
 															</FormDescription>
 															<FormControl>
 																<Input
 																	className="w-full"
-																	placeholder="e.g. myresolver"
+																	placeholder={t("e.g. myresolver")}
 																	{...field}
 																	value={field.value || ""}
 																	onChange={(e) => {
@@ -878,7 +908,7 @@ export const AddDomain = ({ id, type, domainId = "", children }: Props) => {
 									render={({ field }) => (
 										<FormItem>
 											<div className="flex items-center gap-2">
-												<FormLabel>Middlewares</FormLabel>
+												<FormLabel>{t("Middlewares")}</FormLabel>
 												<TooltipProvider>
 													<Tooltip>
 														<TooltipTrigger type="button">
@@ -888,8 +918,9 @@ export const AddDomain = ({ id, type, domainId = "", children }: Props) => {
 														</TooltipTrigger>
 														<TooltipContent className="max-w-[300px]">
 															<p>
-																Add Traefik middleware references. Middlewares
-																must be defined in your Traefik configuration.
+																{t(
+																	"Add Traefik middleware references. Middlewares must be defined in your Traefik configuration.",
+																)}
 															</p>
 														</TooltipContent>
 													</Tooltip>
@@ -913,7 +944,8 @@ export const AddDomain = ({ id, type, domainId = "", children }: Props) => {
 											<FormControl>
 												<div className="flex gap-2">
 													<Input
-														placeholder="e.g., rate-limit@file, auth@file"
+														data-add-item
+														placeholder={t("e.g., rate-limit@file, auth@file")}
 														onKeyDown={(e) => {
 															if (e.key === "Enter") {
 																e.preventDefault();
@@ -934,7 +966,7 @@ export const AddDomain = ({ id, type, domainId = "", children }: Props) => {
 														variant="secondary"
 														onClick={() => {
 															const input = document.querySelector(
-																'input[placeholder="e.g., rate-limit@file, auth@file"]',
+																"input[data-add-item]",
 															) as HTMLInputElement;
 															const value = input.value.trim();
 															if (value && !field.value?.includes(value)) {
@@ -946,7 +978,7 @@ export const AddDomain = ({ id, type, domainId = "", children }: Props) => {
 															}
 														}}
 													>
-														Add
+														{t("Add")}
 													</Button>
 												</div>
 											</FormControl>

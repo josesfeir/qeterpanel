@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { GithubIcon } from "~/components/icons/data-tools-icons";
 import { Contours } from "~/components/shared/contours";
 import { Logo } from "~/components/shared/logo";
+import { t } from "~/lib/i18n";
 
 export interface ShellStep {
 	id: string;
@@ -22,7 +23,7 @@ export const OnboardingShell = ({
 	steps,
 	currentIndex,
 	onSkip,
-	skipLabel = "Skip all",
+	skipLabel = t("Skip all"),
 	children,
 }: Props) => (
 	<div className="fixed inset-0 z-50 flex flex-col md:flex-row bg-background text-foreground">

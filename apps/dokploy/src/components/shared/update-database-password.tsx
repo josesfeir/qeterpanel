@@ -23,6 +23,7 @@ import {
 	FormMessage,
 } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
+import { getLanguage, t } from "~/lib/i18n";
 
 const DATABASE_PASSWORD_REGEX = /^[a-zA-Z0-9@#%^&*()_+\-=[\]{}|;:,.<>?~`]*$/;
 
@@ -50,9 +51,11 @@ interface Props {
 }
 
 export const UpdateDatabasePassword = ({
-	label = "Password",
+	label = t("Password"),
 	onUpdatePassword,
 }: Props) => {
+	// German nouns keep their capital inside a sentence.
+	const inlineLabel = getLanguage() === "de" ? label : label.toLowerCase();
 	const [isOpen, setIsOpen] = useState(false);
 	const [error, setError] = useState<string | null>(null);
 	const [isPending, setIsPending] = useState(false);
@@ -70,10 +73,12 @@ export const UpdateDatabasePassword = ({
 			form.reset();
 			setIsOpen(false);
 		} catch (e) {
-			const raw = e instanceof Error ? e.message : "Error updating password";
+			const raw = e instanceof Error ? e.message : t("Error updating password");
 			if (/No running container found/i.test(raw)) {
 				setError(
-					"The database container is not running. Please start the service before changing the password.",
+					t(
+						"The database container is not running. Please start the service before changing the password.",
+					),
 				);
 			} else {
 				setError(raw);
@@ -100,16 +105,19 @@ export const UpdateDatabasePassword = ({
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-lg">
 				<DialogHeader>
-					<DialogTitle>Update {label}</DialogTitle>
+					<DialogTitle>
+						{t("Update")} {label}
+					</DialogTitle>
 					<DialogDescription>
-						Enter the new {label.toLowerCase()} for the database
+						{t("Enter the new")} {inlineLabel} {t("for the database")}
 					</DialogDescription>
 				</DialogHeader>
 				{error && <AlertBlock type="error">{error}</AlertBlock>}
 				<AlertBlock type="warning" className="my-4">
-					This will change the {label.toLowerCase()} both in the running
-					database container and in QeterPanel. The container must be running
-					for this operation to succeed.
+					{t("This will change the")} {inlineLabel}{" "}
+					{t(
+						"both in the running database container and in QeterPanel. The container must be running for this operation to succeed.",
+					)}
 				</AlertBlock>
 				<Form {...form}>
 					<form
@@ -121,11 +129,15 @@ export const UpdateDatabasePassword = ({
 							name="password"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>New {label}</FormLabel>
+									<FormLabel>
+										{t("New")} {label}
+									</FormLabel>
 									<FormControl>
 										<Input
 											type="password"
-											placeholder={`Enter new ${label.toLowerCase()}`}
+											placeholder={t("Enter new {toLowerCase}", {
+												toLowerCase: inlineLabel,
+											})}
 											{...field}
 										/>
 									</FormControl>
@@ -138,11 +150,15 @@ export const UpdateDatabasePassword = ({
 							name="confirmPassword"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Confirm {label}</FormLabel>
+									<FormLabel>
+										{t("Confirm")} {label}
+									</FormLabel>
 									<FormControl>
 										<Input
 											type="password"
-											placeholder={`Confirm new ${label.toLowerCase()}`}
+											placeholder={t("Confirm new {toLowerCase}", {
+												toLowerCase: inlineLabel,
+											})}
 											{...field}
 										/>
 									</FormControl>
@@ -152,7 +168,7 @@ export const UpdateDatabasePassword = ({
 						/>
 						<DialogFooter>
 							<Button isLoading={isPending} type="submit">
-								Update
+								{t("Update")}
 							</Button>
 						</DialogFooter>
 					</form>

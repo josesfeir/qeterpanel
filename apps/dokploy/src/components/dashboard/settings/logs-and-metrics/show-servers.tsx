@@ -15,25 +15,26 @@ import {
 } from "~/components/ui/card";
 import { Checkbox } from "~/components/ui/checkbox";
 import { Label } from "~/components/ui/label";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 type Status = "running" | "not-running" | "stopped" | "unknown";
 
 const statusBadge = (status: Status) => {
 	if (status === "running") {
-		return <Badge variant="green">Running</Badge>;
+		return <Badge variant="green">{t("Running")}</Badge>;
 	}
 	if (status === "not-running") {
-		return <Badge variant="yellow">Not running</Badge>;
+		return <Badge variant="yellow">{t("Not running")}</Badge>;
 	}
 	if (status === "stopped") {
-		return <Badge variant="secondary">Not deployed</Badge>;
+		return <Badge variant="secondary">{t("Not deployed")}</Badge>;
 	}
-	return <Badge variant="destructive">Unreachable</Badge>;
+	return <Badge variant="destructive">{t("Unreachable")}</Badge>;
 };
 
 export const providerLabel = (provider: { name: string; signals: string[] }) =>
-	`${provider.name} (${provider.signals.length === 2 ? "logs and metrics" : provider.signals[0]})`;
+	`${provider.name} (${provider.signals.length === 2 ? t("logs and metrics") : t(provider.signals[0])})`;
 
 export const ShowServers = () => {
 	const utils = api.useUtils();
@@ -106,16 +107,16 @@ export const ShowServers = () => {
 		setError(serverId);
 		await deployOnServer({ serverId, providerIds: ids })
 			.then(() => {
-				toast.success("Vector agent deployed");
+				toast.success(t("Vector agent deployed"));
 				refreshStatus();
 			})
 			.catch((error) => {
 				setError(serverId, {
-					title: "Deploy failed",
+					title: t("Deploy failed"),
 					message:
 						error instanceof Error
 							? error.message
-							: "Failed to deploy the agent",
+							: t("Failed to deploy the agent"),
 				});
 				refreshStatus();
 			})
@@ -127,17 +128,17 @@ export const ShowServers = () => {
 		setError(serverId);
 		await removeOnServer({ serverId })
 			.then(() => {
-				toast.success("Vector agent removed");
+				toast.success(t("Vector agent removed"));
 				setSelection((prev) => ({ ...prev, [keyOf(serverId)]: [] }));
 				refreshStatus();
 			})
 			.catch((error) => {
 				setError(serverId, {
-					title: "Remove failed",
+					title: t("Remove failed"),
 					message:
 						error instanceof Error
 							? error.message
-							: "Failed to remove the agent",
+							: t("Failed to remove the agent"),
 				});
 				refreshStatus();
 			})
@@ -160,28 +161,25 @@ export const ShowServers = () => {
 				<div className="rounded-md bg-card ">
 					<CardHeader>
 						<CardTitle className="text-xl flex flex-row gap-2">
-							Servers
+							{t("Servers")}
 						</CardTitle>
 						<CardDescription>
-							Pick which providers each server ships to, then deploy its Vector
-							agent; a provider receives every signal it sends, and cAdvisor
-							runs next to the agent on 127.0.0.1:4510 when metrics are shipped.
-							Services deployed before Logs & Metrics need a redeploy to get the
-							labels it uses; until then their logs and container metrics are
-							not shipped from the QeterPanel server.
+							{t(
+								"Pick which providers each server ships to, then deploy its Vector agent; a provider receives every signal it sends, and cAdvisor runs next to the agent on 127.0.0.1:4510 when metrics are shipped. Services deployed before Logs & Metrics need a redeploy to get the labels it uses; until then their logs and container metrics are not shipped from the QeterPanel server.",
+							)}
 						</CardDescription>
 					</CardHeader>
 					<CardContent className="px-3 sm:px-6 space-y-2 py-8 border-t">
 						{isPending ? (
 							<div className="flex flex-row gap-2 items-center justify-center text-sm text-muted-foreground min-h-[15vh]">
-								<span>Checking servers...</span>
+								<span>{t("Checking servers...")}</span>
 								<Loader2 className="animate-spin size-4" />
 							</div>
 						) : !hasProviders && !visibleTargets?.length ? (
 							<div className="flex flex-col items-center gap-3 min-h-[15vh] justify-center">
 								<Server className="size-8 self-center text-muted-foreground" />
 								<span className="text-base text-muted-foreground text-center">
-									Add a provider first — there's nowhere to ship to yet
+									{t("Add a provider first — there's nowhere to ship to yet")}
 								</span>
 							</div>
 						) : (
@@ -218,8 +216,10 @@ export const ShowServers = () => {
 													{statusBadge(target.status as Status)}
 													{agentDeployed && (
 														<DialogAction
-															title="Remove the Vector agent"
-															description="This server stops shipping logs and metrics until you deploy it again. Continue?"
+															title={t("Remove the Vector agent")}
+															description={t(
+																"This server stops shipping logs and metrics until you deploy it again. Continue?",
+															)}
 															type="destructive"
 															onClick={() => handleRemove(target.serverId)}
 														>
@@ -228,7 +228,7 @@ export const ShowServers = () => {
 																size="sm"
 																isLoading={isBusy}
 															>
-																Remove
+																{t("Remove")}
 															</Button>
 														</DialogAction>
 													)}
@@ -237,7 +237,9 @@ export const ShowServers = () => {
 
 											<div className="flex flex-col gap-2">
 												{hasProviders && (
-													<span className="text-xs font-medium">Providers</span>
+													<span className="text-xs font-medium">
+														{t("Providers")}
+													</span>
 												)}
 												<div className="flex flex-col gap-2">
 													{providers?.map((provider) => {
@@ -283,7 +285,9 @@ export const ShowServers = () => {
 																	{providerLabel(provider)}
 																</Label>
 																{!provider.enabled && (
-																	<Badge variant="secondary">Disabled</Badge>
+																	<Badge variant="secondary">
+																		{t("Disabled")}
+																	</Badge>
 																)}
 															</div>
 														);
@@ -308,11 +312,11 @@ export const ShowServers = () => {
 																navigator.clipboard.writeText(
 																	errors[key]?.message ?? "",
 																);
-																toast.success("Error copied");
+																toast.success(t("Error copied"));
 															}}
 														>
 															<Copy className="size-3.5" />
-															Copy
+															{t("Copy")}
 														</Button>
 													</div>
 												</AlertBlock>
@@ -322,8 +326,9 @@ export const ShowServers = () => {
 												<div className="flex items-center justify-end gap-3">
 													{ids.length > 0 && !hasEnabledSelected && (
 														<span className="text-xs text-muted-foreground">
-															Every selected provider is disabled — nothing
-															would ship.
+															{t(
+																"Every selected provider is disabled — nothing would ship.",
+															)}
 														</span>
 													)}
 													<Button
@@ -333,8 +338,8 @@ export const ShowServers = () => {
 														onClick={() => handleDeploy(target.serverId, ids)}
 													>
 														{agentDeployed || saved.length > 0
-															? "Redeploy"
-															: "Deploy"}
+															? t("Redeploy")
+															: t("Deploy")}
 													</Button>
 												</div>
 											)}
@@ -346,7 +351,7 @@ export const ShowServers = () => {
 									<div className="flex flex-col items-center gap-3 min-h-[15vh] justify-center">
 										<Server className="size-8 self-center text-muted-foreground" />
 										<span className="text-base text-muted-foreground text-center">
-											You don't have any server yet
+											{t("You don't have any server yet")}
 										</span>
 									</div>
 								)}

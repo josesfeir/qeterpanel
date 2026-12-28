@@ -100,7 +100,7 @@ import {
 	useSidebar,
 } from "~/components/ui/sidebar";
 import { authClient } from "~/lib/auth-client";
-import { useT } from "~/lib/i18n";
+import { getLanguage, t, useT } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
 import { api } from "~/utils/api";
 import { NoServerBanner } from "../dashboard/billing/no-server-banner";
@@ -650,7 +650,7 @@ function SidebarLogo() {
 				</Button>
 			</DropdownMenuTrigger>
 			<DropdownMenuContent align="start" side={"right"} className="w-80">
-				<DropdownMenuLabel>Pending Invitations</DropdownMenuLabel>
+				<DropdownMenuLabel>{t("Pending Invitations")}</DropdownMenuLabel>
 				<div className="flex flex-col gap-2">
 					{ownershipTransfer && (
 						<DropdownMenuItem
@@ -658,13 +658,17 @@ function SidebarLogo() {
 							className="flex flex-col items-start gap-1 p-3"
 						>
 							<Link to="/ownership-transfer">
-								<div className="font-medium">Instance ownership transfer</div>
+								<div className="font-medium">
+									{t("Instance ownership transfer")}
+								</div>
 								<div className="text-xs text-muted-foreground break-words">
-									From: {ownershipTransfer.fromUser.email}
+									{t("From:")} {ownershipTransfer.fromUser.email}
 								</div>
 								<div className="text-xs text-muted-foreground">
-									Expires:{" "}
-									{new Date(ownershipTransfer.expiresAt).toLocaleString()}
+									{t("Expires:")}{" "}
+									{new Date(ownershipTransfer.expiresAt).toLocaleString(
+										getLanguage(),
+									)}
 								</div>
 							</Link>
 						</DropdownMenuItem>
@@ -680,15 +684,20 @@ function SidebarLogo() {
 										{invitation?.organization?.name}
 									</div>
 									<div className="text-xs text-muted-foreground">
-										Expires: {new Date(invitation.expiresAt).toLocaleString()}
+										{t("Expires:")}{" "}
+										{new Date(invitation.expiresAt).toLocaleString(
+											getLanguage(),
+										)}
 									</div>
 									<div className="text-xs text-muted-foreground">
-										Role: {invitation.role}
+										{t("Role:")} {t(invitation.role ?? undefined)}
 									</div>
 								</DropdownMenuItem>
 								<DialogAction
-									title="Accept Invitation"
-									description="Are you sure you want to accept this invitation?"
+									title={t("Accept Invitation")}
+									description={t(
+										"Are you sure you want to accept this invitation?",
+									)}
 									type="default"
 									onClick={async () => {
 										const { error } =
@@ -698,23 +707,25 @@ function SidebarLogo() {
 
 										if (error) {
 											toast.error(
-												error.message || "Error accepting invitation",
+												t(error.message) || t("Error accepting invitation"),
 											);
 										} else {
-											toast.success("Invitation accepted successfully");
+											toast.success(t("Invitation accepted successfully"));
 											await refetchInvitations();
 											await refetch();
 										}
 									}}
 								>
 									<Button size="sm" variant="secondary">
-										Accept Invitation
+										{t("Accept Invitation")}
 									</Button>
 								</DialogAction>
 							</div>
 						))
 					) : pendingCount === 0 ? (
-						<DropdownMenuItem disabled>No pending invitations</DropdownMenuItem>
+						<DropdownMenuItem disabled>
+							{t("No pending invitations")}
+						</DropdownMenuItem>
 					) : null}
 				</div>
 			</DropdownMenuContent>
@@ -753,13 +764,14 @@ function SidebarLogo() {
 												<div className="flex items-center gap-1.5 min-w-0 w-full">
 													<TruncateTooltip
 														text={
-															activeOrganization?.name ?? "Select Organization"
+															activeOrganization?.name ??
+															t("Select Organization")
 														}
 														className="text-sm font-medium"
 													/>
 													{haveValidLicense && (
 														<Badge variant="blue" className="shrink-0">
-															Enterprise
+															{t("Enterprise")}
 														</Badge>
 													)}
 												</div>
@@ -776,12 +788,14 @@ function SidebarLogo() {
 								>
 									<Command>
 										<CommandInput
-											placeholder="Search organizations..."
+											placeholder={t("Search organizations...")}
 											className="h-9"
 										/>
 										<CommandList className="max-h-[min(60vh,24rem)]">
-											<CommandEmpty>No organizations found.</CommandEmpty>
-											<CommandGroup heading="Organizations">
+											<CommandEmpty>
+												{t("No organizations found.")}
+											</CommandEmpty>
+											<CommandGroup heading={t("Organizations")}>
 												{organizations?.map((org) => {
 													const isDefault =
 														org.members?.[0]?.isDefault ?? false;
@@ -838,20 +852,22 @@ function SidebarLogo() {
 																			.then(() => {
 																				refetch();
 																				toast.success(
-																					"Default organization updated",
+																					t("Default organization updated"),
 																				);
 																			})
 																			.catch((error) => {
 																				toast.error(
-																					error?.message ||
-																						"Error setting default organization",
+																					t(error?.message) ||
+																						t(
+																							"Error setting default organization",
+																						),
 																				);
 																			});
 																	}}
 																	title={
 																		isDefault
-																			? "Default organization"
-																			: "Set as default"
+																			? t("Default organization")
+																			: t("Set as default")
 																	}
 																>
 																	{isDefault ? (
@@ -872,8 +888,10 @@ function SidebarLogo() {
 																	<>
 																		<AddOrganization organizationId={org.id} />
 																		<DialogAction
-																			title="Delete Organization"
-																			description="Are you sure you want to delete this organization?"
+																			title={t("Delete Organization")}
+																			description={t(
+																				"Are you sure you want to delete this organization?",
+																			)}
 																			type="destructive"
 																			onClick={async () => {
 																				await deleteOrganization({
@@ -882,13 +900,17 @@ function SidebarLogo() {
 																					.then(() => {
 																						refetch();
 																						toast.success(
-																							"Organization deleted successfully",
+																							t(
+																								"Organization deleted successfully",
+																							),
 																						);
 																					})
 																					.catch((error) => {
 																						toast.error(
-																							error?.message ||
-																								"Error deleting organization",
+																							t(error?.message) ||
+																								t(
+																									"Error deleting organization",
+																								),
 																						);
 																					});
 																			}}

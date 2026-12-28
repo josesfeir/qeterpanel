@@ -8,6 +8,7 @@ import {
 	DialogTrigger,
 } from "~/components/ui/dialog";
 import { DropdownMenuItem } from "~/components/ui/dropdown-menu";
+import { t } from "~/lib/i18n";
 
 interface Props {
 	data: unknown;
@@ -21,14 +22,14 @@ export const ShowNodeData = ({ data }: Props) => {
 					className="w-full cursor-pointer"
 					onSelect={(e) => e.preventDefault()}
 				>
-					View Config
+					{t("View Config")}
 				</DropdownMenuItem>
 			</DialogTrigger>
 			<DialogContent className={"sm:max-w-5xl"}>
 				<DialogHeader>
-					<DialogTitle>Node Config</DialogTitle>
+					<DialogTitle>{t("Node Config")}</DialogTitle>
 					<DialogDescription>
-						See in detail the metadata of this node
+						{t("See in detail the metadata of this node")}
 					</DialogDescription>
 				</DialogHeader>
 				<div className="text-wrap rounded-lg border p-4 text-sm sm:max-w-236 bg-card">

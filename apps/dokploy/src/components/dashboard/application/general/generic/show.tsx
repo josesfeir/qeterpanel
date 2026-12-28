@@ -65,9 +65,9 @@ export const ShowProviderForm = ({ applicationId }: Props) => {
 			await refetch();
 		} catch (error) {
 			toast.error(
-				`Failed to disconnect repository: ${
-					error instanceof Error ? error.message : "Unknown error"
-				}`,
+				t("Failed to disconnect repository: {error}", {
+					error: error instanceof Error ? error.message : t("Unknown error"),
+				}),
 			);
 		}
 	};
@@ -219,15 +219,16 @@ export const ShowProviderForm = ({ applicationId }: Props) => {
 							<div className="flex flex-col items-center gap-3 min-h-[25vh] justify-center">
 								<GithubIcon className="size-8 text-muted-foreground" />
 								<span className="text-base text-muted-foreground">
-									To deploy using GitHub, you need to configure your account
-									first. Please, go to{" "}
+									{t(
+										"To deploy using GitHub, you need to configure your account first. Please, go to",
+									)}{" "}
 									<Link
 										to="/dashboard/settings/git-providers"
 										className="text-foreground"
 									>
 										{t("Settings")}
 									</Link>{" "}
-									to do so.
+									{t("to do so.")}
 								</span>
 							</div>
 						)}
@@ -239,15 +240,16 @@ export const ShowProviderForm = ({ applicationId }: Props) => {
 							<div className="flex flex-col items-center gap-3 min-h-[25vh] justify-center">
 								<GitlabIcon className="size-8 text-muted-foreground" />
 								<span className="text-base text-muted-foreground">
-									To deploy using GitLab, you need to configure your account
-									first. Please, go to{" "}
+									{t(
+										"To deploy using GitLab, you need to configure your account first. Please, go to",
+									)}{" "}
 									<Link
 										to="/dashboard/settings/git-providers"
 										className="text-foreground"
 									>
 										{t("Settings")}
 									</Link>{" "}
-									to do so.
+									{t("to do so.")}
 								</span>
 							</div>
 						)}
@@ -259,15 +261,16 @@ export const ShowProviderForm = ({ applicationId }: Props) => {
 							<div className="flex flex-col items-center gap-3 min-h-[25vh] justify-center">
 								<BitbucketIcon className="size-8 text-muted-foreground" />
 								<span className="text-base text-muted-foreground">
-									To deploy using Bitbucket, you need to configure your account
-									first. Please, go to{" "}
+									{t(
+										"To deploy using Bitbucket, you need to configure your account first. Please, go to",
+									)}{" "}
 									<Link
 										to="/dashboard/settings/git-providers"
 										className="text-foreground"
 									>
 										{t("Settings")}
 									</Link>{" "}
-									to do so.
+									{t("to do so.")}
 								</span>
 							</div>
 						)}
@@ -279,15 +282,16 @@ export const ShowProviderForm = ({ applicationId }: Props) => {
 							<div className="flex flex-col items-center gap-3 min-h-[25vh] justify-center">
 								<GiteaIcon className="size-8 text-muted-foreground" />
 								<span className="text-base text-muted-foreground">
-									To deploy using Gitea, you need to configure your account
-									first. Please, go to{" "}
+									{t(
+										"To deploy using Gitea, you need to configure your account first. Please, go to",
+									)}{" "}
 									<Link
 										to="/dashboard/settings/git-providers"
 										className="text-foreground"
 									>
 										{t("Settings")}
 									</Link>{" "}
-									to do so.
+									{t("to do so.")}
 								</span>
 							</div>
 						)}

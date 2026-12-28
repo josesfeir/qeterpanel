@@ -1,3 +1,4 @@
+import { t } from "~/lib/i18n";
 // utils/github-utils.ts
 // This file contains client-safe utilities for GitHub integration.
 // Duplicates parseGithubBaseUrl from @dokploy/server, which cannot be imported
@@ -19,14 +20,18 @@ export const resolveGithubBaseUrl = (value: string): ResolvedGithubBaseUrl => {
 		parsed = new URL(withScheme);
 	} catch {
 		// Keep the raw value rather than defaulting: the failure stays visible.
-		return { baseUrl: withScheme, error: `"${raw}" is not a valid URL` };
+		return {
+			baseUrl: withScheme,
+			error: t('"{raw}" is not a valid URL', { raw }),
+		};
 	}
 
 	if (parsed.protocol !== "https:") {
 		return {
 			baseUrl: parsed.origin,
-			error:
+			error: t(
 				"Only https is supported. Creating the app over http would leave it orphaned on your instance.",
+			),
 		};
 	}
 
@@ -41,7 +46,7 @@ export const resolveGithubBaseUrl = (value: string): ResolvedGithubBaseUrl => {
 	if (!hostname.includes(".")) {
 		return {
 			baseUrl: parsed.origin,
-			error: `"${hostname}" is not a fully qualified hostname`,
+			error: t('"{hostname}" is not a fully qualified hostname', { hostname }),
 		};
 	}
 

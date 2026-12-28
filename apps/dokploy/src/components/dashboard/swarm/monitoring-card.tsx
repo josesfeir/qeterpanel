@@ -8,6 +8,7 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { NodeCard } from "./details/details-card";
 
@@ -34,10 +35,10 @@ export default function SwarmMonitorCard({ serverId }: Props) {
 				<header className="flex items-center flex-wrap gap-4 justify-between">
 					<div className="space-y-1">
 						<CardTitle className="text-xl flex flex-row gap-2">
-							Docker Swarm Overview
+							{t("Docker Swarm Overview")}
 						</CardTitle>
 						<p className="text-sm text-muted-foreground">
-							Monitor and manage your Docker Swarm cluster
+							{t("Monitor and manage your Docker Swarm cluster")}
 						</p>
 					</div>
 					{!serverId && (
@@ -49,19 +50,19 @@ export default function SwarmMonitorCard({ serverId }: Props) {
 							}
 						>
 							<Settings className="mr-2 h-4 w-4" />
-							Manage Cluster
+							{t("Manage Cluster")}
 						</Button>
 					)}
 				</header>
 
 				{isPending ? (
 					<div className="flex flex-row gap-2 items-center justify-center text-sm text-muted-foreground min-h-[45vh]">
-						<span>Loading...</span>
+						<span>{t("Loading...")}</span>
 						<Loader2 className="animate-spin size-4" />
 					</div>
 				) : !nodes ? (
 					<div className="flex items-center justify-center min-h-[45vh] text-destructive">
-						<span>Failed to load data</span>
+						<span>{t("Failed to load data")}</span>
 					</div>
 				) : (
 					<>
@@ -69,7 +70,7 @@ export default function SwarmMonitorCard({ serverId }: Props) {
 							<Card className="bg-background">
 								<CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
 									<CardTitle className="text-sm font-medium">
-										Total Nodes
+										{t("Total Nodes")}
 									</CardTitle>
 									<div className="p-2 bg-ok/20 text-ok-text rounded-md">
 										<Server className="h-4 w-4 text-muted-foreground dark:text-ok-text" />
@@ -84,9 +85,9 @@ export default function SwarmMonitorCard({ serverId }: Props) {
 								<CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
 									<div className="flex items-center gap-2">
 										<CardTitle className="text-sm font-medium">
-											Active Nodes
+											{t("Active Nodes")}
 										</CardTitle>
-										<Badge variant="green">Online</Badge>
+										<Badge variant="green">{t("Online")}</Badge>
 									</div>
 									<div className="p-2 bg-ok/20 text-ok-text rounded-md">
 										<Activity className="h-4 w-4 text-muted-foreground dark:text-ok-text" />
@@ -121,9 +122,9 @@ export default function SwarmMonitorCard({ serverId }: Props) {
 								<CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
 									<div className="flex items-center gap-2">
 										<CardTitle className="text-sm font-medium">
-											Manager Nodes
+											{t("Manager Nodes")}
 										</CardTitle>
-										<Badge variant="green">Online</Badge>
+										<Badge variant="green">{t("Online")}</Badge>
 									</div>
 									<div className="p-2 bg-ok/20 text-ok-text rounded-md">
 										<Monitor className="h-4 w-4 text-muted-foreground dark:text-ok-text" />

@@ -2,6 +2,7 @@ import copy from "copy-to-clipboard";
 import { Clipboard } from "lucide-react";
 import { useRef } from "react";
 import { toast } from "sonner";
+import { t } from "~/lib/i18n";
 import { Button } from "../ui/button";
 import { Input, type InputProps } from "../ui/input";
 
@@ -15,7 +16,7 @@ export const ToggleVisibilityInput = ({ ...props }: InputProps) => {
 				variant={"secondary"}
 				onClick={() => {
 					copy(inputRef.current?.value || "");
-					toast.success("Value is copied to clipboard");
+					toast.success(t("Value is copied to clipboard"));
 				}}
 			>
 				<Clipboard className="size-4 text-muted-foreground" />

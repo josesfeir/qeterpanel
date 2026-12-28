@@ -33,6 +33,7 @@ import {
 import { ScrollArea } from "~/components/ui/scroll-area";
 import { Separator } from "~/components/ui/separator";
 import { Textarea } from "~/components/ui/textarea";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const ImportSchema = z.object({
@@ -94,7 +95,7 @@ export const ShowImport = ({ composeId }: Props) => {
 	const onSubmit = async () => {
 		const base64 = form.getValues("base64");
 		if (!base64) {
-			toast.error("Please enter a base64 template");
+			toast.error(t("Please enter a base64 template"));
 			return;
 		}
 
@@ -103,15 +104,15 @@ export const ShowImport = ({ composeId }: Props) => {
 				composeId,
 				base64,
 			});
-			toast.success("Template imported successfully");
+			toast.success(t("Template imported successfully"));
 			warnSkippedDomains(skippedDomains);
 			await utils.compose.one.invalidate({
 				composeId,
 			});
 			setShowModal(false);
 		} catch (error) {
-			toast.error("Error importing template", {
-				description: error instanceof Error ? error.message : undefined,
+			toast.error(t("Error importing template"), {
+				description: error instanceof Error ? t(error.message) : undefined,
 			});
 		}
 	};
@@ -119,7 +120,7 @@ export const ShowImport = ({ composeId }: Props) => {
 	const handleLoadTemplate = async () => {
 		const base64 = form.getValues("base64");
 		if (!base64) {
-			toast.error("Please enter a base64 template");
+			toast.error(t("Please enter a base64 template"));
 			return;
 		}
 
@@ -131,7 +132,7 @@ export const ShowImport = ({ composeId }: Props) => {
 			setTemplateInfo(result);
 			setShowModal(true);
 		} catch {
-			toast.error("Error processing template");
+			toast.error(t("Error processing template"));
 		}
 	};
 
@@ -147,13 +148,16 @@ export const ShowImport = ({ composeId }: Props) => {
 		<>
 			<Card className="bg-background">
 				<CardHeader>
-					<CardTitle className="text-xl">Import</CardTitle>
-					<CardDescription>Import your Template configuration</CardDescription>
+					<CardTitle className="text-xl">{t("Import")}</CardTitle>
+					<CardDescription>
+						{t("Import your Template configuration")}
+					</CardDescription>
 				</CardHeader>
 				<CardContent className="flex flex-col gap-4">
 					<AlertBlock type="warning">
-						Warning: Importing a template will remove all existing environment
-						variables, mounts, and domains from this service.
+						{t(
+							"Warning: Importing a template will remove all existing environment variables, mounts, and domains from this service.",
+						)}
 					</AlertBlock>
 					<Form {...form}>
 						<form
@@ -165,10 +169,12 @@ export const ShowImport = ({ composeId }: Props) => {
 								name="base64"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Configuration (Base64)</FormLabel>
+										<FormLabel>{t("Configuration (Base64)")}</FormLabel>
 										<FormControl>
 											<Textarea
-												placeholder="Enter your Base64 configuration here..."
+												placeholder={t(
+													"Enter your Base64 configuration here...",
+												)}
 												className="font-mono min-h-[200px]"
 												{...field}
 											/>
@@ -185,20 +191,23 @@ export const ShowImport = ({ composeId }: Props) => {
 									isLoading={isLoadingTemplate}
 									onClick={handleLoadTemplate}
 								>
-									Load
+									{t("Load")}
 								</Button>
 							</div>
 							<Dialog open={showModal} onOpenChange={setShowModal}>
 								<DialogContent className="sm:max-w-3xl max-h-[85vh] flex flex-col">
 									<DialogHeader>
 										<DialogTitle className="text-2xl font-bold">
-											Template Information
+											{t("Template Information")}
 										</DialogTitle>
 										<DialogDescription className="space-y-2">
-											<p>Review the template information before importing</p>
+											<p>
+												{t("Review the template information before importing")}
+											</p>
 											<AlertBlock type="warning">
-												Warning: This will remove all existing environment
-												variables, mounts, and domains from this service.
+												{t(
+													"Warning: This will remove all existing environment variables, mounts, and domains from this service.",
+												)}
 											</AlertBlock>
 										</DialogDescription>
 									</DialogHeader>
@@ -208,7 +217,7 @@ export const ShowImport = ({ composeId }: Props) => {
 											<div className="flex items-center gap-2">
 												<Code2 className="h-5 w-5 text-primary" />
 												<h3 className="text-lg font-semibold">
-													Docker Compose
+													{t("Docker Compose")}
 												</h3>
 											</div>
 											<div className="max-h-[45vh] overflow-auto rounded-md border">
@@ -228,7 +237,9 @@ export const ShowImport = ({ composeId }: Props) => {
 												<div className="space-y-4">
 													<div className="flex items-center gap-2">
 														<Globe2 className="h-5 w-5 text-primary" />
-														<h3 className="text-lg font-semibold">Domains</h3>
+														<h3 className="text-lg font-semibold">
+															{t("Domains")}
+														</h3>
 													</div>
 													<div className="grid grid-cols-1 gap-3">
 														{templateInfo.template.domains.map(
@@ -241,12 +252,18 @@ export const ShowImport = ({ composeId }: Props) => {
 																		{domain.serviceName}
 																	</div>
 																	<div className="text-sm text-muted-foreground space-y-1">
-																		<div>Port: {domain.port}</div>
+																		<div>
+																			{t("Port:")} {domain.port}
+																		</div>
 																		{domain.host && (
-																			<div>Host: {domain.host}</div>
+																			<div>
+																				{t("Host:")} {domain.host}
+																			</div>
 																		)}
 																		{domain.path && (
-																			<div>Path: {domain.path}</div>
+																			<div>
+																				{t("Path:")} {domain.path}
+																			</div>
 																		)}
 																	</div>
 																</div>
@@ -262,7 +279,7 @@ export const ShowImport = ({ composeId }: Props) => {
 													<div className="flex items-center gap-2">
 														<Code2 className="h-5 w-5 text-primary" />
 														<h3 className="text-lg font-semibold">
-															Environment Variables
+															{t("Environment Variables")}
 														</h3>
 													</div>
 													<div className="grid grid-cols-1 gap-2">
@@ -283,7 +300,9 @@ export const ShowImport = ({ composeId }: Props) => {
 												<div className="space-y-4">
 													<div className="flex items-center gap-2">
 														<HardDrive className="h-5 w-5 text-primary" />
-														<h3 className="text-lg font-semibold">Mounts</h3>
+														<h3 className="text-lg font-semibold">
+															{t("Mounts")}
+														</h3>
 													</div>
 													<div className="grid grid-cols-1 gap-2">
 														{templateInfo.template.mounts.map(
@@ -307,7 +326,7 @@ export const ShowImport = ({ composeId }: Props) => {
 											variant="outline"
 											onClick={() => setShowModal(false)}
 										>
-											Cancel
+											{t("Cancel")}
 										</Button>
 										<Button
 											isLoading={isImporting}
@@ -315,7 +334,7 @@ export const ShowImport = ({ composeId }: Props) => {
 											onClick={form.handleSubmit(onSubmit)}
 											className="w-fit"
 										>
-											Import
+											{t("Import")}
 										</Button>
 									</div>
 								</DialogContent>
@@ -331,7 +350,7 @@ export const ShowImport = ({ composeId }: Props) => {
 						<DialogTitle className="text-xl font-bold">
 							{selectedMount?.filePath}
 						</DialogTitle>
-						<DialogDescription>Mount File Content</DialogDescription>
+						<DialogDescription>{t("Mount File Content")}</DialogDescription>
 					</DialogHeader>
 
 					<ScrollArea className="h-[45vh] pr-4">
@@ -344,7 +363,9 @@ export const ShowImport = ({ composeId }: Props) => {
 					</ScrollArea>
 
 					<div className="flex justify-end gap-2 pt-4">
-						<Button onClick={() => setShowMountContent(false)}>Close</Button>
+						<Button onClick={() => setShowMountContent(false)}>
+							{t("Close")}
+						</Button>
 					</div>
 				</DialogContent>
 			</Dialog>

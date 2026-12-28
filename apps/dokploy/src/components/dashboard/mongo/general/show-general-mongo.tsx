@@ -12,6 +12,7 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { type LogLine, parseLogs } from "../../docker/logs/utils";
 import { DockerTerminalModal } from "../../settings/web-server/docker-terminal-modal";
@@ -71,14 +72,14 @@ export const ShowGeneralMongo = ({ mongoId }: Props) => {
 			<div className="flex w-full flex-col gap-5 ">
 				<Card className="bg-background">
 					<CardHeader>
-						<CardTitle className="text-xl">Deploy Settings</CardTitle>
+						<CardTitle className="text-xl">{t("Deploy Settings")}</CardTitle>
 					</CardHeader>
 					<CardContent className="flex flex-row gap-4 flex-wrap">
 						<TooltipProvider delayDuration={0}>
 							{canDeploy && (
 								<DialogAction
-									title="Deploy Mongo"
-									description="Are you sure you want to deploy this mongo?"
+									title={t("Deploy Mongo")}
+									description={t("Are you sure you want to deploy this mongo?")}
 									type="default"
 									onClick={async () => {
 										setIsDeploying(true);
@@ -95,12 +96,14 @@ export const ShowGeneralMongo = ({ mongoId }: Props) => {
 											<TooltipTrigger asChild>
 												<div className="flex items-center">
 													<Rocket className="size-4 mr-1" />
-													Deploy
+													{t("Deploy")}
 												</div>
 											</TooltipTrigger>
 											<TooltipPrimitive.Portal>
 												<TooltipContent sideOffset={5} className="z-60">
-													<p>Downloads and sets up the MongoDB database</p>
+													<p>
+														{t("Downloads and sets up the MongoDB database")}
+													</p>
 												</TooltipContent>
 											</TooltipPrimitive.Portal>
 										</Tooltip>
@@ -109,8 +112,8 @@ export const ShowGeneralMongo = ({ mongoId }: Props) => {
 							)}
 							{canDeploy && (
 								<DialogAction
-									title="Reload Mongo"
-									description="Are you sure you want to reload this mongo?"
+									title={t("Reload Mongo")}
+									description={t("Are you sure you want to reload this mongo?")}
 									type="default"
 									onClick={async () => {
 										await reload({
@@ -118,11 +121,11 @@ export const ShowGeneralMongo = ({ mongoId }: Props) => {
 											appName: data?.appName || "",
 										})
 											.then(() => {
-												toast.success("Mongo reloaded successfully");
+												toast.success(t("Mongo reloaded successfully"));
 												refetch();
 											})
 											.catch(() => {
-												toast.error("Error reloading Mongo");
+												toast.error(t("Error reloading Mongo"));
 											});
 									}}
 								>
@@ -135,12 +138,16 @@ export const ShowGeneralMongo = ({ mongoId }: Props) => {
 											<TooltipTrigger asChild>
 												<div className="flex items-center">
 													<RefreshCcw className="size-4 mr-1" />
-													Reload
+													{t("Reload")}
 												</div>
 											</TooltipTrigger>
 											<TooltipPrimitive.Portal>
 												<TooltipContent sideOffset={5} className="z-60">
-													<p>Restart the MongoDB service without rebuilding</p>
+													<p>
+														{t(
+															"Restart the MongoDB service without rebuilding",
+														)}
+													</p>
 												</TooltipContent>
 											</TooltipPrimitive.Portal>
 										</Tooltip>
@@ -150,19 +157,21 @@ export const ShowGeneralMongo = ({ mongoId }: Props) => {
 							{canDeploy &&
 								(data?.applicationStatus === "idle" ? (
 									<DialogAction
-										title="Start Mongo"
-										description="Are you sure you want to start this mongo?"
+										title={t("Start Mongo")}
+										description={t(
+											"Are you sure you want to start this mongo?",
+										)}
 										type="default"
 										onClick={async () => {
 											await start({
 												mongoId: mongoId,
 											})
 												.then(() => {
-													toast.success("Mongo started successfully");
+													toast.success(t("Mongo started successfully"));
 													refetch();
 												})
 												.catch(() => {
-													toast.error("Error starting Mongo");
+													toast.error(t("Error starting Mongo"));
 												});
 										}}
 									>
@@ -175,14 +184,15 @@ export const ShowGeneralMongo = ({ mongoId }: Props) => {
 												<TooltipTrigger asChild>
 													<div className="flex items-center">
 														<CheckCircle2 className="size-4 mr-1" />
-														Start
+														{t("Start")}
 													</div>
 												</TooltipTrigger>
 												<TooltipPrimitive.Portal>
 													<TooltipContent sideOffset={5} className="z-60">
 														<p>
-															Start the MongoDB database (requires a previous
-															successful setup)
+															{t(
+																"Start the MongoDB database (requires a previous successful setup)",
+															)}
 														</p>
 													</TooltipContent>
 												</TooltipPrimitive.Portal>
@@ -191,18 +201,18 @@ export const ShowGeneralMongo = ({ mongoId }: Props) => {
 									</DialogAction>
 								) : (
 									<DialogAction
-										title="Stop Mongo"
-										description="Are you sure you want to stop this mongo?"
+										title={t("Stop Mongo")}
+										description={t("Are you sure you want to stop this mongo?")}
 										onClick={async () => {
 											await stop({
 												mongoId: mongoId,
 											})
 												.then(() => {
-													toast.success("Mongo stopped successfully");
+													toast.success(t("Mongo stopped successfully"));
 													refetch();
 												})
 												.catch(() => {
-													toast.error("Error stopping Mongo");
+													toast.error(t("Error stopping Mongo"));
 												});
 										}}
 									>
@@ -215,12 +225,14 @@ export const ShowGeneralMongo = ({ mongoId }: Props) => {
 												<TooltipTrigger asChild>
 													<div className="flex items-center">
 														<Ban className="size-4 mr-1" />
-														Stop
+														{t("Stop")}
 													</div>
 												</TooltipTrigger>
 												<TooltipPrimitive.Portal>
 													<TooltipContent sideOffset={5} className="z-60">
-														<p>Stop the currently running MongoDB database</p>
+														<p>
+															{t("Stop the currently running MongoDB database")}
+														</p>
 													</TooltipContent>
 												</TooltipPrimitive.Portal>
 											</Tooltip>
@@ -241,12 +253,12 @@ export const ShowGeneralMongo = ({ mongoId }: Props) => {
 									<TooltipTrigger asChild>
 										<div className="flex items-center">
 											<Terminal className="size-4 mr-1" />
-											Open Terminal
+											{t("Open Terminal")}
 										</div>
 									</TooltipTrigger>
 									<TooltipPrimitive.Portal>
 										<TooltipContent sideOffset={5} className="z-60">
-											<p>Open a terminal to the MongoDB container</p>
+											<p>{t("Open a terminal to the MongoDB container")}</p>
 										</TooltipContent>
 									</TooltipPrimitive.Portal>
 								</Tooltip>

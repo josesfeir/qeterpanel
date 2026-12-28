@@ -20,7 +20,8 @@ import {
 import { ScrollArea } from "~/components/ui/scroll-area";
 import { Separator } from "~/components/ui/separator";
 import { SidebarTrigger } from "~/components/ui/sidebar";
-import { matchesSearch } from "~/lib/utils";
+import { t } from "~/lib/i18n";
+import { matchesSearch, pluralize } from "~/lib/utils";
 import { api, type RouterOutputs } from "~/utils/api";
 
 type ProjectItem = RouterOutputs["project"]["all"][number];
@@ -289,7 +290,7 @@ export const AdvanceBreadcrumb = () => {
 					<Separator orientation="vertical" className="mr-2 h-4" />
 					<div className="flex items-center gap-2">
 						<FolderInput className="size-4 text-muted-foreground" />
-						<span className="font-medium">Projects</span>
+						<span className="font-medium">{t("Projects")}</span>
 					</div>
 				</div>
 			</header>
@@ -316,7 +317,7 @@ export const AdvanceBreadcrumb = () => {
 									className="font-medium max-w-[88px] md:max-w-[150px] truncate"
 									title={currentProject?.name}
 								>
-									{currentProject?.name || "Select Project"}
+									{currentProject?.name || t("Select Project")}
 								</span>
 								<ChevronDown className="size-4 text-muted-foreground" />
 							</Button>
@@ -329,7 +330,7 @@ export const AdvanceBreadcrumb = () => {
 							<Command shouldFilter={false}>
 								<div className="relative">
 									<CommandInput
-										placeholder="Find Project..."
+										placeholder={t("Find Project...")}
 										value={projectSearch}
 										onValueChange={setProjectSearch}
 										className="w-full focus-visible:ring-0"
@@ -339,7 +340,7 @@ export const AdvanceBreadcrumb = () => {
 									</kbd>
 								</div>
 								<CommandList>
-									<CommandEmpty>No projects found.</CommandEmpty>
+									<CommandEmpty>{t("No projects found.")}</CommandEmpty>
 									<CommandGroup>
 										<ScrollArea className="h-[300px]">
 											{filteredProjects.map((project) => {
@@ -375,12 +376,11 @@ export const AdvanceBreadcrumb = () => {
 																		{project.name}
 																	</span>
 																	<span className="text-muted-foreground">
-																		{project.environments.length} env
-																		{project.environments.length !== 1
-																			? "s"
-																			: ""}{" "}
-																		· {totalServices} service
-																		{totalServices !== 1 ? "s" : ""}
+																		{pluralize(
+																			project.environments.length,
+																			"environment",
+																		)}{" "}
+																		· {pluralize(totalServices, "service")}
 																	</span>
 																</div>
 															</div>
@@ -420,8 +420,7 @@ export const AdvanceBreadcrumb = () => {
 																			<div className="flex items-center gap-2">
 																				<p className="text-xs">{env.name}</p>
 																				<span className="text-xs text-muted-foreground">
-																					{envServices} service
-																					{envServices !== 1 ? "s" : ""}
+																					{pluralize(envServices, "service")}
 																				</span>
 																			</div>
 																			{isEnvSelected && (
@@ -452,7 +451,7 @@ export const AdvanceBreadcrumb = () => {
 									className="h-auto px-1 md:px-2 py-1.5 hover:bg-accent gap-1 md:gap-2 shrink-0"
 								>
 									<span className="font-medium max-w-[88px] md:max-w-[150px] truncate">
-										{currentEnvironment?.name || "production"}
+										{currentEnvironment?.name || t("production")}
 									</span>
 									<ChevronDown className="size-4 text-muted-foreground" />
 								</Button>
@@ -465,7 +464,7 @@ export const AdvanceBreadcrumb = () => {
 								<Command shouldFilter={false}>
 									<div className="relative">
 										<CommandInput
-											placeholder="Find Environment..."
+											placeholder={t("Find Environment...")}
 											value={environmentSearch}
 											onValueChange={setEnvironmentSearch}
 											className="w-full focus-visible:ring-0"
@@ -475,7 +474,7 @@ export const AdvanceBreadcrumb = () => {
 										</kbd>
 									</div>
 									<CommandList>
-										<CommandEmpty>No environments found.</CommandEmpty>
+										<CommandEmpty>{t("No environments found.")}</CommandEmpty>
 										<CommandGroup>
 											<ScrollArea className="h-[300px]">
 												{filteredEnvironments.map((env) => {
@@ -507,7 +506,7 @@ export const AdvanceBreadcrumb = () => {
 
 					{projectEnvironments && projectEnvironments.length === 1 && (
 						<p className="text-sm font-normal ml-1 shrink-0 max-w-[88px] md:max-w-[150px] truncate">
-							{currentEnvironment?.name || "production"}
+							{currentEnvironment?.name || t("production")}
 						</p>
 					)}
 
@@ -541,7 +540,7 @@ export const AdvanceBreadcrumb = () => {
 									<Command shouldFilter={false}>
 										<div className="relative">
 											<CommandInput
-												placeholder="Find Service..."
+												placeholder={t("Find Service...")}
 												value={serviceSearch}
 												onValueChange={setServiceSearch}
 												className="w-full focus-visible:ring-0"
@@ -551,7 +550,7 @@ export const AdvanceBreadcrumb = () => {
 											</kbd>
 										</div>
 										<CommandList>
-											<CommandEmpty>No services found.</CommandEmpty>
+											<CommandEmpty>{t("No services found.")}</CommandEmpty>
 											<CommandGroup>
 												<ScrollArea className="h-[300px]">
 													{filteredServices.map((service) => {

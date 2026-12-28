@@ -20,6 +20,7 @@ import {
 	CardHeader,
 	CardTitle,
 } from "~/components/ui/card";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { HandleCertificate } from "./handle-certificate";
 import {
@@ -42,23 +43,22 @@ export const ShowCertificates = () => {
 				<div className="rounded-md bg-card  ">
 					<CardHeader className="">
 						<CardTitle className="text-xl flex flex-row gap-2">
-							Certificates
+							{t("Certificates")}
 						</CardTitle>
 						<CardDescription>
-							Create certificates in the Traefik directory
+							{t("Create certificates in the Traefik directory")}
 						</CardDescription>
 
 						<AlertBlock type="warning">
-							Certificates are created in the Traefik directory. Traefik uses
-							these certificates to secure your applications. Using invalid
-							certificates can break your Traefik instance, preventing access to
-							your applications.
+							{t(
+								"Certificates are created in the Traefik directory. Traefik uses these certificates to secure your applications. Using invalid certificates can break your Traefik instance, preventing access to your applications.",
+							)}
 						</AlertBlock>
 					</CardHeader>
 					<CardContent className="px-3 sm:px-6 space-y-2 py-8 border-t">
 						{isPending ? (
 							<div className="flex flex-row gap-2 items-center justify-center text-sm text-muted-foreground min-h-[25vh]">
-								<span>Loading...</span>
+								<span>{t("Loading...")}</span>
 								<Loader2 className="animate-spin size-4" />
 							</div>
 						) : (
@@ -67,7 +67,7 @@ export const ShowCertificates = () => {
 									<div className="flex flex-col items-center gap-3  min-h-[25vh] justify-center">
 										<ShieldCheck className="size-8 self-center text-muted-foreground" />
 										<span className="text-base text-muted-foreground text-center">
-											You don't have any certificates created
+											{t("You don't have any certificates created")}
 										</span>
 										{permissions?.certificate.create && <HandleCertificate />}
 									</div>
@@ -118,14 +118,14 @@ export const ShowCertificates = () => {
 																	</span>
 																	{commonName && (
 																		<span className="text-xs text-muted-foreground">
-																			CN: {commonName}
+																			{t("CN:")} {commonName}
 																		</span>
 																	)}
 																	<span className="text-xs text-muted-foreground flex items-center gap-1">
 																		<Server className="size-3" />
 																		{certificate.server
 																			? `${certificate.server.name} (${certificate.server.ipAddress})`
-																			: "QeterPanel (Local)"}
+																			: t("QeterPanel (Local)")}
 																	</span>
 																	{chainInfo.isChain && (
 																		<div className="flex flex-col gap-1.5 mt-1">
@@ -141,7 +141,8 @@ export const ShowCertificates = () => {
 																				)}
 																				<Link className="size-3 text-muted-foreground" />
 																				<span className="text-xs text-muted-foreground">
-																					Chain ({chainInfo.count} certificates)
+																					{t("Chain (")}
+																					{chainInfo.count} {t("certificates)")}
 																				</span>
 																			</button>
 																			{isExpanded && (
@@ -156,7 +157,7 @@ export const ShowCertificates = () => {
 																							</span>
 																							{cert.commonName && (
 																								<span className="text-xs text-muted-foreground/80">
-																									CN: {cert.commonName}
+																									{t("CN:")} {cert.commonName}
 																								</span>
 																							)}
 																							<span
@@ -180,7 +181,7 @@ export const ShowCertificates = () => {
 																		{certificate.autoRenew &&
 																			expiration.status !== "valid" && (
 																				<span className="text-xs text-ok-text ml-1">
-																					(Auto-renewal enabled)
+																					{t("(Auto-renewal enabled)")}
 																				</span>
 																			)}
 																	</div>
@@ -196,8 +197,10 @@ export const ShowCertificates = () => {
 
 																{permissions?.certificate.delete && (
 																	<DialogAction
-																		title="Delete Certificate"
-																		description="Are you sure you want to delete this certificate?"
+																		title={t("Delete Certificate")}
+																		description={t(
+																			"Are you sure you want to delete this certificate?",
+																		)}
 																		type="destructive"
 																		onClick={async () => {
 																			await mutateAsync({
@@ -206,13 +209,15 @@ export const ShowCertificates = () => {
 																			})
 																				.then(() => {
 																					toast.success(
-																						"Certificate deleted successfully",
+																						t(
+																							"Certificate deleted successfully",
+																						),
 																					);
 																					refetch();
 																				})
 																				.catch(() => {
 																					toast.error(
-																						"Error deleting certificate",
+																						t("Error deleting certificate"),
 																					);
 																				});
 																		}}

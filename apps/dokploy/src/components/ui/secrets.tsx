@@ -17,6 +17,7 @@ import {
 	FormMessage,
 } from "~/components/ui/form";
 import { Toggle } from "~/components/ui/toggle";
+import { t } from "~/lib/i18n";
 
 interface Props {
 	name: string;
@@ -50,7 +51,7 @@ export const Secrets = (props: Props) => {
 						}
 					/>
 					<Toggle
-						aria-label="Toggle bold"
+						aria-label={t("Toggle bold")}
 						pressed={isVisible}
 						onPressedChange={setIsVisible}
 					>

@@ -45,6 +45,7 @@ import {
 	TooltipProvider,
 	TooltipTrigger,
 } from "~/components/ui/tooltip";
+import { t } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
 import { api } from "~/utils/api";
 import type { CacheType } from "../domains/handle-domain";
@@ -250,7 +251,9 @@ export const HandleVolumeBackups = ({
 		})
 			.then(() => {
 				toast.success(
-					`Volume backup ${volumeBackupId ? "updated" : "created"} successfully`,
+					volumeBackupId
+						? t("Volume backup updated successfully")
+						: t("Volume backup created successfully"),
 				);
 				utils.volumeBackups.list.invalidate({
 					id,
@@ -260,7 +263,9 @@ export const HandleVolumeBackups = ({
 			})
 			.catch((error) => {
 				toast.error(
-					error instanceof Error ? error.message : "An unknown error occurred",
+					error instanceof Error
+						? t(error.message)
+						: t("An unknown error occurred"),
 				);
 			});
 	};
@@ -279,7 +284,7 @@ export const HandleVolumeBackups = ({
 				) : (
 					<Button>
 						<PlusCircle className="w-4 h-4 mr-2" />
-						Add Volume Backup
+						{t("Add Volume Backup")}
 					</Button>
 				)}
 			</DialogTrigger>
@@ -292,10 +297,10 @@ export const HandleVolumeBackups = ({
 			>
 				<DialogHeader>
 					<DialogTitle>
-						{volumeBackupId ? "Edit" : "Create"} Volume Backup
+						{volumeBackupId ? t("Edit") : t("Create")} {t("Volume Backup")}
 					</DialogTitle>
 					<DialogDescription>
-						Create a volume backup to backup your volume to a destination
+						{t("Create a volume backup to backup your volume to a destination")}
 					</DialogDescription>
 				</DialogHeader>
 				<Form {...form}>
@@ -306,13 +311,16 @@ export const HandleVolumeBackups = ({
 							render={({ field }) => (
 								<FormItem>
 									<FormLabel className="flex items-center gap-2">
-										Task Name
+										{t("Task Name")}
 									</FormLabel>
 									<FormControl>
-										<Input placeholder="Daily Database Backup" {...field} />
+										<Input
+											placeholder={t("Daily Database Backup")}
+											{...field}
+										/>
 									</FormControl>
 									<FormDescription>
-										A descriptive name for your scheduled task
+										{t("A descriptive name for your scheduled task")}
 									</FormDescription>
 									<FormMessage />
 								</FormItem>
@@ -329,11 +337,11 @@ export const HandleVolumeBackups = ({
 							render={({ field }) => (
 								<FormItem>
 									<FormLabel className="flex items-center gap-2">
-										Destination
+										{t("Destination")}
 										{selectedDestination?.encryptionEnabled && (
 											<Badge variant="outline">
 												<Lock className="size-3" />
-												Encrypted
+												{t("Encrypted")}
 											</Badge>
 										)}
 									</FormLabel>
@@ -343,7 +351,7 @@ export const HandleVolumeBackups = ({
 									>
 										<FormControl>
 											<SelectTrigger>
-												<SelectValue placeholder="Select a destination" />
+												<SelectValue placeholder={t("Select a destination")} />
 											</SelectTrigger>
 										</FormControl>
 										<SelectContent>
@@ -358,7 +366,9 @@ export const HandleVolumeBackups = ({
 										</SelectContent>
 									</Select>
 									<FormDescription>
-										Choose the backup destination where files will be stored
+										{t(
+											"Choose the backup destination where files will be stored",
+										)}
 									</FormDescription>
 									<FormMessage />
 								</FormItem>
@@ -377,7 +387,7 @@ export const HandleVolumeBackups = ({
 										name="serviceName"
 										render={({ field }) => (
 											<FormItem className="w-full">
-												<FormLabel>Service Name</FormLabel>
+												<FormLabel>{t("Service Name")}</FormLabel>
 												<div className="flex gap-2">
 													<Select
 														onValueChange={field.onChange}
@@ -385,7 +395,9 @@ export const HandleVolumeBackups = ({
 													>
 														<FormControl>
 															<SelectTrigger>
-																<SelectValue placeholder="Select a service name" />
+																<SelectValue
+																	placeholder={t("Select a service name")}
+																/>
 															</SelectTrigger>
 														</FormControl>
 
@@ -399,7 +411,7 @@ export const HandleVolumeBackups = ({
 																</SelectItem>
 															))}
 															<SelectItem value="none" disabled>
-																Empty
+																{t("Empty")}
 															</SelectItem>
 														</SelectContent>
 													</Select>
@@ -427,8 +439,9 @@ export const HandleVolumeBackups = ({
 																className="max-w-40"
 															>
 																<p>
-																	Fetch: Will clone the repository and load the
-																	services
+																	{t(
+																		"Fetch: Will clone the repository and load the services",
+																	)}
 																</p>
 															</TooltipContent>
 														</Tooltip>
@@ -457,9 +470,9 @@ export const HandleVolumeBackups = ({
 																className="max-w-40"
 															>
 																<p>
-																	Cache: If you previously deployed this
-																	compose, it will read the services from the
-																	last deployment/fetch from the repository
+																	{t(
+																		"Cache: If you previously deployed this compose, it will read the services from the last deployment/fetch from the repository",
+																	)}
 																</p>
 															</TooltipContent>
 														</Tooltip>
@@ -477,14 +490,16 @@ export const HandleVolumeBackups = ({
 										name="volumeName"
 										render={({ field }) => (
 											<FormItem>
-												<FormLabel>Volumes</FormLabel>
+												<FormLabel>{t("Volumes")}</FormLabel>
 												<Select
 													onValueChange={field.onChange}
 													defaultValue={field.value || ""}
 												>
 													<FormControl>
 														<SelectTrigger>
-															<SelectValue placeholder="Select a volume name" />
+															<SelectValue
+																placeholder={t("Select a volume name")}
+															/>
 														</SelectTrigger>
 													</FormControl>
 													<SelectContent>
@@ -499,8 +514,9 @@ export const HandleVolumeBackups = ({
 													</SelectContent>
 												</Select>
 												<FormDescription>
-													Choose the volume to backup. If you do not see the
-													volume here, you can type the volume name manually
+													{t(
+														"Choose the volume to backup. If you do not see the volume here, you can type the volume name manually",
+													)}
 												</FormDescription>
 												<FormMessage />
 											</FormItem>
@@ -515,14 +531,16 @@ export const HandleVolumeBackups = ({
 								name="volumeName"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Volumes</FormLabel>
+										<FormLabel>{t("Volumes")}</FormLabel>
 										<Select
 											onValueChange={field.onChange}
 											defaultValue={field.value || ""}
 										>
 											<FormControl>
 												<SelectTrigger>
-													<SelectValue placeholder="Select a volume name" />
+													<SelectValue
+														placeholder={t("Select a volume name")}
+													/>
 												</SelectTrigger>
 											</FormControl>
 											<SelectContent>
@@ -537,14 +555,15 @@ export const HandleVolumeBackups = ({
 													))
 												) : (
 													<SelectItem value="none" disabled>
-														No volumes found
+														{t("No volumes found")}
 													</SelectItem>
 												)}
 											</SelectContent>
 										</Select>
 										<FormDescription>
-											Choose the volume to backup. If you do not see the volume
-											here, you can type the volume name manually
+											{t(
+												"Choose the volume to backup. If you do not see the volume here, you can type the volume name manually",
+											)}
 										</FormDescription>
 										<FormMessage />
 									</FormItem>
@@ -557,12 +576,12 @@ export const HandleVolumeBackups = ({
 							name="volumeName"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Volume Name</FormLabel>
+									<FormLabel>{t("Volume Name")}</FormLabel>
 									<FormControl>
 										<Input placeholder="my-volume-name" {...field} />
 									</FormControl>
 									<FormDescription>
-										The name of the Docker volume to backup
+										{t("The name of the Docker volume to backup")}
 									</FormDescription>
 									<FormMessage />
 								</FormItem>
@@ -574,13 +593,14 @@ export const HandleVolumeBackups = ({
 							name="prefix"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Backup Prefix</FormLabel>
+									<FormLabel>{t("Backup Prefix")}</FormLabel>
 									<FormControl>
 										<Input placeholder="dokploy/" {...field} />
 									</FormControl>
 									<FormDescription>
-										Path in your bucket where backups are stored. Each service
-										gets its own folder inside it.
+										{t(
+											"Path in your bucket where backups are stored. Each service gets its own folder inside it.",
+										)}
 									</FormDescription>
 									<FormMessage />
 								</FormItem>
@@ -592,14 +612,14 @@ export const HandleVolumeBackups = ({
 							name="keepLatestCount"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Keep Latest Backups</FormLabel>
+									<FormLabel>{t("Keep Latest Backups")}</FormLabel>
 									<FormControl>
 										<Input
 											{...field}
 											type="number"
 											min={1}
 											autoComplete="off"
-											placeholder="Leave empty to keep all"
+											placeholder={t("Leave empty to keep all")}
 											value={keepLatestCountInput}
 											onChange={(e) => {
 												const raw = e.target.value;
@@ -613,7 +633,9 @@ export const HandleVolumeBackups = ({
 										/>
 									</FormControl>
 									<FormDescription>
-										How many recent backups to keep. Empty means no cleanup.
+										{t(
+											"How many recent backups to keep. Empty means no cleanup.",
+										)}
 									</FormDescription>
 									<FormMessage />
 								</FormItem>
@@ -630,12 +652,12 @@ export const HandleVolumeBackups = ({
 											checked={field.value}
 											onCheckedChange={field.onChange}
 										/>
-										Turn Off Container During Backup
+										{t("Turn Off Container During Backup")}
 									</FormLabel>
 									<FormDescription className="text-notice-text dark:text-notice-text">
-										⚠️ The container will be temporarily stopped during backup to
-										prevent file corruption. This ensures data integrity but may
-										cause temporary service interruption.
+										{t(
+											"⚠️ The container will be temporarily stopped during backup to prevent file corruption. This ensures data integrity but may cause temporary service interruption.",
+										)}
 									</FormDescription>
 								</FormItem>
 							)}
@@ -651,14 +673,14 @@ export const HandleVolumeBackups = ({
 											checked={field.value}
 											onCheckedChange={field.onChange}
 										/>
-										Enabled
+										{t("Enabled")}
 									</FormLabel>
 								</FormItem>
 							)}
 						/>
 
 						<Button type="submit" isLoading={isPending} className="w-full">
-							{volumeBackupId ? "Update" : "Create"} Volume Backup
+							{volumeBackupId ? t("Update") : t("Create")} {t("Volume Backup")}
 						</Button>
 					</form>
 				</Form>

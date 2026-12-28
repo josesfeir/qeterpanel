@@ -10,6 +10,7 @@ import {
 	CardHeader,
 	CardTitle,
 } from "~/components/ui/card";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 interface EnterpriseFeatureLockedProps {
@@ -30,9 +31,11 @@ interface EnterpriseFeatureLockedProps {
  * Use standalone or via EnterpriseFeatureGate.
  */
 export function EnterpriseFeatureLocked({
-	title = "Enterprise feature",
-	description = "This feature is part of Dokploy Enterprise. Add a valid license to use it.",
-	ctaLabel = "Go to License",
+	title = t("Enterprise feature"),
+	description = t(
+		"This feature is part of Dokploy Enterprise. Add a valid license to use it.",
+	),
+	ctaLabel = t("Go to License"),
 	ctaHref = "/dashboard/settings/license",
 	compact = false,
 }: EnterpriseFeatureLockedProps) {
@@ -100,7 +103,7 @@ export function EnterpriseFeatureGate({
 			<div className="flex items-center gap-2 justify-center min-h-[25vh]">
 				<Loader2 className="size-6 text-muted-foreground animate-spin" />
 				<span className="text-sm text-muted-foreground">
-					Checking license...
+					{t("Checking license...")}
 				</span>
 			</div>
 		);

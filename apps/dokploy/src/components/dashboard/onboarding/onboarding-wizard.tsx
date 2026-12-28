@@ -10,6 +10,7 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "~/components/ui/dialog";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { getOnboardingState, setOnboardingState } from "./onboarding-lock";
 import { OnboardingShell } from "./onboarding-shell";
@@ -19,10 +20,30 @@ import { ProjectStep } from "./steps/project-step";
 import { WelcomeStep } from "./steps/welcome-step";
 
 const { useStepper, steps } = defineStepper(
-	{ id: "welcome", title: "Welcome" },
-	{ id: "project", title: "New project" },
-	{ id: "deploy", title: "Ship something" },
-	{ id: "complete", title: "You're live" },
+	{
+		id: "welcome",
+		get title() {
+			return t("Welcome");
+		},
+	},
+	{
+		id: "project",
+		get title() {
+			return t("New project");
+		},
+	},
+	{
+		id: "deploy",
+		get title() {
+			return t("Ship something");
+		},
+	},
+	{
+		id: "complete",
+		get title() {
+			return t("You're live");
+		},
+	},
 );
 
 type StepId = (typeof steps)[number]["id"];
@@ -128,19 +149,18 @@ export const OnboardingWizard = ({ onClose }: Props) => {
 			<Dialog open={skipAllOpen} onOpenChange={setSkipAllOpen}>
 				<DialogContent>
 					<DialogHeader>
-						<DialogTitle>Skip onboarding?</DialogTitle>
+						<DialogTitle>{t("Skip onboarding?")}</DialogTitle>
 						<DialogDescription>
-							If this is your first time using QeterPanel, we recommend going
-							through these steps – it only takes a couple of minutes and gives
-							you a feel for how projects, servers, and deployments fit
-							together.
+							{t(
+								"If this is your first time using QeterPanel, we recommend going through these steps – it only takes a couple of minutes and gives you a feel for how projects, servers, and deployments fit together.",
+							)}
 						</DialogDescription>
 					</DialogHeader>
 					<DialogFooter>
 						<Button variant="outline" onClick={() => setSkipAllOpen(false)}>
-							Continue setup
+							{t("Continue setup")}
 						</Button>
-						<Button onClick={handleSkipAll}>Skip anyway</Button>
+						<Button onClick={handleSkipAll}>{t("Skip anyway")}</Button>
 					</DialogFooter>
 				</DialogContent>
 			</Dialog>

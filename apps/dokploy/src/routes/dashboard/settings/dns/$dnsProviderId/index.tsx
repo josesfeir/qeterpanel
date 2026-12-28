@@ -1,6 +1,7 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { ShowDnsZones } from "~/components/dashboard/settings/dns/show-dns-zones";
 import { pageTitle } from "~/lib/head";
+import { t } from "~/lib/i18n";
 
 export const Route = createFileRoute("/dashboard/settings/dns/$dnsProviderId/")(
 	{
@@ -13,7 +14,7 @@ export const Route = createFileRoute("/dashboard/settings/dns/$dnsProviderId/")(
 		loader: async ({ context }) => {
 			await context.trpc.settings.isCloud.prefetch();
 		},
-		head: ({ matches }) => pageTitle(matches, "DNS Providers"),
+		head: ({ matches }) => pageTitle(matches, t("DNS Providers")),
 		component: Page,
 	},
 );

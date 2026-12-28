@@ -122,7 +122,10 @@ export const DockerTerminalModal = ({
 									</Badge>
 								</SelectItem>
 							))}
-							<SelectLabel>Containers ({data?.length})</SelectLabel>
+							<SelectLabel>
+								{t("Containers (")}
+								{data?.length})
+							</SelectLabel>
 						</SelectGroup>
 					</SelectContent>
 				</Select>

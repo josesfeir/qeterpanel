@@ -83,12 +83,12 @@ export const ProjectEnvironment = ({ projectId, children }: Props) => {
 			projectId: projectId,
 		})
 			.then(() => {
-				toast.success("Project env updated successfully");
+				toast.success(t("Project env updated successfully"));
 				utils.project.all.invalidate();
 				utils.project.one.invalidate({ projectId });
 			})
 			.catch(() => {
-				toast.error("Error updating the env");
+				toast.error(t("Error updating the env"));
 			})
 			.finally(() => {});
 	};
@@ -139,7 +139,7 @@ export const ProjectEnvironment = ({ projectId, children }: Props) => {
 						)}
 					</DialogDescription>
 				</DialogHeader>
-				{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
+				{isError && <AlertBlock type="error">{t(error?.message)}</AlertBlock>}
 				<AlertBlock type="info">
 					{t(
 						"Use this syntax to reference project-level variables in your service environments:",
@@ -175,10 +175,9 @@ export const ProjectEnvironment = ({ projectId, children }: Props) => {
 													language="properties"
 													readOnly={!canWrite}
 													wrapperClassName="h-140 font-mono"
-													placeholder={`NODE_ENV=production
-PORT=3000
-
-                                                    `}
+													placeholder={t(
+														"NODE_ENV=production\nPORT=3000\n\n                                                    ",
+													)}
 													{...field}
 												/>
 											</FormControl>

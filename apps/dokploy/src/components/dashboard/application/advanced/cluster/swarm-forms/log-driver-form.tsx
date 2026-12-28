@@ -21,6 +21,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "~/components/ui/select";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const LOG_DRIVERS = [
@@ -150,11 +151,11 @@ export const LogDriverForm = ({ id, type }: LogDriverFormProps) => {
 				logDriverSwarm,
 			});
 
-			toast.success("Log driver updated successfully");
+			toast.success(t("Log driver updated successfully"));
 			refetch();
 		} catch (error) {
-			toast.error("Error updating log driver", {
-				description: error instanceof Error ? error.message : undefined,
+			toast.error(t("Error updating log driver"), {
+				description: error instanceof Error ? t(error.message) : undefined,
 			});
 		} finally {
 			setIsLoading(false);
@@ -169,15 +170,16 @@ export const LogDriverForm = ({ id, type }: LogDriverFormProps) => {
 					name="Name"
 					render={({ field }) => (
 						<FormItem>
-							<FormLabel>Driver</FormLabel>
+							<FormLabel>{t("Driver")}</FormLabel>
 							<FormDescription>
-								Log driver for the service containers. Leave empty to use the
-								Docker daemon default.
+								{t(
+									"Log driver for the service containers. Leave empty to use the Docker daemon default.",
+								)}
 							</FormDescription>
 							<Select onValueChange={field.onChange} value={field.value}>
 								<FormControl>
 									<SelectTrigger>
-										<SelectValue placeholder="Docker daemon default" />
+										<SelectValue placeholder={t("Docker daemon default")} />
 									</SelectTrigger>
 								</FormControl>
 								<SelectContent>
@@ -194,10 +196,11 @@ export const LogDriverForm = ({ id, type }: LogDriverFormProps) => {
 				/>
 
 				<div>
-					<FormLabel>Options</FormLabel>
+					<FormLabel>{t("Options")}</FormLabel>
 					<FormDescription>
-						Driver options, e.g. max-size=10m and max-file=3 to rotate json-file
-						logs
+						{t(
+							"Driver options, e.g. max-size=10m and max-file=3 to rotate json-file logs",
+						)}
 					</FormDescription>
 					<div className="space-y-2 mt-2">
 						{fields.map((field, index) => (
@@ -232,7 +235,7 @@ export const LogDriverForm = ({ id, type }: LogDriverFormProps) => {
 									size="sm"
 									onClick={() => remove(index)}
 								>
-									Remove
+									{t("Remove")}
 								</Button>
 							</div>
 						))}
@@ -242,7 +245,7 @@ export const LogDriverForm = ({ id, type }: LogDriverFormProps) => {
 							size="sm"
 							onClick={() => append({ key: "", value: "" })}
 						>
-							Add Option
+							{t("Add Option")}
 						</Button>
 					</div>
 				</div>
@@ -255,10 +258,10 @@ export const LogDriverForm = ({ id, type }: LogDriverFormProps) => {
 							form.reset({ Name: undefined, Options: [] });
 						}}
 					>
-						Clear
+						{t("Clear")}
 					</Button>
 					<Button type="submit" isLoading={isLoading}>
-						Save Log Driver
+						{t("Save Log Driver")}
 					</Button>
 				</div>
 			</form>

@@ -7,6 +7,7 @@ import {
 	CardHeader,
 	CardTitle,
 } from "~/components/ui/card";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { UpdateTraefikConfig } from "./update-traefik-config";
 
@@ -32,23 +33,23 @@ export const ShowTraefikConfig = ({ applicationId }: Props) => {
 				<div>
 					<CardTitle className="text-xl">Traefik</CardTitle>
 					<CardDescription>
-						Modify the traefik config, in rare cases you may need to add
-						specific config, be careful because modifying incorrectly can break
-						traefik and your application
+						{t(
+							"Modify the traefik config, in rare cases you may need to add specific config, be careful because modifying incorrectly can break traefik and your application",
+						)}
 					</CardDescription>
 				</div>
 			</CardHeader>
 			<CardContent className="flex flex-col gap-4">
 				{isPending ? (
 					<span className="text-base text-muted-foreground flex flex-row gap-3 items-center justify-center min-h-[10vh]">
-						Loading...
+						{t("Loading...")}
 						<Loader2 className="animate-spin" />
 					</span>
 				) : !data ? (
 					<div className="flex w-full flex-col items-center justify-center gap-3 pt-10">
 						<File className="size-8 text-muted-foreground" />
 						<span className="text-base text-muted-foreground">
-							No traefik config detected
+							{t("No traefik config detected")}
 						</span>
 					</div>
 				) : (

@@ -8,6 +8,7 @@ import {
 	ChartTooltip,
 	ChartTooltipContent,
 } from "~/components/ui/chart";
+import { t } from "~/lib/i18n";
 import type { DockerStatsJSON } from "./show-free-container-monitoring";
 import { convertMemoryToBytes } from "./show-free-container-monitoring";
 
@@ -18,7 +19,9 @@ interface Props {
 
 const chartConfig = {
 	usage: {
-		label: "Memory (GB)",
+		get label() {
+			return t("Memory (GB)");
+		},
 		color: "hsl(var(--chart-2))",
 	},
 } satisfies ChartConfig;
@@ -69,7 +72,7 @@ export const DockerMemoryChart = ({
 								const time = payload?.[0]?.payload?.time;
 								return time ? format(new Date(time), "PPpp") : "";
 							}}
-							formatter={(value) => [`${value} GB`, "Memory"]}
+							formatter={(value) => [`${value} GB`, t("Memory")]}
 						/>
 					}
 				/>

@@ -18,6 +18,7 @@ import {
 	FormMessage,
 } from "~/components/ui/form";
 import { Label } from "~/components/ui/label";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { validateAndFormatYAML } from "../application/advanced/traefik/update-traefik-config";
 
@@ -74,7 +75,7 @@ export const ShowTraefikFile = ({ path, serverId }: Props) => {
 			if (!valid) {
 				form.setError("traefikConfig", {
 					type: "manual",
-					message: error || "Invalid YAML",
+					message: error || t("Invalid YAML"),
 				});
 				return;
 			}
@@ -86,17 +87,17 @@ export const ShowTraefikFile = ({ path, serverId }: Props) => {
 			serverId,
 		})
 			.then(async () => {
-				toast.success("Traefik config Updated");
+				toast.success(t("Traefik config Updated"));
 				refetch();
 			})
 			.catch(() => {
-				toast.error("Error updating the Traefik config");
+				toast.error(t("Error updating the Traefik config"));
 			});
 	};
 
 	return (
 		<div>
-			{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
+			{isError && <AlertBlock type="error">{t(error?.message)}</AlertBlock>}
 			<Form {...form}>
 				<form
 					onSubmit={form.handleSubmit(onSubmit)}
@@ -106,7 +107,7 @@ export const ShowTraefikFile = ({ path, serverId }: Props) => {
 						{isLoadingFile ? (
 							<div className="w-full flex-col gap-2 flex items-center justify-center h-[55vh]">
 								<span className="text-muted-foreground text-lg font-medium">
-									Loading...
+									{t("Loading...")}
 								</span>
 								<Loader2 className="animate-spin size-8 text-muted-foreground" />
 							</div>
@@ -116,7 +117,7 @@ export const ShowTraefikFile = ({ path, serverId }: Props) => {
 								name="traefikConfig"
 								render={({ field }) => (
 									<FormItem className="relative">
-										<FormLabel>Traefik config</FormLabel>
+										<FormLabel>{t("Traefik config")}</FormLabel>
 										<FormDescription className="break-all">
 											{path}
 										</FormDescription>
@@ -124,16 +125,9 @@ export const ShowTraefikFile = ({ path, serverId }: Props) => {
 											<CodeEditor
 												lineWrapping
 												wrapperClassName="h-140 font-mono"
-												placeholder={`http:
-routers:
-    router-name:
-        rule: Host('domain.com')
-        service: container-name
-        entryPoints:
-            - web
-        tls: false
-        middlewares: []
-                                                    `}
+												placeholder={t(
+													"http:\nrouters:\n    router-name:\n        rule: Host('domain.com')\n        service: container-name\n        entryPoints:\n            - web\n        tls: false\n        middlewares: []\n                                                    ",
+												)}
 												{...field}
 											/>
 										</FormControl>
@@ -150,7 +144,7 @@ routers:
 													setCanEdit(!canEdit);
 												}}
 											>
-												{canEdit ? "Unlock" : "Lock"}
+												{canEdit ? t("Unlock") : t("Lock")}
 											</Button>
 										</div>
 									</FormItem>
@@ -171,14 +165,15 @@ routers:
 								htmlFor="skip-yaml-validation"
 								className="text-sm font-normal cursor-pointer"
 							>
-								Skip YAML validation (for Go templating)
+								{t("Skip YAML validation (for Go templating)")}
 							</Label>
 						</div>
 						<p className="text-sm text-muted-foreground -mt-2">
-							Traefik supports Go templating in dynamic configs (e.g.{" "}
-							<code className="text-xs">{"{{range}}"}</code>). Configs using
-							templates will fail standard YAML validation. Check this to save
-							without validation.
+							{t("Traefik supports Go templating in dynamic configs (e.g.")}{" "}
+							<code className="text-xs">{"{{range}}"}</code>
+							{t(
+								"). Configs using templates will fail standard YAML validation. Check this to save without validation.",
+							)}
 						</p>
 						<div className="flex justify-end">
 							<Button
@@ -186,7 +181,7 @@ routers:
 								disabled={canEdit || isLoadingFile}
 								type="submit"
 							>
-								Update
+								{t("Update")}
 							</Button>
 						</div>
 					</div>

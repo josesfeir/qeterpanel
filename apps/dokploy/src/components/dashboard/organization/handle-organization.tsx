@@ -1,5 +1,4 @@
 import { standardSchemaResolver as zodResolver } from "@hookform/resolvers/standard-schema";
-
 import { PenBoxIcon, Plus, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -26,6 +25,7 @@ import {
 	FormMessage,
 } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { resizeImage } from "~/utils/image-processing";
 import { sanitizeSvg } from "~/utils/sanitize-svg";
@@ -105,7 +105,9 @@ export function AddOrganization({
 				form.reset();
 				setUploadedFileName(null);
 				toast.success(
-					`Organization ${organizationId ? "updated" : "created"} successfully`,
+					organizationId
+						? t("Organization updated successfully")
+						: t("Organization created successfully"),
 				);
 				utils.organization.all.invalidate();
 				if (organizationId) {
@@ -117,8 +119,9 @@ export function AddOrganization({
 			.catch((error) => {
 				console.error(error);
 				toast.error(
-					error?.message ??
-						`Failed to ${organizationId ? "update" : "create"} organization`,
+					(t(error?.message) ?? organizationId)
+						? t("Failed to update organization")
+						: t("Failed to create organization"),
 				);
 			});
 	};
@@ -145,13 +148,13 @@ export function AddOrganization({
 			!allowedTypes.includes(file.type) &&
 			!allowedExtensions.includes(fileExtension || "")
 		) {
-			toast.error("Only JPG, JPEG, PNG, WEBP, and SVG files are allowed");
+			toast.error(t("Only JPG, JPEG, PNG, WEBP, and SVG files are allowed"));
 			setIsUploading(false);
 			return;
 		}
 
 		if (file.size > 2 * 1024 * 1024) {
-			toast.error("Image size must be less than 2MB");
+			toast.error(t("Image size must be less than 2MB"));
 			setIsUploading(false);
 			return;
 		}
@@ -164,7 +167,7 @@ export function AddOrganization({
 				const sanitizedDataUrl = sanitizeSvg(text);
 				if (currentUploadId !== uploadCounter.current) return;
 				if (!sanitizedDataUrl) {
-					toast.error("Invalid SVG file");
+					toast.error(t("Invalid SVG file"));
 					return;
 				}
 				form.setValue("logo", sanitizedDataUrl);
@@ -172,7 +175,7 @@ export function AddOrganization({
 				setUploadedFileName(file.name);
 			} catch (error) {
 				if (currentUploadId === uploadCounter.current) {
-					toast.error("Error processing SVG");
+					toast.error(t("Error processing SVG"));
 				}
 			} finally {
 				if (currentUploadId === uploadCounter.current) {
@@ -191,7 +194,7 @@ export function AddOrganization({
 			setUploadedFileName(file.name);
 		} catch (error) {
 			if (currentUploadId === uploadCounter.current) {
-				toast.error("Error processing image");
+				toast.error(t("Error processing image"));
 			}
 		} finally {
 			if (currentUploadId === uploadCounter.current) {
@@ -218,7 +221,7 @@ export function AddOrganization({
 						variant="ghost"
 						size="icon"
 						className="group hover:bg-info/10"
-						title="Edit organization"
+						title={t("Edit organization")}
 					>
 						<PenBoxIcon className="size-3.5 text-primary group-hover:text-info" />
 					</Button>
@@ -231,7 +234,7 @@ export function AddOrganization({
 							<Plus className="size-4" />
 						</div>
 						<div className="font-medium text-muted-foreground">
-							Add organization
+							{t("Add organization")}
 						</div>
 					</button>
 				)}
@@ -239,12 +242,12 @@ export function AddOrganization({
 			<DialogContent className="sm:max-w-[425px]">
 				<DialogHeader>
 					<DialogTitle>
-						{organizationId ? "Update organization" : "Add organization"}
+						{organizationId ? t("Update organization") : t("Add organization")}
 					</DialogTitle>
 					<DialogDescription>
 						{organizationId
-							? "Update the organization name and logo"
-							: "Create a new organization to manage your projects."}
+							? t("Update the organization name and logo")
+							: t("Create a new organization to manage your projects.")}
 					</DialogDescription>
 				</DialogHeader>
 				<Form {...form}>
@@ -258,11 +261,11 @@ export function AddOrganization({
 							render={({ field }) => (
 								<FormItem className="items-center gap-4">
 									<div className="flex items-center justify-between">
-										<FormLabel className="text-right">Name</FormLabel>
+										<FormLabel className="text-right">{t("Name")}</FormLabel>
 									</div>
 									<FormControl>
 										<Input
-											placeholder="Organization name"
+											placeholder={t("Organization name")}
 											{...field}
 											className="col-span-3"
 										/>
@@ -277,13 +280,13 @@ export function AddOrganization({
 							render={({ field }) => {
 								const isDataUrl = field.value?.startsWith("data:");
 								const displayValue = isDataUrl
-									? uploadedFileName || "Uploaded image"
+									? uploadedFileName || t("Uploaded image")
 									: field.value || "";
 
 								return (
 									<FormItem className="gap-4">
 										<FormLabel className="text-right">
-											Logo URL or Upload
+											{t("Logo URL or Upload")}
 										</FormLabel>
 										<FormControl>
 											<div className="col-span-3 flex flex-col gap-3">
@@ -293,7 +296,7 @@ export function AddOrganization({
 															// biome-ignore lint/performance/noImgElement: user uploaded logo preview
 															<img
 																src={field.value}
-																alt="Logo preview"
+																alt={t("Logo preview")}
 																className="size-full object-cover"
 															/>
 														) : (
@@ -331,7 +334,9 @@ export function AddOrganization({
 													</div>
 												</div>
 												<Dropzone
-													dropMessage="Drag & drop a logo or click to upload"
+													dropMessage={t(
+														"Drag & drop a logo or click to upload",
+													)}
 													accept=".jpg,.jpeg,.png,.svg,.webp,image/jpeg,image/png,image/svg+xml,image/webp"
 													onChange={handleFileUpload}
 													classNameWrapper="border-2 border-dashed border-border hover:border-primary bg-muted/30 hover:bg-muted/50 transition-all rounded-lg"
@@ -346,7 +351,9 @@ export function AddOrganization({
 						/>
 						<DialogFooter>
 							<Button type="submit" isLoading={isPending || isUploading}>
-								{organizationId ? "Update organization" : "Create organization"}
+								{organizationId
+									? t("Update organization")
+									: t("Create organization")}
 							</Button>
 						</DialogFooter>
 					</form>

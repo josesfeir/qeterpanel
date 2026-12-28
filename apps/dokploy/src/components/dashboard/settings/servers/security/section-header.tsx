@@ -1,5 +1,6 @@
 import { Loader2, RefreshCw, ServerCrash } from "lucide-react";
 import { Button } from "~/components/ui/button";
+import { t } from "~/lib/i18n";
 
 interface Props {
 	title: string;
@@ -26,7 +27,7 @@ export const SectionHeader = ({
 			isLoading={isRefreshing}
 		>
 			<RefreshCw className="size-4" />
-			Refresh
+			{t("Refresh")}
 		</Button>
 	</div>
 );
@@ -61,13 +62,15 @@ export const ErrorState = ({
 			<div className="max-w-md space-y-1">
 				<h3 className="font-semibold">
 					{isConnectionError
-						? "Couldn't connect to the server"
-						: "Something went wrong"}
+						? t("Couldn't connect to the server")
+						: t("Something went wrong")}
 				</h3>
 				<p className="text-sm text-muted-foreground">
 					{isConnectionError
-						? "QeterPanel could not reach this server over SSH. Check that it is online and reachable, then try again."
-						: "The server returned an error while reading this information."}
+						? t(
+								"QeterPanel could not reach this server over SSH. Check that it is online and reachable, then try again.",
+							)
+						: t("The server returned an error while reading this information.")}
 				</p>
 			</div>
 			<code className="max-w-md break-all rounded-md bg-muted px-3 py-1.5 text-xs text-muted-foreground">
@@ -75,7 +78,7 @@ export const ErrorState = ({
 			</code>
 			<Button variant="outline" onClick={onRetry} isLoading={isRetrying}>
 				<RefreshCw className="size-4" />
-				Try again
+				{t("Try again")}
 			</Button>
 		</div>
 	);

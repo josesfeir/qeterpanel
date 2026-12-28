@@ -25,6 +25,7 @@ import {
 	FormMessage,
 } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
 const mountSchema = z.object({
@@ -149,11 +150,11 @@ export const UpdateVolume = ({
 				mountId,
 			})
 				.then(() => {
-					toast.success("Mount Update");
+					toast.success(t("Mount Update"));
 					setIsOpen(false);
 				})
 				.catch(() => {
-					toast.error("Error updating the Bind mount");
+					toast.error(t("Error updating the Bind mount"));
 				});
 		} else if (data.type === "volume") {
 			await mutateAsync({
@@ -163,11 +164,11 @@ export const UpdateVolume = ({
 				mountId,
 			})
 				.then(() => {
-					toast.success("Mount Update");
+					toast.success(t("Mount Update"));
 					setIsOpen(false);
 				})
 				.catch(() => {
-					toast.error("Error updating the Volume mount");
+					toast.error(t("Error updating the Volume mount"));
 				});
 		} else if (data.type === "file") {
 			await mutateAsync({
@@ -179,11 +180,11 @@ export const UpdateVolume = ({
 				expectedContent: diskContent,
 			})
 				.then(() => {
-					toast.success("Mount Update");
+					toast.success(t("Mount Update"));
 					setIsOpen(false);
 				})
 				.catch(() => {
-					toast.error("Error updating the File mount");
+					toast.error(t("Error updating the File mount"));
 				});
 		}
 		refetch();
@@ -209,13 +210,13 @@ export const UpdateVolume = ({
 			</DialogTrigger>
 			<DialogContent className="sm:max-w-3xl">
 				<DialogHeader>
-					<DialogTitle>Update</DialogTitle>
-					<DialogDescription>Update the mount</DialogDescription>
+					<DialogTitle>{t("Update")}</DialogTitle>
+					<DialogDescription>{t("Update the mount")}</DialogDescription>
 				</DialogHeader>
-				{isError && <AlertBlock type="error">{error?.message}</AlertBlock>}
+				{isError && <AlertBlock type="error">{t(error?.message)}</AlertBlock>}
 				{type === "file" && (
 					<AlertBlock type="warning">
-						Updating the mount will recreate the file or directory.
+						{t("Updating the mount will recreate the file or directory.")}
 					</AlertBlock>
 				)}
 
@@ -232,9 +233,9 @@ export const UpdateVolume = ({
 									name="hostPath"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Host Path</FormLabel>
+											<FormLabel>{t("Host Path")}</FormLabel>
 											<FormControl>
-												<Input placeholder="Host Path" {...field} />
+												<Input placeholder={t("Host Path")} {...field} />
 											</FormControl>
 
 											<FormMessage />
@@ -248,10 +249,10 @@ export const UpdateVolume = ({
 									name="volumeName"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Volume Name</FormLabel>
+											<FormLabel>{t("Volume Name")}</FormLabel>
 											<FormControl>
 												<Input
-													placeholder="Volume Name"
+													placeholder={t("Volume Name")}
 													{...field}
 													value={field.value || ""}
 												/>
@@ -269,14 +270,14 @@ export const UpdateVolume = ({
 										name="content"
 										render={({ field }) => (
 											<FormItem className="w-full max-w-180">
-												<FormLabel>Content</FormLabel>
+												<FormLabel>{t("Content")}</FormLabel>
 												<FormControl>
 													<FormControl>
 														<CodeEditor
 															language="properties"
-															placeholder={`NODE_ENV=production
-PORT=3000
-`}
+															placeholder={t(
+																"NODE_ENV=production\nPORT=3000\n",
+															)}
 															className="h-96 font-mono w-full"
 															{...field}
 															disabled={isReadingDisk}
@@ -293,11 +294,11 @@ PORT=3000
 										name="filePath"
 										render={({ field }) => (
 											<FormItem>
-												<FormLabel>File Path</FormLabel>
+												<FormLabel>{t("File Path")}</FormLabel>
 												<FormControl>
 													<Input
 														disabled
-														placeholder="Name of the file"
+														placeholder={t("Name of the file")}
 														{...field}
 													/>
 												</FormControl>
@@ -313,10 +314,12 @@ PORT=3000
 									name="mountPath"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Mount Path (In the container)</FormLabel>
+											<FormLabel>
+												{t("Mount Path (In the container)")}
+											</FormLabel>
 											<FormControl>
 												<Input
-													placeholder="Mount Path"
+													placeholder={t("Mount Path")}
 													{...field}
 													disabled={isReadingDisk}
 												/>
@@ -334,7 +337,7 @@ PORT=3000
 								// form="hook-form-update-volume"
 								type="submit"
 							>
-								Update
+								{t("Update")}
 							</Button>
 						</DialogFooter>
 					</form>

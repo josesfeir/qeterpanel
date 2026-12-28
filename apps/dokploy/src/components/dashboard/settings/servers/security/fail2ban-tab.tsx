@@ -33,6 +33,7 @@ import {
 	TableRow,
 } from "~/components/ui/table";
 import { Textarea } from "~/components/ui/textarea";
+import { t } from "~/lib/i18n";
 import { api } from "~/utils/api";
 import { BannedIps } from "./banned-ips";
 import { ErrorState, LoadingState, SectionHeader } from "./section-header";
@@ -103,21 +104,24 @@ export const Fail2banTab = ({ serverId, canEdit }: Props) => {
 				ignoreip: values.ignoreip.split(/\s+/).filter(Boolean),
 			});
 			toast.success(
-				data?.installed ? "Fail2ban updated" : "Fail2ban installed and enabled",
+				data?.installed
+					? t("Fail2ban updated")
+					: t("Fail2ban installed and enabled"),
 			);
 			await refetch();
 		} catch (err) {
-			toast.error((err as Error).message || "Error configuring Fail2ban");
+			toast.error((err as Error).message || t("Error configuring Fail2ban"));
 		}
 	};
 
 	const permanentBan = form.watch("permanentBan");
 
-	if (isPending) return <LoadingState label="Checking Fail2ban status..." />;
+	if (isPending)
+		return <LoadingState label={t("Checking Fail2ban status...")} />;
 	if (isError)
 		return (
 			<ErrorState
-				message={error.message}
+				message={t(error.message)}
 				onRetry={() => refetch()}
 				isRetrying={isRefetching}
 			/>
@@ -127,29 +131,31 @@ export const Fail2banTab = ({ serverId, canEdit }: Props) => {
 		<div className="flex flex-col gap-4">
 			<SectionHeader
 				title="Fail2ban"
-				description="Bans IPs that repeatedly fail to authenticate over SSH."
+				description={t(
+					"Bans IPs that repeatedly fail to authenticate over SSH.",
+				)}
 				onRefresh={() => refetch()}
 				isRefreshing={isRefetching}
 			/>
 			<div className="flex flex-wrap items-center gap-3 rounded-lg border p-4">
 				<div className="flex items-center gap-2 text-sm">
-					<span className="text-muted-foreground">Installed</span>
+					<span className="text-muted-foreground">{t("Installed")}</span>
 					<Badge variant={data.installed ? "green" : "red"}>
-						{data.installed ? "Yes" : "No"}
+						{data.installed ? t("Yes") : t("No")}
 					</Badge>
 				</div>
 				<div className="flex items-center gap-2 text-sm">
-					<span className="text-muted-foreground">Service</span>
+					<span className="text-muted-foreground">{t("Service")}</span>
 					<Badge variant={data.active ? "green" : "red"}>
-						{data.active ? "Active" : "Inactive"}
+						{data.active ? t("Active") : t("Inactive")}
 					</Badge>
 				</div>
 				{data.installed && !data.managedByDokploy && (
-					<Badge variant="yellow">Not configured by QeterPanel</Badge>
+					<Badge variant="yellow">{t("Not configured by QeterPanel")}</Badge>
 				)}
 				{data.installed && (
 					<div className="ml-auto flex items-center gap-2">
-						<Label htmlFor="fail2ban-enabled">Enabled</Label>
+						<Label htmlFor="fail2ban-enabled">{t("Enabled")}</Label>
 						<Switch
 							id="fail2ban-enabled"
 							checked={data.active}
@@ -158,7 +164,7 @@ export const Fail2banTab = ({ serverId, canEdit }: Props) => {
 								try {
 									await setEnabled.mutateAsync({ serverId, enabled });
 									toast.success(
-										enabled ? "Fail2ban enabled" : "Fail2ban disabled",
+										enabled ? t("Fail2ban enabled") : t("Fail2ban disabled"),
 									);
 									await refetch();
 								} catch (err) {
@@ -181,7 +187,7 @@ export const Fail2banTab = ({ serverId, canEdit }: Props) => {
 								name="maxretry"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Max retries</FormLabel>
+										<FormLabel>{t("Max retries")}</FormLabel>
 										<FormControl>
 											<Input
 												type="number"
@@ -190,7 +196,9 @@ export const Fail2banTab = ({ serverId, canEdit }: Props) => {
 												onChange={(e) => field.onChange(e.target.valueAsNumber)}
 											/>
 										</FormControl>
-										<FormDescription>Failures before a ban</FormDescription>
+										<FormDescription>
+											{t("Failures before a ban")}
+										</FormDescription>
 										<FormMessage />
 									</FormItem>
 								)}
@@ -200,7 +208,7 @@ export const Fail2banTab = ({ serverId, canEdit }: Props) => {
 								name="findtimeMinutes"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>Find time (minutes)</FormLabel>
+										<FormLabel>{t("Find time (minutes)")}</FormLabel>
 										<FormControl>
 											<Input
 												type="number"
@@ -209,7 +217,9 @@ export const Fail2banTab = ({ serverId, canEdit }: Props) => {
 												onChange={(e) => field.onChange(e.target.valueAsNumber)}
 											/>
 										</FormControl>
-										<FormDescription>Window to count failures</FormDescription>
+										<FormDescription>
+											{t("Window to count failures")}
+										</FormDescription>
 										<FormMessage />
 									</FormItem>
 								)}
@@ -220,7 +230,7 @@ export const Fail2banTab = ({ serverId, canEdit }: Props) => {
 									name="permanentBan"
 									render={({ field }) => (
 										<FormItem>
-											<FormLabel>Ban duration</FormLabel>
+											<FormLabel>{t("Ban duration")}</FormLabel>
 											<Select
 												value={field.value ? "permanent" : "temporary"}
 												onValueChange={(value) =>
@@ -233,8 +243,12 @@ export const Fail2banTab = ({ serverId, canEdit }: Props) => {
 													</SelectTrigger>
 												</FormControl>
 												<SelectContent>
-													<SelectItem value="temporary">Temporary</SelectItem>
-													<SelectItem value="permanent">Permanent</SelectItem>
+													<SelectItem value="temporary">
+														{t("Temporary")}
+													</SelectItem>
+													<SelectItem value="permanent">
+														{t("Permanent")}
+													</SelectItem>
 												</SelectContent>
 											</Select>
 										</FormItem>
@@ -242,7 +256,7 @@ export const Fail2banTab = ({ serverId, canEdit }: Props) => {
 								/>
 								{permanentBan ? (
 									<p className="text-sm text-muted-foreground">
-										Banned IPs stay blocked until you unban them.
+										{t("Banned IPs stay blocked until you unban them.")}
 									</p>
 								) : (
 									<FormField
@@ -261,7 +275,7 @@ export const Fail2banTab = ({ serverId, canEdit }: Props) => {
 															}
 														/>
 														<span className="text-sm text-muted-foreground">
-															minutes
+															{t("minutes")}
 														</span>
 													</div>
 												</FormControl>
@@ -277,22 +291,25 @@ export const Fail2banTab = ({ serverId, canEdit }: Props) => {
 							name="ignoreip"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Whitelisted IPs</FormLabel>
+									<FormLabel>{t("Whitelisted IPs")}</FormLabel>
 									<FormControl>
 										<Textarea
-											placeholder="e.g. 203.0.113.10 or 198.51.100.0/24"
+											placeholder={t("e.g. 203.0.113.10 or 198.51.100.0/24")}
 											className="font-mono text-sm"
 											rows={3}
 											{...field}
 										/>
 									</FormControl>
 									<FormDescription>
-										One IP or CIDR range per line. These are never banned.
+										{t(
+											"One IP or CIDR range per line. These are never banned.",
+										)}
 										{(data.panelIps ?? []).length > 0 && (
 											<>
 												{" "}
-												The QeterPanel panel ({(data.panelIps ?? []).join(", ")}
-												) is always whitelisted.
+												{t("The QeterPanel panel (")}
+												{(data.panelIps ?? []).join(", ")}
+												{t(") is always whitelisted.")}
 											</>
 										)}
 									</FormDescription>
@@ -302,7 +319,9 @@ export const Fail2banTab = ({ serverId, canEdit }: Props) => {
 						/>
 						<div className="flex justify-end">
 							<Button type="submit" isLoading={configure.isPending}>
-								{data.installed ? "Save configuration" : "Install & enable"}
+								{data.installed
+									? t("Save configuration")
+									: t("Install & enable")}
 							</Button>
 						</div>
 					</fieldset>
@@ -324,10 +343,10 @@ export const Fail2banTab = ({ serverId, canEdit }: Props) => {
 						<Table>
 							<TableHeader>
 								<TableRow>
-									<TableHead>Jail</TableHead>
-									<TableHead>Currently failing</TableHead>
-									<TableHead>Currently banned</TableHead>
-									<TableHead>Total banned</TableHead>
+									<TableHead>{t("Jail")}</TableHead>
+									<TableHead>{t("Currently failing")}</TableHead>
+									<TableHead>{t("Currently banned")}</TableHead>
+									<TableHead>{t("Total banned")}</TableHead>
 								</TableRow>
 							</TableHeader>
 							<TableBody>
@@ -337,7 +356,7 @@ export const Fail2banTab = ({ serverId, canEdit }: Props) => {
 											colSpan={4}
 											className="text-center text-muted-foreground"
 										>
-											No active jails
+											{t("No active jails")}
 										</TableCell>
 									</TableRow>
 								) : (
