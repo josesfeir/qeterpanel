@@ -767,7 +767,10 @@ function EnvironmentPage() {
 			<div className="w-full">
 				<Card className="h-full rounded-md bg-card ring-1 ring-border">
 					<div className="rounded-md bg-card ">
-						<div className="flex justify-between gap-4 w-full items-center flex-wrap p-4 sm:p-6">
+						<div
+							data-slot="card-band"
+							className="flex justify-between gap-4 w-full items-center flex-wrap p-4 sm:p-6"
+						>
 							<CardHeader className="p-0 min-w-0 flex-1">
 								<CardTitle className="text-xl flex flex-row gap-2 items-center min-w-0">
 									<p className="text-base font-medium max-w-[110px] sm:max-w-[250px] truncate">

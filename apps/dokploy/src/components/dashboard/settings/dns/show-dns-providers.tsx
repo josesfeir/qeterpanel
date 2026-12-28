@@ -38,7 +38,10 @@ export const ShowDnsProviders = () => {
 		<div className="w-full max-w-5xl mx-auto">
 			<Card className="h-full rounded-md bg-card ring-1 ring-border">
 				<div className="rounded-md bg-card ">
-					<div className="flex flex-wrap items-center justify-between gap-4 p-4 sm:p-6">
+					<div
+						data-slot="card-band"
+						className="flex flex-wrap items-center justify-between gap-4 p-4 sm:p-6"
+					>
 						<CardHeader className="flex-1 p-0">
 							<CardTitle className="text-xl flex flex-row gap-2">
 								DNS Providers

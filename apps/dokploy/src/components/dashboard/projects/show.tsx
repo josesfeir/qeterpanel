@@ -201,7 +201,10 @@ export const ShowProjects = () => {
 			<div className="w-full">
 				<Card className="h-full rounded-md bg-card ring-1 ring-border">
 					<div>
-						<div className="flex justify-between gap-4 w-full items-center flex-wrap p-4 sm:p-6">
+						<div
+							data-slot="card-band"
+							className="flex justify-between gap-4 w-full items-center flex-wrap p-4 sm:p-6"
+						>
 							<CardHeader className="flex-1 p-0">
 								<CardTitle className="text-2xl font-semibold tracking-[-0.02em] [font-stretch:92%]">
 									{t("Projects")}

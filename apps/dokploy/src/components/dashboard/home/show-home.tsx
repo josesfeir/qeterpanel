@@ -6,7 +6,7 @@ import { useMemo } from "react";
 import { Contours } from "~/components/shared/contours";
 import { SurveyMark } from "~/components/shared/survey-mark";
 import { Button } from "~/components/ui/button";
-import { Card } from "~/components/ui/card";
+import { Card, CardContent, CardHeader } from "~/components/ui/card";
 import { useLanguage, useT } from "~/lib/i18n";
 import { api } from "~/utils/api";
 
@@ -76,9 +76,9 @@ function StatCard({
 				to ? "cursor-pointer transition-colors hover:bg-secondary/60" : ""
 			}`}
 		>
-			<span className="q-label text-muted-foreground">{label}</span>
+			<span className="q-label text-label">{label}</span>
 			<div className="flex flex-col gap-1">
-				<span className="text-4xl font-semibold tracking-[-0.03em] [font-stretch:80%]">
+				<span className="text-4xl font-semibold text-heading tracking-[-0.03em] [font-stretch:80%]">
 					{value}
 				</span>
 				{delta && (
@@ -108,7 +108,7 @@ function StatusListCard({
 }) {
 	return (
 		<div className="flex h-full flex-col gap-3 bg-card p-5">
-			<span className="q-label text-muted-foreground">{label}</span>
+			<span className="q-label text-label">{label}</span>
 			<ul className="flex flex-col gap-1.5">
 				{items.map((item) => (
 					<li key={item.label} className="flex items-center gap-2.5 text-sm">
@@ -196,19 +196,18 @@ export const ShowHome = () => {
 	return (
 		<div className="w-full">
 			<Card className="h-full rounded-md bg-card ring-1 ring-border min-h-[85vh]">
-				<div className="flex h-full flex-col gap-6 p-6">
-					<div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-						<h1 className="text-2xl font-semibold tracking-[-0.02em] [font-stretch:92%]">
-							{firstName ? `${t("Hello")}, ${firstName}` : t("Hello")}
-						</h1>
-						<Button asChild variant="secondary" className="w-fit">
-							<Link to="/dashboard/projects">
-								{t("Go to projects")}
-								<ArrowRight className="size-4" />
-							</Link>
-						</Button>
-					</div>
-
+				<CardHeader className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+					<h1 className="text-2xl font-semibold tracking-[-0.02em] [font-stretch:92%]">
+						{firstName ? `${t("Hello")}, ${firstName}` : t("Hello")}
+					</h1>
+					<Button asChild variant="secondary" className="w-fit">
+						<Link to="/dashboard/projects">
+							{t("Go to projects")}
+							<ArrowRight className="size-4" />
+						</Link>
+					</Button>
+				</CardHeader>
+				<CardContent className="flex flex-col gap-6 pt-6">
 					<div className="grid grid-cols-1 gap-px overflow-hidden rounded-md border bg-border sm:grid-cols-2 lg:grid-cols-4">
 						<StatCard
 							label={t("Projects")}
@@ -326,7 +325,7 @@ export const ShowHome = () => {
 							</ul>
 						)}
 					</div>
-				</div>
+				</CardContent>
 			</Card>
 		</div>
 	);

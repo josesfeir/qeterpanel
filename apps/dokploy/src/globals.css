@@ -201,11 +201,11 @@ body[data-scroll-locked] [data-slot="sidebar-inset"] {
 		--radius: 0.5rem;
 		--overlay: rgba(0, 0, 0, 0.2);
 
-		--chart-1: 173 58% 39%;
-		--chart-2: 12 76% 61%;
-		--chart-3: 197 37% 24%;
-		--chart-4: 43 74% 66%;
-		--chart-5: 27 87% 67%;
+		--chart-1: 128 31% 30%;
+		--chart-2: 39 29% 59%;
+		--chart-3: 217 47% 19%;
+		--chart-4: 140 12% 25%;
+		--chart-5: 136 36% 20%;
 		--sidebar-background: 0 0% 98%;
 		--sidebar-foreground: 240 5.3% 26.1%;
 		--sidebar-primary: 240 5.9% 10%;
@@ -248,11 +248,11 @@ body[data-scroll-locked] [data-slot="sidebar-inset"] {
 
 		--overlay: rgba(0, 0, 0, 0.5);
 
-		--chart-1: 220 70% 50%;
-		--chart-5: 160 60% 45%;
-		--chart-3: 30 80% 55%;
-		--chart-4: 280 65% 60%;
-		--chart-2: 340 75% 55%;
+		--chart-1: 39 29% 59%;
+		--chart-5: 39 29% 59%;
+		--chart-3: 128 31% 30%;
+		--chart-4: 140 12% 25%;
+		--chart-2: 38 48% 91%;
 		--sidebar-background: 240 5.9% 10%;
 		--sidebar-foreground: 240 4.8% 95.9%;
 		--sidebar-primary: 224.3 76.3% 48%;
@@ -431,24 +431,29 @@ body[data-scroll-locked] [data-slot="sidebar-inset"] {
 
 /* Qeter palette: #35643b green, #21472b deep green, #f3ebdd cream, #b5a078 gold, #192a46 navy text. */
 :root {
-	--background: #f2f5f7;
+	--background: #f3ebdd;
 	--foreground: #192a46;
 	--card: #ffffff;
 	--card-foreground: #192a46;
 	--popover: #ffffff;
 	--popover-foreground: #192a46;
 	--primary: #35643b;
+	--primary-fill: #35643b;
+	--heading: #21472b;
+	--label: #35643b;
+	--band: #35643b;
+	--band-deep: #21472b;
 	--primary-foreground: #ffffff;
-	--secondary: #f3ebdd;
+	--secondary: rgb(181 160 120 / 30%);
 	--secondary-foreground: #21472b;
 	/* Light theme: palette 1 only (#35643b #39483e #f3ebdd #b5a078 #21472b #f2f5f7 #ffffff #192a46); tints are alphas of those. */
-	--muted: rgb(243 235 221 / 60%);
+	--muted: #f2f5f7;
 	--muted-foreground: #39483e;
-	--accent: #f3ebdd;
+	--accent: rgb(181 160 120 / 24%);
 	--accent-foreground: #21472b;
 	--destructive: oklch(0.577 0.245 27.325);
-	--border: rgb(57 72 62 / 18%);
-	--input: rgb(57 72 62 / 28%);
+	--border: rgb(181 160 120 / 45%);
+	--input: rgb(181 160 120 / 70%);
 	--ring: #35643b;
 	--radius: 0.25rem;
 	--info: #192a46;
@@ -471,36 +476,41 @@ body[data-scroll-locked] [data-slot="sidebar-inset"] {
 */
 
 .dark {
-	--background: #08140e;
+	--background: #10251a;
 	--foreground: #f3ebdd;
 	--card: #0d1b13;
 	--card-foreground: #f3ebdd;
 	--popover: #0d1b13;
 	--popover-foreground: #f3ebdd;
-	/* Cream, not green: primary is also used as text, and #35643b is too dark to read on #08140e. */
+	/* Primary is cream as text; fills use --primary-fill, since #35643b is too dark to read as text here. */
 	--primary: #f3ebdd;
-	--primary-foreground: #10251a;
-	--secondary: #122219;
+	--primary-foreground: #f3ebdd;
+	--primary-fill: #35643b;
+	--heading: #f3ebdd;
+	--label: #b5a078;
+	--band: #35643b;
+	--band-deep: #10251a;
+	--secondary: rgb(53 100 59 / 45%);
 	--secondary-foreground: #f3ebdd;
 	--muted: #10251a;
 	/* Dark theme: palette 2 only (#35643b #39483e #f3ebdd #b5a078 #10251a #08140e #122219 #0d1b13); tints are alphas of those. */
 	--muted-foreground: rgb(243 235 221 / 68%);
-	--accent: #122219;
+	--accent: rgb(53 100 59 / 45%);
 	--accent-foreground: #f3ebdd;
 	--destructive: oklch(0.704 0.191 22.216);
-	--border: rgb(243 235 221 / 10%);
-	--input: rgb(243 235 221 / 15%);
+	--border: rgb(181 160 120 / 26%);
+	--input: rgb(181 160 120 / 38%);
 	--ring: #b5a078;
 	--info: #f3ebdd;
 	--ok: #35643b;
 	--ok-text: #f3ebdd;
 	--notice: #b5a078;
 	--notice-text: #b5a078;
-	--sidebar: #0d1b13;
+	--sidebar: #08140e;
 	--sidebar-foreground: #f3ebdd;
 	--sidebar-primary: #35643b;
 	--sidebar-primary-foreground: #f3ebdd;
-	--sidebar-accent: #122219;
+	--sidebar-accent: #35643b;
 	--sidebar-accent-foreground: #f3ebdd;
 	--sidebar-border: rgb(243 235 221 / 8%);
 	--sidebar-ring: #b5a078;
@@ -519,6 +529,9 @@ body[data-scroll-locked] [data-slot="sidebar-inset"] {
 	--color-popover-foreground: var(--popover-foreground);
 	--color-primary: var(--primary);
 	--color-primary-foreground: var(--primary-foreground);
+	--background-color-primary: var(--primary-fill);
+	--color-heading: var(--heading);
+	--color-label: var(--label);
 	--color-secondary: var(--secondary);
 	--color-secondary-foreground: var(--secondary-foreground);
 	--color-muted: var(--muted);
@@ -675,6 +688,36 @@ body[data-scroll-locked] [data-slot="sidebar-inset"] {
 		font-size: 0.6875rem;
 		letter-spacing: 0.09em;
 		text-transform: uppercase;
+	}
+	/* Sheet title band: the header of each page-level card, in the brand green. Tokens are re-scoped so controls inside stay readable. */
+	[data-slot="sidebar-inset"] [data-slot="card-band"],
+	[data-slot="sidebar-inset"]
+		[data-slot="card-header"]:not(
+			[data-slot="card"] [data-slot="card"] *,
+			[data-slot="card-band"] *
+		) {
+		--foreground: #f3ebdd;
+		--card-foreground: #f3ebdd;
+		--heading: #f3ebdd;
+		--label: #f3ebdd;
+		--muted-foreground: rgb(243 235 221 / 88%);
+		--primary: #f3ebdd;
+		--primary-fill: #f3ebdd;
+		--primary-foreground: var(--band-deep);
+		--secondary: var(--band-deep);
+		--secondary-foreground: #f3ebdd;
+		--background: var(--band-deep);
+		--muted: var(--band-deep);
+		--accent: var(--band-deep);
+		--accent-foreground: #f3ebdd;
+		--ok-text: #f3ebdd;
+		--info: #f3ebdd;
+		--ring: #b5a078;
+		--border: rgb(243 235 221 / 30%);
+		--input: rgb(243 235 221 / 30%);
+		background-color: var(--band);
+		color: var(--foreground);
+		border-bottom: 3px solid #b5a078;
 	}
 	/* The legend frame of a survey sheet: an inner hairline set 3px inside the edge. */
 	.q-legend {

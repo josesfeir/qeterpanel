@@ -8,14 +8,17 @@ One palette per theme, never mixed (owner's rule). Tints are alphas of these val
 
 | Role | Light (palette 1) | Dark (palette 2) |
 |---|---|---|
-| Ground | `#f2f5f7` | `#08140e` |
+| Ground | `#f3ebdd` | `#10251a` |
 | Surface (card, popover) | `#ffffff` | `#0d1b13` |
 | Text | `#192a46` | `#f3ebdd` |
 | Secondary text | `#39483e` | `#f3ebdd` at 68% |
-| Primary action | `#35643b` on `#ffffff` | `#f3ebdd` on `#10251a` |
-| Secondary / accent | `#f3ebdd` on `#21472b` | `#122219` on `#f3ebdd` |
-| Sidebar (legend frame) | `#21472b`, text `#f3ebdd` | `#0d1b13`, text `#f3ebdd` |
-| Hairlines | `#39483e` at 18% | `#f3ebdd` at 10% |
+| Primary action (fill) | `#35643b`, text `#ffffff` | `#35643b`, text `#f3ebdd` |
+| Title band (header of page-level cards, or `data-slot="card-band"`) | `#35643b`, text `#f3ebdd`, `#b5a078` rule | same |
+| Secondary / accent | `#b5a078` at 30% / 24%, text `#21472b` | `#35643b` at 45%, text `#f3ebdd` |
+| Muted panels | `#f2f5f7` | `#10251a` |
+| Headings / labels | `#21472b` / `#35643b` | `#f3ebdd` / `#b5a078` |
+| Sidebar (legend frame) | `#21472b`, text `#f3ebdd` | `#08140e`, active item `#35643b`, text `#f3ebdd` |
+| Hairlines | `#b5a078` at 45% | `#b5a078` at 26% |
 | Focus ring | `#35643b` | `#b5a078` |
 | Work in progress, notices | `#b5a078` | `#b5a078` |
 

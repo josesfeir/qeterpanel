@@ -271,7 +271,10 @@ export const ShowOverviewServices = () => {
 	return (
 		<Card className="rounded-md bg-card ring-1 ring-border w-full">
 			<div className="rounded-md bg-card  p-6 flex flex-col gap-4">
-				<div className="flex flex-wrap items-center gap-3 justify-between">
+				<div
+					data-slot="card-band"
+					className="-mx-6 -mt-6 flex flex-wrap items-center gap-3 justify-between rounded-t-md p-6"
+				>
 					<h3 className="text-lg font-medium">
 						Services{" "}
 						<span className="text-sm font-normal text-muted-foreground">
