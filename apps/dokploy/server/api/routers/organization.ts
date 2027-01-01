@@ -12,6 +12,10 @@ import {
 	TWO_FACTOR_REQUIRED,
 	withInstanceOwnerLock,
 } from "@dokploy/server/index";
+import {
+	getProgressTree,
+	setProgressTreeHidden,
+} from "@dokploy/server/services/progress-tree";
 import { TRPCError } from "@trpc/server";
 import { and, desc, eq, exists, inArray } from "drizzle-orm";
 import { nanoid } from "nanoid";
@@ -32,6 +36,7 @@ import {
 	user,
 } from "@/server/db/schema";
 import {
+	adminProcedure,
 	assertSignInRequirementForOrganization,
 	createTRPCRouter,
 	protectedProcedure,
@@ -39,6 +44,14 @@ import {
 	withPermission,
 } from "../trpc";
 export const organizationRouter = createTRPCRouter({
+	progressTree: adminProcedure.query(({ ctx }) =>
+		getProgressTree(ctx.session.activeOrganizationId),
+	),
+	setProgressTreeHidden: adminProcedure
+		.input(z.object({ hidden: z.boolean() }))
+		.mutation(({ ctx, input }) =>
+			setProgressTreeHidden(ctx.session.activeOrganizationId, input.hidden),
+		),
 	create: protectedProcedure
 		.input(
 			z.object({

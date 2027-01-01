@@ -727,3 +727,41 @@ body[data-scroll-locked] [data-slot="sidebar-inset"] {
 			inset 0 0 0 5px rgb(243 235 221 / 10%);
 	}
 }
+
+/* 6-frame sprites (components/progress-tree/ori.tsx) */
+@keyframes ori-bob {
+	50% {
+		transform: translateY(-3px);
+	}
+}
+@keyframes sprite {
+	to {
+		background-position-x: calc(var(--sprite-size) * -6);
+	}
+}
+@keyframes sprite-end {
+	to {
+		background-position-x: calc(var(--sprite-size) * -5);
+	}
+}
+.sprite-once {
+	background-position-x: calc(var(--sprite-size) * -5);
+}
+.tree-fill {
+	background: linear-gradient(#b5a078 0 22%, #35643b 22% 66%, #21472b 66%);
+}
+@media (prefers-reduced-motion: no-preference) {
+	.ori-bob {
+		animation: ori-bob 1.6s ease-in-out infinite;
+	}
+	.sprite-loop {
+		animation: sprite var(--sprite-time) steps(6) infinite;
+	}
+	.sprite-once {
+		animation: sprite-end var(--sprite-time) steps(5) both;
+		background-position-x: 0;
+	}
+	.tree-fill {
+		transition: width 0.6s cubic-bezier(0.2, 0, 0, 1);
+	}
+}

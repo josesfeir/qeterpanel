@@ -106,6 +106,8 @@ import { api } from "~/utils/api";
 import { NoServerBanner } from "../dashboard/billing/no-server-banner";
 import { TrialBanner } from "../dashboard/billing/trial-banner";
 import { AddOrganization } from "../dashboard/organization/handle-organization";
+import { OriHost } from "../progress-tree/ori-tour";
+import { TreeHost } from "../progress-tree/tree-host";
 import { DialogAction } from "../shared/dialog-action";
 import { Logo } from "../shared/logo";
 import { Button } from "../ui/button";
@@ -1044,6 +1046,12 @@ export default function Page({ children }: Props) {
 			}
 		>
 			<MobileCloser />
+			<TreeHost />
+			<OriHost
+				menuUrls={[...filteredHome, ...filteredSettings].flatMap((item) =>
+					item.isSingle === false ? [] : [item.url],
+				)}
+			/>
 			<Sidebar collapsible="icon" variant="sidebar">
 				<SidebarHeader>
 					{/* <SidebarMenuButton
@@ -1084,6 +1092,7 @@ export default function Page({ children }: Props) {
 												>
 													<Link
 														to={item.url}
+														data-tour={item.url}
 														className="flex w-full items-center gap-2"
 													>
 														{item.icon && (
@@ -1179,6 +1188,7 @@ export default function Page({ children }: Props) {
 												>
 													<Link
 														to={item.url}
+														data-tour={item.url}
 														className="flex w-full items-center gap-2"
 													>
 														{item.icon && (

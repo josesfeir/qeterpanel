@@ -77,6 +77,8 @@ export const organization = pgTable("organization", {
 	})
 		.notNull()
 		.default("none"),
+	treeSteps: text("tree_steps").array().notNull().default(sql`ARRAY[]::text[]`),
+	treeHidden: boolean("tree_hidden").notNull().default(false),
 	ownerId: text("owner_id")
 		.notNull()
 		.references(() => user.id, { onDelete: "cascade" }),

@@ -71,8 +71,8 @@ function Home() {
 
 	const closeWizard = async () => {
 		await completeOnboarding();
-		await utils.project.onboardingStatus.invalidate();
 		clearOnboardingActive();
+		await utils.project.onboardingStatus.invalidate();
 		setWizardStep(null);
 		setShowWizard(false);
 	};

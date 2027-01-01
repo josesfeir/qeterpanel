@@ -1,6 +1,7 @@
 import { format } from "date-fns";
 import { Loader2, MoreHorizontal, Users } from "lucide-react";
 import { AlertBlock } from "~/components/shared/alert-block";
+import { RoleSeal } from "~/components/shared/role-seal";
 import { RoleBadge } from "~/components/shared/user-picker";
 import { Badge } from "~/components/ui/badge";
 import { Button } from "~/components/ui/button";
@@ -180,7 +181,10 @@ export const ShowUsers = () => {
 																)}
 															</TableCell>
 															<TableCell className="text-center">
-																<RoleBadge role={member.role} />
+																<span className="inline-flex items-center gap-2">
+																	<RoleSeal role={member.role} size={28} />
+																	<RoleBadge role={member.role} />
+																</span>
 															</TableCell>
 															<TableCell className="text-center">
 																<Badge

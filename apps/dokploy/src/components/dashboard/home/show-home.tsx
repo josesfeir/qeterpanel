@@ -2,6 +2,7 @@ import { Link, type LinkProps, linkOptions } from "@tanstack/react-router";
 import { formatDistanceToNow } from "date-fns";
 import { ArrowRight, Server } from "lucide-react";
 import { useMemo } from "react";
+import { TreeBar } from "~/components/progress-tree/tree-bar";
 import { Contours } from "~/components/shared/contours";
 import { SurveyMark } from "~/components/shared/survey-mark";
 import { Button } from "~/components/ui/button";
@@ -207,6 +208,7 @@ export const ShowHome = () => {
 					</Button>
 				</CardHeader>
 				<CardContent className="flex flex-col gap-6 pt-6">
+					<TreeBar />
 					<div className="grid grid-cols-1 gap-px overflow-hidden rounded-md border bg-border sm:grid-cols-2 lg:grid-cols-4">
 						<StatCard
 							label={t("Projects")}
