@@ -1,7 +1,7 @@
 import { t } from "~/lib/i18n";
 
 const SEALS = {
-	owner: { nickname: "Baal HaBáyit", meaning: "The master of the house" },
+	owner: { nickname: "Rosh HaBáyit", meaning: "The head of the house" },
 	admin: { nickname: "Menahél", meaning: "The one who manages" },
 	member: { nickname: "Umán", meaning: "The craftsman" },
 };
